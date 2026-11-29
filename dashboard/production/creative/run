@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+lock_dir="${XDG_RUNTIME_DIR:-$HOME/.cache}/media-engine"
+mkdir -p "$lock_dir"
+command="${1:-}"
+case "$command" in
+  reference|original|benchmark|texture) lock=production ;;
+  flagship) lock=flagship ;;
+  *) echo "Usage: production/creative/run {reference|original|benchmark|flagship|texture} ..." >&2; exit 2 ;;
+esac
+shift
+exec flock -n -E 75 "$lock_dir/$lock.lock" node "$(dirname "$0")/$command.mjs" "$@"

@@ -1,0 +1,51 @@
+{
+  "formlab": {
+    "brand": "FormLab",
+    "title": "Under the rest clock",
+    "duration": 16,
+    "scenes": [
+      {"start": 0, "end": 5, "heading": "How long between sets?", "labels": ["1 MIN", "3 MIN"], "element": "Two timed recovery lanes"},
+      {"start": 5, "end": 10, "heading": "Eight weeks, two groups", "labels": ["21 trained men", "8 weeks"], "element": "Trial design"},
+      {"start": 10, "end": 16, "heading": "Longer rest, greater strength gains.", "element": "Scoped finding and citation"}
+    ],
+    "source": {"doi": "10.1519/JSC.0000000000001272", "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/", "limit": "21 young resistance-trained men, eight weeks, squat and bench-press maximal strength."},
+    "media": ["lab/gym-floor.png"]
+  },
+  "gymmindset": {
+    "brand": "GymMindset",
+    "title": "The second set",
+    "duration": 17,
+    "scenes": [
+      {"start": 0, "end": 5, "heading": "He almost stopped coming.", "element": "Bench in an empty gym"},
+      {"start": 5, "end": 10, "heading": "Then someone left a note.", "element": "Close-up of an invitation"},
+      {"start": 10, "end": 17, "heading": "At six, there were two.", "element": "Two dumbbells by the bench"}
+    ],
+    "media": ["gym/frame-0001.png", "gym/frame-0002.png", "gym/frame-0003.png"]
+  },
+  "dailygym": {
+    "brand": "DailyGym",
+    "title": "The side raise",
+    "duration": 16,
+    "scenes": [
+      {"start": 0, "end": 4, "heading": "Start low.", "element": "Whole-body unloaded repetition"},
+      {"start": 4, "end": 8, "heading": "Lift out to the sides.", "element": "Whole-body unloaded repetition"},
+      {"start": 8, "end": 12, "heading": "Keep the elbows soft.", "element": "Arm position"},
+      {"start": 12, "end": 16, "heading": "Lower with control.", "element": "Return to starting position"}
+    ],
+    "media": ["shoulder.mp4"],
+    "movement": "shoulder/movement.json"
+  },
+  "walk-it-off": {
+    "brand": "Walk It Off",
+    "title": "A desk break for your neck",
+    "duration": 16,
+    "scenes": [
+      {"start": 0, "end": 4, "heading": "A small tilt", "element": "Frontal neck movement"},
+      {"start": 4, "end": 8, "heading": "Relax your shoulders.", "element": "Shoulder line"},
+      {"start": 8, "end": 12, "heading": "Tip to one side.", "element": "Lateral flexion"},
+      {"start": 12, "end": 16, "heading": "Center. Switch sides.", "element": "Controlled reset"}
+    ],
+    "media": ["neck.mp4"],
+    "movement": "neck/movement.json"
+  }
+}

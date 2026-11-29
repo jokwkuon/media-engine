@@ -1,0 +1,49 @@
+{
+  "brand": "FormLab",
+  "title": "Under the rest clock",
+  "duration": 16,
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "heading": "How long between sets?",
+      "labels": [
+        "1 MIN",
+        "3 MIN"
+      ],
+      "element": "Two timed recovery lanes"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "heading": "Eight weeks, two groups",
+      "labels": [
+        "21 trained men",
+        "8 weeks"
+      ],
+      "element": "Trial design"
+    },
+    {
+      "start": 10,
+      "end": 16,
+      "heading": "Longer rest, greater strength gains.",
+      "element": "Scoped finding and citation"
+    }
+  ],
+  "source": {
+    "doi": "10.1519/JSC.0000000000001272",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+    "limit": "21 young resistance-trained men, eight weeks, squat and bench-press maximal strength."
+  },
+  "media": [
+    "lab/gym-floor.png"
+  ],
+  "platform": "reels",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "movement": null,
+  "publishing": "disabled"
+}

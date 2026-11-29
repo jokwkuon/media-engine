@@ -1,0 +1,41 @@
+{
+  "technical": {
+    "status": "pass",
+    "findings": [],
+    "frames": 480,
+    "audio_peak_dbfs": -13.9
+  },
+  "creative": {
+    "status": "pending-editorial-playback-review",
+    "layout": {
+      "viewport": [
+        1080,
+        1920
+      ],
+      "margin": {
+        "top": 130,
+        "left": 96,
+        "right": 984,
+        "bottom": 1720
+      },
+      "findings": []
+    },
+    "editorialNotes": "../README.md#editorial-judgment"
+  },
+  "scientific": {
+    "status": "primary-source-linked",
+    "source": {
+      "doi": "10.1519/JSC.0000000000001272",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+      "limit": "21 young resistance-trained men, eight weeks, squat and bench-press maximal strength."
+    }
+  },
+  "movement": {
+    "status": "not-applicable"
+  },
+  "publishing": "disabled",
+  "sha256": "47080655c75689fa095679444fe596b0f88a7f9a57f4d0ce47d684d75e9423b2",
+  "bytes": 2168167,
+  "wallSeconds": 59.89656904700001,
+  "paidApiUsd": 0
+}
