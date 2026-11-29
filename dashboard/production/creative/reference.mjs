@@ -13,7 +13,7 @@ if (!source || !directory || extra) {
 }
 
 await promisify(execFile)(process.env.MEDIA_PYTHON || "python3", [
-  fileURLToPath(new URL("./analyze.py", import.meta.url)), source, directory, ...(values.threshold ? ["--threshold", values.threshold] : [])
+  fileURLToPath(new URL("./analyze.py", import.meta.url)), source, directory, "--native-samples", ...(values.threshold ? ["--threshold", values.threshold] : [])
 ], { timeout: 240000 });
 if (!values["measure-only"]) {
   const target = join(directory, "creative-specification.json");

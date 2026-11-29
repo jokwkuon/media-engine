@@ -49,11 +49,13 @@ def audio_events(path):
     }
 
 
-def sample_frame(capture, frame):
+def sample_frame(capture, frame, native=False):
     capture.set(cv2.CAP_PROP_POS_FRAMES, frame)
     ok, pixels = capture.read()
     if not ok:
         raise RuntimeError(f"Could not decode frame {frame}")
+    if native:
+        return pixels
     height, width = pixels.shape[:2]
     return cv2.resize(pixels, (max(1, round(width * 336 / height)), 336), interpolation=cv2.INTER_AREA)
 
@@ -68,7 +70,7 @@ def flow_summary(previous, current):
     }
 
 
-def analyze(source, output, threshold):
+def analyze(source, output, threshold, native_samples=False):
     output.mkdir(parents=True, exist_ok=True)
     capture = cv2.VideoCapture(str(source))
     width, height, fps, count = [capture.get(key) for key in (
@@ -93,10 +95,17 @@ def analyze(source, output, threshold):
                 draw.text((x + 5, 341), f"{frame / fps:.3f}s", fill="white")
             filename = f"scene-{index:03d}.jpg"
             sheet.save(output / filename, quality=92)
+            native_frames = []
+            if native_samples:
+                for frame in positions:
+                    path = f"frame-{frame:07d}.jpg"
+                    if not cv2.imwrite(str(output / path), sample_frame(capture, frame, native=True)):
+                        raise RuntimeError(f"Could not write {path}")
+                    native_frames.append(path)
             scenes.append({
                 "scene": index, "startFrame": start, "endFrameExclusive": end,
                 "startSeconds": start / fps, "endSeconds": end / fps, "framesSampled": positions,
-                "contactSheet": filename,
+                "contactSheet": filename, "nativeSamples": native_frames,
                 "lumaP10P50P90": [
                     np.percentile(cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), [10, 50, 90]).round(1).tolist()
                     for image in pixels
@@ -122,12 +131,13 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--threshold", type=float, default=12.0)
+    parser.add_argument("--native-samples", action="store_true")
     args = parser.parse_args()
     if not 0 < args.threshold <= 100:
         parser.error("--threshold must be between 0 and 100")
     if not args.source.is_file():
         parser.error(f"Footage unavailable: {args.source}")
-    measurement = analyze(args.source, args.output, args.threshold)
+    measurement = analyze(args.source, args.output, args.threshold, args.native_samples)
     pending = args.output / "measurements.json.tmp"
     pending.write_text(json.dumps(measurement, indent=2, allow_nan=False) + "\n")
     pending.replace(args.output / "measurements.json")

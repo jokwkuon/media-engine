@@ -1,0 +1,166 @@
+{
+  "variant": "glance",
+  "status": "rendered",
+  "wallSeconds": 62.564067863999995,
+  "sampledPeakGpuMib": 7645,
+  "samples": [
+    {
+      "seconds": 0.12008912899999996,
+      "mib": 6845,
+      "watts": 19.81
+    },
+    {
+      "seconds": 2.21449435,
+      "mib": 6844,
+      "watts": 19.85
+    },
+    {
+      "seconds": 4.336864853,
+      "mib": 6844,
+      "watts": 19.71
+    },
+    {
+      "seconds": 6.432506531,
+      "mib": 6844,
+      "watts": 19.66
+    },
+    {
+      "seconds": 8.563730148000001,
+      "mib": 6845,
+      "watts": 19.66
+    },
+    {
+      "seconds": 10.629958264,
+      "mib": 6845,
+      "watts": 19.87
+    },
+    {
+      "seconds": 12.712226219,
+      "mib": 6844,
+      "watts": 19.87
+    },
+    {
+      "seconds": 14.793243745000002,
+      "mib": 6853,
+      "watts": 19.73
+    },
+    {
+      "seconds": 16.894703777000004,
+      "mib": 6853,
+      "watts": 19.65
+    },
+    {
+      "seconds": 18.975796822,
+      "mib": 6845,
+      "watts": 19.71
+    },
+    {
+      "seconds": 21.064000238000002,
+      "mib": 6845,
+      "watts": 19.79
+    },
+    {
+      "seconds": 23.148923408,
+      "mib": 6844,
+      "watts": 19.79
+    },
+    {
+      "seconds": 25.237831786,
+      "mib": 6844,
+      "watts": 19.57
+    },
+    {
+      "seconds": 27.325153376000003,
+      "mib": 6844,
+      "watts": 19.56
+    },
+    {
+      "seconds": 29.423210076,
+      "mib": 6845,
+      "watts": 19.75
+    },
+    {
+      "seconds": 31.503581253,
+      "mib": 6844,
+      "watts": 19.8
+    },
+    {
+      "seconds": 33.583217699,
+      "mib": 6844,
+      "watts": 19.76
+    },
+    {
+      "seconds": 35.691914051,
+      "mib": 6844,
+      "watts": 19.54
+    },
+    {
+      "seconds": 37.750702026,
+      "mib": 7292,
+      "watts": 74.76
+    },
+    {
+      "seconds": 39.80335374999999,
+      "mib": 7293,
+      "watts": 164.16
+    },
+    {
+      "seconds": 41.857444066999996,
+      "mib": 7293,
+      "watts": 164.7
+    },
+    {
+      "seconds": 43.905429418,
+      "mib": 7288,
+      "watts": 166.83
+    },
+    {
+      "seconds": 45.955133427999996,
+      "mib": 7288,
+      "watts": 165.75
+    },
+    {
+      "seconds": 48.002247432999994,
+      "mib": 7288,
+      "watts": 168
+    },
+    {
+      "seconds": 50.129171754,
+      "mib": 7293,
+      "watts": 159.35
+    },
+    {
+      "seconds": 52.183586014999996,
+      "mib": 7292,
+      "watts": 165.9
+    },
+    {
+      "seconds": 54.241897275999996,
+      "mib": 7516,
+      "watts": 137.04
+    },
+    {
+      "seconds": 56.289657557,
+      "mib": 7644,
+      "watts": 141.7
+    },
+    {
+      "seconds": 58.33708672899999,
+      "mib": 7644,
+      "watts": 146.21
+    },
+    {
+      "seconds": 60.388646777999995,
+      "mib": 7645,
+      "watts": 144.49
+    },
+    {
+      "seconds": 62.440679693999996,
+      "mib": 6845,
+      "watts": 107.26
+    }
+  ],
+  "paidApiUsd": 0,
+  "creativeReview": "required",
+  "scope": "Generated storytelling feasibility, 352 x 608 native, no exercise instruction"
+}

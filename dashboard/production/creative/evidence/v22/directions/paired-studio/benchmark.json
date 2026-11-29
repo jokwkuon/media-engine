@@ -1,0 +1,15 @@
+{
+  "direction": "Paired Studio",
+  "model": "FLUX.2 Klein 4B, FP8 distilled",
+  "seed": 211389,
+  "width": 1088,
+  "height": 1920,
+  "steps": 4,
+  "bytes": 2247000,
+  "wallSeconds": 20.072240714,
+  "baselineGpuMib": 8854,
+  "sampledPeakGpuMib": 10102,
+  "sampleCount": 17,
+  "paidApiUsd": 0,
+  "assetReview": "required"
+}

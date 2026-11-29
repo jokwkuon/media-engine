@@ -1,0 +1,206 @@
+{
+  "version": "2.2",
+  "title": "Counterweight",
+  "premise": "Two mechanical levers",
+  "editorialIntent": "Show one lever turning",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [],
+  "shots": [
+    {
+      "id": "opening",
+      "frames": 12,
+      "intent": "Show synchronized levers",
+      "phases": [
+        {
+          "id": "peak",
+          "frame": 6
+        }
+      ],
+      "overlays": [
+        {
+          "start": 6,
+          "end": 12,
+          "text": "Peak",
+          "anchor": "top",
+          "phase": "peak"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 6,
+          "asset": "click",
+          "phase": "peak"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "room",
+      "lighting": "softbox",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "left",
+          "asset": "lever",
+          "position": [
+            -0.45,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "swing",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "right",
+          "asset": "lever",
+          "position": [
+            0.45,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "hold",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "attached-weight",
+          "asset": "weight",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "attachment": {
+            "actor": "left",
+            "bone": "Lever",
+            "offset": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "camera": {
+        "lens": 55,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              -2,
+              -3,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              0.55
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "detail",
+      "frames": 15,
+      "intent": "Show synchronized levers",
+      "phases": [
+        {
+          "id": "peak",
+          "frame": 6
+        }
+      ],
+      "overlays": [],
+      "sound": [
+        {
+          "frame": 6,
+          "asset": "click",
+          "phase": "peak"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "room",
+      "lighting": "softbox",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "left",
+          "asset": "lever",
+          "position": [
+            -0.45,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "swing",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "right",
+          "asset": "lever",
+          "position": [
+            0.45,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "hold",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "attached-weight",
+          "asset": "weight",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "attachment": {
+            "actor": "left",
+            "bone": "Lever",
+            "offset": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "camera": {
+        "lens": 42,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              2,
+              -3,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              0.55
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

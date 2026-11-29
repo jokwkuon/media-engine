@@ -1,194 +1,184 @@
 import { Annotation, StateGraph, START, END } from "@langchain/langgraph";
-import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
-import { resolve, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { parseArgs, promisify } from "node:util";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { z } from "zod";
 import { brands, jobs } from "../catalog.mjs";
-import { assessScene } from "./assess.mjs";
-import { structured, visionModel, writeJson } from "./vision.mjs";
+import { manifestSchema, registrySchema, validateScene } from "./scene/manifest.mjs";
+import { improves, repairScene, repairSchema } from "./scene/quality.mjs";
+import { renderScene } from "./scene/render.mjs";
+import { inspectScene } from "./scene/review.mjs";
+import { structured, writeJson } from "./vision.mjs";
 
 const { positionals: [output, brand, brief, extra], values } = parseArgs({
-  allowPositionals: true, options: { resume: { type: "string" } }
+  allowPositionals: true, options: {
+    resume: { type: "string" }, registry: { type: "string" }, "asset-root": { type: "string" }
+  }
 });
-const resumeId = values.resume;
-if (!output || !Object.hasOwn(brands, brand) || !brief || extra ||
-    (resumeId && !/^original-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(resumeId))) {
-  throw new Error('Usage: production/creative/run original OUTPUT BRAND "CREATIVE BRIEF" [--resume ORIGINAL_ID]');
+if (!output || !Object.hasOwn(brands, brand) || !brief || extra || !values.registry || !values["asset-root"] ||
+    (values.resume && !/^original-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.resume))) {
+  throw new Error('Usage: production/creative/run original OUTPUT BRAND "BRIEF" --registry REGISTRY --asset-root ROOT [--resume ID]');
 }
-const playbook = brands[brand];
-const root = resolve(output);
-const directory = join(root, "creative-memory");
+const read = async path => JSON.parse(await readFile(path, "utf8"));
+const registry = registrySchema.parse(await read(values.registry));
+const research = jobs.flatMap(job => job.evidence ? [job.evidence] : []);
+const evidence = new Set(research.map(study => study.url));
+function validateConceptScene(input) {
+  const scene = validateScene(input, registry, "production", evidence);
+  if (brands[brand].format === "experiment" &&
+      !scene.shots.some(shot => shot.overlays.some(overlay => overlay.study?.field === "finding"))) {
+    throw new Error("Experiment requires an approved and source-scoped study finding");
+  }
+  return scene;
+}
+const directory = join(resolve(output), "creative-memory");
 const memoryPath = join(directory, brand + ".json");
-const python = process.env.MEDIA_PYTHON || "python3";
-const exec = promisify(execFile);
-const worker = fileURLToPath(new URL("../worker.mjs", import.meta.url));
-const analyze = fileURLToPath(new URL("./analyze.py", import.meta.url));
-const textModel = "qwen3:8b";
-const formatVisuals = {
-  experiment: ["study"], parable: ["plate", "bench", "log"],
-  chart: ["curl", "raise", "heel"], mobility: ["march", "reach", "tilt"]
-};
-const direction = z.strictObject({
-  title: z.string().min(3).max(34), premise: z.string().min(3).max(150),
-  visual: z.enum(formatVisuals[playbook.format]), evidenceIndex: z.number().int(),
-  relevance: z.number().int().min(1).max(5), originality: z.number().int().min(1).max(5),
-  beats: z.array(z.strictObject({
-    heading: z.string().min(1).max(34), caption: z.string().min(1).max(105)
-  })).length(3)
+const settings = { registry, assetRoot: values["asset-root"], evidence };
+const catalog = Object.fromEntries(Object.entries(registry.assets).filter(([, asset]) => asset.permittedUses.includes("production"))
+  .map(([id, asset]) => [id, {
+    kind: asset.kind, version: asset.version, rig: asset.rig, verifiedPhases: asset.verifiedPhases, availableFrames: asset.availableFrames,
+    description: asset.description, hasGazeControl: Boolean(asset.gazeBone), contactControls: Object.keys(asset.contactControls || {})
+  }]));
+if (!Object.keys(catalog).length) throw new Error("No production-approved assets are registered");
+const concept = z.strictObject({
+  title: z.string().min(1).max(90), premise: z.string().min(1).max(160), visualStory: z.string().min(1).max(600)
 });
-const proposal = z.strictObject({ directions: z.array(direction).length(3) });
-const sourceCatalog = jobs.filter(job => job.evidence);
-const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const verdict = z.strictObject({ reviews: z.array(z.strictObject({
+  index: z.number().int().min(0).max(2), relevant: z.boolean(),
+  overlap: z.enum(["distinct", "similar", "duplicate", "uncertain"]),
+  priorId: z.string().nullable(), reason: z.string().min(1)
+})).length(3) });
+const textModel = process.env.MEDIA_TEXT_MODEL || "qwen3:8b";
+const judgeModel = process.env.MEDIA_CONCEPT_REVIEW_MODEL || textModel;
+const State = Annotation.Root({
+  id: Annotation(), memory: Annotation(), concepts: Annotation(), conceptReview: Annotation(),
+  selection: Annotation(), scene: Annotation(), result: Annotation(), review: Annotation()
+});
 await mkdir(directory, { recursive: true, mode: 0o700 });
 
-async function render(job) {
-  const request = join(directory, job.id + ".worker.json");
-  await writeJson(request, job);
-  const { stdout } = await exec(process.execPath, [worker, root, job.id, "--manifest", request], { timeout: 360000 });
-  const result = stdout.trim().split("\n").map(JSON.parse).at(-1);
-  if (result?.status !== "technical-pass") throw new Error("Production worker did not pass");
-  return join(root, job.id, result.revision);
-}
-
-async function inspect(job, run) {
-  const technical = JSON.parse(await readFile(join(run, "quality.json"), "utf8"));
-  const reviews = [];
-  const errors = [];
-  for (const [index, scene] of job.scenes.entries()) {
-    const samples = join(run, "review-" + (index + 1));
-    try {
-      await exec(python, [analyze, join(run, `scene-${index + 1}.mp4`), samples], { timeout: 240000 });
-      reviews.push(await assessScene(join(samples, "scene-001.jpg"), scene, {
-        scene: index + 1, startSeconds: index * 3, endSeconds: (index + 1) * 3
-      }));
-    } catch (error) {
-      errors.push({ scene: index + 1, error: error.message });
-    }
-  }
-  const assessment = {
-    technicalPass: technical.technicalPass,
-    creative: { status: errors.length ? "incomplete" : "pending-human-review", model: visionModel, reviews, errors },
-    scientific: { status: job.evidence ? "pending-human-review" : "no-study-claim", source: job.evidence?.url },
-    movement: { status: ["chart", "mobility"].includes(job.format) ? "pending-specialist-review" : "not-applicable" },
-    publishing: "disabled"
-  };
-  await writeJson(join(run, "creative-quality.json"), assessment);
-  return assessment;
-}
-
-const State = Annotation.Root({
-  memory: Annotation(), research: Annotation(), directions: Annotation(), selection: Annotation(),
-  job: Annotation(), run: Annotation(), assessment: Annotation()
-});
-
 const graph = new StateGraph(State)
-  .addNode("retrieve", async () => {
-    const memory = await readFile(memoryPath, "utf8").then(JSON.parse).catch(error => {
+  .addNode("retrieve", async () => ({
+    id: values.resume || "original-" + randomUUID(),
+    memory: await read(memoryPath).catch(error => {
       if (error.code !== "ENOENT") throw error;
       return [];
-    });
-    const terms = new Set(normalize(brief).split(" "));
-    const research = sourceCatalog.map(({ evidence, scenes }) => ({
-      evidence, labels: scenes[0].labels,
-      relevance: normalize(JSON.stringify(evidence)).split(" ").filter(word => terms.has(word)).length
-    })).sort((a, b) => b.relevance - a.relevance);
-    return { memory, research };
+    })
+  }))
+  .addNode("resume", async ({ id }) => {
+    const saved = await read(join(directory, id + ".json"));
+    if (saved.brief !== brief || saved.brand !== brand) throw new Error("Saved scene does not match brand and brief");
+    const scene = validateConceptScene(saved.acceptedScene || saved.scene);
+    return { scene, selection: saved.selection };
   })
-  .addNode("resume", async ({ research }) => {
-    const previous = JSON.parse(await readFile(join(directory, resumeId + ".json"), "utf8"));
-    const selection = direction.parse(previous.selection);
-    const job = previous.job;
-    if (previous.brief !== brief || job.id !== resumeId || job.brand !== brand || job.format !== playbook.format ||
-        (job.evidence && !research.some(item => JSON.stringify(item.evidence) === JSON.stringify(job.evidence)))) {
-      throw new Error("Saved direction does not match the brief, brand, or approved source");
+  .addNode("pitch", async ({ memory }) => {
+    const concepts = [];
+    for (const approach of ["physical action with a consequence", "a change in visual perspective", "a contrast between two subjects"]) {
+      const candidate = await structured(textModel, concept,
+        `Pitch one original short vertical film for this brief: ${brief}.
+Develop it through ${approach}. Your visual progression must differ substantially from the other drafts.
+Brand: ${brand}. Audience: ${brands[brand].audience}. Restrictions: ${brands[brand].prohibited}.
+Approved study evidence: ${JSON.stringify(research)}.
+Available assets: ${JSON.stringify(catalog)}.
+Recent published-to-memory premises: ${JSON.stringify(memory.slice(-30))}.
+Other drafts: ${JSON.stringify(concepts)}.
+Use only available assets. Describe the visible progression in one or two complete sentences.`);
+      concepts.push(candidate);
     }
-    return { selection, job };
+    return { concepts };
   })
-  .addNode("pitch", async ({ memory, research }) => {
-    const { directions } = await structured(textModel, proposal,
-      `Create three distinct three-beat original vertical pitches for ${brand}. Brief: ${brief}.
-Playbook: ${JSON.stringify(playbook)}. Past concepts: ${JSON.stringify(memory.slice(-30))}.
-Supported visual assets: ${formatVisuals[playbook.format].join(", ")}.
-Use evidenceIndex 0 for experiments. Use -1 for fiction and demonstration cues.
-For experiments, use a clear question about the first research result as each title. Do not invent numbers, claims, actions the asset cannot depict, or clinical advice.
-Give your own relevance and originality ratings from 1 to 5 and use short headings and captions.
-Research: ${JSON.stringify(research)}`);
-    return { directions };
-  })
-  .addNode("construct", async ({ directions, research, memory }) => {
-    const used = new Set([...memory.flatMap(item => [item.title, item.premise]), ...jobs.flatMap(
-      job => job.scenes.map(scene => scene.heading))].map(normalize));
-    const eligible = directions.filter(item => !used.has(normalize(item.title)) &&
-      !used.has(normalize(item.premise)) && !used.has(normalize(item.beats[0].heading)) &&
-      (playbook.format === "experiment" ? item.evidenceIndex === 0 : item.evidenceIndex === -1));
-    const selection = eligible.sort((a, b) => b.relevance + b.originality - a.relevance - a.originality)[0];
-    if (!selection) throw new Error("No eligible original direction");
-    const study = research[selection.evidenceIndex];
-    const id = "original-" + normalize(selection.title).split(" ").join("-");
-    if (id === "original-") throw new Error("Direction has no valid title slug");
-    const job = {
-      id, brand, format: playbook.format, style: playbook.style, subtitle: "EDITORIAL REVIEW REQUIRED",
-      sound: 4, scenes: selection.beats.map((beat, index) => {
-        if (!study) return { ...beat, visual: selection.visual };
-        const headline = [selection.title, "How the study worked", "What the study found"][index];
-        const caption = [
-          study.evidence.population + " took part.",
-          study.evidence.conditions,
-          study.evidence.finding
-        ][index];
-        return { heading: headline, caption, visual: selection.visual, labels: study.labels };
-      }),
-      ...(study && { evidence: study.evidence })
-    };
-    await writeJson(join(directory, id + ".json"), { brief, directions, selection, job, model: textModel });
-    return { selection, job };
-  })
-  .addNode("render", async ({ job }) => ({ run: await render(job) }))
-  .addNode("inspect", async ({ job, run }) => ({ assessment: await inspect(job, run) }))
-  .addNode("repair_copy", async ({ job, run, assessment }) => {
-    if (assessment.creative.status === "incomplete") return {};
-    const repairs = assessment.creative.reviews.flatMap(review => review.findings).filter(finding =>
-      ["weak-hook", "poor-typography", "clipping"].includes(finding.category));
-    const eligible = repairs.filter(finding => job.format === "parable" ||
-      (job.format === "experiment" && finding.scene === 1 && finding.category === "weak-hook"));
-    if (eligible.length === 0) return {};
-    const revised = { ...job, scenes: structuredClone(job.scenes) };
-    const copy = z.strictObject({ heading: z.string().min(1).max(30), caption: z.string().min(1).max(84) });
-    for (const scene of new Set(eligible.map(repair => repair.scene))) {
-      const current = job.scenes[scene - 1];
-      const replacement = await structured(textModel, copy,
-        `Rewrite this scene's short heading and caption. Preserve its event and visual. Do not add characters or events.
-For research comparisons use a neutral opening question about the existing comparison labels.
-Scene: ${JSON.stringify(current)}. Repair directions: ${JSON.stringify(eligible.filter(item => item.scene === scene))}`);
-      if (job.format === "experiment") {
-        if (replacement.heading.endsWith("?")) revised.scenes[scene - 1] = { ...current, heading: replacement.heading };
-      } else {
-        revised.scenes[scene - 1] = { ...current, ...replacement };
+  .addNode("select", async ({ id, concepts, memory }) => {
+    const history = [
+      ...memory.slice(-30), ...jobs.filter(job => job.brand === brand).map(job => ({
+        id: job.id, title: job.scenes[0].heading, premise: job.scenes.map(scene => scene.caption).join(" ")
+      }))
+    ];
+    const conceptReview = await structured(judgeModel, verdict,
+      `Independently review each indexed concept for fit to the brief and semantic overlap.
+Evaluate overlap against the prior production history. A paraphrased title with the same premise and progression as a previous production is a duplicate.
+Use priorId exactly from History for a similar or duplicate concept. Otherwise use null.
+Judge only overlap against History. Evaluate relevance independently of overlap. Drafts in this batch are not part of History.
+Return reviews in order of editorial preference.
+Brief: ${brief}. Candidates: ${JSON.stringify(concepts)}.
+History: ${JSON.stringify(history)}`);
+    if (new Set(conceptReview.reviews.map(review => review.index)).size !== 3) throw new Error("Invalid concept review indexes");
+    for (const review of conceptReview.reviews) {
+      const requiresMatch = ["similar", "duplicate"].includes(review.overlap);
+      if ((requiresMatch && !history.some(item => item.id === review.priorId)) ||
+          (!requiresMatch && review.priorId !== null)) {
+        review.overlap = "uncertain";
+        review.reason = "Unverifiable prior concept reference. " + review.reason;
       }
     }
-    if (JSON.stringify(revised) === JSON.stringify(job)) return {};
-    const nextRun = await render(revised);
-    const nextAssessment = await inspect(revised, nextRun);
-    const before = assessment.creative.reviews.flatMap(review => review.findings).length;
-    const after = nextAssessment.creative.reviews.flatMap(review => review.findings).length;
-    const selected = nextAssessment.creative.status !== "incomplete" && after < before;
-    await writeJson(join(run, "creative-repair.json"), { attempted: eligible, nextRun, before, after, selected });
-    return selected ? { run: nextRun, assessment: nextAssessment } : {};
-  })
-  .addNode("remember", async ({ memory, selection, job, run, assessment }) => {
-    if (!memory.some(item => item.id === job.id)) {
-      await writeJson(memoryPath, [...memory, { title: selection.title, premise: selection.premise, id: job.id }]);
+    const choice = conceptReview.reviews.find(review => review.relevant && review.overlap === "distinct");
+    if (!choice) {
+      await writeJson(join(directory, id + ".rejected.json"), { brief, brand, concepts, conceptReview });
+      throw new Error("No independently accepted original concept");
     }
-    console.log(JSON.stringify({ id: job.id, run, publishing: "disabled", editorialReview: assessment.creative.status }));
-    if (assessment.creative.status === "incomplete") process.exitCode = 1;
+    return { conceptReview, selection: concepts[choice.index] };
+  })
+  .addNode("plan", async ({ id, selection, concepts, conceptReview }) => {
+    const candidate = await structured(textModel, manifestSchema,
+      `Plan this vertical film as a 2.2 production manifest: ${JSON.stringify(selection)}.
+Use seconds expressed as integer frames at 30 fps and use variable shot durations.
+Use only asset IDs with matching kinds. An action needs the same rig as its character.
+Cues named for phases must coincide with supplied authored action markers after offset and rate adjustment.
+Use only evidence URLs from this catalog: ${JSON.stringify(research)}.
+Approved local assets: ${JSON.stringify(catalog)}.
+For an experimental brand, include an overlay with study.source equal to a catalog URL and study.field set to finding.
+Use the exact catalog finding as its text. Apply the same rule to any annotated study field.
+Keep study wording accurate and place the story in the image itself.`);
+    const scene = validateConceptScene(candidate);
+    await writeJson(join(directory, id + ".json"), { brief, brand, selection, concepts, conceptReview, scene });
+    return { scene };
+  })
+  .addNode("render", async ({ id, scene }) => ({ result: await renderScene(scene, { ...settings, output: join(output, id) }) }))
+  .addNode("inspect", async ({ scene, result }) => ({ review: await inspectScene(scene, result) }))
+  .addNode("repair", async ({ id, scene, result, review }) => {
+    if (review.status === "pass" || review.reviews.some(item => item.inferenceError) ||
+        !review.reviews.some(item => item.findings.some(finding => finding.status === "fail"))) return {};
+    try {
+      const operations = await structured(textModel, z.strictObject({ repairs: repairSchema }),
+        `Propose targeted repairs for the observed failures. Preserve evidence and editorial goals.
+Scene: ${JSON.stringify(scene)}. Review: ${JSON.stringify(review)}. Registry: ${JSON.stringify(catalog)}.`);
+      const revised = validateConceptScene(repairScene(scene, operations.repairs, registry, "production", evidence));
+      const revision = await renderScene(revised, { ...settings, output: join(output, id) });
+      const next = await inspectScene(revised, revision);
+      const changed = next.reviews.filter((_, index) => result.shots[index].key !== revision.shots[index].key);
+      const noRegressions = next.reviews.every((item, index) => {
+        const prior = review.reviews[index];
+        return !item.inferenceError && item.deterministic &&
+          Object.entries(item.deterministic).every(([category, status]) =>
+            status !== "fail" || prior.deterministic?.[category] === "fail") &&
+          !item.findings.some(finding => {
+            const previous = prior.findings.find(entry => entry.category === finding.category);
+            return ["pass", "not-applicable"].includes(previous.status) &&
+              ["fail", "uncertain"].includes(finding.status);
+          });
+      });
+      const selected = noRegressions && changed.length > 0 && changed.every(item =>
+        improves(review.reviews.find(prior => prior.shot === item.shot), item));
+      await writeJson(join(result.revision, "creative-repair.json"), { operations, selected, revision: revision.revision });
+      return selected ? { scene: revised, result: revision, review: next } : {};
+    } catch (error) {
+      await writeJson(join(result.revision, "creative-repair.json"), { selected: false, error: error.message });
+      return {};
+    }
+  })
+  .addNode("finish", async ({ id, memory, selection, scene, result, review }) => {
+    const path = join(directory, id + ".json");
+    const saved = await read(path);
+    await writeJson(path, { ...saved, acceptedScene: scene, latestRevision: result.revision, latestReview: review.status });
+    if (review.status === "pass" && !memory.some(item => item.id === id)) {
+      await writeJson(memoryPath, [...memory, { ...selection, id }]);
+    }
+    console.log(JSON.stringify({ id, revision: result.revision, creativeStatus: review.status, publishing: "disabled" }));
+    if (review.status !== "pass") process.exitCode = 1;
     return {};
   })
   .addEdge(START, "retrieve")
-  .addConditionalEdges("retrieve", () => resumeId ? "resume" : "pitch", ["resume", "pitch"])
-  .addEdge("resume", "render").addEdge("pitch", "construct")
-  .addEdge("construct", "render").addEdge("render", "inspect")
-  .addEdge("inspect", "repair_copy").addEdge("repair_copy", "remember").addEdge("remember", END);
+  .addConditionalEdges("retrieve", () => values.resume ? "resume" : "pitch", ["resume", "pitch"])
+  .addEdge("pitch", "select").addEdge("select", "plan").addEdge("plan", "render").addEdge("resume", "render")
+  .addEdge("render", "inspect").addEdge("inspect", "repair").addEdge("repair", "finish").addEdge("finish", END);
 
 await graph.compile().invoke({});

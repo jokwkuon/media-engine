@@ -1,0 +1,43 @@
+{
+  "brief": "Make a tiny abstract film about asymmetric balance in a mechanical workshop. The story is told by two levers with an amber counterweight, one moving and the other steady. Use only the registered workshop footage and tell the story as a short visual fragment. The source clips contain 12 and 15 frames.",
+  "brand": "GymMindset",
+  "concepts": [
+    {
+      "title": "Asymmetric Balance",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of tension and release, with the amber counterweight tipping the axis",
+      "visualStory": "The steady lever remains anchored, while the moving lever swings with increasing force, its motion pulling the counterweight toward imbalance. At the 12th frame, the counterweight shifts, causing the moving lever to lock in place, and the steady lever to tilt, revealing the fragile equilibrium between motion and stillness."
+    },
+    {
+      "title": "Tilt and Release",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of tension and release, with the amber counterweight tipping the axis",
+      "visualStory": "The opening frames show the paired levers with 'Peak' at the pivot, then the camera shifts to a close-up of the amber counterweight, emphasizing its weight. As the moving lever swings, the counterweight pulls it toward imbalance, but at the 12th frame, the perspective pulls back to reveal the steady lever tilting slightly, showing how stillness can shift under motion."
+    },
+    {
+      "title": "Counterweight Shift",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of tension and release, with the amber counterweight tipping the axis",
+      "visualStory": "The opening frames show the paired levers with 'Peak' at the pivot, then the camera lingers on the amber counterweight as the moving lever swings, its motion pulling the counterweight toward imbalance. At the 12th frame, the counterweight shifts abruptly, causing the moving lever to freeze mid-swing, while the steady lever tilts slightly, revealing the fragile equilibrium between motion and stillness."
+    }
+  ],
+  "conceptReview": {
+    "reviews": [
+      {
+        "index": 0,
+        "relevant": true,
+        "overlap": "duplicate",
+        "reason": "The title 'Asymmetric Balance' and premise closely mirror the prior production 'Asymmetric Balance' (from the history list). The visual story also follows the same structure and progression, using the 12th frame as a pivotal moment. This is a duplicate of a prior production and should be flagged as such."
+      },
+      {
+        "index": 1,
+        "relevant": true,
+        "overlap": "similar",
+        "reason": "The title 'Tilt and Release' is not a duplicate, but the premise and visual story are very similar to the first candidate. Both use the concept of tension and release, the amber counterweight, and the 12th frame as a turning point. While not a prior production, the similarity in structure and narrative progression may lead to lower ranking."
+      },
+      {
+        "index": 2,
+        "relevant": true,
+        "overlap": "similar",
+        "reason": "The title 'Counterweight Shift' is not a duplicate, but the premise and visual story closely follow the same structure as the first candidate. Both focus on the amber counterweight's role in tipping the axis, the 12th frame as a pivotal moment, and the interplay between motion and stillness. This is a similar draft but not a prior production."
+      }
+    ]
+  }
+}

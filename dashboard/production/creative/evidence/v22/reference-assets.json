@@ -1,0 +1,45 @@
+{
+  "scope": "Locally inspected external assets. These records do not grant production eligibility.",
+  "assets": [
+    {
+      "name": "Rain",
+      "origin": "https://studio.blender.org/characters/rain/v3/",
+      "author": "Blender Foundation / Blender Studio",
+      "license": "CC BY, as designated on the asset page",
+      "attribution": "Rain Rig (CC) Blender Foundation | studio.blender.org",
+      "version": "v3.3 archive, rain_v3.2.blend",
+      "sha256": "831ab6d837c679040285862b15dc9ee5180b018442a88aeaf92aaa7509b80258",
+      "archiveSha256": "80217f163f6392dc829233d63c2cfb5e1376775bc34101ad14f39631fea70d24",
+      "compatibleRig": "RIG-rain, source only",
+      "permittedUses": ["licensed inspection", "credited derivative production after technical adaptation"],
+      "redistribution": "Asset page requires attribution. Source remains local."
+    },
+    {
+      "name": "Snow",
+      "origin": "https://studio.blender.org/characters/snow/",
+      "author": "Blender Foundation / Blender Studio",
+      "license": "CC BY, as designated on the asset page",
+      "attribution": "Snow Rig (CC) Blender Foundation | studio.blender.org",
+      "version": "snow_v4.2.blend",
+      "sha256": "80fd0a81bca90f0efdcdcb98422df0e198ae57f4a1c239e13fb795922779b1fc",
+      "archiveSha256": "98d58ef3a07083ede14140bc462cccb55d317062846aa0eb652d2e4a7ac422a6",
+      "compatibleRig": "RIG-Snow, source only",
+      "permittedUses": ["licensed inspection", "credited derivative production after technical adaptation"],
+      "redistribution": "Asset page requires attribution. Source remains local."
+    },
+    {
+      "name": "Caminandes 2: Gran Dillama",
+      "origin": "https://download.blender.org/demo/movies/caminandes_gran_dillama.mp4.zip",
+      "author": "Blender Foundation / Blender Institute",
+      "license": "CC BY 3.0 per closing license card in this exact version",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Caminandes 2: Gran Dillama (CC) Blender Foundation | www.caminandes.org",
+      "version": "2013 official 1080p master",
+      "sha256": "468e6743c674689a728726bbe4bb4b2a65bd8702a89f021af26a8bb4d450eebd",
+      "archiveSha256": "2e54abfb18dcb0a25d41e7b5d97fd51b226cec58d2fbcad101cf6deecea8c48b",
+      "compatibleRig": null,
+      "permittedUses": ["professional animation benchmark in this project"],
+      "redistribution": "CC BY 3.0 with credit and change indication. The original master remains local."
+    }
+  ]
+}

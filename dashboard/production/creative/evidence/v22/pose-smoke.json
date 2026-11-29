@@ -1,0 +1,96 @@
+{
+  "source": "https://github.com/opencv/opencv_zoo",
+  "modelHashes": {
+    "person_detection_mediapipe_2023mar.onnx": "47fd5599d6fa17608f03e0eb0ae230baa6e597d7e8a2c8199fe00abea55a701f",
+    "pose_estimation_mediapipe_2023mar.onnx": "9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f"
+  },
+  "scope": "2D coverage on generated stills, no calibrated pose or contact ground truth",
+  "reports": [
+    {
+      "image": "production/creative/evidence/v22/directions/overhead-court/style-frame.png",
+      "detectedPeople": 0,
+      "subjects": [],
+      "wallSeconds": 0.433
+    },
+    {
+      "image": "production/creative/evidence/v22/directions/paired-studio/style-frame.png",
+      "detectedPeople": 1,
+      "subjects": [
+        {
+          "status": "estimated",
+          "confidence": 1.0,
+          "joints": {
+            "leftWrist": {
+              "visibility": 0.187,
+              "presence": 0.999
+            },
+            "rightWrist": {
+              "visibility": 0.694,
+              "presence": 0.992
+            },
+            "leftAnkle": {
+              "visibility": 0.992,
+              "presence": 1.0
+            },
+            "rightAnkle": {
+              "visibility": 0.895,
+              "presence": 0.999
+            }
+          }
+        }
+      ],
+      "wallSeconds": 0.329
+    },
+    {
+      "image": "production/creative/evidence/v22/directions/training-floor/style-frame.png",
+      "detectedPeople": 2,
+      "subjects": [
+        {
+          "status": "estimated",
+          "confidence": 1.0,
+          "joints": {
+            "leftWrist": {
+              "visibility": 0.547,
+              "presence": 1.0
+            },
+            "rightWrist": {
+              "visibility": 0.287,
+              "presence": 1.0
+            },
+            "leftAnkle": {
+              "visibility": 0.991,
+              "presence": 1.0
+            },
+            "rightAnkle": {
+              "visibility": 0.931,
+              "presence": 0.999
+            }
+          }
+        },
+        {
+          "status": "estimated",
+          "confidence": 1.0,
+          "joints": {
+            "leftWrist": {
+              "visibility": 0.88,
+              "presence": 1.0
+            },
+            "rightWrist": {
+              "visibility": 0.99,
+              "presence": 1.0
+            },
+            "leftAnkle": {
+              "visibility": 0.54,
+              "presence": 0.999
+            },
+            "rightAnkle": {
+              "visibility": 0.888,
+              "presence": 1.0
+            }
+          }
+        }
+      ],
+      "wallSeconds": 0.238
+    }
+  ]
+}

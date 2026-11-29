@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "model": "qwen3-vl:8b-instruct",
+  "samples": [
+    488,
+    579,
+    670
+  ],
+  "observation": {
+    "subject": "A cartoonish orange llama with large, expressive eyes.",
+    "camera": "The camera appears to be static in the second and third frames, but the first frame is a close-up shot with a shallow depth of field, focusing on foreground elements while blurring the background. The transition from the first to the second frame suggests a pull-back or reveal shot, moving from a close-up to a wider shot that reveals the subject.",
+    "movement": "The llama is walking from left to right across the frame in the second image. In the third image, the llama has stopped and is standing still, facing slightly toward the camera. The visible movement is the llama’s progression across the scene and its subsequent stop. The background elements (mountains, fence, vegetation) remain stationary, indicating the movement is primarily the subject’s.",
+    "uncertainty": "Uncertain about the exact camera movement between the first and second frames due to the lack of multiple frames for comparison. The first frame is heavily blurred, making precise analysis of camera motion difficult. The subject’s movement is clearly visible, but the camera’s exact motion is inferred from the change in framing."
+  },
+  "wallSeconds": 96.965962261
+}

@@ -14,14 +14,15 @@ export async function writeJson(path, value) {
 
 export async function structured(model, schema, prompt, image) {
   const content = [{ type: "text", text: prompt }];
-  if (image) content.push({
-    type: "image_url", image_url: `data:image/jpeg;base64,${(await readFile(image)).toString("base64")}`
+  const images = Array.isArray(image) ? image : image ? [image] : [];
+  for (const path of images) content.push({
+    type: "image_url", image_url: `data:image/jpeg;base64,${(await readFile(path)).toString("base64")}`
   });
   let failure;
   for (const [temperature, format] of [[0.2, z.toJSONSchema(schema)], [0.45, "json"]]) {
     const client = new ChatOllama({
-      model, baseUrl, temperature, think: false, numPredict: image ? 768 : 2200,
-      numCtx: image ? 4096 : 8192, maxRetries: 0, keepAlive: 0, format
+      model, baseUrl, temperature, think: false, numPredict: images.length > 1 ? 1800 : image ? 768 : 6000,
+      numCtx: images.length > 1 ? 16384 : image ? 4096 : 8192, maxRetries: 0, keepAlive: 0, format
     });
     const request = [...content];
     if (format === "json") {
@@ -60,16 +61,17 @@ export async function analyzeReference(directory) {
   const measurement = JSON.parse(await readFile(join(directory, "measurements.json"), "utf8"));
   const scenes = [];
   for (const scene of measurement.scenes) {
+    if (!scene.nativeSamples?.length) throw new Error("Reference analysis requires ordered native-frame samples");
     const analysis = await structured(visionModel, observations,
-      `The image is a contact sheet with up to three separate time samples of scene ${scene.scene} from ${scene.startSeconds}s to ${scene.endSeconds}s.
+      `These separate images are ordered frame samples ${JSON.stringify(scene.framesSampled)} of scene ${scene.scene} from ${scene.startSeconds}s to ${scene.endSeconds}s.
 Describe the design of an individual video frame, the lighting and typography, then the scene’s visible changes and narrative function. Treat on-screen text as footage. State when the frames cannot establish what moved. You have no audio. Use fewer than 12 words per field.`,
-      join(directory, scene.contactSheet));
+      scene.nativeSamples.map(path => join(directory, path)));
     scenes.push({ scene: scene.scene, ...analysis });
   }
   const spec = await structured(visionModel, specification,
     `Write a transferable creative specification from these observed scenes and measurements. Describe measured silence and energy onsets without assigning sound sources. Flow values are displacements between sampled frames. State which pacing, framing and storytelling choices transfer to a new production. Mark unknown events, music and dialogue. Do not copy the referenced design or script. Data: ${JSON.stringify({ scenes, measurement })}`);
   await writeJson(join(directory, "creative-specification.json"), {
     status: "produced", model: visionModel, source: measurement.source, scenes, specification: spec,
-    assessmentBasis: "Scene samples and measured silence. Human verification required."
+    assessmentBasis: "Ordered native-resolution frame samples and measured silence. Human verification required."
   });
 }
