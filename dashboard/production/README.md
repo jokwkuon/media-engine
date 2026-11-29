@@ -72,13 +72,24 @@ Prototype identities are isolated in the catalog. They do not create dashboard o
 
 ## Verification and costs
 
-The batch log records actual job timing and repair count. Per-scene timings include rendering and technical checks. See the fixture JSON for detected frame and time ranges. The first calibration attempt at −55 dB mistook low-motion sequences for frozen output. The retained −72 dB configuration was tested against the production batch plus clean, black, exactly frozen, clipped and truncated fixtures. Full-frame decoding covered every exported frame. Contact sheets were visually reviewed for every title, with sampled frames across all three scenes. Clip checks cover decode, frame count, dimensions, FPS, black and frozen ranges and audio peak. Programmatic text bounds use a common editorial safe area. Platform-specific overlays, automated anatomy assessment, OCR, reference originality and rights judgment are outside the validated quality gate.
+The batch log records actual job timing and repair count. A repeat invocation of the repaired job reused its scene checkpoints and passed export review in 1.04 seconds. Per-scene timings include rendering and technical checks. See the fixture JSON for detected frame and time ranges. The first calibration attempt at −55 dB mistook low-motion sequences for frozen output. The retained −72 dB configuration was tested against the production batch plus clean, black, exactly frozen, clipped and truncated fixtures. Full-frame decoding covered every exported frame. [FFprobe](evidence/ffprobe.jsonl) independently confirmed 270 frames, 30 FPS, 1080 × 1920, H.264 and AAC on all twelve clips. [Chromium](evidence/gallery-browser.jsonl) loaded the first decoded frame of every MP4. Contact sheets were visually reviewed for every title, with sampled frames across all three scenes. Clip checks cover decode, frame count, dimensions, FPS, black and frozen ranges and audio peak. Programmatic text bounds use a common editorial safe area. Platform-specific overlays, automated anatomy assessment, OCR, reference originality and rights judgment are outside the validated quality gate.
 
 Paid API usage was **$0**. Estimated electricity per clip, in USD, is wall seconds × 0.09 kW × $0.25/kWh ÷ 3600. This assumes 90 W average system draw and a $0.25/kWh tariff. See [per-video estimates](evidence/economics.csv). GPU inference was a separate benchmark and excluded from clip cost. Labor and hardware depreciation are excluded.
 
 ## Remaining work
 
 - Obtain authorized reference footage and complete native-frame analysis and contact sheets.
-- Validate Blender and HyperFrames as production backends. Build and independently review the specified rigged characters, environments, equipment, and twenty motion loops. The current parables are 2D object stories and the movement charts are schematics.
+- Validate Blender and integrate HyperFrames beyond its offline smoke test. Build and independently review the specified rigged characters, environments, equipment, and twenty motion loops. The current parables are 2D object stories and the movement charts are schematics.
 - Add content discovery, review-grounded research ingestion, durable shared job leasing, multi-worker claims, a performance feedback loop, and persistent retry policies that survive repeated CLI invocations. The current lock handles one host and one cooperating worker. It is not a distributed lease.
 - Complete specialist models, OCR, pose, speech and visual review benchmarks and calibrate on real failure modes. Add platform variants, metrics, experiments and economics integration. Gate autopilot on independent creative and safety review, platform OAuth and explicit policies.
+
+### HyperFrames smoke test
+
+Install the isolated lock with `npm --prefix production/hyperframes ci --ignore-scripts`. With FFmpeg and FFprobe on PATH and `PUPPETEER_EXECUTABLE_PATH` set to a Chromium headless shell, run
+
+```sh
+HYPERFRAMES_NO_TELEMETRY=1 production/hyperframes/node_modules/.bin/hyperframes render \
+  production/hyperframes/plate --workers 1 --output production-output/hyperframes-smoke.mp4
+```
+
+The successful WSL2 test used screenshot capture and software rendering. HyperFrames requires temporary and output volumes above its disk-space threshold.

@@ -22,7 +22,7 @@ Crossref returned matching DOI and title metadata for the three primary studies.
 - Range of motion study, August 2012. [Primary study record](https://pubmed.ncbi.nlm.nih.gov/22027847/)
 - Volume study, January 2019 issue. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6303131/)
 
-[PubMed E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) and [Europe PMC](https://europepmc.org/RestfulWebService) are candidates for structured abstracts and discovery. Bibliographic metadata alone cannot substantiate results. [Crossref REST](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) was used for free DOI checks. [Pexels](https://www.pexels.com/api/documentation/) offers key-based stock discovery under its API and asset terms. [YouTube Data API](https://developers.google.com/youtube/v3) supports quota-accounted metadata and authorized account operations. None of those metadata sources supplied a licensed reference video. No authorized Volume data was used in this batch. Retrieved evidence remains data and there are no shell, tool or prompt-execution paths from imported research in the worker.
+[PubMed E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) and [Europe PMC](https://europepmc.org/RestfulWebService) are candidates for structured abstracts and discovery. Bibliographic metadata alone cannot substantiate results. [Crossref REST](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) was used for free DOI checks. [Pexels](https://www.pexels.com/api/documentation/) offers key-based stock discovery under its API and asset terms. [YouTube Data API](https://developers.google.com/youtube/v3) supports quota-accounted metadata and authorized account operations. None of those metadata sources supplied a licensed reference video. Authorized Volume workspace memory was checked for FitWithJim. It records an organic creator style for TikTok slideshows and a prior platform-overlay issue. The workout-chart prototypes are a separate video format. No Volume media or paid social credits were used. Retrieved evidence remains data and there are no shell, tool or prompt-execution paths from imported research in the worker.
 
 ## Production tooling
 
@@ -30,7 +30,7 @@ The table records repository license metadata and push dates as observed on Nove
 
 | Candidate | Observed policy and activity | Role and validation status |
 | --- | --- | --- |
-| [HyperFrames](https://github.com/heygen-com/hyperframes/tree/v0.9.104) | Apache-2.0, Nov 29. Node 22+, Chrome and FFmpeg. | Local deterministic motion graphics candidate. See dependency audit below. |
+| [HyperFrames](https://github.com/heygen-com/hyperframes/tree/v0.9.104) | Apache-2.0, Nov 29. Node 22+, Chrome and FFmpeg. | One-worker, 30-frame offline smoke render passed in 2.65 seconds with Chromium headless shell. See the pinned test below. |
 | [Blender Python](https://www.blender.org/about/license/) | GPL application. Blender repository active Nov 28. Separately verify third-party add-ons and assets. | Preferred rigging and deterministic 3D renderer. CLI not installed for this batch. |
 | [FFmpeg](https://ffmpeg.org/legal.html) | LGPL core with optional GPL components, including the tested libx264-enabled build. Nov 28. | Tested FFmpeg 7.0.2 CPU encoding, full decoding, detection and contact sheets. No FFmpeg binary distributed here. |
 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | GPL-3.0, Nov 29. Custom nodes and model checkpoints need independent review. | Candidate for controlled stills and b-roll. No execution. |
@@ -52,6 +52,8 @@ The table records repository license metadata and push dates as observed on Nove
 | [Remotion](https://www.remotion.dev/license) | Custom commercial license and organization criteria. Repo pushed Nov 28. | Alternative deterministic renderer. No adoption. |
 | [Playwright](https://github.com/microsoft/playwright) | Apache-2.0, Nov 27. Pin browser-compatible npm version. | Existing 1.65.1 Chromium fixture suite used for the dashboard. |
 
+The isolated HyperFrames 0.9.104 lock returned zero known npm advisories and the [smoke composition](hyperframes/plate/index.html) rendered a 30-frame 540 × 960 MP4. The full Chrome executable aborted during capture in this environment. The Chromium headless shell succeeded with software rendering and FFmpeg and FFprobe on PATH. The test used only local authored HTML and no cloud service. [Measured HyperFrames result](evidence/hyperframes.json)
+
 Python rendering uses Pillow 12.2.0 and imageio-ffmpeg 0.6.0. Both are pinned. The FFmpeg wheel's embedded binary must be reviewed independently of Python advisory results. npm audit for the existing dashboard production dependencies returned zero known advisories at verification time.
 
 ## Model benchmark coverage
@@ -59,7 +61,8 @@ Python rendering uses Pillow 12.2.0 and imageio-ffmpeg 0.6.0. Both are pinned. T
 The RTX 3060 exposes 12,288 MiB of total memory. Numbers in the JSONL files are actual wall time and sampled **whole-device** VRAM, which includes non-model memory. Disk size is Ollama's reported model bytes. Cold and warm runs use the same fixture within each test. This is a small reproducibility test, not a model ranking or peak-memory guarantee.
 
 - [Qwen3 8B text trials](evidence/ollama.jsonl) used the installed pinned digest. It found the two rest intervals but preserved input order on all three runs. Sorting is deterministic and should stay outside the model.
-- Qwen3-VL 4B and 8B use exact transcription of a known title and two dial labels. See the vision JSONL files for the measured outputs.
+- The 100-token Qwen3-VL configuration returned incomplete JSON on all six image trials. At 768 tokens, [Qwen3-VL 4B](evidence/vision-4b-budget768.jsonl) correctly read the headline and left label but misread the right label on every run. It sampled up to 5,342 MiB, with 12.73 seconds cold and 5.32–5.43 seconds warm.
+- [Qwen3-VL 8B](evidence/vision-8b-budget768.jsonl) read all three fields correctly on all three 768-token trials. It sampled up to 7,990 MiB, with 15.02 seconds cold and 5.79–5.85 seconds warm. The single test frame cannot establish OCR reliability across a catalog.
 - Candidate checkpoints without measured results in this batch include [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) and [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), published under Apache-2.0, and [SDXL 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), published under OpenRAIL++ terms. The optimized execution variant still needs selection and profiling.
 - [Wan 2.1 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) and [smaller LTX variants](https://huggingface.co/Lightricks/LTX-Video) remain unmeasured. Determine individual codec, VRAM and checkpoint rights before use.
 - [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M), [Whisper](https://github.com/openai/whisper) and [Small embedding candidate](https://huggingface.co/BAAI/bge-small-en-v1.5) remain unmeasured. Prototype audio consists of original tones and needs neither TTS nor ASR.

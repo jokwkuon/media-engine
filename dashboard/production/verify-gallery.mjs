@@ -15,6 +15,7 @@ try {
       const metadata = new Promise((resolve, reject) => {
         element.addEventListener("loadeddata", resolve, { once: true });
         element.addEventListener("error", () => reject(new Error(element.error?.message)), { once: true });
+        setTimeout(() => reject(new Error("Media load timed out")), 10000);
       });
       element.load();
       await metadata;

@@ -22,7 +22,7 @@ const memory = async () => {
 };
 const response = z.strictObject({ headline: z.string(), leftLabel: z.string(), rightLabel: z.string() });
 const ollama = new ChatOllama({ model: name, baseUrl, temperature: 0, think: false,
-  numPredict: 100, numCtx: 4096, maxRetries: 0, keepAlive: "45s", format: z.toJSONSchema(response) });
+  numPredict: 768, numCtx: 4096, maxRetries: 0, keepAlive: "45s", format: z.toJSONSchema(response) });
 const baseline = await memory();
 if (baseline > 4000) throw new Error(`GPU busy (${baseline} MiB)`);
 const expected = { headline: "One more minute?", leftLabel: "1 MIN REST", rightLabel: "3 MIN REST" };
@@ -46,16 +46,18 @@ for (let i = 0; i < 3; i++) {
   })();
   const start = performance.now();
   let result;
+  let diagnostic;
   try {
     const answer = await ollama.invoke([new HumanMessage({ content: [
       { type: "text", text: "Transcribe the large headline, the label below the left dial, and the label below the right dial. Preserve casing and punctuation." },
       { type: "image_url", image_url: `data:image/jpeg;base64,${image.toString("base64")}` }
     ] })], { signal: AbortSignal.any([budget.signal, AbortSignal.timeout(60000)]) });
+    diagnostic = { doneReason: answer.response_metadata.done_reason, outputTokens: answer.usage_metadata?.output_tokens };
     const output = response.parse(JSON.parse(answer.content));
     result = { output, exact: Object.entries(expected).every(([key, value]) => output[key] === value) };
   } catch (error) {
     result = { exact: false, oomIndicated: /out of memory|CUDA error/i.test(error.message),
-      error: budget.signal.reason?.message ?? error.message };
+      error: budget.signal.reason?.message ?? error.message, diagnostic };
   } finally {
     stop = true;
   }
