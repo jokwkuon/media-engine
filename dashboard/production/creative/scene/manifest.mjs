@@ -18,6 +18,7 @@ const actor = z.strictObject({
 });
 const prop = z.strictObject({
   id, asset: id, position: coordinates, yaw: z.number().min(-360).max(360),
+  motion: z.array(z.strictObject({ frame, position: coordinates, rotationDegrees: z.tuple([z.number().min(-360).max(360), z.number().min(-360).max(360), z.number().min(-360).max(360)]) })).min(2).max(120).optional(),
   attachment: z.strictObject({ actor: id, bone: name, offset: coordinates }).optional(),
   contacts: z.array(z.strictObject({
     actor: id, control: id, offset: coordinates, start: frame, end: frame,
@@ -153,11 +154,19 @@ export function validateScene(input, registry, use = "production", approvedEvide
     const actors = new Map(shot.actors.map(character => [character.id, character]));
     for (const prop of shot.props) {
       resolve(prop.asset, "prop");
+      if (prop.motion) {
+        if (prop.attachment) throw new Error("Independent equipment motion cannot be bone-attached");
+        if (prop.motion[0].frame !== 0) throw new Error("Equipment motion requires an initial key");
+        prop.motion.forEach((key, index) => {
+          within(key.frame);
+          if (index && key.frame <= prop.motion[index - 1].frame) throw new Error("Equipment motion keys must increase");
+        });
+      }
       if (prop.attachment && !actors.has(prop.attachment.actor)) {
         throw new Error("Attachment actor is missing");
       }
       for (const contact of prop.contacts || []) {
-        if (prop.attachment) throw new Error("IK contacts require stationary equipment");
+        if (prop.attachment) throw new Error("IK contacts require independently positioned equipment, not a bone-attached prop");
         const actor = actors.get(contact.actor);
         const controls = actor && assets[actor.asset].contactControls;
         if (!controls || !Object.hasOwn(controls, contact.control)) throw new Error("Unknown rig contact control");
