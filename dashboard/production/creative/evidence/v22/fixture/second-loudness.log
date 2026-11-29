@@ -1,0 +1,54 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/user/projects/media-engine/dashboard/production-output/v22-native-final/integration-xVkM1n/revision-s4sVrU/video.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:00.92, start: 0.000000, bitrate: 40225 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 41127 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 15 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.0999792  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK:  -inf  -inf dBFS  TPK:  -inf  -inf dBFS
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 pcm_s16le
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.199979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -47.3 -47.3 dBFS  TPK: -47.3 -47.3 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.299979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -22.1 -22.1 dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.399979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK:  -inf  -inf dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.499979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK:  -inf  -inf dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.599979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK: -47.3 -47.3 dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.699979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK: -22.1 -22.1 dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.799979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK:  -inf  -inf dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] t: 0.899979   TARGET:-23 LUFS    M: -57.1 S:-120.7     I: -57.1 LUFS       LRA:   0.0 LU  FTPK:  -inf  -inf dBFS  TPK: -22.1 -22.1 dBFS
+[Parsed_ebur128_0 @ 0x71daf0002c80] Summary:
+
+  Integrated loudness:
+    I:         -57.1 LUFS
+    Threshold: -67.1 LUFS
+
+  Loudness range:
+    LRA:         0.0 LU
+    Threshold:   0.0 LUFS
+    LRA low:     0.0 LUFS
+    LRA high:    0.0 LUFS
+
+  True peak:
+    Peak:      -22.1 dBFS
+[out#0/null @ 0x3340f000] video:0KiB audio:172KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:00.91 bitrate=N/A speed=94.5x

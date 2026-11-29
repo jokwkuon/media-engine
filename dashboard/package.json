@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts && node tests/creative-scene.mjs",
     "test:planner": "node scripts/planner-integration.mjs",
     "test:ollama": "node --env-file-if-exists=.env.local scripts/planner-integration.mjs --ollama",
     "test:db": "node tests/database.mjs",

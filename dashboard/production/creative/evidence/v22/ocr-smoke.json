@@ -1,0 +1,27 @@
+{
+  "engine": "Tesseract 7 WASM",
+  "wallSeconds": 0.926861967,
+  "checks": [
+    {
+      "frame": 5,
+      "expected": null,
+      "observed": "",
+      "confidence": 0,
+      "status": "pass"
+    },
+    {
+      "frame": 6,
+      "expected": "Peak",
+      "observed": "Peak",
+      "confidence": 96,
+      "status": "pass"
+    },
+    {
+      "frame": 11,
+      "expected": "Peak",
+      "observed": "om Peak",
+      "confidence": 52,
+      "status": "pass"
+    }
+  ]
+}

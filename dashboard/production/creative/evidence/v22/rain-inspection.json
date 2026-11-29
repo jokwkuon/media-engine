@@ -1,0 +1,383 @@
+{
+  "filename": "rain_v3.2.blend",
+  "sha256": "831ab6d837c679040285862b15dc9ee5180b018442a88aeaf92aaa7509b80258",
+  "collections": [
+    "CH-rain",
+    "rain-body",
+    "rain-clothes",
+    "rain-eyes",
+    "rain-eyes-viewport",
+    "rain-geometry",
+    "rain-hair",
+    "rain-rig",
+    "rain-rig-helpers",
+    "rain-rig-widgets"
+  ],
+  "rigs": [
+    {
+      "name": "RIG-rain",
+      "bones": 2166,
+      "constraints": 2788,
+      "ikConstraints": 4
+    }
+  ],
+  "meshes": [
+    {
+      "name": "GEO-rain-body",
+      "vertices": 10256,
+      "materialSlots": 1,
+      "shapeKeys": 72
+    },
+    {
+      "name": "GEO-rain-eye_cornea",
+      "vertices": 642,
+      "materialSlots": 1,
+      "shapeKeys": 3
+    },
+    {
+      "name": "GEO-rain-eye_dots",
+      "vertices": 32,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-eyebrows",
+      "vertices": 148,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-eyelashes",
+      "vertices": 120,
+      "materialSlots": 1,
+      "shapeKeys": 2
+    },
+    {
+      "name": "GEO-rain-eyes",
+      "vertices": 1418,
+      "materialSlots": 1,
+      "shapeKeys": 7
+    },
+    {
+      "name": "GEO-rain-gums_lower",
+      "vertices": 1542,
+      "materialSlots": 2,
+      "shapeKeys": 3
+    },
+    {
+      "name": "GEO-rain-gums_upper",
+      "vertices": 1542,
+      "materialSlots": 2,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-hair_main",
+      "vertices": 2204,
+      "materialSlots": 1,
+      "shapeKeys": 2
+    },
+    {
+      "name": "GEO-rain-hair_ponytail",
+      "vertices": 579,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-hair_strand",
+      "vertices": 400,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-hairband",
+      "vertices": 480,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-head",
+      "vertices": 6395,
+      "materialSlots": 1,
+      "shapeKeys": 25
+    },
+    {
+      "name": "GEO-rain-jeans",
+      "vertices": 4531,
+      "materialSlots": 1,
+      "shapeKeys": 9
+    },
+    {
+      "name": "GEO-rain-scarf",
+      "vertices": 1285,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-rain-shoes",
+      "vertices": 6634,
+      "materialSlots": 4,
+      "shapeKeys": 9
+    },
+    {
+      "name": "GEO-rain-tongue",
+      "vertices": 275,
+      "materialSlots": 1,
+      "shapeKeys": 2
+    },
+    {
+      "name": "GEO-rain-top",
+      "vertices": 1632,
+      "materialSlots": 1,
+      "shapeKeys": 17
+    },
+    {
+      "name": "WGT-Arrow3D",
+      "vertices": 16,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-ArrowHead",
+      "vertices": 5,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Capsule_Flat",
+      "vertices": 26,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Carpal",
+      "vertices": 34,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Circle",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Clavicle",
+      "vertices": 44,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Cogwheel",
+      "vertices": 36,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Cube",
+      "vertices": 8,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eye_Target",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eyebrow.L",
+      "vertices": 22,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eyebrow.R",
+      "vertices": 22,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eyelid_Lower",
+      "vertices": 34,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eyelid_Upper",
+      "vertices": 34,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Eyes_Target",
+      "vertices": 56,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-FK_Limb",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-FK_Limb_Offset",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Foot_Parent.L",
+      "vertices": 46,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Foot_Parent.R",
+      "vertices": 46,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-FootRoll",
+      "vertices": 58,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Hand_IK",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Hemisphere",
+      "vertices": 26,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Hips",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Mouth",
+      "vertices": 7,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Mouth_Bottom",
+      "vertices": 8,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Mouth_Top",
+      "vertices": 8,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-MSTR-Head_Lower",
+      "vertices": 15,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-MSTR-Head_Upper",
+      "vertices": 17,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Nose_Master",
+      "vertices": 33,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Oval",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Pole_Line",
+      "vertices": 4,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Roll",
+      "vertices": 40,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Root",
+      "vertices": 24,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Sphere",
+      "vertices": 96,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Square",
+      "vertices": 4,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Torso",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Torso_Master",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-XY_Sphere",
+      "vertices": 96,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    }
+  ],
+  "actions": [
+    "Rain_Cheeks_Inner",
+    "Rain_Cheeks_Outer",
+    "Rain_Eyebrows",
+    "Rain_Eyebrows_InOut",
+    "Rain_Eyelid_Lower",
+    "Rain_Eyelid_Twist_Lower",
+    "Rain_Eyelid_Twist_Upper",
+    "Rain_Eyelid_Upper",
+    "Rain_Eyering_Lower",
+    "Rain_Eyering_Upper",
+    "Rain_Head_Lower",
+    "Rain_Lips_Corner_InOut",
+    "Rain_Lips_Corner_Rotate",
+    "Rain_Lips_Corner_Up+Wide",
+    "Rain_Lips_Roll_Lower",
+    "Rain_Lips_Roll_Upper",
+    "Rain_Lips_UpDown",
+    "Rain_Lips_Wide",
+    "Rain_Sneer"
+  ],
+  "embeddedScripts": [
+    "cloudrig.py",
+    "rain_shading.py"
+  ],
+  "imageCount": 17,
+  "missingImages": []
+}

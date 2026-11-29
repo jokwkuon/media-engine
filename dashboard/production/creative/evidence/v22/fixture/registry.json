@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "assets": {
+    "room": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "environment",
+      "collection": "Environment"
+    },
+    "softbox": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "lighting",
+      "collection": "Lighting"
+    },
+    "lever": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "character",
+      "collection": "Fixture",
+      "armature": "FixtureRig",
+      "rig": "lever-rig"
+    },
+    "swing": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "action",
+      "action": "Swing",
+      "rig": "lever-rig",
+      "verifiedPhases": {
+        "peak": 6
+      }
+    },
+    "hold": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "action",
+      "action": "Hold",
+      "rig": "lever-rig",
+      "verifiedPhases": {}
+    },
+    "weight": {
+      "location": "fixture.blend",
+      "description": "Mechanical fixture",
+      "sha256": "43b7eabd85a51314c56d89b6ac062986aea2eed25f855dfed7653e70e993d44a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "prop",
+      "collection": "Counterweight"
+    },
+    "click": {
+      "location": "click.wav",
+      "description": "Synthetic test impulse",
+      "sha256": "ddf244a5124122ebb8336a9ec7533c4f9f7499f4648c3b8389469449203f199a",
+      "author": "Media Engine contributors",
+      "origin": "https://github.com/jokwkuon/media-engine",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "version": "1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "CC0 fixture assets",
+      "kind": "sound"
+    }
+  }
+}

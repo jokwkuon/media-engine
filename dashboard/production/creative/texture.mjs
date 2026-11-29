@@ -1,16 +1,20 @@
 import { execFile } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { writeJson } from "./vision.mjs";
 
-const [output] = process.argv.slice(2);
-if (!output) throw new Error("Usage: production/creative/run texture OUTPUT");
+const [output, directionId, extra] = process.argv.slice(2);
+const directions = JSON.parse(await readFile(new URL("./scene/directions.json", import.meta.url), "utf8"));
+if (!output || extra || (directionId && !Object.hasOwn(directions, directionId))) {
+  throw new Error("Usage: production/creative/run texture OUTPUT [training-floor|paired-studio|overhead-court]");
+}
+const direction = directionId && directions[directionId];
 const base = "http://127.0.0.1:8188";
-const prompt = "Macro photograph of a flat blue-black vulcanized rubber gym floor texture, fine tactile grain, subtle diagonal slate highlights, diffuse raking light, edge-to-edge even texture, no objects, no lettering, no logos";
-const width = 768;
-const height = 1024;
+const prompt = direction?.prompt || "Macro photograph of a flat blue-black vulcanized rubber gym floor texture, fine tactile grain, subtle diagonal slate highlights, diffuse raking light, edge-to-edge even texture, no objects, no lettering, no logos";
+const width = direction ? 1088 : 768;
+const height = direction ? 1920 : 1024;
 const seed = 211389;
 const node = (class_type, inputs) => ({ class_type, inputs });
 const ref = id => [String(id), 0];
@@ -28,7 +32,7 @@ const workflow = {
     noise: ref(6), guider: ref(7), sampler: ref(8), sigmas: ref(9), latent_image: ref(5)
   }),
   11: node("VAEDecode", { samples: ref(10), vae: ref(3) }),
-  12: node("SaveImage", { images: ref(11), filename_prefix: "V21_GymFloor" })
+  12: node("SaveImage", { images: ref(11), filename_prefix: direction ? "V22_StyleFrame" : "V21_GymFloor" })
 };
 const exec = promisify(execFile);
 const sampleMemory = async () => {
@@ -81,10 +85,10 @@ if (!completed) throw new Error("FLUX.2 benchmark exceeded five minutes");
 const result = completed.outputs["12"].images[0];
 const query = new URLSearchParams({ filename: result.filename, type: result.type, subfolder: result.subfolder });
 const bytes = Buffer.from(await (await request("/view?" + query)).arrayBuffer());
-await writeFile(join(output, "texture.png"), bytes);
+await writeFile(join(output, direction ? "style-frame.png" : "texture.png"), bytes);
 const used = samples.filter(value => value != null);
 const report = {
-  model: "FLUX.2 Klein 4B, FP8 distilled", seed, width, height, steps: 4, bytes: bytes.length,
+  direction: direction?.name, model: "FLUX.2 Klein 4B, FP8 distilled", seed, width, height, steps: 4, bytes: bytes.length,
   wallSeconds: (performance.now() - start) / 1000, baselineGpuMib: samples[0], sampledPeakGpuMib: used.length ? Math.max(...used) : null,
   sampleCount: used.length, paidApiUsd: 0, assetReview: "required"
 };

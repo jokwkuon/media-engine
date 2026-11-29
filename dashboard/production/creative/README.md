@@ -1,4 +1,6 @@
-# Media Engine V2.1 local production
+# Media Engine local production
+
+Read the [V2.2 production engine and current gate evidence](V2.2.md) for the new manifest-based original workflow. The V2 and V2.1 commands below are retained for historical review and regression work.
 
 Start with the [V2 creative audit](AUDIT.md). The new workflow writes only to local output directories. Publishing is disabled. It makes no hosted database calls. The V2 worker still owns the existing evidence check, scene checkpoints, technical export gate and one technical retry. V2.1 adds a validated file-manifest entry point for that worker.
 
@@ -14,7 +16,7 @@ export XDG_RUNTIME_DIR="$PWD/production-output"
 production/creative/run reference production/demo/rest-clock/video.mp4 production-output/reference-rest-clock
 ```
 
-OpenCV handles decoding, luma and sampled dense optical flow. PySceneDetect marks content changes with a documented threshold. FFmpeg measures silence boundaries and supplies mono PCM for energy-onset candidates on the first audio stream. Qwen3-VL describes composition, visible type, lighting, apparent camera or subject movement and narrative beats, then synthesizes a specification. Use `--measure-only` to run without Ollama. For clips with text-only changes on the same background, calibrate `--threshold` against known cuts. The Rest Clock example detected the 3s and 6s edits at threshold 3. Gradual or low-area cuts may be missed. Optical flow captures pixel movement and can mix motion from the subject, camera, and overlays. Timing is based on nominal frame rate, so variable-rate footage needs timestamp verification. The model sees contact sheets and measured silence, so attribution of effects, music, voices, and sound events still requires listening.
+OpenCV handles decoding, luma and sampled dense optical flow. PySceneDetect marks content changes with a documented threshold. FFmpeg measures silence boundaries and supplies mono PCM for energy-onset candidates on the first audio stream. Qwen3-VL describes composition, visible type, lighting, apparent camera or subject movement and narrative beats, then synthesizes a specification. Use `--measure-only` to run without Ollama. For clips with text-only changes on the same background, calibrate `--threshold` against known cuts. The Rest Clock example detected the 3s and 6s edits at threshold 3. Gradual or low-area cuts may be missed. Optical flow captures pixel movement and can mix motion from the subject, camera, and overlays. Timing is based on nominal frame rate, so variable-rate footage needs timestamp verification. The current reference command supplies individual native-resolution samples in temporal order. Attribution of effects, music, voices, and sound events still requires listening.
 
 ## Blender and HyperFrames
 
@@ -48,11 +50,12 @@ Each revision contains the MP4, time-coded contact sheet, full-resolution scene 
 
 ```sh
 production/creative/run original production-output/original FormLab \
-  "How does one minute versus three minutes of rest change strength after eight weeks?"
+  "How does one minute versus three minutes of rest change strength after eight weeks?" \
+  --registry PATH_TO_APPROVED_REGISTRY --asset-root PATH_TO_ASSETS
 production/creative/run benchmark PATH_TO_MOVEMENT_SCENE_CONTACT_SHEET production-output/defect-benchmark
 ```
 
-The original job retrieves from the local approved evidence corpus. LangChain pitches three directions using local `qwen3:8b`. LangGraph selects an eligible direction, freezes the supported study text and conditions in the manifest, and invokes the V2 technical worker. The creative node invokes Qwen3-VL and stores findings by scene, time range and element. The graph can attempt one eligible copy repair and reassess it. Parables support hook, typography and clipping edits. Scientific comparisons support an opening-question edit while preserving the rest of the study text. Use `--resume ORIGINAL_ID` with the same brief to continue a recorded direction. The repaired cut is selected only when it passes the technical gate and the model returns fewer findings in an otherwise complete assessment. Scientific and movement review remain distinct. Brand memory is a local title/premise record and exact repeat guard. Similarity detection and open-ended source discovery remain experimental.
+The LangGraph original command selects a concept, builds a strict V2.2 manifest and uses the new shot pipeline. It records blocking and uncertain quality findings and can attempt typed repairs. Follow the [V2.2 instructions](V2.2.md) for assets and resume behavior. The legacy defect benchmark is retained to reproduce the historical scores.
 
 The defect benchmark generates one clean control and eight labeled synthetic variants. Its JSON records model failures, expected defects, detections, additional findings and missed defects separately. Findings are advisory until independently verified. The benchmark is not a generalization claim.
 

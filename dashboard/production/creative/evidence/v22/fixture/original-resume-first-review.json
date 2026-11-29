@@ -1,0 +1,101 @@
+{
+  "status": "blocked",
+  "model": "qwen3-vl:8b-instruct",
+  "reviews": [
+    {
+      "shot": "detail",
+      "sampledFrames": [
+        0,
+        7,
+        14
+      ],
+      "deterministic": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "not-applicable"
+      },
+      "inferenceError": "Review must cover each category with valid frame ranges",
+      "findings": [
+        {
+          "category": "framing",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "lighting",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "movement",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "contact",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "deformation",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "layout",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        },
+        {
+          "category": "continuity",
+          "status": "uncertain",
+          "severity": "major",
+          "expected": "Completed review",
+          "observed": "Review failed",
+          "firstFrame": 0,
+          "lastFrame": 14,
+          "asset": "detail",
+          "repairTarget": "Review infrastructure"
+        }
+      ]
+    }
+  ],
+  "publishing": "disabled"
+}
