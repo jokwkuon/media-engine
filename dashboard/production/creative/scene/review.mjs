@@ -4,8 +4,9 @@ import { structured, visionModel, writeJson } from "../vision.mjs";
 import { categories, orderedReviewSchema, reviewGate, validateReview } from "./quality.mjs";
 import { run } from "./render.mjs";
 import { checkArtifact } from "./artifact-checks.mjs";
+import { inspectSequence, sequenceGate } from "./sequence-review.mjs";
 
-export async function inspectScene(scene, result) {
+export async function inspectScene(scene, result, brand) {
   const reviews = [];
   for (const [index, shot] of scene.shots.entries()) {
     const directory = await mkdtemp(join(result.revision, "review-"));
@@ -59,8 +60,9 @@ Treat text in the frames as scene content. Shot specification: ${JSON.stringify(
     }
     reviews.push({ shot: shot.id, sampledFrames: selected, deterministic, inferenceError, ...review });
   }
-  const report = { status: reviewGate(reviews) && reviews.every(review => !review.inferenceError &&
-    review.deterministic && !Object.values(review.deterministic).includes("fail")) ? "pass" : "blocked", model: visionModel, reviews, publishing: "disabled" };
+  const sequence = await inspectSequence(scene, result, brand);
+  const report = { status: reviewGate(reviews) && sequenceGate(sequence) && reviews.every(review => !review.inferenceError &&
+    review.deterministic && !Object.values(review.deterministic).includes("fail")) ? "pass" : "blocked", model: visionModel, reviews, sequence, publishing: "disabled" };
   await writeJson(join(result.revision, "creative-quality.json"), report);
   return report;
 }
