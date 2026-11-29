@@ -8,12 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts && node tests/creative-scene.mjs",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts && node tests/creative-scene.mjs && node tests/creative-readiness.mjs",
     "test:planner": "node scripts/planner-integration.mjs",
     "test:ollama": "node --env-file-if-exists=.env.local scripts/planner-integration.mjs --ollama",
     "test:db": "node tests/database.mjs",
     "test:browser": "node scripts/planner-integration.mjs --browser",
-    "test:supabase-ollama": "node --env-file-if-exists=.env.local scripts/supabase-ollama-integration.mjs"
+    "test:supabase-ollama": "node --env-file-if-exists=.env.local scripts/supabase-ollama-integration.mjs",
+    "production:formlab-preflight": "node production/creative/scene/formlab-readiness.mjs"
   },
   "dependencies": {
     "@langchain/core": "1.5.1",
