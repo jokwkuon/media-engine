@@ -12,6 +12,7 @@ import { inspectScene } from "./scene/review.mjs";
 import { structured, writeJson } from "./vision.mjs";
 import { chooseConcept } from "./scene/novelty.mjs";
 import { compareSequence } from "./scene/sequence-review.mjs";
+import { creativePlaybooks } from "./scene/playbooks.mjs";
 
 const { positionals: [output, brand, brief, extra], values } = parseArgs({
   allowPositionals: true, options: {
@@ -51,6 +52,7 @@ const verdict = z.strictObject({ reviews: z.array(z.strictObject({
   overlap: z.enum(["distinct", "similar", "duplicate", "uncertain"]),
   priorId: z.string().nullable(), reason: z.string().min(1)
 })).length(3) });
+const playbook = { name: brand, audience: brands[brand].audience, restrictions: brands[brand].prohibited, ...creativePlaybooks[brand] };
 const textModel = process.env.MEDIA_TEXT_MODEL || "qwen3:8b";
 const judgeModel = process.env.MEDIA_CONCEPT_REVIEW_MODEL || textModel;
 const State = Annotation.Root({
@@ -65,7 +67,7 @@ async function generateConcepts(memory, rejected = []) {
       const candidate = await structured(textModel, concept,
         `Pitch one original short vertical film for this brief: ${brief}.
 Develop it through ${approach}. Your visual progression must differ substantially from the other drafts.
-Brand: ${brand}. Audience: ${brands[brand].audience}. Restrictions: ${brands[brand].prohibited}.
+Creative playbook: ${JSON.stringify(playbook)}.
 Approved study evidence: ${JSON.stringify(research)}.
 Available assets: ${JSON.stringify(catalog)}.
 Recent published-to-memory premises: ${JSON.stringify(memory.slice(-30))}.
@@ -133,13 +135,14 @@ Use only evidence URLs from this catalog: ${JSON.stringify(research)}.
 Approved local assets: ${JSON.stringify(catalog)}.
 For an experimental brand, include an overlay with study.source equal to a catalog URL and study.field set to finding.
 Use the exact catalog finding as its text. Apply the same rule to any annotated study field.
-Keep study wording accurate and place the story in the image itself.`);
+Keep study wording accurate and place the story in the image itself.
+Creative playbook: ${JSON.stringify(playbook)}.`);
     const scene = validateConceptScene(candidate);
     await writeJson(join(directory, id + ".json"), { brief, brand, selection, concepts, conceptReview, scene });
     return { scene };
   })
   .addNode("render", async ({ id, scene }) => ({ result: await renderScene(scene, { ...settings, output: join(output, id) }) }))
-  .addNode("inspect", async ({ scene, result }) => ({ review: await inspectScene(scene, result, { name: brand, ...brands[brand] }) }))
+  .addNode("inspect", async ({ scene, result }) => ({ review: await inspectScene(scene, result, playbook) }))
   .addNode("repair", async ({ id, scene, result, review }) => {
     if (review.status === "pass" || review.reviews.some(item => item.inferenceError) || review.sequence?.inferenceError ||
         (!review.reviews.some(item => item.findings.some(finding => finding.status === "fail")) &&
@@ -150,7 +153,7 @@ Keep study wording accurate and place the story in the image itself.`);
 Scene: ${JSON.stringify(scene)}. Review: ${JSON.stringify(review)}. Registry: ${JSON.stringify(catalog)}.`);
       const revised = validateConceptScene(repairScene(scene, operations.repairs, registry, "production", evidence));
       const revision = await renderScene(revised, { ...settings, output: join(output, id) });
-      const next = await inspectScene(revised, revision, { name: brand, ...brands[brand] });
+      const next = await inspectScene(revised, revision, playbook);
       const changed = next.reviews.filter((_, index) => result.shots[index].key !== revision.shots[index].key);
       const noRegressions = next.reviews.every((item, index) => {
         const prior = review.reviews[index];
