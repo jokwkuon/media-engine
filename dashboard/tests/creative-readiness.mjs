@@ -13,7 +13,7 @@ assert.equal(novelty(distinct, history).status, "distinct-candidate");
 const duplicate = { ...history[0], title: "A new title" };
 assert.equal(novelty(duplicate, history).status, "blocked");
 assert.equal(novelty({ ...distinct, title: "The Last Plate!" }, history).status, "blocked");
-assert.equal(novelty({ ...history[0], title: "Another plate", visualStory: history[0].visualStory + " Then the athlete smiles." }, history).status, "review-required");
+assert.equal(novelty({ ...history[0], title: "Another plate", premise: history[0].premise + " She notices the rack.", visualStory: history[0].visualStory + " Then the athlete smiles." }, history).status, "review-required");
 const candidates = [duplicate, distinct];
 const reviews = [
   { index: 0, relevant: true, overlap: "distinct", priorId: null, reason: "New title" },
