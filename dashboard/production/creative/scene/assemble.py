@@ -92,6 +92,15 @@ def main():
     for prop in shot["props"]:
         obj = instance(scene, assets[prop["asset"]], prop, prop["id"])
         equipment[prop["id"]] = obj
+        # Independent implement motion lets both hands follow one bar, without a cyclic
+        # dependency between an attached bar and the same rig's IK controls.
+        if motion := prop.get("motion"):
+            obj.rotation_mode = "XYZ"
+            for key in motion:
+                obj.location = key["position"]
+                obj.rotation_euler = tuple(math.radians(angle) for angle in key["rotationDegrees"])
+                obj.keyframe_insert(data_path="location", frame=key["frame"] + 1)
+                obj.keyframe_insert(data_path="rotation_euler", frame=key["frame"] + 1)
         if attachment := prop.get("attachment"):
             rig = rigs[attachment["actor"]]
             if attachment["bone"] not in rig.pose.bones:
