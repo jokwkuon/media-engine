@@ -157,6 +157,8 @@ def main():
         for device in preferences.devices:
             device.use = device in devices
         scene.cycles.device = "GPU"
+        scene.cycles.denoising_use_gpu = True
+        scene.render.use_persistent_data = True
     scene.cycles.use_denoising = request["samples"] >= 8
     scene.render.resolution_x = 1080
     scene.render.resolution_y = 1920
