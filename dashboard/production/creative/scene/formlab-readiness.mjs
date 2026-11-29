@@ -40,8 +40,10 @@ export function auditFormLabPlan(scene, registry) {
     }
     const bars = shot.props.filter(prop => prop.asset === "formlab-approved-barbell" && prop.motion && !prop.attachment);
     if (bars.length !== 2) findings.push({ code: "two-independent-moving-bars-required", shot: id });
+    const assignments = new Set();
     for (const actor of shot.actors) {
-      const valid = bars.some(bar => {
+      const valid = bars.find(bar => {
+        if (assignments.has(bar.id) || (bar.contacts || []).some(contact => contact.actor !== actor.id)) return false;
         const contacts = (bar.contacts || []).filter(contact => contact.actor === actor.id);
         const controls = registry.assets[actor.asset]?.contactControls || {};
         return contacts.some((left, i) => contacts.slice(i + 1).some(right =>
@@ -50,6 +52,7 @@ export function auditFormLabPlan(scene, registry) {
           Math.max(left.start, right.start) < Math.min(left.end, right.end)));
       });
       if (!valid) findings.push({ code: "two-hand-contact-missing", shot: id, actor: actor.id });
+      else assignments.add(valid.id);
     }
     if (!shot.phases.length) findings.push({ code: "authored-motion-markers-required", shot: id });
   }
