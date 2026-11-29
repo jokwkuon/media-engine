@@ -1,0 +1,20 @@
+{
+  "movement": "neck",
+  "framesChecked": 121,
+  "framesPerLoop": 120,
+  "fps": 30,
+  "angleMinDegrees": -12.99999704815889,
+  "angleMaxDegrees": 12.99999704815889,
+  "peakFrame": 31,
+  "troughFrame": 91,
+  "maxFrameStepDegrees": 0.680368774198603,
+  "seamDegrees": 0.0,
+  "maxLeftRightUpperArmDifferenceDegrees": null,
+  "footBoneDisplacementMeters": 0.0,
+  "sampledSoleMinMeters": 0.0008810117142274976,
+  "sampledSoleMaxMeters": 0.0008810117724351585,
+  "rangeAndContinuityPass": true,
+  "sampledFloorContactWithin1Cm": true,
+  "equipment": "none",
+  "specialistReview": "required"
+}

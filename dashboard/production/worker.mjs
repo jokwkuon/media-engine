@@ -142,11 +142,13 @@ const graph = new StateGraph(State)
   .addEdge("prepare_export", END)
   .compile();
 
-const [root, selection = "all", option] = process.argv.slice(2);
-if (!root || (option && option !== "--inject-black")) {
-  throw new Error("Usage: production/run OUTPUT [all|job-id] [--inject-black]");
+const [root, selection = "all", option, manifestPath] = process.argv.slice(2);
+if (!root || (option && option !== "--inject-black" && option !== "--manifest") ||
+    (option === "--manifest") !== Boolean(manifestPath)) {
+  throw new Error("Usage: production/run OUTPUT [all|job-id] [--inject-black | --manifest FILE]");
 }
-const selected = jobs.filter(job => selection === "all" || job.id === selection).map(job => manifest.parse(job));
+const input = manifestPath ? [JSON.parse(await readFile(manifestPath, "utf8"))] : jobs;
+const selected = input.filter(job => selection === "all" || job.id === selection).map(job => manifest.parse(job));
 if (selected.length === 0) throw new Error("Unknown job");
 for (const job of selected) {
   controller.signal.throwIfAborted();

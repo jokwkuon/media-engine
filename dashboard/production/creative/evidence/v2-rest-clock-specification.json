@@ -1,0 +1,39 @@
+{
+  "status": "produced",
+  "model": "qwen3-vl:8b",
+  "source": "video.mp4",
+  "scenes": [
+    {
+      "scene": 1,
+      "composition": "Dark background, three panels. Circular timers, text blocks.",
+      "typePlacement": "Clean sans-serif, white on dark. Minimalist layout.",
+      "lighting": "Flat, no shadows. Uniform dark tone.",
+      "apparentMotion": "Timer labels shift; text explains study phases. No visible movement.",
+      "narrativeFunction": "Illustrates rest interval study results progression.",
+      "uncertainty": "No movement in text/graphics. Static frames."
+    }
+  ],
+  "specification": {
+    "openingHook": "A 9-second sequence with a single static visual composition and measured audio silences. All elements are derived from observed data without inference beyond measured parameters.",
+    "narrativeBeats": [
+      "0:00-0:09: A minimalist study results visualization with no visible motion in text/graphics. All movement is inferred from measured optical flow and audio silence markers."
+    ],
+    "pacing": "Fixed frame rate (30fps) with no variable-rate recording. Timing is derived from frame indices divided by nominal FPS.",
+    "subjectFraming": "Single scene: Dark background with three panels. Composition is static with no visible movement in text/graphics. All motion is measured as minimal (p90 magnitude 4.104-4.117 pixels/frame).",
+    "cameraDirection": "Flat lighting, no shadows, uniform dark tone. Camera movement is unmeasured (optical flow shows minimal apparent motion).",
+    "typography": "Clean sans-serif, white on dark. Text blocks and circular timers are static with no visible movement. Labels shift to explain study phases (measured as minimal optical flow).",
+    "lighting": "Uniform dark tone with no shadows. Luma values (P10/P50/P90) are consistently 32-33 (measured in 1080x1920 format).",
+    "soundDirection": "Audio is present but only measurable as silence intervals. All non-silence periods are unknown.",
+    "transferablePrinciples": [
+      "Visuals are static with only minimal measured movement (p90 magnitude 4.104-4.117 pixels/frame).",
+      "Audio is exclusively defined by measured silence markers; all other audio is unknown.",
+      "No movement in text/graphics. Static frames with only inferred motion from optical flow."
+    ],
+    "unresolvedObservations": [
+      "Audio content during non-silence periods is unknown (measured silence threshold: -38dB).",
+      "Music and dialogue are not measured and cannot be described.",
+      "Timer label shifts are inferred from optical flow but not visually confirmed."
+    ]
+  },
+  "assessmentBasis": "Scene samples and measured silence. Human verification required."
+}

@@ -1,0 +1,160 @@
+{
+  "source": "video.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "frameCount": 270,
+  "durationSeconds": 9.0,
+  "scenes": [
+    {
+      "scene": 1,
+      "startFrame": 0,
+      "endFrameExclusive": 270,
+      "startSeconds": 0.0,
+      "endSeconds": 9.0,
+      "framesSampled": [
+        0,
+        134,
+        269
+      ],
+      "contactSheet": "scene-001.jpg",
+      "lumaP10P50P90": [
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 4.104
+        },
+        {
+          "medianDx": -0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 4.117
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "hasAudio": true,
+    "silenceThresholdDb": -38,
+    "silenceMarkers": [
+      {
+        "kind": "start",
+        "seconds": 0.233104
+      },
+      {
+        "kind": "end",
+        "seconds": 0.771437
+      },
+      {
+        "kind": "start",
+        "seconds": 0.983083
+      },
+      {
+        "kind": "end",
+        "seconds": 1.521417
+      },
+      {
+        "kind": "start",
+        "seconds": 1.733062
+      },
+      {
+        "kind": "end",
+        "seconds": 2.271437
+      },
+      {
+        "kind": "start",
+        "seconds": 2.483104
+      },
+      {
+        "kind": "end",
+        "seconds": 3.021417
+      },
+      {
+        "kind": "start",
+        "seconds": 3.232042
+      },
+      {
+        "kind": "end",
+        "seconds": 3.771292
+      },
+      {
+        "kind": "start",
+        "seconds": 3.983271
+      },
+      {
+        "kind": "end",
+        "seconds": 4.521417
+      },
+      {
+        "kind": "start",
+        "seconds": 4.732104
+      },
+      {
+        "kind": "end",
+        "seconds": 5.271312
+      },
+      {
+        "kind": "start",
+        "seconds": 5.480875
+      },
+      {
+        "kind": "end",
+        "seconds": 6.021417
+      },
+      {
+        "kind": "start",
+        "seconds": 6.233354
+      },
+      {
+        "kind": "end",
+        "seconds": 6.771417
+      },
+      {
+        "kind": "start",
+        "seconds": 6.983396
+      },
+      {
+        "kind": "end",
+        "seconds": 7.521417
+      },
+      {
+        "kind": "start",
+        "seconds": 7.733354
+      },
+      {
+        "kind": "end",
+        "seconds": 8.271417
+      },
+      {
+        "kind": "start",
+        "seconds": 8.481271
+      },
+      {
+        "kind": "end",
+        "seconds": 9.021333
+      }
+    ]
+  },
+  "sceneDetection": {
+    "method": "PySceneDetect ContentDetector",
+    "threshold": 12.0
+  },
+  "timingBasis": "Frame indices divided by nominal FPS. Variable-rate recordings require timestamp verification.",
+  "motionBasis": "Optical flow measures apparent movement between samples. Camera movement needs interpretation."
+}
