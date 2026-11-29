@@ -53,11 +53,21 @@ const shot = { id: "opening", renderer: "blender", frames: 12, intent: "Show syn
   sound: [{ frame: 6, asset: "click", phase: "peak" }], transition: "cut", environment: "room", lighting: "softbox", materialPreset: "as-authored",
   actors: [actor, { ...actor, id: "right", position: [0.45, 0, 0], action: "hold" }],
   props: [{ id: "attached-weight", asset: "weight", position, yaw: 0,
-    attachment: { actor: "left", bone: "Lever", offset: [0, 0, 0] } }],
+    attachment: { actor: "left", bone: "Lever", offset: [0, 0, 0] } },
+    { id: "moving-weight", asset: "weight", position: [0, 0.4, 0], yaw: 0, motion: [
+      { frame: 0, position: [0, 0.4, 0], rotationDegrees: [0, 0, 0] },
+      { frame: 6, position: [0, 0.4, 0.25], rotationDegrees: [0, 0, 15] }
+    ] }],
   camera: { lens: 42, keys: [{ frame: 0, position: [2, -3, 2], target: [0, 0, 0.55] }] } };
 const scene = { version: "2.2", title: "Counterweight", premise: "Two mechanical levers", editorialIntent: "Show one lever turning",
   width: 1080, height: 1920, fps: 30, evidence: [], shots: [shot, { ...shot, id: "detail", frames: 15, overlays: [] }] };
 assert.deepEqual(validateScene(scene, registry, "test"), scene);
+const moving = shot.props[1];
+const withProp = prop => ({ ...scene, shots: [{ ...shot, props: [prop] }] });
+assert.throws(() => validateScene(withProp({ ...moving, attachment: shot.props[0].attachment }), registry, "test"), /bone-attached/);
+assert.throws(() => validateScene(withProp({ ...moving, motion: moving.motion.map(key => ({ ...key, frame: 0 })) }), registry, "test"), /keys must increase/);
+assert.throws(() => validateScene(withProp({ ...moving, motion: [moving.motion[0], { ...moving.motion[1], frame: 12 }] }), registry, "test"), /outside shot/);
+
 assert.throws(() => validateScene(scene, registry), /unavailable/);
 assert.throws(() => validateScene({ ...scene, command: "blender" }, registry, "test"));
 assert.throws(() => validateScene({ ...scene, shots: [{ ...shot, lighting: "absent" }] }, registry, "test"), /unavailable/);
@@ -104,6 +114,7 @@ if (visual) {
   assert.deepEqual(start.bones.right.Lever, peak.bones.right.Lever);
   assert.notDeepEqual(start.bones.left.Lever.tail, peak.bones.left.Lever.tail);
   assert.notDeepEqual(start.equipment["attached-weight"], peak.equipment["attached-weight"]);
+  assert.notDeepEqual(start.equipment["moving-weight"], peak.equipment["moving-weight"]);
   assert.notDeepEqual(originalGeometry[0].camera, repairedGeometry[0].camera);
   const { stdout: pcm } = await run(process.env.MEDIA_FFMPEG || "ffmpeg", ["-nostdin", "-v", "error", "-i",
     join(dirname(first.shots[0].path), "mix.wav"), "-ac", "1", "-ar", "48000", "-f", "s16le", "-"],
