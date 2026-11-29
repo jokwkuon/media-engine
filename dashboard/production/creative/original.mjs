@@ -164,9 +164,18 @@ Scene: ${JSON.stringify(scene)}. Review: ${JSON.stringify(review)}. Registry: ${
           });
       });
       const sequence = compareSequence(review.sequence, next.sequence);
-      const improvedShots = changed.some(item => improves(review.reviews.find(prior => prior.shot === item.shot), item));
+      const shotComparisons = changed.map(item => {
+        const prior = review.reviews.find(entry => entry.shot === item.shot);
+        const equal = item.findings.every(finding => {
+          const previous = prior.findings.find(entry => entry.category === finding.category);
+          return previous.status === finding.status && previous.severity === finding.severity;
+        });
+        return { improved: improves(prior, item), equal,
+          critical: item.findings.some(finding => finding.status === "fail" && finding.severity === "critical") };
+      });
       const selected = noRegressions && sequence.noRegression && changed.length > 0 &&
-        (improvedShots || sequence.improved);
+        shotComparisons.every(item => !item.critical && (item.improved || item.equal)) &&
+        (shotComparisons.some(item => item.improved) || sequence.improved);
       await writeJson(join(result.revision, "creative-repair.json"), { operations, selected, revision: revision.revision });
       return selected ? { scene: revised, result: revision, review: next } : {};
     } catch (error) {
