@@ -1,0 +1,107 @@
+{
+  "requiredAssets": {
+    "formlab-training-floor": "environment",
+    "formlab-cool-window": "lighting",
+    "formlab-athlete-charcoal": "character",
+    "formlab-athlete-teal": "character",
+    "formlab-approved-bench": "prop",
+    "formlab-approved-barbell": "prop",
+    "formlab-bench-finish-rack": "action",
+    "formlab-bench-prep-and-press": "action",
+    "formlab-quiet-rest": "action"
+  },
+  "findings": [
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-training-floor",
+      "kind": "environment"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-cool-window",
+      "kind": "lighting"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-athlete-charcoal",
+      "kind": "character"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-athlete-teal",
+      "kind": "character"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-approved-bench",
+      "kind": "prop"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-approved-barbell",
+      "kind": "prop"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-bench-finish-rack",
+      "kind": "action"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-bench-prep-and-press",
+      "kind": "action"
+    },
+    {
+      "code": "asset-not-production-ready",
+      "id": "formlab-quiet-rest",
+      "kind": "action"
+    },
+    {
+      "code": "two-independent-moving-bars-required",
+      "shot": "matched-rack"
+    },
+    {
+      "code": "two-hand-contact-missing",
+      "shot": "matched-rack",
+      "actor": "athlete-one"
+    },
+    {
+      "code": "two-hand-contact-missing",
+      "shot": "matched-rack",
+      "actor": "athlete-three"
+    },
+    {
+      "code": "authored-motion-markers-required",
+      "shot": "matched-rack"
+    },
+    {
+      "code": "two-independent-moving-bars-required",
+      "shot": "resume"
+    },
+    {
+      "code": "two-hand-contact-missing",
+      "shot": "resume",
+      "actor": "athlete-one"
+    },
+    {
+      "code": "two-hand-contact-missing",
+      "shot": "resume",
+      "actor": "athlete-three"
+    },
+    {
+      "code": "authored-motion-markers-required",
+      "shot": "resume"
+    },
+    {
+      "code": "style-review-required"
+    },
+    {
+      "code": "invalid-production-manifest",
+      "reason": "Asset formlab-training-floor is unavailable for environment/production"
+    }
+  ],
+  "verified": [],
+  "status": "blocked",
+  "publication": "disabled",
+  "note": "Local operator attestations are recorded, not independently verified. Loaded movement still requires a rendered test and specialist review."
+}

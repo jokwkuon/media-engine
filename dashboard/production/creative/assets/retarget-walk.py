@@ -51,23 +51,27 @@ def sample(scene, source, source_rate, start, end):
     return frames
 
 
-def bake(rig, source, frames, action, alignment):
+def bake(rig, source, frames, action, alignment, *, mapping=MAPPING, chains=ARM_CHAINS,
+         pelvis="pelvis", thigh="thigh_l", stage_rotation=None, hip_anchor=None):
     rig.animation_data_clear()
     rig.animation_data_create().action = action
     source_rest = {name: (source.matrix_world @ source.data.bones[name].matrix_local).to_quaternion()
-                   for name in MAPPING.values()}
+                   for name in mapping.values()}
     target_rest = {name: (rig.matrix_world @ rig.data.bones[name].matrix_local).to_quaternion()
-                   for name in MAPPING}
+                   for name in mapping}
     world_to_rig = rig.matrix_world.to_quaternion().inverted()
-    first_hip = frames[0]["pelvis"].translation
+    first_hip = frames[0][pelvis].translation
     hip = rig.pose.bones["Bip01 Pelvis"]
     hip_rest = rig.matrix_world @ hip.bone.matrix_local
     # Runtime actions retain the source cadence. Hip displacement is scaled by thigh length.
     source_thigh = (source.matrix_world.to_3x3() @
-                    (source.data.bones["thigh_l"].tail_local - source.data.bones["thigh_l"].head_local)).length
+                    (source.data.bones[thigh].tail_local - source.data.bones[thigh].head_local)).length
     target_thigh = (rig.matrix_world.to_3x3() @
                     (rig.data.bones["Bip01 L Thigh"].tail_local - rig.data.bones["Bip01 L Thigh"].head_local)).length
     ratio = target_thigh / source_thigh
+    stage_rotation = stage_rotation or Matrix.Identity(3).to_quaternion()
+    source_to_stage = stage_rotation @ alignment
+    hip_anchor = hip_rest.translation if hip_anchor is None else hip_anchor
     previous = {}
     for number, frame in enumerate(frames, 1):
         posed = {}
@@ -78,22 +82,22 @@ def bake(rig, source, frames, action, alignment):
                 matrix = posed[parent.name] @ parent.bone.matrix_local.inverted() @ rest
             else:
                 matrix = rest.copy()
-            if source_name := MAPPING.get(bone.name):
+            if source_name := mapping.get(bone.name):
                 delta = frame[source_name].to_quaternion() @ source_rest[source_name].inverted()
-                world_rotation = alignment @ delta @ alignment.inverted() @ target_rest[bone.name]
+                world_rotation = source_to_stage @ delta @ alignment.inverted() @ target_rest[bone.name]
                 rotation = world_to_rig @ world_rotation
                 # Match the source shoulder-to-elbow and elbow-to-wrist directions
                 # explicitly. A rest-pose delta alone carries the T/A-pose mismatch.
-                if child_name := ARM_CHAINS.get(bone.name):
+                if child_name := chains.get(bone.name):
                     child = rig.data.bones[child_name]
                     local_segment = rest.inverted() @ child.head_local
-                    source_segment = frame[MAPPING[child_name]].translation - frame[source_name].translation
-                    desired = world_to_rig @ alignment @ source_segment
+                    source_segment = frame[mapping[child_name]].translation - frame[source_name].translation
+                    desired = world_to_rig @ source_to_stage @ source_segment
                     rotation = (rotation @ local_segment).rotation_difference(desired) @ rotation
                 location = matrix.translation
                 if bone == hip:
-                    displacement = alignment @ (frame["pelvis"].translation - first_hip) * ratio
-                    location = rig.matrix_world.inverted() @ (hip_rest.translation + displacement)
+                    displacement = source_to_stage @ (frame[pelvis].translation - first_hip) * ratio
+                    location = rig.matrix_world.inverted() @ (hip_anchor + displacement)
                 matrix = Matrix.LocRotScale(location, rotation, Vector((1, 1, 1)))
                 kwargs = {"parent_matrix": posed[parent.name], "parent_matrix_local": parent.bone.matrix_local} if parent else {}
                 local = bone.bone.convert_local_to_pose(matrix, rest, invert=True, **kwargs)
