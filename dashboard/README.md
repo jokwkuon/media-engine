@@ -24,9 +24,12 @@ Docker Desktop with WSL integration is required for a full local Supabase stack.
 | `npm run test:planner` | Next.js, LangGraph, structured model requests, invalid response recovery and partial plans with fixtures |
 | `npx playwright install --with-deps chromium` followed by `npm run test:browser` | Workspace workflow with isolated fixtures, with screenshots in `.next/screenshots` |
 | `npm run test:ollama` | Opt-in repeated three- and five-item plans using local inference and fixture evidence |
+| `npm run test:supabase-ollama` | Opt-in workflow against disposable Supabase Auth, PostgREST and Storage with real Ollama |
 | `npm run build` | Production build |
 
-The optional Ollama test can take several minutes. The test servers use ports 3317 and 3318 by default. Set `PLANNER_TEST_PORT` if needed.
+For the full integration test, initialize a disposable Supabase CLI project in a separate directory, copy the repository migration files to its `supabase/migrations` directory, and run `supabase start` there. From the dashboard, set `MEDIA_ENGINE_SUPABASE_WORKDIR` to that directory and run `npm run test:supabase-ollama -- --count=3` or `--count=5`. The script accepts a loopback Supabase URL and creates isolated users and test records. Use a disposable stack because its test records remain available for inspection.
+
+The optional Ollama tests can take several minutes. The test servers use ports 3317 and 3318 by default. Set `PLANNER_TEST_PORT` if needed.
 
 ## Workspace behavior
 

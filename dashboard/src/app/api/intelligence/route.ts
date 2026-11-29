@@ -86,7 +86,7 @@ const graph=new StateGraph(State)
  const proposals:Proposal[]=[], rejected:string[]=[], attempts:Step[]=[];
  let modelFailure:ModelError|undefined;
  let retryCount=0, retry=false;
- const maxAttempts=Math.ceil(expected/2)+3;
+ const maxAttempts=Math.ceil(expected/2)+4;
  const creativeDirections=[
   "An in-the-moment interruption or physical prop becomes a visual joke.",
   "A split-screen experiment compares two specific habits with a visible outcome.",
@@ -98,7 +98,7 @@ const graph=new StateGraph(State)
  ];
  for(let attempt=0;attempt<maxAttempts&&proposals.length<expected;attempt++){
   s.progress("Generating proposals · attempt "+(attempt+1));
-  const batchStart=Date.now(), remaining=Math.min(2,expected-proposals.length);
+  const batchStart=Date.now(), remaining=Math.min(retry?1:2,expected-proposals.length);
   const prompt=guard+"Create original production-ready content. Copy short account IDs from evidence. Use a different supplied creative direction for each proposal. The title must describe its unique visual device. Change the central scenario, props and execution if retrying a duplicate. Use concrete visual openings and specify three production beats. Match CTA to metric. Repeated topics and KPIs are allowed. Respect account strategy, date bounds, and brand facts. Use research for inspiration only. Never publish or claim public availability of a waitlisted product.";
   let batch:unknown[];
   if(retry)retryCount++;
@@ -174,8 +174,18 @@ async function execute(req:Request, progress:(name:string)=>void, signal:AbortSi
  const body=parsed.data, mode=body.mode, filter=body.brandId;
  const namedPlatforms=platforms.filter(p=>p!=="x"&&new RegExp("\\b"+p+"\\b","i").test(body.question));
  if(mode==="planning"&&!body.platform&&namedPlatforms.length>1&&!body.accountId)return Response.json({code:"AMBIGUOUS_PLATFORM",error:"Choose a target account or platform."},{status:400});
+ if(mode==="planning"&&body.platform&&namedPlatforms.length===1&&body.platform!==namedPlatforms[0])return Response.json({code:"PLATFORM_CONFLICT",error:"The selected platform conflicts with the request."},{status:400});
  const platform=body.platform??(mode==="planning"?namedPlatforms[0]:undefined);
- async function read<T>(path:string):Promise<T>{const r=await fetch(url+path,{headers,cache:"no-store",signal:AbortSignal.any([signal,AbortSignal.timeout(10000)])});if(!r.ok)throw new DatabaseError("Data unavailable");return r.json();}
+ async function read<T>(path:string):Promise<T>{
+  try {
+   const r=await fetch(url+path,{headers,cache:"no-store",signal:AbortSignal.any([signal,AbortSignal.timeout(10000)])});
+   if(!r.ok)throw new DatabaseError("Data unavailable");
+   return await r.json();
+  } catch {
+   if(signal.aborted)throw new ModelError("CANCELLED");
+   throw new DatabaseError("Evidence retrieval failed");
+  }
+ }
  const retrievalStart=Date.now();
  progress("Retrieving authorized evidence");
  const brands=await read<Brand[]>("/rest/v1/brands?select=id,name,niche,audience,identity"+(filter==="all"?"":"&id=eq."+filter)+"&limit=100");
