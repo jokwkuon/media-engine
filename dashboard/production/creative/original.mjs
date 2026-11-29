@@ -11,6 +11,7 @@ import { renderScene } from "./scene/render.mjs";
 import { inspectScene } from "./scene/review.mjs";
 import { structured, writeJson } from "./vision.mjs";
 import { chooseConcept } from "./scene/novelty.mjs";
+import { compareSequence } from "./scene/sequence-review.mjs";
 
 const { positionals: [output, brand, brief, extra], values } = parseArgs({
   allowPositionals: true, options: {
@@ -138,17 +139,18 @@ Keep study wording accurate and place the story in the image itself.`);
     return { scene };
   })
   .addNode("render", async ({ id, scene }) => ({ result: await renderScene(scene, { ...settings, output: join(output, id) }) }))
-  .addNode("inspect", async ({ scene, result }) => ({ review: await inspectScene(scene, result) }))
+  .addNode("inspect", async ({ scene, result }) => ({ review: await inspectScene(scene, result, { name: brand, ...brands[brand] }) }))
   .addNode("repair", async ({ id, scene, result, review }) => {
-    if (review.status === "pass" || review.reviews.some(item => item.inferenceError) ||
-        !review.reviews.some(item => item.findings.some(finding => finding.status === "fail"))) return {};
+    if (review.status === "pass" || review.reviews.some(item => item.inferenceError) || review.sequence?.inferenceError ||
+        (!review.reviews.some(item => item.findings.some(finding => finding.status === "fail")) &&
+          !Object.values(review.sequence?.findings || {}).some(finding => finding.status === "fail"))) return {};
     try {
       const operations = await structured(textModel, z.strictObject({ repairs: repairSchema }),
         `Propose targeted repairs for the observed failures. Preserve evidence and editorial goals.
 Scene: ${JSON.stringify(scene)}. Review: ${JSON.stringify(review)}. Registry: ${JSON.stringify(catalog)}.`);
       const revised = validateConceptScene(repairScene(scene, operations.repairs, registry, "production", evidence));
       const revision = await renderScene(revised, { ...settings, output: join(output, id) });
-      const next = await inspectScene(revised, revision);
+      const next = await inspectScene(revised, revision, { name: brand, ...brands[brand] });
       const changed = next.reviews.filter((_, index) => result.shots[index].key !== revision.shots[index].key);
       const noRegressions = next.reviews.every((item, index) => {
         const prior = review.reviews[index];
@@ -161,8 +163,10 @@ Scene: ${JSON.stringify(scene)}. Review: ${JSON.stringify(review)}. Registry: ${
               ["fail", "uncertain"].includes(finding.status);
           });
       });
-      const selected = noRegressions && changed.length > 0 && changed.every(item =>
-        improves(review.reviews.find(prior => prior.shot === item.shot), item));
+      const sequence = compareSequence(review.sequence, next.sequence);
+      const improvedShots = changed.some(item => improves(review.reviews.find(prior => prior.shot === item.shot), item));
+      const selected = noRegressions && sequence.noRegression && changed.length > 0 &&
+        (improvedShots || sequence.improved);
       await writeJson(join(result.revision, "creative-repair.json"), { operations, selected, revision: revision.revision });
       return selected ? { scene: revised, result: revision, review: next } : {};
     } catch (error) {
