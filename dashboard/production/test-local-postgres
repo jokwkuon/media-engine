@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Verify PostgreSQL's cross-transaction asset reference guard in a disposable Supabase DB.
+set -euo pipefail
+container=supabase_db_media-v2-db
+psql() { docker exec -i "$container" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 "$@"; }
+owner=66000000-0000-4000-8000-000000000001
+brand=66000000-0000-4000-8000-000000000002
+job=66000000-0000-4000-8000-000000000003
+asset=66000000-0000-4000-8000-000000000004
+cleanup() { psql -q -c "delete from auth.users where id='$owner'"; }
+trap cleanup EXIT
+cleanup
+psql -q <<SQL
+insert into auth.users(id) values ('$owner');
+insert into public.brands(id, owner_id, name) values ('$brand', '$owner', 'V2 isolated fixture');
+insert into public.content_items(id, owner_id, brand_id, title) values ('$job', '$owner', '$brand', 'Fixture');
+insert into public.production_jobs(id, owner_id, brand_id, content_id, kind) values ('$job', '$owner', '$brand', '$job', 'video');
+insert into public.production_revisions values ('$owner', '$brand', '$job', repeat('a',64), '{}', now());
+insert into public.production_assets values ('$owner', '$brand', '$asset', 'fixture', 'fixture', 'fixture', '1', '{}');
+SQL
+# Session A holds a key-share lock on the asset after inserting the FK.
+psql -q <<SQL &
+begin;
+set constraints all immediate;
+insert into public.production_revision_assets values ('$owner', '$brand', '$job', repeat('a',64), '$asset');
+select pg_sleep(2);
+commit;
+SQL
+inserter=$!
+# Wait for the uncommitted FK's transaction before racing the delete.
+for (( i=0; i<20; i++ )); do
+  active=$(psql -Atc "select count(*) from pg_stat_activity where pid <> pg_backend_pid() and query = 'select pg_sleep(2);'")
+  if [[ "$active" == 1 ]]; then break; fi
+  sleep 0.1
+done
+[[ "$active" == 1 ]]
+if outcome=$(psql -Atc "\\set VERBOSITY verbose" -c "delete from public.production_assets where id='$asset'" 2>&1); then
+  echo "Concurrent delete improperly succeeded" >&2
+  exit 1
+fi
+wait "$inserter"
+[[ "$outcome" == *23503* ]]
+[[ $(psql -Atc "select count(*) from public.production_revision_assets where asset_id='$asset'") == 1 ]]
+echo "Concurrent reference committed, asset delete denied by foreign key"

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+lock_dir="${XDG_RUNTIME_DIR:-$HOME/.cache}/media-engine"
+mkdir -p "$lock_dir"
+exec flock -n -E 75 "$lock_dir/production.lock" node "$(dirname "$0")/worker.mjs" "$@"

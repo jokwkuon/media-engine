@@ -47,3 +47,7 @@ The dashboard record for FitWithJim TikTok is `@gym3823`. Volume lists `@getfitw
 If the provider ID matches, update the handle and profile URL on the existing dashboard account and keep the old handle as import provenance. If the provider verifies a distinct ID, create a separate account and import its observations under that record. Match historical posts by account and source URL, and keep observation timestamps and metric definitions. Leave saves, follows, spend and conversions unknown where the source omits them.
 
 The connected Volume MCP session supports workspace account and public research reads. A dashboard connector requires its own supported authentication and permissions. Use authorized platform credentials for TikTok, Instagram, Facebook, X and YouTube. Website conversion tracking and RevenueCat require their own authenticated sources and attribution rules.
+
+## V2 production lab
+
+See [the local production guide](production/README.md) for the isolated video worker, original prototype gallery and verification evidence.

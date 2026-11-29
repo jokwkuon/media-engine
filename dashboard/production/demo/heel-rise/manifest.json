@@ -1,0 +1,52 @@
+{
+  "id": "heel-rise",
+  "brand": "FitWithJim",
+  "format": "chart",
+  "sound": 9,
+  "subtitle": "MOVEMENT SCHEMATIC",
+  "style": {
+    "bg": "#102218",
+    "ink": "#f6efd9",
+    "accent": "#c7ff61",
+    "muted": "#345044",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "The heel rise",
+      "caption": "Watch the heel lift from the floor line.",
+      "visual": "heel"
+    },
+    {
+      "heading": "Up from the foot",
+      "caption": "Notice the body's small upward shift.",
+      "visual": "heel"
+    },
+    {
+      "heading": "Return to floor",
+      "caption": "Watch the heel come back down.",
+      "visual": "heel"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

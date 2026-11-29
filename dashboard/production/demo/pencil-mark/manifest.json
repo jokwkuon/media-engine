@@ -1,0 +1,52 @@
+{
+  "id": "pencil-mark",
+  "brand": "GymMindset",
+  "format": "parable",
+  "sound": 6,
+  "subtitle": "ORIGINAL GYM FICTION",
+  "style": {
+    "bg": "#231622",
+    "ink": "#fce9d5",
+    "accent": "#ff9d77",
+    "muted": "#604452",
+    "font": "Serif-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "The pencil mark",
+      "caption": "He left the page empty when a session went badly.",
+      "visual": "log"
+    },
+    {
+      "heading": "One small line",
+      "caption": "Today he wrote down the lift he finished.",
+      "visual": "log"
+    },
+    {
+      "heading": "The next page",
+      "caption": "For once, he knew where to start.",
+      "visual": "log"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

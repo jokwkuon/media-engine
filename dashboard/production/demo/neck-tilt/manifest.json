@@ -1,0 +1,52 @@
+{
+  "id": "neck-tilt",
+  "brand": "Walk It Off",
+  "format": "mobility",
+  "sound": 12,
+  "subtitle": "DESK BREAK  /  ILLUSTRATED CUE",
+  "style": {
+    "bg": "#eee5d4",
+    "ink": "#242c49",
+    "accent": "#914529",
+    "muted": "#b4a692",
+    "font": "Serif-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "A gentle tilt",
+      "caption": "Start with the shoulders relaxed.",
+      "visual": "tilt"
+    },
+    {
+      "heading": "A small range",
+      "caption": "Gently tip one ear toward the shoulder.",
+      "visual": "tilt"
+    },
+    {
+      "heading": "Return to center",
+      "caption": "Come back slowly, then try the other side.",
+      "visual": "tilt"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}
