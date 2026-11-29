@@ -43,7 +43,7 @@ const sampleMemory = async () => {
 };
 
 async function request(path, options = {}) {
-  const response = await fetch(base + path, { ...options, signal: AbortSignal.timeout(10000) });
+  const response = await fetch(base + path, { ...options, signal: AbortSignal.timeout(60000) });
   if (!response.ok) throw new Error(`ComfyUI ${path} returned ${response.status}: ${await response.text()}`);
   return response;
 }
@@ -52,19 +52,30 @@ await mkdir(output, { recursive: true, mode: 0o700 });
 await writeJson(join(output, "workflow-api.json"), workflow);
 const start = performance.now();
 const samples = [await sampleMemory()];
-const { prompt_id: id } = await (await request("/prompt", {
-  method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: workflow })
-})).json();
-let completed;
-while (performance.now() - start < 300000) {
-  const history = await (await request("/history/" + id)).json();
-  if (history[id]) {
-    if (history[id].status.status_str !== "success") throw new Error(JSON.stringify(history[id].status));
-    completed = history[id];
-    break;
+let stopped = false;
+const sampling = (async () => {
+  while (!stopped) {
+    await delay(1000);
+    if (!stopped) samples.push(await sampleMemory());
   }
-  await delay(1100);
-  samples.push(await sampleMemory());
+})();
+let completed;
+try {
+  const { prompt_id: id } = await (await request("/prompt", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: workflow })
+  })).json();
+  while (performance.now() - start < 300000) {
+    const history = await (await request("/history/" + id)).json();
+    if (history[id]) {
+      if (history[id].status.status_str !== "success") throw new Error(JSON.stringify(history[id].status));
+      completed = history[id];
+      break;
+    }
+    await delay(1100);
+  }
+} finally {
+  stopped = true;
+  await sampling;
 }
 if (!completed) throw new Error("FLUX.2 benchmark exceeded five minutes");
 const result = completed.outputs["12"].images[0];

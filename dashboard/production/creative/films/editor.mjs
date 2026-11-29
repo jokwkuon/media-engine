@@ -20,7 +20,7 @@ const lab = [
 
 const moveCue = {
   dailygym: [
-    ["The side raise", "Start with your arms at your sides."],
+    ["Start low.", "Let your arms rest at your sides."],
     ["Lift out to the sides.", "Go only as high as comfortable."],
     ["Keep the elbows soft.", "Let your wrists follow your elbows."],
     ["Lower with control.", "Return to the same starting position."]
@@ -44,7 +44,9 @@ export function composition(id, film, displayFont, platform) {
       <div class="bottom"><h2>${scene.heading}</h2></div>` :
       `${mast(film.brand)}<h1>${id === "dailygym" ? "The side raise" : "A desk break<br>for your neck"}</h1>
       <div class="picture" data-layout-allow-overflow></div>
-      <div class="lower"><h2>${moveCue[id][index][0]}</h2><p>${moveCue[id][index][1]}</p>${track}</div>`;
+      <div class="lower"><h2>${moveCue[id][index][0]}</h2><p>${moveCue[id][index][1]}</p>${id === "walk-it-off"
+        ? '<div class="phase"><div class="fill"></div><span>Center</span><span>Side 1</span><span>Center</span><span>Side 2</span></div>'
+        : track}</div>`;
     return `<section id="scene-${index + 1}" class="clip ${theme}" data-start="${scene.start}" data-duration="${duration}" data-track-index="1">${contents}</section>`;
   });
   const timings = film.scenes.map(s => [s.start, s.end - s.start]);

@@ -1,0 +1,52 @@
+{
+  "brand": "DailyGym",
+  "title": "The side raise",
+  "duration": 16,
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "heading": "Start low.",
+      "element": "Whole-body unloaded repetition"
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "heading": "Lift out to the sides.",
+      "element": "Whole-body unloaded repetition"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "heading": "Keep the elbows soft.",
+      "element": "Arm position"
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "heading": "Lower with control.",
+      "element": "Return to starting position"
+    }
+  ],
+  "media": [
+    "shoulder.mp4"
+  ],
+  "movement": {
+    "exercise": "unloaded shoulder abduction",
+    "frames": 120,
+    "fps": 30,
+    "segmentAngleMinDegrees": 1.946921303806628,
+    "segmentAngleMaxDegrees": 78.93646208689151,
+    "loopAngleSeamDegrees": 0,
+    "staticFootBones": true,
+    "equipment": null,
+    "review": "FK geometry checks. Foot surface contact, deformation and movement cues require visual and specialist review."
+  },
+  "platform": "reels",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "publishing": "disabled"
+}

@@ -1,5 +1,7 @@
 # Media Engine V2 production lab
 
+[Open the V2.1 flagship cuts and production notes](creative/showcase/README.md)
+
 [Open the 12-video gallery](demo/index.html) · [Job log](evidence/jobs.jsonl) · [Quality fixtures](evidence/qc-fixtures.json) · [Asset registry](assets.json) · [Tool and research review](RESEARCH.md)
 
 The gallery contains 12 original nine-second prototypes, three per production format. Each entry includes its MP4, nine-frame contact sheet, source manifest, and quality report. All clips export as 1080 × 1920 H.264 with AAC at 30 FPS. The authoring canvas is 540 × 960. These clips are illustrative motion graphics and require editorial review before publication.

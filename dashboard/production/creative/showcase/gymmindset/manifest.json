@@ -1,0 +1,38 @@
+{
+  "brand": "GymMindset",
+  "title": "The second set",
+  "duration": 17,
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "heading": "He almost stopped coming.",
+      "element": "Bench in an empty gym"
+    },
+    {
+      "start": 5,
+      "end": 10,
+      "heading": "Then someone left a note.",
+      "element": "Close-up of an invitation"
+    },
+    {
+      "start": 10,
+      "end": 17,
+      "heading": "At six, there were two.",
+      "element": "Two dumbbells by the bench"
+    }
+  ],
+  "media": [
+    "gym/frame-0001.png",
+    "gym/frame-0002.png",
+    "gym/frame-0003.png"
+  ],
+  "platform": "reels",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "movement": null,
+  "publishing": "disabled"
+}

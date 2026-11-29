@@ -1,38 +1,61 @@
 {
   "status": "produced",
-  "model": "qwen3-vl:8b",
+  "model": "qwen3-vl:8b-instruct",
   "source": "video.mp4",
   "scenes": [
     {
       "scene": 1,
-      "composition": "Dark background, three panels. Circular timers, text blocks.",
-      "typePlacement": "Clean sans-serif, white on dark. Minimalist layout.",
-      "lighting": "Flat, no shadows. Uniform dark tone.",
-      "apparentMotion": "Timer labels shift; text explains study phases. No visible movement.",
-      "narrativeFunction": "Illustrates rest interval study results progression.",
-      "uncertainty": "No movement in text/graphics. Static frames."
+      "composition": "Three identical panels, dark teal background, white text, circular timers.",
+      "typePlacement": "Text centered above timers. Subtext below. Timecode bottom.",
+      "lighting": "Flat, digital glow. No shadows or ambient light.",
+      "apparentMotion": "Timer A progresses from 0 to 1 minute. Timer B remains static.",
+      "narrativeFunction": "Compares rest intervals. A advances. B stays. Question implies choice.",
+      "uncertainty": "Cannot establish what moved beyond timer A’s progression."
+    },
+    {
+      "scene": 2,
+      "composition": "Three identical panels, dark teal background, white text, teal circular progress indicators.",
+      "typePlacement": "Text centered, circular indicators below, bottom timestamps.",
+      "lighting": "Flat, digital, high contrast, no shadows or gradients.",
+      "apparentMotion": "Progress bars animate clockwise, indicating time passing.",
+      "narrativeFunction": "Visualizes consistent program across time, emphasizing duration and repetition.",
+      "uncertainty": "No physical movement; only digital animation of progress bars."
+    },
+    {
+      "scene": 3,
+      "composition": "Three identical panels, dark teal background, white text, circular progress indicators.",
+      "typePlacement": "Text centered top, circular graphics mid, explanatory text bottom.",
+      "lighting": "Flat, digital glow; no shadows or ambient light.",
+      "apparentMotion": "Circular progress bars animate clockwise, completing from 0 to 100%.",
+      "narrativeFunction": "Visualizes time-based data progression over three time samples.",
+      "uncertainty": "Cannot establish what moved beyond circular animation."
     }
   ],
   "specification": {
-    "openingHook": "A 9-second sequence with a single static visual composition and measured audio silences. All elements are derived from observed data without inference beyond measured parameters.",
+    "openingHook": "Three identical panels with digital timers or progress bars advance or remain static, establishing a rhythm of measured time and unexplained motion.",
     "narrativeBeats": [
-      "0:00-0:09: A minimalist study results visualization with no visible motion in text/graphics. All movement is inferred from measured optical flow and audio silence markers."
+      "Timer A progresses while B remains still — a visual contrast suggesting choice or consequence.",
+      "Circular progress bars animate clockwise, reinforcing repetition and passage of time.",
+      "Progress bars complete 0 to 100%, visualizing full cycles or completion across three time samples."
     ],
-    "pacing": "Fixed frame rate (30fps) with no variable-rate recording. Timing is derived from frame indices divided by nominal FPS.",
-    "subjectFraming": "Single scene: Dark background with three panels. Composition is static with no visible movement in text/graphics. All motion is measured as minimal (p90 magnitude 4.104-4.117 pixels/frame).",
-    "cameraDirection": "Flat lighting, no shadows, uniform dark tone. Camera movement is unmeasured (optical flow shows minimal apparent motion).",
-    "typography": "Clean sans-serif, white on dark. Text blocks and circular timers are static with no visible movement. Labels shift to explain study phases (measured as minimal optical flow).",
-    "lighting": "Uniform dark tone with no shadows. Luma values (P10/P50/P90) are consistently 32-33 (measured in 1080x1920 format).",
-    "soundDirection": "Audio is present but only measurable as silence intervals. All non-silence periods are unknown.",
+    "pacing": "Measured, segmented, with deliberate pauses marked by silence and gradual energy rises.",
+    "subjectFraming": "Three-panel symmetry with centered text and below-level indicators — consistent composition across scenes.",
+    "cameraDirection": "Static, digital flat framing — no camera movement or environmental change.",
+    "typography": "Centered white text on dark teal background — high contrast, minimalist, sans-serif style.",
+    "lighting": "Flat, digital glow — no shadows, gradients, or ambient light — emphasizing artificial, controlled environment.",
+    "soundDirection": "Silence punctuated by rhythmic energy onsets — silence markers align with visual transitions, suggesting audio cues tied to visual beats without assigned sources.",
     "transferablePrinciples": [
-      "Visuals are static with only minimal measured movement (p90 magnitude 4.104-4.117 pixels/frame).",
-      "Audio is exclusively defined by measured silence markers; all other audio is unknown.",
-      "No movement in text/graphics. Static frames with only inferred motion from optical flow."
+      "Use of three-panel symmetry to establish narrative structure.",
+      "Digital flat lighting to evoke artificial or abstract environments.",
+      "Silence as narrative punctuation — silence markers align with visual pacing.",
+      "Optical flow as motion proxy — absence of physical movement, only digital animation.",
+      "Text placement as structural anchor — consistent hierarchy across scenes."
     ],
     "unresolvedObservations": [
-      "Audio content during non-silence periods is unknown (measured silence threshold: -38dB).",
-      "Music and dialogue are not measured and cannot be described.",
-      "Timer label shifts are inferred from optical flow but not visually confirmed."
+      "Cannot establish what moved beyond timer A’s progression.",
+      "No physical movement — only digital animation of progress bars.",
+      "Unknown events, music, and dialogue — audio energy onsets lack source attribution.",
+      "No camera movement or environmental change — all motion is visual and digital."
     ]
   },
   "assessmentBasis": "Scene samples and measured silence. Human verification required."

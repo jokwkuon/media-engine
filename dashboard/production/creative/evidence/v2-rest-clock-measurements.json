@@ -1,5 +1,6 @@
 {
   "source": "video.mp4",
+  "sha256": "e68f4297c8485d8e43643b2b13aae34e9a03665e01bdfd1f9f986a40a941526e",
   "width": 1080,
   "height": 1920,
   "fps": 30.0,
@@ -9,13 +10,13 @@
     {
       "scene": 1,
       "startFrame": 0,
-      "endFrameExclusive": 270,
+      "endFrameExclusive": 90,
       "startSeconds": 0.0,
-      "endSeconds": 9.0,
+      "endSeconds": 3.0,
       "framesSampled": [
         0,
-        134,
-        269
+        44,
+        89
       ],
       "contactSheet": "scene-001.jpg",
       "lumaP10P50P90": [
@@ -39,18 +40,153 @@
         {
           "medianDx": 0.0,
           "medianDy": 0.0,
-          "p90Magnitude": 4.104
+          "p90Magnitude": 0.329
         },
         {
-          "medianDx": -0.0,
+          "medianDx": 0.0,
           "medianDy": 0.0,
-          "p90Magnitude": 4.117
+          "p90Magnitude": 0.391
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "startFrame": 90,
+      "endFrameExclusive": 180,
+      "startSeconds": 3.0,
+      "endSeconds": 6.0,
+      "framesSampled": [
+        90,
+        134,
+        179
+      ],
+      "contactSheet": "scene-002.jpg",
+      "lumaP10P50P90": [
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.389
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.552
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "startFrame": 180,
+      "endFrameExclusive": 270,
+      "startSeconds": 6.0,
+      "endSeconds": 9.0,
+      "framesSampled": [
+        180,
+        224,
+        269
+      ],
+      "contactSheet": "scene-003.jpg",
+      "lumaP10P50P90": [
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ],
+        [
+          32.0,
+          32.0,
+          33.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.482
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.513
         }
       ]
     }
   ],
   "audio": {
     "hasAudio": true,
+    "energyOnsetCandidates": [
+      {
+        "seconds": 0.0,
+        "rmsDbfs": -30.2
+      },
+      {
+        "seconds": 0.75,
+        "rmsDbfs": -29.9
+      },
+      {
+        "seconds": 1.5,
+        "rmsDbfs": -29.9
+      },
+      {
+        "seconds": 2.25,
+        "rmsDbfs": -29.9
+      },
+      {
+        "seconds": 3.05,
+        "rmsDbfs": -21.9
+      },
+      {
+        "seconds": 3.8,
+        "rmsDbfs": -22.0
+      },
+      {
+        "seconds": 4.55,
+        "rmsDbfs": -21.9
+      },
+      {
+        "seconds": 5.3,
+        "rmsDbfs": -22.0
+      },
+      {
+        "seconds": 6.075,
+        "rmsDbfs": -23.2
+      },
+      {
+        "seconds": 6.825,
+        "rmsDbfs": -22.7
+      },
+      {
+        "seconds": 7.575,
+        "rmsDbfs": -22.7
+      },
+      {
+        "seconds": 8.325,
+        "rmsDbfs": -22.7
+      }
+    ],
+    "onsetBasis": "25 ms RMS windows, 9 dB rise above the preceding window, -34 dBFS floor.",
     "silenceThresholdDb": -38,
     "silenceMarkers": [
       {
@@ -147,13 +283,13 @@
       },
       {
         "kind": "end",
-        "seconds": 9.021333
+        "seconds": 9.029333
       }
     ]
   },
   "sceneDetection": {
     "method": "PySceneDetect ContentDetector",
-    "threshold": 12.0
+    "threshold": 3.0
   },
   "timingBasis": "Frame indices divided by nominal FPS. Variable-rate recordings require timestamp verification.",
   "motionBasis": "Optical flow measures apparent movement between samples. Camera movement needs interpretation."

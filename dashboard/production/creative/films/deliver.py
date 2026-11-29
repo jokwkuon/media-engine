@@ -98,9 +98,12 @@ def composite(film, graphics, target):
     mask.resize((width, height), Image.Resampling.LANCZOS).save(mask_path)
     # The largest decoder-friendly crop may be one pixel taller than the mask.
     h = height + height % 2
+    fit_width = 1000 if mobility else width
+    fit_height = 1114 if mobility else h
+    crop_position = ":y=(ih-oh)*0.25" if mobility else ""
     pipeline = (
-        f"[1:v]scale={width}:{h}:force_original_aspect_ratio=increase,"
-        f"crop={width}:{h},format=rgb24,crop={width}:{height}[plate];"
+        f"[1:v]scale={fit_width}:{fit_height}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{h}{crop_position},format=rgb24,crop={width}:{height}[plate];"
         f"[2:v]format=gray[mask];[plate][mask]alphamerge[foreground];"
         f"[0:v][foreground]overlay=x={x}:y={y}:shortest=1:format=auto,format=yuv420p[out]"
     )

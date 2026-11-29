@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { z } from "zod";
 
 export const baseUrl = "http://127.0.0.1:11434";
-export const visionModel = "qwen3-vl:8b";
+export const visionModel = process.env.MEDIA_VISION_MODEL || "qwen3-vl:8b-instruct";
 
 export async function writeJson(path, value) {
   await writeFile(path + ".tmp", JSON.stringify(value, null, 2) + "\n");

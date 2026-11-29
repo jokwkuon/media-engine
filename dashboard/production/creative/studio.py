@@ -167,11 +167,20 @@ def gym_stage():
     for x in (-0.61, 0.61):
         box("Bench upright", (x, 0, 0.24), (0.09, 0.10, 0.48), steel)
         box("Bench foot", (x, 0, 0.045), (0.13, 0.61, 0.09), steel)
-    for y, x in [(-0.58, -0.44), (-0.70, 0.40)]:
-        cylinder("Knurled grip", (x, y, 0.12), 0.033, 0.38, steel)
+    def reveal(item, at):
+        item.hide_render = True
+        item.keyframe_insert(data_path="hide_render", frame=at - 1)
+        item.hide_render = False
+        item.keyframe_insert(data_path="hide_render", frame=at)
+
+    for index, (y, x) in enumerate([(-0.58, -0.44), (-0.70, 0.40)]):
+        parts = [cylinder("Knurled grip", (x, y, 0.12), 0.033, 0.38, steel)]
         for side in (-1, 1):
-            cylinder("Hex dumbbell head", (x + side * 0.17, y, 0.12), 0.135, 0.105, black, 6)
-            cylinder("Copper end cap", (x + side * 0.229, y, 0.12), 0.075, 0.016, copper)
+            parts.append(cylinder("Hex dumbbell head", (x + side * 0.17, y, 0.12), 0.135, 0.105, black, 6))
+            parts.append(cylinder("Copper end cap", (x + side * 0.229, y, 0.12), 0.075, 0.016, copper))
+        if index == 1:
+            for part in parts:
+                reveal(part, 3)
     card = box("Folded note", (-0.10, -0.02, 0.544), (0.22, 0.14, 0.009), paper, 0.004)
     card.rotation_euler.z = 0.15
     bpy.ops.object.text_add(location=(-0.169, -0.036, 0.550))
@@ -181,6 +190,8 @@ def gym_stage():
     text.data.body = "6:00?"
     text.data.size = 0.039
     text.data.materials.append(black)
+    reveal(card, 2)
+    reveal(text, 2)
     lamp("Amber overhead", (-1.8, -0.4, 2.8), (0, 0, 0), 340, (1, 0.57, 0.29), 1.05)
     lamp("Blue doorway", (1.3, 1.2, 2.4), (0, -0.2, 0.2), 440, (0.35, 0.56, 1), 1.35)
     lamp("Note bounce", (0.4, -1.3, 2), (0, 0, 0.5), 70, (1, 0.87, 0.67), 1.5)
@@ -239,6 +250,7 @@ def main():
     parser.add_argument("--device", choices=["CPU", "CUDA", "OPTIX"], default="CPU")
     parser.add_argument("--samples", type=int, default=12)
     parser.add_argument("--start", type=int, default=1)
+    parser.add_argument("--end", type=int)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     output = args.output.resolve()
@@ -258,9 +270,11 @@ def main():
         scene.render.filepath = str(output / "preview.png")
         bpy.ops.render.render(write_still=True)
     else:
-        if not 1 <= args.start <= scene.frame_end:
-            parser.error("--start must be within the render frame range")
+        end = args.end if args.end is not None else scene.frame_end
+        if not 1 <= args.start <= end <= scene.frame_end:
+            parser.error("Start and end must be within the render frame range")
         scene.frame_start = args.start
+        scene.frame_end = end
         bpy.ops.render.render(animation=True)
 
 

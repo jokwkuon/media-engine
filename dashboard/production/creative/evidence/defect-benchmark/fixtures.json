@@ -1,0 +1,47 @@
+[
+  {
+    "id": "clean",
+    "file": "clean.jpg",
+    "expected": null
+  },
+  {
+    "id": "wrong-label",
+    "file": "wrong-label.jpg",
+    "expected": "incorrect-label"
+  },
+  {
+    "id": "tiny-text",
+    "file": "tiny-text.jpg",
+    "expected": "poor-typography"
+  },
+  {
+    "id": "cut-title",
+    "file": "cut-title.jpg",
+    "expected": "clipping"
+  },
+  {
+    "id": "wide-body",
+    "file": "wide-body.jpg",
+    "expected": "distorted-character"
+  },
+  {
+    "id": "reverse-motion",
+    "file": "reverse-motion.jpg",
+    "expected": "broken-movement"
+  },
+  {
+    "id": "palette-shift",
+    "file": "palette-shift.jpg",
+    "expected": "visual-inconsistency"
+  },
+  {
+    "id": "blank-hook",
+    "file": "blank-hook.jpg",
+    "expected": "weak-hook"
+  },
+  {
+    "id": "same-frame",
+    "file": "same-frame.jpg",
+    "expected": "repetitive-composition"
+  }
+]

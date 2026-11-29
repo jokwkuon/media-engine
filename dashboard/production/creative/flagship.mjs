@@ -68,7 +68,7 @@ if (saved?.technical.status === "pass" && saved.sha256 === await checksum(final)
   await writeJson(manifestPath, manifest);
   const deliver = (...args) => exec(ffTools, [join(here, "deliver.py"), ...args], { timeout: 180000 });
   await deliver("audio", manifestPath, join(output, "assets", "mix.wav"), id);
-  const layout = await inspectLayout(join(output, "index.html"), platform);
+  const layout = await inspectLayout(join(output, "index.html"), platform, film.scenes);
   await writeJson(join(output, "layout.json"), layout);
   if (layout.findings.length) throw new Error("Layout failed title-safe and overlap checks: " + JSON.stringify(layout.findings));
   const pending = join(output, "video.pending.mp4");

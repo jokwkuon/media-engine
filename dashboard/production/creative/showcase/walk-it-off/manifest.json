@@ -1,0 +1,52 @@
+{
+  "brand": "Walk It Off",
+  "title": "A desk break for your neck",
+  "duration": 16,
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "heading": "A small tilt",
+      "element": "Frontal neck movement"
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "heading": "Relax your shoulders.",
+      "element": "Shoulder line"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "heading": "Tip to one side.",
+      "element": "Lateral flexion"
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "heading": "Center. Switch sides.",
+      "element": "Controlled reset"
+    }
+  ],
+  "media": [
+    "neck.mp4"
+  ],
+  "movement": {
+    "exercise": "gentle alternating lateral neck tilt",
+    "frames": 120,
+    "fps": 30,
+    "segmentAngleMinDegrees": 2.7470894910178463,
+    "segmentAngleMaxDegrees": 13.282191619455542,
+    "loopAngleSeamDegrees": 0,
+    "staticFootBones": true,
+    "equipment": null,
+    "review": "FK geometry checks. Foot surface contact, deformation and movement cues require visual and specialist review."
+  },
+  "platform": "reels",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "publishing": "disabled"
+}

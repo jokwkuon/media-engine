@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile, copyFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { isDeepStrictEqual, promisify } from "node:util";
 import { z } from "zod";
 import { brands, jobs } from "./catalog.mjs";
 
@@ -149,6 +149,16 @@ if (!root || (option && option !== "--inject-black" && option !== "--manifest") 
 }
 const input = manifestPath ? [JSON.parse(await readFile(manifestPath, "utf8"))] : jobs;
 const selected = input.filter(job => selection === "all" || job.id === selection).map(job => manifest.parse(job));
+if (manifestPath) {
+  for (const job of selected) {
+    if (job.format !== brands[job.brand].format) throw new Error("Manifest format does not match its brand");
+    if (job.format === "experiment" && !jobs.some(approved => approved.evidence &&
+        isDeepStrictEqual(approved.evidence, job.evidence) &&
+        job.scenes.every(scene => isDeepStrictEqual(scene.labels, approved.scenes[0].labels)))) {
+      throw new Error("Study manifest must use an approved study and its comparison labels");
+    }
+  }
+}
 if (selected.length === 0) throw new Error("Unknown job");
 for (const job of selected) {
   controller.signal.throwIfAborted();

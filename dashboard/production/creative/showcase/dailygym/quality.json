@@ -1,0 +1,47 @@
+{
+  "technical": {
+    "status": "pass",
+    "findings": [],
+    "frames": 480,
+    "audio_peak_dbfs": -20.9
+  },
+  "creative": {
+    "status": "pending-editorial-playback-review",
+    "layout": {
+      "viewport": [
+        1080,
+        1920
+      ],
+      "margin": {
+        "top": 130,
+        "left": 96,
+        "right": 984,
+        "bottom": 1720
+      },
+      "findings": []
+    },
+    "editorialNotes": "../README.md#editorial-judgment"
+  },
+  "scientific": {
+    "status": "no-study-claim"
+  },
+  "movement": {
+    "status": "pending-specialist-review",
+    "geometry": {
+      "exercise": "unloaded shoulder abduction",
+      "frames": 120,
+      "fps": 30,
+      "segmentAngleMinDegrees": 1.946921303806628,
+      "segmentAngleMaxDegrees": 78.93646208689151,
+      "loopAngleSeamDegrees": 0,
+      "staticFootBones": true,
+      "equipment": null,
+      "review": "FK geometry checks. Foot surface contact, deformation and movement cues require visual and specialist review."
+    }
+  },
+  "publishing": "disabled",
+  "sha256": "873f9e88cd4328659aa51c265268a953f8ea9b7f0f8acf9bd66c4e9b55c6ca1f",
+  "bytes": 3490367,
+  "wallSeconds": 49.95651432,
+  "paidApiUsd": 0
+}

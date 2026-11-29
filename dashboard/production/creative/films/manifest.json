@@ -9,7 +9,7 @@
       {"start": 10, "end": 16, "heading": "Longer rest, greater strength gains.", "element": "Scoped finding and citation"}
     ],
     "source": {"doi": "10.1519/JSC.0000000000001272", "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/", "limit": "21 young resistance-trained men, eight weeks, squat and bench-press maximal strength."},
-    "media": []
+    "media": ["lab/gym-floor.png"]
   },
   "gymmindset": {
     "brand": "GymMindset",
@@ -27,7 +27,7 @@
     "title": "The side raise",
     "duration": 16,
     "scenes": [
-      {"start": 0, "end": 4, "heading": "The side raise", "element": "Whole-body unloaded repetition"},
+      {"start": 0, "end": 4, "heading": "Start low.", "element": "Whole-body unloaded repetition"},
       {"start": 4, "end": 8, "heading": "Lift out to the sides.", "element": "Whole-body unloaded repetition"},
       {"start": 8, "end": 12, "heading": "Keep the elbows soft.", "element": "Arm position"},
       {"start": 12, "end": 16, "heading": "Lower with control.", "element": "Return to starting position"}

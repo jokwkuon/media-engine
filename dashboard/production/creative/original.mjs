@@ -3,15 +3,19 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
 import { brands, jobs } from "../catalog.mjs";
 import { assessScene } from "./assess.mjs";
 import { structured, visionModel, writeJson } from "./vision.mjs";
 
-const [output, brand, brief] = process.argv.slice(2);
-if (!output || !Object.hasOwn(brands, brand) || !brief) {
-  throw new Error('Usage: production/creative/run original OUTPUT BRAND "CREATIVE BRIEF"');
+const { positionals: [output, brand, brief, extra], values } = parseArgs({
+  allowPositionals: true, options: { resume: { type: "string" } }
+});
+const resumeId = values.resume;
+if (!output || !Object.hasOwn(brands, brand) || !brief || extra ||
+    (resumeId && !/^original-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(resumeId))) {
+  throw new Error('Usage: production/creative/run original OUTPUT BRAND "CREATIVE BRIEF" [--resume ORIGINAL_ID]');
 }
 const playbook = brands[brand];
 const root = resolve(output);
@@ -92,6 +96,16 @@ const graph = new StateGraph(State)
     })).sort((a, b) => b.relevance - a.relevance);
     return { memory, research };
   })
+  .addNode("resume", async ({ research }) => {
+    const previous = JSON.parse(await readFile(join(directory, resumeId + ".json"), "utf8"));
+    const selection = direction.parse(previous.selection);
+    const job = previous.job;
+    if (previous.brief !== brief || job.id !== resumeId || job.brand !== brand || job.format !== playbook.format ||
+        (job.evidence && !research.some(item => JSON.stringify(item.evidence) === JSON.stringify(job.evidence)))) {
+      throw new Error("Saved direction does not match the brief, brand, or approved source");
+    }
+    return { selection, job };
+  })
   .addNode("pitch", async ({ memory, research }) => {
     const { directions } = await structured(textModel, proposal,
       `Create three distinct three-beat original vertical pitches for ${brand}. Brief: ${brief}.
@@ -137,15 +151,22 @@ Research: ${JSON.stringify(research)}`);
     if (assessment.creative.status === "incomplete") return {};
     const repairs = assessment.creative.reviews.flatMap(review => review.findings).filter(finding =>
       ["weak-hook", "poor-typography", "clipping"].includes(finding.category));
-    if (job.format !== "parable" || repairs.length === 0) return {};
+    const eligible = repairs.filter(finding => job.format === "parable" ||
+      (job.format === "experiment" && finding.scene === 1 && finding.category === "weak-hook"));
+    if (eligible.length === 0) return {};
     const revised = { ...job, scenes: structuredClone(job.scenes) };
     const copy = z.strictObject({ heading: z.string().min(1).max(30), caption: z.string().min(1).max(84) });
-    for (const scene of new Set(repairs.map(repair => repair.scene))) {
+    for (const scene of new Set(eligible.map(repair => repair.scene))) {
       const current = job.scenes[scene - 1];
       const replacement = await structured(textModel, copy,
         `Rewrite this scene's short heading and caption. Preserve its event and visual. Do not add characters or events.
-Scene: ${JSON.stringify(current)}. Repair directions: ${JSON.stringify(repairs.filter(item => item.scene === scene))}`);
-      revised.scenes[scene - 1] = { ...current, ...replacement };
+For research comparisons use a neutral opening question about the existing comparison labels.
+Scene: ${JSON.stringify(current)}. Repair directions: ${JSON.stringify(eligible.filter(item => item.scene === scene))}`);
+      if (job.format === "experiment") {
+        if (replacement.heading.endsWith("?")) revised.scenes[scene - 1] = { ...current, heading: replacement.heading };
+      } else {
+        revised.scenes[scene - 1] = { ...current, ...replacement };
+      }
     }
     if (JSON.stringify(revised) === JSON.stringify(job)) return {};
     const nextRun = await render(revised);
@@ -153,16 +174,20 @@ Scene: ${JSON.stringify(current)}. Repair directions: ${JSON.stringify(repairs.f
     const before = assessment.creative.reviews.flatMap(review => review.findings).length;
     const after = nextAssessment.creative.reviews.flatMap(review => review.findings).length;
     const selected = nextAssessment.creative.status !== "incomplete" && after < before;
-    await writeJson(join(run, "creative-repair.json"), { attempted: repairs, nextRun, before, after, selected });
+    await writeJson(join(run, "creative-repair.json"), { attempted: eligible, nextRun, before, after, selected });
     return selected ? { run: nextRun, assessment: nextAssessment } : {};
   })
   .addNode("remember", async ({ memory, selection, job, run, assessment }) => {
-    await writeJson(memoryPath, [...memory, { title: selection.title, premise: selection.premise, id: job.id }]);
+    if (!memory.some(item => item.id === job.id)) {
+      await writeJson(memoryPath, [...memory, { title: selection.title, premise: selection.premise, id: job.id }]);
+    }
     console.log(JSON.stringify({ id: job.id, run, publishing: "disabled", editorialReview: assessment.creative.status }));
     if (assessment.creative.status === "incomplete") process.exitCode = 1;
     return {};
   })
-  .addEdge(START, "retrieve").addEdge("retrieve", "pitch").addEdge("pitch", "construct")
+  .addEdge(START, "retrieve")
+  .addConditionalEdges("retrieve", () => resumeId ? "resume" : "pitch", ["resume", "pitch"])
+  .addEdge("resume", "render").addEdge("pitch", "construct")
   .addEdge("construct", "render").addEdge("render", "inspect")
   .addEdge("inspect", "repair_copy").addEdge("repair_copy", "remember").addEdge("remember", END);
 

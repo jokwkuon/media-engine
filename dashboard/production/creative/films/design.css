@@ -60,3 +60,16 @@ p{font-size:40px;line-height:1.24}
 .lab .lane .track{margin-top:19px}
 
 .lab .result + .timeband{bottom:554px}
+
+.walk .lower{top:1414px}
+.walk .lower h2{font-size:57px;margin-bottom:22px}
+.walk .phase{height:144px;position:relative;margin-top:27px;border:2px solid #70432f;overflow:hidden;
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;font:27px Mono,monospace;text-align:center}
+.walk .phase .fill{position:absolute;inset:0;height:100%;background:#813d29}
+.walk .phase span{z-index:1;color:#fff;mix-blend-mode:difference}
+
+.lab {
+  background:
+    linear-gradient(180deg, rgba(14, 18, 32, .98), rgba(14, 18, 32, .80)),
+    url(assets/lab/gym-floor.png) center / cover;
+}
