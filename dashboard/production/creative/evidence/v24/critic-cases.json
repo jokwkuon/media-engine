@@ -1,0 +1,6 @@
+[
+  {"id":"clean-caminandes","sourceGroup":"caminandes-2","split":"calibration","path":"production-output/asset-vault/critic-clips/clean-caminandes.mp4","labels":{"composition":"clean","movement":"clean","typography":"clean"}},
+  {"id":"bad-caminandes","sourceGroup":"caminandes-2","split":"calibration","path":"production-output/asset-vault/critic-clips/bad-caminandes.mp4","labels":{"composition":"defect","typography":"defect"}},
+  {"id":"early-formlab","sourceGroup":"formlab-v21","split":"held-out","path":"production-output/asset-vault/critic-clips/early-formlab.mp4","labels":{"hook":"defect","story":"defect","typography":"clean"}},
+  {"id":"interrupted-walk","sourceGroup":"rocketbox-walk","split":"held-out","path":"production-output/asset-vault/critic-clips/interrupted-walk.mp4","labels":{"movement":"defect","pacing":"defect","identity":"clean"}}
+]

@@ -1,0 +1,409 @@
+{
+  "runs": [
+    {
+      "model": "qwen3-vl:4b",
+      "metrics": {
+        "calibration": {
+          "truePositive": 0,
+          "trueNegative": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "uncertain": 0,
+          "noInference": 5,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0,
+          "misses": [
+            {
+              "id": "bad-caminandes",
+              "category": "composition",
+              "result": "no-inference"
+            },
+            {
+              "id": "bad-caminandes",
+              "category": "typography",
+              "result": "no-inference"
+            }
+          ]
+        },
+        "held-out": {
+          "truePositive": 0,
+          "trueNegative": 1,
+          "falsePositive": 0,
+          "falseNegative": 2,
+          "uncertain": 0,
+          "noInference": 3,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.16666666666666666,
+          "misses": [
+            {
+              "id": "early-formlab",
+              "category": "hook",
+              "result": "no-inference"
+            },
+            {
+              "id": "early-formlab",
+              "category": "story",
+              "result": "no-inference"
+            },
+            {
+              "id": "interrupted-walk",
+              "category": "movement",
+              "result": "clean"
+            },
+            {
+              "id": "interrupted-walk",
+              "category": "pacing",
+              "result": "clean"
+            }
+          ]
+        }
+      },
+      "maxFrames": 6,
+      "sourceGrouping": "No source crosses calibration and held-out",
+      "findings": [
+        {
+          "id": "clean-caminandes",
+          "sourceGroup": "caminandes-2",
+          "split": "calibration",
+          "path": "production-output/asset-vault/critic-clips/clean-caminandes.mp4",
+          "labels": {
+            "composition": "clean",
+            "movement": "clean",
+            "typography": "clean"
+          },
+          "sha256": "5b6c0a6442d0451802028af4ef3b71adc6e54b2fe65e93ae83b50e5241fe763f",
+          "inferenceError": "Empty response (length)",
+          "seconds": 76.619866537
+        },
+        {
+          "id": "bad-caminandes",
+          "sourceGroup": "caminandes-2",
+          "split": "calibration",
+          "path": "production-output/asset-vault/critic-clips/bad-caminandes.mp4",
+          "labels": {
+            "composition": "defect",
+            "typography": "defect"
+          },
+          "sha256": "fdbe5099498c3fe04d33f674341fcc8272cd6a83089124f9e05b3c54eae7447b",
+          "inferenceError": "Empty response (length)",
+          "seconds": 73.05093955400001
+        },
+        {
+          "id": "early-formlab",
+          "sourceGroup": "formlab-v21",
+          "split": "held-out",
+          "path": "production-output/asset-vault/critic-clips/early-formlab.mp4",
+          "labels": {
+            "hook": "defect",
+            "story": "defect",
+            "typography": "clean"
+          },
+          "sha256": "c425f01834ac09f133387bd6af75f56cde7036c71d4c5bea3c505bbcbeb9bc56",
+          "inferenceError": "Empty response (length)",
+          "seconds": 96.66116984299998
+        },
+        {
+          "id": "interrupted-walk",
+          "sourceGroup": "rocketbox-walk",
+          "split": "held-out",
+          "path": "production-output/asset-vault/critic-clips/interrupted-walk.mp4",
+          "labels": {
+            "movement": "defect",
+            "pacing": "defect",
+            "identity": "clean"
+          },
+          "sha256": "a043a680cb4b944435bb198760a9a0e53b5d9efb896ca90aae698fdc544573b0",
+          "result": {
+            "composition": {
+              "status": "clean",
+              "evidence": "Balanced framing of two subjects against a dark background, no distracting elements or clutter"
+            },
+            "movement": {
+              "status": "clean",
+              "evidence": "Plausible running motion with consistent limb positioning and posture across all frames"
+            },
+            "equipmentContact": {
+              "status": "clean",
+              "evidence": "No interaction with equipment observed in any frame"
+            },
+            "identity": {
+              "status": "clean",
+              "evidence": "Same two subjects maintained throughout the sequence with no changes in appearance or position"
+            },
+            "pacing": {
+              "status": "clean",
+              "evidence": "Smooth transition between frames with consistent timing and no abrupt cuts"
+            },
+            "hook": {
+              "status": "clean",
+              "evidence": "Opening frame features dynamic running action, immediately engaging viewer with motion and subject focus"
+            },
+            "story": {
+              "status": "uncertain",
+              "evidence": "No visible cause or effect for the running action; context missing without additional narrative elements"
+            },
+            "typography": {
+              "status": "clean",
+              "evidence": "No text or typography present in the frames"
+            }
+          },
+          "seconds": 106.79632072100003
+        }
+      ]
+    },
+    {
+      "model": "qwen3-vl:8b-instruct",
+      "metrics": {
+        "calibration": {
+          "truePositive": 0,
+          "trueNegative": 3,
+          "falsePositive": 0,
+          "falseNegative": 2,
+          "uncertain": 0,
+          "noInference": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.6,
+          "misses": [
+            {
+              "id": "bad-caminandes",
+              "category": "composition",
+              "result": "clean"
+            },
+            {
+              "id": "bad-caminandes",
+              "category": "typography",
+              "result": "clean"
+            }
+          ]
+        },
+        "held-out": {
+          "truePositive": 0,
+          "trueNegative": 2,
+          "falsePositive": 0,
+          "falseNegative": 3,
+          "uncertain": 1,
+          "noInference": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.3333333333333333,
+          "misses": [
+            {
+              "id": "early-formlab",
+              "category": "hook",
+              "result": "clean"
+            },
+            {
+              "id": "early-formlab",
+              "category": "story",
+              "result": "clean"
+            },
+            {
+              "id": "interrupted-walk",
+              "category": "movement",
+              "result": "clean"
+            },
+            {
+              "id": "interrupted-walk",
+              "category": "pacing",
+              "result": "uncertain"
+            }
+          ]
+        }
+      },
+      "maxFrames": 3,
+      "sourceGrouping": "No source crosses calibration and held-out",
+      "findings": [
+        {
+          "id": "clean-caminandes",
+          "sourceGroup": "caminandes-2",
+          "split": "calibration",
+          "path": "production-output/asset-vault/critic-clips/clean-caminandes.mp4",
+          "labels": {
+            "composition": "clean",
+            "movement": "clean",
+            "typography": "clean"
+          },
+          "sha256": "5b6c0a6442d0451802028af4ef3b71adc6e54b2fe65e93ae83b50e5241fe763f",
+          "result": {
+            "composition": {
+              "status": "clean",
+              "evidence": "The llama is centrally framed, occupying the foreground with clear visual hierarchy. The background layers (fence, shrubs, mountains) are appropriately scaled and create depth without distracting from the subject."
+            },
+            "movement": {
+              "status": "clean",
+              "evidence": "The llama’s head rotates smoothly from left to right across the three frames, with consistent eye direction and neck articulation. The motion is plausible and continuous, suggesting a controlled animation sequence."
+            },
+            "equipmentContact": {
+              "status": "clean",
+              "evidence": "No visible interaction with equipment. The llama appears to be in a naturalistic environment with no rigs, wires, or mechanical parts visible. The fence and background elements are static and do not interfere with the subject."
+            },
+            "identity": {
+              "status": "clean",
+              "evidence": "The subject remains visually consistent across frames: same fur texture, eye shape, and facial features. The motion is continuous and the subject’s identity is preserved without cuts or changes."
+            },
+            "pacing": {
+              "status": "uncertain",
+              "evidence": "Only three frames are provided. The timing of the head turn is too brief to assess pacing. Without more frames or edit markers, it is impossible to determine if the pacing is too fast, slow, or well-timed."
+            },
+            "hook": {
+              "status": "clean",
+              "evidence": "The opening frame (first frame) immediately captures attention with the llama’s large, expressive eye and curious gaze. The composition and subject’s directness create an engaging visual hook."
+            },
+            "story": {
+              "status": "clean",
+              "evidence": "The visible cause and effect are clear: the llama’s head turns as if reacting to something off-screen. The eye movement suggests curiosity or surprise, establishing a narrative intent without dialogue."
+            },
+            "typography": {
+              "status": "clean",
+              "evidence": "No text or typography is visible in any frame. Therefore, there is no obstruction or readability issue to evaluate."
+            }
+          },
+          "seconds": 33.467083442
+        },
+        {
+          "id": "bad-caminandes",
+          "sourceGroup": "caminandes-2",
+          "split": "calibration",
+          "path": "production-output/asset-vault/critic-clips/bad-caminandes.mp4",
+          "labels": {
+            "composition": "defect",
+            "typography": "defect"
+          },
+          "sha256": "fdbe5099498c3fe04d33f674341fcc8272cd6a83089124f9e05b3c54eae7447b",
+          "result": {
+            "composition": {
+              "status": "clean",
+              "evidence": "The frame uses a low-angle shot that emphasizes the character's upward gaze, creating a sense of scale and wonder. The text 'SAMPLE' is centrally positioned and balanced against the character's head, establishing a clear visual hierarchy. The background is a simple, uncluttered sky, which keeps the focus on the subject and text."
+            },
+            "movement": {
+              "status": "clean",
+              "evidence": "The character's head is slowly tilting upward across the frames, which is a smooth, plausible motion. The movement is consistent and appears to be a deliberate camera or subject motion, not jarring or unnatural."
+            },
+            "equipmentContact": {
+              "status": "clean",
+              "evidence": "There is no visible equipment (e.g., camera rig, microphone, wires) interacting with the subject or environment. The shot appears to be cleanly composed without any visible technical artifacts or obstructions."
+            },
+            "identity": {
+              "status": "clean",
+              "evidence": "The character's features (ears, eye, fur texture) remain consistent across frames, indicating continuity. The character is clearly the same subject throughout the sequence, with no visual breaks or identity shifts."
+            },
+            "pacing": {
+              "status": "clean",
+              "evidence": "The frames are evenly spaced, suggesting a consistent edit timing. The slow, deliberate upward movement of the character's head creates a controlled, deliberate pacing that matches the visual narrative."
+            },
+            "hook": {
+              "status": "clean",
+              "evidence": "The frame immediately captures attention with the large, bold text 'SAMPLE' and the intriguing upward gaze of the character. The composition and subject matter are designed to draw the viewer in and create curiosity about what follows."
+            },
+            "story": {
+              "status": "clean",
+              "evidence": "The upward movement of the character's head suggests a clear narrative intent — perhaps looking toward something unseen or preparing for an event. The text 'SAMPLE' implies this is a preview or introduction, establishing a cause-and-effect relationship between the visual action and the textual message."
+            },
+            "typography": {
+              "status": "clean",
+              "evidence": "The text 'SAMPLE' is clearly legible, with a clean, bold font that contrasts well against the light blue background. The text does not obscure any critical visual elements, and its placement is balanced and intentional."
+            }
+          },
+          "seconds": 59.971671261
+        },
+        {
+          "id": "early-formlab",
+          "sourceGroup": "formlab-v21",
+          "split": "held-out",
+          "path": "production-output/asset-vault/critic-clips/early-formlab.mp4",
+          "labels": {
+            "hook": "defect",
+            "story": "defect",
+            "typography": "clean"
+          },
+          "sha256": "c425f01834ac09f133387bd6af75f56cde7036c71d4c5bea3c505bbcbeb9bc56",
+          "result": {
+            "composition": {
+              "status": "clean",
+              "evidence": "The layout is clean and hierarchical. The main question is prominently displayed at the top in large white text. The two slider options are clearly separated and positioned centrally. The progress bar at the bottom is visually distinct and aligned with the text below it. The dark background provides high contrast for readability."
+            },
+            "movement": {
+              "status": "clean",
+              "evidence": "The movement is a smooth, linear progression of the slider indicator. In frame 1, the 1 MIN slider is partially filled. In frame 2, the 3 MIN slider is partially filled. In frame 3, the 3 MIN slider is fully filled, and the progress bar at the bottom is fully green, indicating the 'SET ENDS' state. This progression is logical and visually consistent with a user interface animation."
+            },
+            "equipmentContact": {
+              "status": "clean",
+              "evidence": "There is no physical equipment shown, so there are no interactions to evaluate. The interface elements are purely digital and self-contained within the screen."
+            },
+            "identity": {
+              "status": "clean",
+              "evidence": "There are no human subjects or identifiable characters present. The interface is static and does not involve any subjects whose identity could be tracked or changed across frames."
+            },
+            "pacing": {
+              "status": "clean",
+              "evidence": "The pacing is consistent and deliberate. The transition from frame 1 to frame 2 to frame 3 shows a clear, sequential progression of the user interface state. The timing appears to be evenly spaced, suggesting a controlled, non-rushed edit."
+            },
+            "hook": {
+              "status": "clean",
+              "evidence": "The hook is effective. The first frame presents a clear, direct question: 'How long between sets?'. This immediately establishes the purpose and context of the video, which is to configure a workout interval. The visual is clean and uncluttered, drawing the viewer's attention to the core question."
+            },
+            "story": {
+              "status": "clean",
+              "evidence": "The story is clear and linear. The video shows the user selecting a rest interval (3 MIN) and then the system transitioning to the 'SET ENDS' state. The text 'Two rest intervals. One training study.' at the bottom provides context for the user's choice, explaining the purpose of the setting. The progression from selection to confirmation is logical and cause-and-effect driven."
+            },
+            "typography": {
+              "status": "clean",
+              "evidence": "The typography is clean and highly readable. The font is sans-serif, bold, and well-spaced. The text is large enough to be easily legible against the dark background. There are no overlapping elements or text that obstructs the view of the interface components."
+            }
+          },
+          "seconds": 57.120081482999986
+        },
+        {
+          "id": "interrupted-walk",
+          "sourceGroup": "rocketbox-walk",
+          "split": "held-out",
+          "path": "production-output/asset-vault/critic-clips/interrupted-walk.mp4",
+          "labels": {
+            "movement": "defect",
+            "pacing": "defect",
+            "identity": "clean"
+          },
+          "sha256": "a043a680cb4b944435bb198760a9a0e53b5d9efb896ca90aae698fdc544573b0",
+          "result": {
+            "composition": {
+              "status": "clean",
+              "evidence": "The two subjects are framed symmetrically in the center of the frame, creating a balanced visual hierarchy. The negative space above them is equal on both sides, and the floor plane provides a clean, uncluttered foreground. The framing is consistent and intentional, drawing focus to the subjects without distraction."
+            },
+            "movement": {
+              "status": "clean",
+              "evidence": "Both subjects are captured mid-stride in a consistent, natural gait. Their arms swing in sync with their legs, and their feet are positioned in a plausible walking/running motion. The motion is smooth and continuous across frames, with no visible jitter or unnatural limb positioning."
+            },
+            "equipmentContact": {
+              "status": "clean",
+              "evidence": "The subjects’ footwear and clothing appear to be in contact with the floor in a realistic manner. The soccer player’s cleats are planted on the ground with appropriate pressure points, and the barefoot subject’s feet are grounded naturally. No visible artifacts or clipping occur at the contact points."
+            },
+            "identity": {
+              "status": "clean",
+              "evidence": "Both subjects maintain consistent facial features, body proportions, and clothing across frames. The soccer player’s jersey and shorts remain intact and correctly oriented. The barefoot subject’s shorts and physique are unchanged. There is no visual evidence of identity switching or morphing."
+            },
+            "pacing": {
+              "status": "uncertain",
+              "evidence": "There is only one frame provided, so pacing cannot be assessed. Pacing involves the timing and rhythm of edits between frames, which requires multiple frames to evaluate. Without additional frames, it is impossible to determine if the timing is deliberate or rushed."
+            },
+            "hook": {
+              "status": "uncertain",
+              "evidence": "A hook requires a compelling visual or narrative element to capture attention at the start. Since only one frame is available, there is no way to evaluate whether the opening is effective. The subjects’ movement and attire are neutral and do not inherently suggest a strong hook."
+            },
+            "story": {
+              "status": "uncertain",
+              "evidence": "Story requires visible cause and effect or narrative progression. With only one frame, there is no evidence of any action, interaction, or change in state. The subjects are simply walking toward the camera, but without context or subsequent frames, no story can be inferred."
+            },
+            "typography": {
+              "status": "clean",
+              "evidence": "There is no visible text or typography in the frame. The soccer jersey has logos, but they are not obstructing the view or interfering with the composition. No text is overlaid on the image, and no readable text is present to evaluate."
+            }
+          },
+          "seconds": 47.82241013900001
+        }
+      ]
+    }
+  ]
+}
