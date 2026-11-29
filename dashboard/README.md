@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Media Engine dashboard
 
-## Getting Started
+Media Engine is a private, multi-brand workspace for research, analytics, content planning, calendar drafts and slideshow production. LangGraph runs the intelligence workflow and ChatOllama provides local inference.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Use Node.js 22 or later. This branch was verified with Node.js 24.
+2. From the repository root, run `cd dashboard && npm ci`.
+3. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for an authorized workspace. These variables reach the browser. Service-role keys and database passwords belong outside the dashboard environment.
+4. Start Ollama and install the model with `ollama pull qwen3:8b`. Confirm the model with `ollama list`. Set `OLLAMA_BASE_URL` if Ollama runs outside the Next.js host or WSL distro. Change `OLLAMA_MODEL` to select another installed chat model with structured output support.
+5. Review and replay the migrations against an isolated Supabase project before applying them to a shared environment. The approval endpoint and calendar-to-slideshow handoff require migration `20261129012159_stabilize_approvals_and_slide_sources.sql`.
+6. Run `npm run dev` and open [localhost:3000](http://localhost:3000). Sign in with an existing Supabase Auth user.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Docker Desktop with WSL integration is required for a full local Supabase stack. The embedded PostgreSQL regression suite does not require Docker. FFmpeg and ImageMagick are optional for future media processing and are unused by the current Canvas PNG editor.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Coverage |
+| --- | --- |
+| `npm run lint` | ESLint and React rules |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Proposal and slide document contracts |
+| `npm run test:db` | Migration replay, database uniqueness, foreign keys and RLS with local Auth and Storage stubs |
+| `npm run test:planner` | Next.js, LangGraph, structured model requests, invalid response recovery and partial plans with fixtures |
+| `npx playwright install --with-deps chromium` followed by `npm run test:browser` | Workspace workflow with isolated fixtures, with screenshots in `.next/screenshots` |
+| `npm run test:ollama` | Opt-in repeated three- and five-item plans using local inference and fixture evidence |
+| `npm run build` | Production build |
 
-## Learn More
+The optional Ollama test can take several minutes. The test servers use ports 3317 and 3318 by default. Set `PLANNER_TEST_PORT` if needed.
 
-To learn more about Next.js, take a look at the following resources:
+## Workspace behavior
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Sign-in sessions are restored and refreshed by Supabase Auth. Sign-out terminates the current session.
+- Planner controls scope accounts, count, dates, campaign and objective. When no account is selected, a named platform narrows the database query. Evidence is retrieved under the signed-in user's RLS policies. The Research Library passes record IDs, which the route resolves in the selected brand.
+- The planner retains valid proposals through malformed batches and advisory review failures. The workflow details disclose rejections and source coverage. Calendar approval requires a human action.
+- One active normalized title per account and planned date identifies a calendar slot. Repeated approval returns the existing row. A different account, a different day, or a cancelled slot permits a new draft.
+- The editor uses revision-checked saves. A project created from a calendar draft keeps the source relationship. Individual PNGs export at 1080 × 1920 or 1080 × 1350. Contact sheets arrange reduced previews on one PNG.
+- Analytics show saved snapshots and observed post metrics. Missing measurements stay unknown. The dashboard has no publishing or paid generation integration.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Account reconciliation
 
-## Deploy on Vercel
+The dashboard record for FitWithJim TikTok is `@gym3823`. Volume lists `@getfitwithjim` as connected. Preserve both identifiers in review until an authorized provider response supplies a stable account ID or account history that proves a rename. Handle text, display names and profile appearance cannot establish identity.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If the provider ID matches, update the handle and profile URL on the existing dashboard account and keep the old handle as import provenance. If the provider verifies a distinct ID, create a separate account and import its observations under that record. Match historical posts by account and source URL, and keep observation timestamps and metric definitions. Leave saves, follows, spend and conversions unknown where the source omits them.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The connected Volume MCP session supports workspace account and public research reads. A dashboard connector requires its own supported authentication and permissions. Use authorized platform credentials for TikTok, Instagram, Facebook, X and YouTube. Website conversion tracking and RevenueCat require their own authenticated sources and attribution rules.
