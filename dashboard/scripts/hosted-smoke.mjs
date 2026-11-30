@@ -25,7 +25,7 @@ export async function checkHosted(page, {url,email,password,brandId,draftId}) {
   const scope = page.getByLabel("Working brand");
   await scope.selectOption(brandId);
   await page.getByRole("navigation").getByRole("button",{name:"Editor",exact:true}).click();
-  await page.getByRole("button",{name:"Create slideshow"}).click();
+  await page.locator(".toolbar").getByRole("button",{name:"+ Create slideshow",exact:true}).click();
   const picker = page.getByLabel("Start from calendar draft");
   await picker.selectOption(draftId);
   const title = await picker.locator("option:checked").textContent();
