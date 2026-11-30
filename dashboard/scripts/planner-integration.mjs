@@ -1,3 +1,4 @@
+import { unzipSync, strFromU8 } from "fflate";
 // Runs the actual Next.js handler and LangGraph against isolated HTTP evidence fixtures.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -233,6 +234,20 @@ async function verifyBrowser() {
     const png=Buffer.concat(chunks);
     assert.equal(png.readUInt32BE(16),1080);
     assert.equal(png.readUInt32BE(20),1920);
+    const bundleDownload=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Ready to post ZIP"}).click();
+    const bundleStream=await (await bundleDownload).createReadStream(), bundleParts=[];
+    for await(const part of bundleStream)bundleParts.push(part);
+    const files=unzipSync(Buffer.concat(bundleParts));
+    const names=projects[0].slides.map((_,i)=>String(i+1).padStart(2,"0")+".png");
+    assert.deepEqual(Object.keys(files).filter(key=>key.endsWith(".png")),names);
+    for(const name of names){
+      assert.equal(Buffer.from(files[name]).readUInt32BE(16),1080);
+      assert.equal(Buffer.from(files[name]).readUInt32BE(20),1920);
+    }
+    assert.equal(strFromU8(files["caption.txt"]),projects[0].caption);
+    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @fixture"));
+    assert.ok(strFromU8(files["post.txt"]).includes(posts[0].planned_date));
     await page.screenshot({path:folder+"/editor-desktop.png"});
     assert.ok(await page.locator("nav svg").first().evaluate(svg=>svg.getBoundingClientRect().width<=24));
     await page.setViewportSize({width:390,height:844});
