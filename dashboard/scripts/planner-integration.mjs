@@ -1,0 +1,278 @@
+// Runs the actual Next.js handler and LangGraph against isolated HTTP evidence fixtures.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { mkdir } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
+
+const browserMode = process.argv.includes("--browser");
+const real = process.argv.includes("--ollama");
+const brandId = "10000000-0000-4000-8000-000000000001";
+const tiktokId = "20000000-0000-4000-8000-000000000001";
+const instagramId = "20000000-0000-4000-8000-000000000002";
+const researchId = "30000000-0000-4000-8000-000000000001";
+const dailyId = "10000000-0000-4000-8000-000000000002";
+const user = { id: "40000000-0000-4000-8000-000000000001", email: "fixture@example.test", aud: "authenticated" };
+const expires = Math.floor(Date.now()/1000)+3600;
+const jwt = ["eyJhbGciOiJIUzI1NiJ9",Buffer.from(JSON.stringify({sub:user.id,exp:expires})).toString("base64url"),"fixture"].join(".");
+const session = { user, access_token: jwt, refresh_token: "fixture-refresh", token_type: "bearer", expires_in: 3600, expires_at:expires };
+const brands = [
+  { id: brandId, name: "FitWithJim", audience: "People who track strength training",identity:{},status:"active" },
+  { id: dailyId, name: "DailyGym", audience: "Fitness readers",identity:{},status:"active" },
+];
+const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
+const posts = [], projects = [];
+let signouts = 0;
+const tracks = [];
+let generated = 0;
+let calls = 0;
+let scenario = "recover";
+const accounts = [
+  { id: tiktokId, platform: "tiktok", handle: "fixture", brand_id: brandId, content_style: "Gym-floor micro sketches" },
+  { id: instagramId, platform: "instagram", handle: "fixture", brand_id: dailyId },
+];
+function send(res, status, value) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(value));
+}
+const mock = createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  res.setHeader("Access-Control-Allow-Origin","*");
+  res.setHeader("Access-Control-Allow-Headers","*");
+  res.setHeader("Access-Control-Allow-Methods","GET,POST,PATCH,OPTIONS");
+  if (req.method === "OPTIONS") return send(res, 200, {});
+  const json = async () => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    return JSON.parse(Buffer.concat(chunks));
+  };
+  const eq = (key, value) => !url.searchParams.has(key) || url.searchParams.get(key)==="eq."+value;
+  if (url.pathname === "/auth/v1/token") return send(res,200,session);
+  if (url.pathname === "/auth/v1/logout") {signouts++;return send(res,200,{})}
+  const authorized = ["Bearer fixture","Bearer "+jwt].includes(req.headers.authorization);
+  if (url.pathname === "/auth/v1/user") return send(res, authorized ? 200 : 401, user);
+  if (url.pathname.startsWith("/rest/v1/") && !authorized) return send(res,401,{});
+  if (url.pathname === "/rest/v1/brands") return send(res, 200, brands.filter(row=>eq("id",row.id)));
+  if (url.pathname === "/rest/v1/social_accounts") {
+    tracks.push(url.searchParams.get("platform"));
+    return send(res, 200, accounts.filter(a=>eq("platform",a.platform)&&eq("brand_id",a.brand_id)&&eq("id",a.id)));
+  }
+  if (url.pathname === "/rest/v1/research_library") {
+    if (req.method==="PATCH") Object.assign(research,await json());
+    return send(res,200,eq("brand_id",brandId)?[research]:[]);
+  }
+  if (url.pathname === "/rest/v1/rpc/approve_content_proposal") {
+    const p = await json();
+    const post = {id:crypto.randomUUID(), account_id:p.target_account,title:p.proposal_title,format:p.proposal_format,hook:p.proposal_hook,planned_date:p.proposal_date,status:"draft",campaign:p.proposal_campaign};
+    posts.push(post);
+    return send(res,200,{id:post.id,alreadyAdded:false});
+  }
+  if (url.pathname === "/rest/v1/marketing_posts") return send(res,200,posts.filter(p=>eq("account_id",p.account_id)));
+  if (url.pathname === "/rest/v1/slide_projects") {
+    if (req.method==="POST") {
+      const row={...await json(),id:crypto.randomUUID(),revision:1,updated_at:new Date().toISOString()};
+      projects.push(row);
+      return send(res,201,[row]);
+    }
+    if (req.method==="PATCH") {
+      const row=projects.find(p=>eq("id",p.id)&&eq("revision",p.revision));
+      return send(res,200,row?[Object.assign(row,await json())]:[]);
+    }
+    return send(res,200,projects.filter(p=>eq("brand_id",p.brand_id)));
+  }
+  if (url.pathname === "/storage/v1/object/list/media-engine-assets") return send(res,200,[{name:"fixture.png",id:"fixture-image"}]);
+  if (url.pathname.endsWith("/fixture.png")) {
+    res.writeHead(200,{"Content-Type":"image/png"});
+    return res.end(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC","base64"));
+  }
+  if (url.pathname.startsWith("/rest/v1/")) return send(res, 200, []);
+  if (url.pathname === "/api/tags") return send(res, 200, { models: [{ name: "fixture" }] });
+  if (url.pathname !== "/api/chat") return send(res, 404, {});
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const body = JSON.parse(Buffer.concat(chunks));
+  if (!body.format) return send(res, 500, { error: "Fixture reviewer unavailable" });
+  const schema = body.format.properties?.proposals;
+  if (!schema || JSON.stringify(schema.items.properties.accountId.enum) !== '["A1"]') {
+    return send(res, 400, { error: "Invalid format or account scope" });
+  }
+  calls++;
+  const proposals = Array.from({ length: schema.maxItems }, () => ({
+    accountId: "A1", title: "Creative concept #" + (++generated), format: "short_video",
+    plannedDate: "2026-12-01", hook: "Film the lifter setting down the phone.",
+    outline: "Reveal the rep count, show hands-free logging, then cut to the workout summary.",
+    cta: "Join the waitlist", metric: "Waitlist signups",
+  }));
+  if (scenario === "recover" && calls === 1) proposals[1].hook = "";
+  if (scenario === "recover" && calls === 2) return reply("{not JSON");
+  if (scenario === "partial" && calls > 1) for (const p of proposals) p.accountId = "B1";
+  return reply(JSON.stringify({ proposals }));
+  function reply(content) {
+    return send(res, 200, { model: "fixture", message: { role: "assistant", content }, done: true, done_reason: "stop" });
+  }
+});
+await new Promise(resolve => mock.listen(0, "127.0.0.1", resolve));
+const fixture = "http://127.0.0.1:" + mock.address().port;
+const port = process.env.PLANNER_TEST_PORT ?? (real ? "3318" : "3317");
+const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1", "--port", port], {
+  stdio: ["ignore","pipe","pipe"],
+  env: {
+    ...process.env, MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+    OLLAMA_BASE_URL: real ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434" : fixture,
+    OLLAMA_MODEL: real ? process.env.OLLAMA_MODEL || "qwen3:8b" : "fixture",
+  },
+});
+let logs = "";
+for (const output of [app.stdout, app.stderr]) output.on("data", chunk => { logs = (logs + chunk).slice(-8000); });
+async function plan(count, token="fixture") {
+  const response = await fetch("http://127.0.0.1:"+port+"/api/intelligence", {
+    method: "POST",
+    headers: { Authorization: "Bearer "+token, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      brandId, mode: "planning", question: "Create "+count+" original TikTok ideas for the FitWithJim waitlist.",
+      researchIds: [researchId], count, startDate:"2026-12-01",endDate:"2026-12-31",
+      objective:"Show a relatable problem with manual logging and acquire waitlist signups.",
+    }),
+    signal: AbortSignal.timeout(real ? 540000 : 30000),
+  });
+  return { status: response.status, result: await response.json() };
+}
+async function verifyBrowser() {
+  const { chromium } = await import("playwright");
+  const folder = process.env.MEDIA_ENGINE_SCREENSHOTS || ".next/screenshots";
+  await mkdir(folder,{recursive:true});
+  const browser = await chromium.launch({headless:true});
+  const page = await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+  try {
+    const errors = [];
+    page.on("pageerror",error=>errors.push(error.message));
+    await page.goto("http://127.0.0.1:"+port);
+    await page.getByLabel("Email").fill(user.email);
+    await page.getByLabel("Password").fill("fixture-password");
+    await page.getByRole("button",{name:"Sign in",exact:true}).click();
+    await page.getByRole("button",{name:"Sign out"}).waitFor();
+    await page.reload();
+    await page.getByRole("button",{name:"Sign out"}).waitFor();
+    const selector=page.getByLabel("Working brand");
+    await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
+    const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
+    await selector.selectOption(dailyId);
+    await nav("Library").click();
+    await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
+    await selector.selectOption(brandId);
+    await page.getByText(research.title,{exact:true}).click();
+    const saveResearch=page.getByRole("button",{name:"Save ☆",exact:true});
+    await saveResearch.first().click();
+    await page.screenshot({path:folder+"/library.png"});
+    await page.getByRole("button",{name:"Develop original ideas"}).click();
+    await page.getByLabel("Target account").selectOption(tiktokId);
+    await page.getByLabel("Start date").fill("2026-12-01");
+    await page.getByLabel("End date").fill("2026-12-31");
+    // The server sees the account and the explicit TikTok request.
+    await page.getByRole("textbox",{name:"Your request"}).fill("Create three original TikTok ideas.");
+    await page.getByRole("button",{name:"Generate content plan"}).click();
+    await page.getByText("All 3 requested proposals passed validation.").waitFor();
+    assert.equal(await page.locator(".proposal-card").count(),3);
+    await page.screenshot({path:folder+"/planner.png",fullPage:true});
+    await page.getByRole("button",{name:"Approve and add as draft"}).first().click();
+    await page.getByText("Saved as a calendar draft.").waitFor();
+    await nav("Calendar").click();
+    await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
+    await page.getByText(posts[0].title,{exact:true}).first().waitFor();
+    await page.screenshot({path:folder+"/calendar.png"});
+    await nav("Editor").click();
+    await page.getByRole("button",{name:"Create slideshow"}).first().click();
+    await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
+    await page.getByRole("button",{name:"Create project",exact:true}).or(page.getByRole("button",{name:"Open editor",exact:true})).or(page.getByRole("button",{name:"Create",exact:true})).click();
+    const canvas=page.getByLabel("Editable slide canvas");
+    await canvas.waitFor();
+    await page.getByRole("button",{name:"+ Text",exact:true}).click();
+    await page.getByLabel("Text",{exact:true}).fill("Test the next rep");
+    await page.getByRole("button",{name:"+ Shape",exact:true}).click();
+    await page.getByLabel("Width",{exact:true}).fill("500");
+    const bounds=await canvas.boundingBox();
+    await page.mouse.move(bounds.x+50,bounds.y+130);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x+80,bounds.y+150,{steps:4});
+    await page.mouse.up();
+    await page.getByLabel("Private brand image").selectOption("fixture.png");
+    await page.getByRole("button",{name:"+ Image",exact:true}).click();
+    await page.getByRole("button",{name:"Undo",exact:true}).click();
+    await page.getByRole("button",{name:"Redo",exact:true}).click();
+    await page.locator(".layer-list").getByRole("button",{name:"Image",exact:true}).click();
+    await page.getByRole("button",{name:"Back",exact:true}).click();
+    await page.getByRole("button",{name:"Back",exact:true}).click();
+    await page.getByRole("button",{name:"Save",exact:true}).click();
+    await page.getByText("Saved revision 2.").waitFor();
+    assert.equal(projects[0].source_post_id,posts[0].id);
+    const shape=projects[0].slides[0].layers.find(layer=>layer.kind==="shape");
+    assert.equal(shape.w,500);
+    assert.notEqual(shape.x,80);
+    await page.reload();
+    await nav("Editor").click();
+    await page.getByText(projects[0].title,{exact:true}).first().click();
+    await page.getByText("Revision 2",{exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector(".slide-canvas")?.getContext("2d")?.getImageData(0,0,1,1).data[0]===255);
+    const downloadPromise=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Export PNG",exact:true}).click();
+    const download=await downloadPromise;
+    const stream=await download.createReadStream(), chunks=[];
+    for await(const chunk of stream)chunks.push(chunk);
+    const png=Buffer.concat(chunks);
+    assert.equal(png.readUInt32BE(16),1080);
+    assert.equal(png.readUInt32BE(20),1920);
+    await page.screenshot({path:folder+"/editor-desktop.png"});
+    assert.ok(await page.locator("nav svg").first().evaluate(svg=>svg.getBoundingClientRect().width<=24));
+    await page.setViewportSize({width:390,height:844});
+    await page.getByRole("button",{name:"Dark appearance"}).click();
+    await page.locator('main[data-theme="dark"]').waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.screenshot({path:folder+"/editor-mobile-dark.png",fullPage:true});
+    page.on("dialog",dialog=>dialog.accept());
+    await page.getByRole("button",{name:"Sign out"}).click();
+    await page.getByRole("button",{name:"Sign in",exact:true}).waitFor();
+    assert.equal(signouts,1);
+    assert.deepEqual(errors,[]);
+    console.log("Browser session, brand scoping, research, planner, calendar, editor, export and appearance checks passed.");
+  }catch(error){await page.screenshot({path:folder+"/failure.png",fullPage:true});throw error}finally{await browser.close()}
+}
+
+try {
+  for (let attempt = 0; !logs.includes("Ready") && attempt < 120; attempt++) {
+    if (app.exitCode !== null) throw Error("Next.js exited before startup");
+    await delay(500);
+  }
+  if(browserMode){await verifyBrowser()}else{
+  assert.equal((await plan(3,"expired")).status,401);
+  for (const count of real ? [3,5,3,5] : [3,5]) {
+    calls = 0;
+    const {status, result} = await plan(count);
+    assert.equal(status,200);
+    console.log(JSON.stringify({count,accepted:result.proposals.length,status:result.status,rejections:result.rejections,durationMs:result.durationMs,review:result.review.slice(0,140)}));
+    assert.equal(result.proposals.length,count);
+    assert.equal(result.status,"complete");
+    assert.equal(result.includedEvidence.creativeInspiration[0].id,researchId);
+    assert.ok(result.proposals.every(p=>p.accountId===tiktokId));
+    assert.equal(tracks.at(-1),"eq.tiktok");
+    if (!real) {
+      assert.equal(result.rejections.length,2);
+      assert.match(result.review,/REVIEW UNAVAILABLE/);
+    }
+  }
+  if (!real) {
+    calls = 0;
+    scenario = "partial";
+    const {result} = await plan(5);
+    assert.equal(result.status,"partial");
+    assert.equal(result.proposals.length,2);
+    console.log("Partial plans retain valid proposals and reject accounts outside the requested scope.");
+  }
+  }
+} catch (error) {
+  console.error(logs);
+  throw error;
+} finally {
+  app.kill("SIGTERM");
+  mock.closeAllConnections();
+  mock.close();
+}

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import {useEffect,useState,type FormEvent} from "react";
 type Brand={id:string;name:string};
 type Asset={name:string;id:string;created_at:string;metadata?:{size?:number;mimetype?:string}};
@@ -12,7 +13,7 @@ const title=(name:string)=>name.replace(/^[0-9a-f-]{36}-/i,"");
 function AssetPreview({token,path,name}:{token:string;path:string;name:string}){
  const [preview,setPreview]=useState(""),[failed,setFailed]=useState(false);
  useEffect(()=>{let live=true,objectUrl="";storage(token,"object/authenticated/"+bucket+"/"+urlPath(path)).then(r=>r.blob()).then(blob=>{if(live){objectUrl=URL.createObjectURL(blob);setPreview(objectUrl)}}).catch(()=>{if(live)setFailed(true)});return()=>{live=false;if(objectUrl)URL.revokeObjectURL(objectUrl)}},[token,path]);
- return <div className="asset-preview">{preview?<a href={preview} download={title(name)} title="Download asset"><img src={preview} alt={title(name)} loading="lazy"/></a>:<span>{failed?"Preview unavailable":"Loading preview…"}</span>}</div>
+ return <div className="asset-preview">{preview?<a href={preview} download={title(name)} title="Download asset"><Image unoptimized width={320} height={320} src={preview} alt={title(name)} loading="lazy"/></a>:<span>{failed?"Preview unavailable":"Loading preview…"}</span>}</div>
 }
 export default function MediaLibrary({token,brands,brandId}:{token:string;brands:Brand[];brandId:string}){
  const [selected,setSelected]=useState(brandId==="all"?brands[0]?.id||"":brandId),[owner,setOwner]=useState(""),[assets,setAssets]=useState<Asset[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[query,setQuery]=useState(""),[refresh,setRefresh]=useState(0),[page,setPage]=useState(0),[uploadOpen,setUploadOpen]=useState(false);

@@ -1,0 +1,37 @@
+name: Media Engine checks
+on:
+  push:
+    paths: ['dashboard/**', 'supabase/migrations/**', '.github/workflows/media-engine.yml']
+  pull_request:
+    paths: ['dashboard/**', 'supabase/migrations/**', '.github/workflows/media-engine.yml']
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:db
+      - run: npm run build
+      - run: npm run test:planner
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots
+          path: dashboard/.next/screenshots
+          include-hidden-files: true
+          if-no-files-found: ignore
