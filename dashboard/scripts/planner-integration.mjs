@@ -1,3 +1,5 @@
+import { checkHosted } from "./hosted-smoke.mjs";
+import { unzipSync, strFromU8 } from "fflate";
 // Runs the actual Next.js handler and LangGraph against isolated HTTP evidence fixtures.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -67,7 +69,11 @@ const mock = createServer(async (req, res) => {
     posts.push(post);
     return send(res,200,{id:post.id,alreadyAdded:false});
   }
-  if (url.pathname === "/rest/v1/marketing_posts") return send(res,200,posts.filter(p=>eq("account_id",p.account_id)));
+  if (url.pathname === "/rest/v1/marketing_posts") {
+    const scoped = posts.filter(post => eq("account_id",post.account_id) && eq("id",post.id)
+      && eq("social_accounts.brand_id",accounts.find(a=>a.id===post.account_id)?.brand_id));
+    return send(res,200,scoped.slice(0,Number(url.searchParams.get("limit") || scoped.length)));
+  }
   if (url.pathname === "/rest/v1/slide_projects") {
     if (req.method==="POST") {
       const row={...await json(),id:crypto.randomUUID(),revision:1,updated_at:new Date().toISOString()};
@@ -156,10 +162,12 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    await selector.selectOption(dailyId);
+    await page.getByLabel("Workspace area").selectOption("network");
+    assert.equal(await selector.inputValue(),dailyId);
     await nav("Library").click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
-    await selector.selectOption(brandId);
+    await page.getByLabel("Workspace area").selectOption("main");
+    assert.equal(await selector.inputValue(),brandId);
     await page.getByText(research.title,{exact:true}).click();
     const saveResearch=page.getByRole("button",{name:"Save ☆",exact:true});
     await saveResearch.first().click();
@@ -176,6 +184,16 @@ async function verifyBrowser() {
     await page.screenshot({path:folder+"/planner.png",fullPage:true});
     await page.getByRole("button",{name:"Approve and add as draft"}).first().click();
     await page.getByText("Saved as a calendar draft.").waitFor();
+    await nav("Home").click();
+    await page.getByText(posts[0].title,{exact:true}).waitFor();
+    await page.getByLabel("Workspace area").selectOption("network");
+    await page.getByText("No planned posts",{exact:true}).waitFor();
+    // A crowded network account must never push out the main brand's single draft.
+    const crowd=Array.from({length:1001},(_,i)=>({...posts[0],id:"network-"+i,account_id:instagramId}));
+    posts.unshift(...crowd);
+    await page.getByLabel("Workspace area").selectOption("main");
+    await page.locator(".record-row").filter({hasText:"tiktok"}).filter({hasText:posts.at(-1).title}).waitFor();
+    posts.splice(0,crowd.length);
     await nav("Calendar").click();
     await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
@@ -183,6 +201,7 @@ async function verifyBrowser() {
     await nav("Editor").click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
+    await page.getByLabel("Template",{exact:true}).selectOption("story");
     await page.getByRole("button",{name:"Create project",exact:true}).or(page.getByRole("button",{name:"Open editor",exact:true})).or(page.getByRole("button",{name:"Create",exact:true})).click();
     const canvas=page.getByLabel("Editable slide canvas");
     await canvas.waitFor();
@@ -221,6 +240,20 @@ async function verifyBrowser() {
     const png=Buffer.concat(chunks);
     assert.equal(png.readUInt32BE(16),1080);
     assert.equal(png.readUInt32BE(20),1920);
+    const bundleDownload=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Ready to post ZIP"}).click();
+    const bundleStream=await (await bundleDownload).createReadStream(), bundleParts=[];
+    for await(const part of bundleStream)bundleParts.push(part);
+    const files=unzipSync(Buffer.concat(bundleParts));
+    const names=projects[0].slides.map((_,i)=>String(i+1).padStart(2,"0")+".png");
+    assert.deepEqual(Object.keys(files).filter(key=>key.endsWith(".png")),names);
+    for(const name of names){
+      assert.equal(Buffer.from(files[name]).readUInt32BE(16),1080);
+      assert.equal(Buffer.from(files[name]).readUInt32BE(20),1920);
+    }
+    assert.equal(strFromU8(files["caption.txt"]),projects[0].caption);
+    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @fixture"));
+    assert.ok(strFromU8(files["post.txt"]).includes(posts[0].planned_date));
     await page.screenshot({path:folder+"/editor-desktop.png"});
     assert.ok(await page.locator("nav svg").first().evaluate(svg=>svg.getBoundingClientRect().width<=24));
     await page.setViewportSize({width:390,height:844});
@@ -232,6 +265,12 @@ async function verifyBrowser() {
     await page.getByRole("button",{name:"Sign out"}).click();
     await page.getByRole("button",{name:"Sign in",exact:true}).waitFor();
     assert.equal(signouts,1);
+    const smoke=await browser.newPage();
+    try{
+      const url="http://127.0.0.1:"+port;
+      await checkHosted(smoke,{url});
+      await checkHosted(smoke,{url,email:user.email,password:"fixture-password",brandId,draftId:posts[0].id});
+    }finally{await smoke.close()}
     assert.deepEqual(errors,[]);
     console.log("Browser session, brand scoping, research, planner, calendar, editor, export and appearance checks passed.");
   }catch(error){await page.screenshot({path:folder+"/failure.png",fullPage:true});throw error}finally{await browser.close()}

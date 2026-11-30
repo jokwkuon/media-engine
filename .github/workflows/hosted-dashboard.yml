@@ -1,0 +1,30 @@
+name: Hosted dashboard check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: hosted-dashboard
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/hosted-smoke.mjs
+        env:
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+          SMOKE_BRAND_ID: ${{ vars.SMOKE_BRAND_ID }}
+          SMOKE_DRAFT_ID: ${{ vars.SMOKE_DRAFT_ID }}

@@ -40,6 +40,18 @@ The optional Ollama tests can take several minutes. The test servers use ports 3
 - The editor uses revision-checked saves. A project created from a calendar draft keeps the source relationship. Individual PNGs export at 1080 × 1920 or 1080 × 1350. Contact sheets arrange reduced previews on one PNG.
 - Analytics show saved snapshots and observed post metrics. Missing measurements stay unknown. The dashboard has no publishing or paid generation integration.
 
+## Network workspace and carousel export
+
+Choose **FitWithJim** or **Media Network** under **Workspace area**, then choose a working brand. FitWithJim is matched by name ignoring case, spaces, and punctuation. Other brands appear under Media Network. All brands remains available for cross-brand work.
+
+Open a slideshow and choose **Ready to post ZIP**. The archive contains full-resolution PNGs in slide order, the current editor caption in `caption.txt`, and the platform, handle and planned date in `post.txt`. Calendar-linked projects use the source account and current calendar date. For a standalone project, select a posting account and optionally a date before exporting.
+
+## Check a hosted dashboard
+
+In GitHub, configure the **hosted-dashboard** environment with the variable `DASHBOARD_URL` set to the final HTTPS sign-in page. Run **Hosted dashboard check** from Actions on the main branch. With only the URL configured it verifies that the public sign-in page loads with Supabase configured.
+
+For the signed-in check, set secrets `SMOKE_EMAIL` and `SMOKE_PASSWORD` for a dedicated test user. Set variables `SMOKE_BRAND_ID` and `SMOKE_DRAFT_ID` to a brand and a draft or scheduled post visible to that user. The check signs in, reloads the session, selects the draft in the slideshow editor, verifies the title and brand, and signs out. It leaves the calendar and slideshow records untouched. CI separately exercises saving and exporting using disposable fixtures.
+
 ## Account reconciliation
 
 The dashboard record for FitWithJim TikTok is `@gym3823`. Volume lists `@getfitwithjim` as connected. Preserve both identifiers in review until an authorized provider response supplies a stable account ID or account history that proves a rename. Handle text, display names and profile appearance cannot establish identity.

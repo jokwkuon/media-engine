@@ -1,4 +1,5 @@
 "use client";
+import {calendarPosts} from "../lib/calendar-query";
 import { summarizeMeasurements } from "../lib/analytics";
 import {useEffect,useMemo,useState} from "react";
 type Account={id:string;brand_id:string;platform:string;handle:string};
@@ -30,7 +31,7 @@ export default function Performance({token,accounts,brandId}:{token:string;accou
  const [asOf,setAsOf]=useState(0);
  const [posts,setPosts]=useState<Post[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true),[reload,setReload]=useState(0),[period,setPeriod]=useState(30),[accountId,setAccountId]=useState("all"),[sort,setSort]=useState<Field|"published_at">("views"),[ascending,setAscending]=useState(false);
  useEffect(()=>{let live=true;const base=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!base||!key)return;
- fetch(base+"/rest/v1/marketing_posts?select=id,account_id,title,format,post_url,published_at,planned_date,status,views,likes,comments,shares,metrics_observed_at&status=eq.published&order=published_at.desc,id.asc&limit=1000",{headers:{apikey:key,Authorization:"Bearer "+token},cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Unable to retrieve post performance.");return r.json()}).then(v=>{if(live){setPosts(v);setAsOf(Date.now());setError("");setLoading(false)}}).catch(e=>{if(live){setError(e.message);setLoading(false)}});return()=>{live=false}},[token,reload]);
+ fetch(base+"/rest/v1/"+calendarPosts(brandId,"id,account_id,title,format,post_url,published_at,planned_date,status,views,likes,comments,shares,metrics_observed_at","status=eq.published&order=published_at.desc,id.asc&limit=1000"),{headers:{apikey:key,Authorization:"Bearer "+token},cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Unable to retrieve post performance.");return r.json()}).then(v=>{if(live){setPosts(v);setAsOf(Date.now());setError("");setLoading(false)}}).catch(e=>{if(live){setError(e.message);setLoading(false)}});return()=>{live=false}},[token,reload,brandId]);
  const available=accounts.filter(a=>brandId==="all"||a.brand_id===brandId);
  const visible=useMemo(()=>{const allowed=new Set(accounts.filter(a=>brandId==="all"||a.brand_id===brandId).map(a=>a.id));const cutoff=new Date(asOf);cutoff.setDate(cutoff.getDate()-period);return posts.filter(p=>allowed.has(p.account_id)&&(accountId==="all"||p.account_id===accountId)&&(!period||!!p.published_at&&Date.parse(p.published_at)>=cutoff.getTime()&&Date.parse(p.published_at)<=asOf));},[accounts,brandId,accountId,period,posts,asOf]);
  const values=fields.map(f=>({f,...summarizeMeasurements(visible.map(p=>p[f]))}));

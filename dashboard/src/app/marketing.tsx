@@ -1,4 +1,5 @@
 "use client";
+import {calendarPosts} from "../lib/calendar-query";
 import {useState,useEffect,type FormEvent} from "react";
 type Account={id:string;brand_id:string;platform:string;handle:string;content_style?:string;content_goal?:string};
 type Post={id:string;account_id:string;title:string;format:string;campaign:string;hook:string;planned_date:string|null;status:string;post_url:string|null;published_at:string|null;metrics_observed_at:string|null}&Record<Metric,number|null>;
@@ -29,8 +30,8 @@ export default function Marketing({token,tab,brandId="all"}:{token:string;tab:st
  function openPost(p:Post){setEdit(p);setNewDate("");setEditorOpen(true);setEditorVersion(v=>v+1);}
  function createOnDate(day:string){setEdit(null);setNewDate(day);setEditorVersion(v=>v+1);setEditorOpen(true);}
  const calendarMonth=month||monthKey(new Date());const [cy,cm]=calendarMonth.split("-").map(Number);const firstDay=new Date(cy,cm-1,1);const firstOffset=(firstDay.getDay()+6)%7;const days=Array.from({length:Math.ceil((firstOffset+new Date(cy,cm,0).getDate())/7)*7},(_,i)=>{const d=new Date(cy,cm-1,i-firstOffset+1);return {day:d.getDate(),key:monthKey(d)+"-"+String(d.getDate()).padStart(2,"0"),inside:d.getMonth()===cm-1}});
- async function reload(){const [a,p]=await Promise.all([request(token,"social_accounts?select=id,brand_id,platform,handle,content_style,content_goal&order=platform"),request(token,"marketing_posts?select=*&order=planned_date.asc.nullslast,created_at.desc&limit=1000")]);setAccounts(a);setPosts(p)}
- useEffect(()=>{let active=true;Promise.all([request(token,"social_accounts?select=id,brand_id,platform,handle,content_style,content_goal&order=platform"),request(token,"marketing_posts?select=*&order=planned_date.asc.nullslast,created_at.desc&limit=1000")]).then(([a,p])=>{if(active){setAccounts(a);setPosts(p)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[token]);
+ async function reload(){const [a,p]=await Promise.all([request(token,"social_accounts?select=id,brand_id,platform,handle,content_style,content_goal&order=platform"),request(token,calendarPosts(brandId,"*","order=planned_date.asc.nullslast,created_at.desc&limit=1000"))]);setAccounts(a);setPosts(p)}
+ useEffect(()=>{let active=true;Promise.all([request(token,"social_accounts?select=id,brand_id,platform,handle,content_style,content_goal&order=platform"),request(token,calendarPosts(brandId,"*","order=planned_date.asc.nullslast,created_at.desc&limit=1000"))]).then(([a,p])=>{if(active){setAccounts(a);setPosts(p)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[token,brandId]);
  async function work(fn:()=>Promise<void>){setBusy(true);setError("");try{await fn();await reload()}catch(e){setError(e instanceof Error?e.message:"Unexpected error")}finally{setBusy(false)}}
  const visible=posts.filter(p=>scopedAccounts.some(a=>a.id===p.account_id)&&(account==="all"||p.account_id===account)&&(!month||(p.planned_date??p.published_at??"").startsWith(month))&&(!campaign||p.campaign.toLowerCase().includes(campaign.toLowerCase())));
  const labels=(id:string)=>{const a=accounts.find(x=>x.id===id);return a?a.platform+" · @"+a.handle:"Unknown account"};
