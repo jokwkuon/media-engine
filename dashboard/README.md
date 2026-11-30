@@ -47,3 +47,15 @@ The dashboard record for FitWithJim TikTok is `@gym3823`. Volume lists `@getfitw
 If the provider ID matches, update the handle and profile URL on the existing dashboard account and keep the old handle as import provenance. If the provider verifies a distinct ID, create a separate account and import its observations under that record. Match historical posts by account and source URL, and keep observation timestamps and metric definitions. Leave saves, follows, spend and conversions unknown where the source omits them.
 
 The connected Volume MCP session supports workspace account and public research reads. A dashboard connector requires its own supported authentication and permissions. Use authorized platform credentials for TikTok, Instagram, Facebook, X and YouTube. Website conversion tracking and RevenueCat require their own authenticated sources and attribution rules.
+
+## Network workspace and carousel export
+
+Choose **FitWithJim** or **Media Network** under **Workspace area**, then choose a working brand. FitWithJim is matched by name ignoring case, spaces, and punctuation. Other brands appear under Media Network. All brands remains available for cross-brand work.
+
+Open a slideshow and choose **Ready to post ZIP**. The archive contains full-resolution PNGs in slide order, the current editor caption in `caption.txt`, and the platform, handle and planned date in `post.txt`. Calendar-linked projects use the source account and current calendar date. For a standalone project, select a posting account and optionally a date before exporting.
+
+## Check a hosted dashboard
+
+In GitHub, configure the **hosted-dashboard** environment with the variable `DASHBOARD_URL` set to the final HTTPS sign-in page. Run **Hosted dashboard check** from Actions on the main branch. With only the URL configured it verifies that the public sign-in page loads with Supabase configured.
+
+For the signed-in check, set secrets `SMOKE_EMAIL` and `SMOKE_PASSWORD` for a dedicated test user. Set variables `SMOKE_BRAND_ID` and `SMOKE_DRAFT_ID` to a brand and a draft or scheduled post visible to that user. The check signs in, reloads the session, selects the draft in the slideshow editor, verifies the title and brand, and signs out. It leaves the calendar and slideshow records untouched. CI separately exercises saving and exporting using disposable fixtures.

@@ -1,3 +1,4 @@
+import { checkHosted } from "./hosted-smoke.mjs";
 import { unzipSync, strFromU8 } from "fflate";
 // Runs the actual Next.js handler and LangGraph against isolated HTTP evidence fixtures.
 import assert from "node:assert/strict";
@@ -196,6 +197,7 @@ async function verifyBrowser() {
     await nav("Editor").click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
+    await page.getByLabel("Template",{exact:true}).selectOption("story");
     await page.getByRole("button",{name:"Create project",exact:true}).or(page.getByRole("button",{name:"Open editor",exact:true})).or(page.getByRole("button",{name:"Create",exact:true})).click();
     const canvas=page.getByLabel("Editable slide canvas");
     await canvas.waitFor();
@@ -259,6 +261,12 @@ async function verifyBrowser() {
     await page.getByRole("button",{name:"Sign out"}).click();
     await page.getByRole("button",{name:"Sign in",exact:true}).waitFor();
     assert.equal(signouts,1);
+    const smoke=await browser.newPage();
+    try{
+      const url="http://127.0.0.1:"+port;
+      await checkHosted(smoke,{url});
+      await checkHosted(smoke,{url,email:user.email,password:"fixture-password",brandId,draftId:posts[0].id});
+    }finally{await smoke.close()}
     assert.deepEqual(errors,[]);
     console.log("Browser session, brand scoping, research, planner, calendar, editor, export and appearance checks passed.");
   }catch(error){await page.screenshot({path:folder+"/failure.png",fullPage:true});throw error}finally{await browser.close()}
