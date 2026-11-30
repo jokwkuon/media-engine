@@ -188,8 +188,12 @@ async function verifyBrowser() {
     await page.getByText(posts[0].title,{exact:true}).waitFor();
     await page.getByLabel("Workspace area").selectOption("network");
     await page.getByText("No planned posts",{exact:true}).waitFor();
+    // A crowded network account must never push out the main brand's single draft.
+    const crowd=Array.from({length:1001},(_,i)=>({...posts[0],id:"network-"+i,account_id:instagramId}));
+    posts.unshift(...crowd);
     await page.getByLabel("Workspace area").selectOption("main");
-    await page.getByText(posts[0].title,{exact:true}).waitFor();
+    await page.locator(".record-row").filter({hasText:"tiktok"}).filter({hasText:posts.at(-1).title}).waitFor();
+    posts.splice(0,crowd.length);
     await nav("Calendar").click();
     await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
