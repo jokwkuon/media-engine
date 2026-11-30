@@ -1,69 +1,109 @@
-import Image from "next/image";
+"use client";
+import {useState,useEffect,useRef,type FormEvent} from "react";
+import type { Session } from "@supabase/supabase-js";
+import { readPlannerResponse } from "../lib/planner-stream";
+import { api, readWorkspace, supabase, type Brand, type Account, type Snapshot, type Item } from "../lib/workspace-client";
+import HomeWorkspace from "./home-workspace";
+import { NavIcon } from "./nav-icon";
+import type { Proposal } from "../lib/proposal";
+import { BrandContextEditor } from "./brand-context-editor";
+import Marketing from "./marketing";
+import Research from "./research";
+import Performance from "./performance";
+import MediaLibrary from "./media-library";
+import Library from "./library";
+import SlideEditor from "./slide-editor";
+type Evidence={competitorRecords:number;competitorRecordsInPrompt?:number;competitorNames:string[];brands:number;accounts:number;followersMeasured:number;followers:number|null;postRecords:number;published:number;drafts:number;viewsMeasured:number;likesMeasured:number;accountCoverage:{platform:string;handle:string;published:number;viewsMeasured:number}[]};
+const sections=[{label:"Home",tabs:["Overview"]},{label:"Library",tabs:["Research Library"]},{label:"Intelligence",tabs:["Competitor Intelligence"]},{label:"Analytics",tabs:["Analytics","Social Accounts","Post Tracker"]},{label:"Editor",tabs:["Slide Editor","Content Factory","Content Planning"]},{label:"Calendar",tabs:["Content Calendar"]},{label:"Media",tabs:["Media Library"]},{label:"Agents",tabs:["AI Intelligence"]},{label:"Settings",tabs:["Brand Studio","Account Strategy","Historical Import","Integrations"]}];
+const tabLabels:Record<string,string>={"Slide Editor":"Slideshows","Analytics":"Overview","Social Accounts":"Accounts","Post Tracker":"Posts","Content Factory":"Production briefs","Content Planning":"AI planner","Brand Studio":"Brands","Account Strategy":"Account strategy","Historical Import":"Import posts","Integrations":"Connections"};
+const navNames:Record<string,string>={"Overview":"Home","Competitor Intelligence":"Intelligence","AI Intelligence":"AI agents","Content Planning":"Content planner","Content Calendar":"Calendar","Content Factory":"Production studio","Media Library":"Media library","Post Tracker":"Post tracker","Historical Import":"Import posts","Account Strategy":"Account strategy","Brand Studio":"Brands","Social Accounts":"Social accounts"};
+const descriptions:Record<string,string>={"Research Library":"Discover original approaches from sourced creative research.","Slide Editor":"Create, edit and export brand slideshows.","Overview":"Your brands, content and performance in one workspace.","Analytics":"Measure published content across your media network.","Social Accounts":"Your registered accounts and public profile observations.","Competitor Intelligence":"Discover patterns in competitor content and source evidence.","AI Intelligence":"Run research-informed local LangGraph workflows.","Content Planning":"Develop original content, review it and approve calendar drafts.","Content Calendar":"Organize publication dates and campaign drafts.","Content Factory":"Develop ideas into scripts and approved production briefs.","Media Library":"Organize private reusable brand assets for creative work.","Post Tracker":"Record and compare the performance of individual posts.","Historical Import":"Add verified historical posts from account exports.","Account Strategy":"Set the creative direction and objective of each channel.","Brand Studio":"Manage independent brands in your network.","Integrations":"Manage connections and understand service availability."};
+export default function Home(){
+ const [session,setSession]=useState<Session|null|undefined>(undefined);
+ useEffect(()=>{
+  if(!supabase)return;
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>setSession(next));
+  return ()=>subscription.unsubscribe();
+ },[]);
+ if(supabase&&session===undefined)return <main className="workspace" aria-busy="true">Restoring your session…</main>;
+ return <Workspace key={session?.user.id??"signed-out"} token={session?.access_token??""}/>;
+}
+function Workspace({token}:{token:string}){
+ const [editorDirty,setEditorDirty]=useState(false);
+ const [theme,setTheme]=useState<"light"|"dark">("light");
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+ const [brands,setBrands]=useState<Brand[]>([]);
+ const [items,setItems]=useState<Item[]>([]);
+ const [accounts,setAccounts]=useState<Account[]>([]);
+ const [snapshots,setSnapshots]=useState<Snapshot[]>([]);
+ const [filter,setFilter]=useState("all");
+ const [question,setQuestion]=useState("Analyze the network and recommend three content experiments.");
+ const [answer,setAnswer]=useState("");
+ const [mode,setMode]=useState<"analysis"|"planning">("analysis");
+ const [review,setReview]=useState("");
+ const [revisionStatus,setRevisionStatus]=useState("");
+ const [planningStatus,setPlanningStatus]=useState("");
+ const [steps,setSteps]=useState<{name:string;durationMs:number}[]>([]);
+ const [evidence,setEvidence]=useState<Evidence|null>(null);
+ const [proposals,setProposals]=useState<Proposal[]>([]);
+ const [approved,setApproved]=useState<string[]>([]);
+ const [campaign,setCampaign]=useState("");
+ const [researchIds,setResearchIds]=useState<string[]>([]);
+ const [targetAccount,setTargetAccount]=useState("");
+ const [count,setCount]=useState("");
+ const [startDate,setStartDate]=useState("");
+ const [endDate,setEndDate]=useState("");
+ const [objective,setObjective]=useState("");
+ const [stage,setStage]=useState("");
+ const plannerRequest=useRef<AbortController|null>(null);
+ useEffect(()=>()=>plannerRequest.current?.abort(),[]);
+ const [runDetails,setRunDetails]=useState<{status:string;model:string;provider:string;durationMs:number;retryCount:number;rejections:string[];retrievedEvidence:unknown;includedEvidence:unknown}|null>(null);
+ const [approvalBusy,setApprovalBusy]=useState(false);
+ const [approvalMessage,setApprovalMessage]=useState("");
+ async function approve(p:Proposal){if(approvalBusy)return;setApprovalBusy(true);setApprovalMessage("");try{const r=await fetch("/api/intelligence/approve",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({...p,campaign})});const result=await r.json();if(!r.ok)throw Error(result.error||"Approval failed");setApproved(prev=>[...prev,JSON.stringify(p)]);setApprovalMessage(result.alreadyAdded?"This title has already been added to the calendar.":"Saved as a calendar draft.");}catch(e){setApprovalMessage(e instanceof Error?e.message:"Approval failed");}finally{setApprovalBusy(false);}}
+ const [selected,setSelected]=useState("");
+ const [tab,setTab]=useState("Overview");
+ const [message,setMessage]=useState("");
+ const [busy,setBusy]=useState(false);
+ function applyWorkspace([b,i,a,m]:Awaited<ReturnType<typeof readWorkspace>>){
+  setBrands(b);setItems(i);setAccounts(a);setSnapshots(m);
+  setSelected(old=>b.some((x:Brand)=>x.id===old)?old:b[0]?.id||"");
+ }
+ async function load(t:string){applyWorkspace(await readWorkspace(t))}
+ useEffect(()=>{
+  if(!token)return;
+  let active=true;
+  readWorkspace(token).then(rows=>{if(active)applyWorkspace(rows)}).catch(()=>{if(active)setMessage("Could not load your workspace. Check your connection or sign in again.")});
+  return ()=>{active=false};
+ },[token]);
+ async function run(work:()=>Promise<void>){setBusy(true);setMessage("");try{await work()}catch(e){setMessage(e instanceof Error?e.message:"Unexpected error.")}finally{setBusy(false)}}
+ function login(e:FormEvent<HTMLFormElement>){e.preventDefault();const d=new FormData(e.currentTarget);void run(async()=>{if(!supabase)throw Error("Configure Supabase in dashboard/.env.local.");
+ const {error}=await supabase.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))});
+ if(error)throw Error(error.message);
+ })}
+ function signOut(){
+  if(editorDirty&&!window.confirm("Discard unsaved slideshow changes?"))return;
+  void run(async()=>{const result=await supabase?.auth.signOut({scope:"local"});if(result?.error)throw Error(result.error.message)});
+ }
+
+ function createBrand(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=e.currentTarget,d=new FormData(f);void run(async()=>{await api("/rest/v1/brands",token,"POST",{name:d.get("name"),niche:d.get("niche"),audience:d.get("audience"),monthly_budget_cents:Math.round(Number(d.get("budget"))*100),identity:{color:d.get("color"),tone:d.get("tone")}});await load(token);f.reset();setMessage("Brand created.")})}
+ function createItem(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=e.currentTarget,d=new FormData(f);void run(async()=>{await api("/rest/v1/content_items",token,"POST",{brand_id:selected,title:d.get("title"),format:d.get("format"),script:d.get("script")});await load(token);f.reset()})}
+ async function change(table:string,id:string,status:string){await run(async()=>{await api("/rest/v1/"+table+"?id=eq."+id,token,"PATCH",{status});await load(token)})}
+ const visibleAccounts=accounts.filter(a=>filter==="all"||a.brand_id===filter);
+ const rows=visibleAccounts.map(a=>({account:a,snapshot:snapshots.find(s=>s.account_id===a.id)}));
+ const totals=rows.reduce((v,r)=>({followers:v.followers+(r.snapshot?.followers??0),coverage:v.coverage+(r.snapshot?.followers!=null?1:0),views:v.views+(r.snapshot?.lifetime_views??0),viewCoverage:v.viewCoverage+(r.snapshot?.lifetime_views!=null?1:0)}),{followers:0,coverage:0,views:0,viewCoverage:0});
+ const fmt=(v:number|null|undefined)=>v==null?"—":v.toLocaleString();
+ function changeScope(id:string){if(id===filter)return;if(editorDirty&&!window.confirm("Discard unsaved slideshow changes?"))return;setEditorDirty(false);setFilter(id);setResearchIds([]);setTargetAccount("");setRunDetails(null);if(id!=="all")setSelected(id);setAnswer("");setReview("");setRevisionStatus("");setPlanningStatus("");setSteps([]);setEvidence(null);setProposals([]);setApproved([]);setApprovalMessage("");}
+ function navigate(t:string){if(t===tab)return;if(editorDirty&&!window.confirm("Discard unsaved slideshow changes?"))return;setEditorDirty(false);setTab(t);setResearchIds([]);setRunDetails(null);setMessage("");if(t==="Content Planning"||t==="AI Intelligence"){const m=t==="Content Planning"?"planning":"analysis";setMode(m);setQuestion(m==="planning"?"Propose five original posts tailored to our account strategies and calendar.":"Analyze the network and recommend three content experiments.");setAnswer("");setReview("");setRevisionStatus("");setPlanningStatus("");setSteps([]);setEvidence(null);setProposals([]);setApproved([]);setApprovalMessage("");}}
+ return <main className="shell" data-theme={theme}><aside><div className="logo"><span className="logo-mark" aria-hidden="true">M<span>.</span></span><span>media engine</span></div><nav aria-label="Workspace navigation">{sections.filter(g=>g.label!=="Settings").map(g=><button key={g.label} className={g.tabs.includes(tab)?"active":""} aria-current={g.tabs.includes(tab)?"page":undefined} disabled={busy||approvalBusy||!token} onClick={()=>navigate(g.tabs[0])}><NavIcon tab={g.tabs[0]}/><span>{g.label}</span></button>)}</nav><div className="sidebar-footer"><button className={"settings-link"+(sections.find(g=>g.label==="Settings")?.tabs.includes(tab)?" active":"")} disabled={busy||approvalBusy||!token} onClick={()=>navigate("Brand Studio")}><NavIcon tab="Integrations"/>Settings</button><div className="sidebar-status"><span className="status-dot"/>{token?"Private workspace":"Sign in to continue"}</div><button className="theme-button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>{theme==="light"?"Dark appearance":"Light appearance"}<span aria-hidden="true">{theme==="light"?"☾":"☀"}</span></button></div></aside><section className="workspace"><header><div><h1>{sections.find(g=>g.tabs.includes(tab))?.label||navNames[tab]||tab}</h1><p className="muted">{descriptions[tab]}</p></div>{token&&<div className="toolbar-actions"><label className="workspace-scope"><span className="sr-only">Working brand</span><select aria-label="Working brand" value={filter} disabled={busy||approvalBusy} onChange={e=>changeScope(e.target.value)}><option value="all">All brands</option>{brands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label><button disabled={busy||approvalBusy} onClick={signOut}>Sign out</button></div>}</header>{token&&sections.some(g=>g.tabs.includes(tab)&&g.tabs.length>1)&&<div className="page-tabs" aria-label="Page sections">{sections.find(g=>g.tabs.includes(tab))?.tabs.map(t=><button key={t} className={t===tab?"selected":""} aria-current={t===tab?"page":undefined} disabled={busy||approvalBusy} onClick={()=>navigate(t)}>{tabLabels[t]||navNames[t]||t}</button>)}</div>}{message&&<p role="status" className="notice">{message}</p>}{!token?<section className="panel login"><h2>Sign in to your workspace</h2><p>Use an account created in Supabase Authentication.</p><form onSubmit={login}><label>Email<input name="email" type="email" required/></label><label>Password<input name="password" type="password" required/></label><button className="primary" disabled={busy}>Sign in</button></form>{!supabase&&<p className="notice">Supabase environment configuration missing.</p>}</section>:<>{tab==="Overview"&&<HomeWorkspace token={token} accounts={visibleAccounts} items={items.filter(i=>filter==="all"||i.brand_id===filter)} brandName={brands.find(b=>b.id===filter)?.name} navigate={navigate}/>}
+{tab==="Analytics"&&<Performance key={filter} token={token} accounts={accounts} brandId={filter}/>}
+{tab==="Social Accounts"&&<section className="panel analytics"><header><div><h2>Network performance</h2><p className="muted">Latest stored public profile observations. Not live account insights.</p></div><button disabled={busy} onClick={()=>void run(()=>load(token))}>Reload stored data</button></header><div className="metrics analytics-metrics"><div className="panel"><p>Reported followers</p><strong>{totals.coverage?fmt(totals.followers):"—"}</strong><small>{totals.coverage} of {rows.length} accounts measured</small></div><div className="panel"><p>Reported lifetime views</p><strong>{totals.viewCoverage?fmt(totals.views):"—"}</strong><small>{totals.viewCoverage} of {rows.length} accounts measured</small></div><div className="panel"><p>Registered accounts</p><strong>{rows.length}</strong><small>OAuth connection pending</small></div></div><div className="table-scroll"><table><thead><tr>{["Platform","Account","Brand","Followers","Published count","Lifetime views","Observation"].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map(({account:a,snapshot:s})=><tr key={a.id}><td>{a.platform}</td><td>{a.profile_url&&a.profile_url.startsWith("https://")?<a href={a.profile_url} target="_blank" rel="noreferrer">@{a.handle}</a>:"@"+a.handle}</td><td>{brands.find(b=>b.id===a.brand_id)?.name??"—"}</td><td>{fmt(s?.followers)}</td><td>{fmt(s?.published_count)}</td><td>{fmt(s?.lifetime_views)}</td><td>{s?<><small>{new Date(s.observed_at).toLocaleDateString()}</small><small>{s.source}</small></>:a.retrieval_status==="unavailable"?"Unavailable":"Pending"}</td></tr>)}</tbody></table></div><p className="muted">Follower totals are not unique people. View counts are partial lifetime totals, not period totals. Published counts differ by platform. Missing values are not zero.</p></section>}{["Account Strategy","Content Calendar","Post Tracker"].includes(tab)&&<Marketing key={tab+"-"+filter} token={token} tab={tab} brandId={filter}/>}{(tab==="AI Intelligence"||tab==="Content Planning")&&<section className="agent-page"><div className="section-heading"><h2>{tab==="Content Planning"?"Plan content":"Ask your agents"}</h2><small>Local AI · LangGraph</small></div><form className="agent-composer" onSubmit={e=>{e.preventDefault();setRunDetails(null);setAnswer("");setReview("");setRevisionStatus("");setPlanningStatus("");setSteps([]);setEvidence(null);setProposals([]);setApproved([]);setApprovalMessage("");void run(async()=>{const request=new AbortController();plannerRequest.current=request;setStage("Starting workflow");try{const r=await fetch("/api/intelligence",{method:"POST",signal:request.signal,headers:{Accept:"application/x-ndjson","Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({question,brandId:filter,mode:tab==="Content Planning"?"planning":mode,researchIds,accountId:targetAccount||undefined,count:count?Number(count):undefined,startDate:startDate||undefined,endDate:endDate||undefined,campaign,objective})});const result=await readPlannerResponse(r,setStage);setRunDetails(result);setAnswer(result.answer);setReview(result.review||"");setRevisionStatus(result.revisionStatus||"");setPlanningStatus(result.planningStatus||"");setSteps(result.steps||[]);setEvidence(result.evidenceSummary||null);setProposals(result.proposals||[])}catch(error){if(!request.signal.aborted)throw error;setMessage("Workflow cancelled.")}finally{plannerRequest.current=null;setStage("")}})}}>{tab==="AI Intelligence"&&<label>Workflow<select disabled={busy} value={mode} onChange={e=>{const m=e.target.value==="planning"?"planning":"analysis";setMode(m);setQuestion(m==="planning"?"Propose five December posts tailored to our existing account strategies and calendar.":"Analyze the network and recommend three content experiments.");setAnswer("");setReview("");setRevisionStatus("");setPlanningStatus("");setSteps([]);setEvidence(null);setProposals([]);setApproved([]);setApprovalMessage("")}}><option value="analysis">Marketing analysis</option><option value="planning">Content planning + quality review</option></select></label>}{(tab==="Content Planning"||mode==="planning")&&<details className="agent-details" open>
+ <summary>Planning scope</summary><div className="planner-scope-fields">
+ <label>Target account<select value={targetAccount} onChange={e=>setTargetAccount(e.target.value)} disabled={busy}><option value="">Use workspace scope</option>{visibleAccounts.map(a=><option key={a.id} value={a.id}>{a.platform} · @{a.handle}</option>)}</select></label>
+ <label>Proposal count<select value={count} onChange={e=>setCount(e.target.value)} disabled={busy}><option value="">Use request</option>{[1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label>
+ <label>Start date<input type="date" value={startDate} max={endDate||undefined} onChange={e=>setStartDate(e.target.value)} disabled={busy}/></label>
+ <label>End date<input type="date" value={endDate} min={startDate||undefined} onChange={e=>setEndDate(e.target.value)} disabled={busy}/></label>
+ <label>Campaign<input value={campaign} maxLength={150} onChange={e=>setCampaign(e.target.value)} disabled={busy}/></label>
+ <label>Marketing objective<input value={objective} maxLength={300} onChange={e=>setObjective(e.target.value)} disabled={busy}/></label>
+ </div></details>}<label><span className="sr-only">Your request</span><textarea placeholder="What would you like to create or analyze?" value={question} maxLength={1500} required onChange={e=>setQuestion(e.target.value)}/></label><button className="primary" disabled={busy}>{busy?"Running agents…":tab==="Content Planning"?"Generate content plan":"Run analysis"}</button>{stage&&<div role="status" className="toolbar-actions"><span>{stage}</span><button type="button" onClick={()=>plannerRequest.current?.abort()}>Cancel workflow</button></div>}</form>{runDetails&&<details className="agent-details"><summary>{runDetails.status} · {runDetails.provider} · {runDetails.model} · {(runDetails.durationMs/1000).toFixed(1)} s · {runDetails.retryCount} retries</summary>{runDetails.rejections.length>0&&<ul>{runDetails.rejections.map((reason,i)=><li key={i}>{reason}</li>)}</ul>}<details><summary>Retrieved and included evidence</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{JSON.stringify({retrieved:runDetails.retrievedEvidence,included:runDetails.includedEvidence},null,2)}</pre></details></details>}{steps.length>0&&<details className="agent-details"><summary>Workflow activity · {steps.length} steps</summary>{steps.map((s,i)=><p key={i}>{s.name} · {s.durationMs<1?"<1 ms":s.durationMs<1000?s.durationMs.toFixed(1)+" ms":(s.durationMs/1000).toFixed(2)+" s"}</p>)}</details>}{evidence&&<details className="agent-details"><summary>Evidence · {evidence.published} posts · {evidence.competitorRecords??0} competitor observations</summary><p className="muted">Actual stored records in this run, not live research. Missing metrics are unknown.</p><div className="metrics">{[["Brands",evidence.brands],["Accounts",evidence.accounts],["Followers measured",evidence.followersMeasured+" / "+evidence.accounts],["Reported followers",fmt(evidence.followers)],["Published posts",evidence.published],["Drafts",evidence.drafts],["Posts with views",evidence.viewsMeasured],["Posts with likes",evidence.likesMeasured]].map(([label,value])=><div className="panel" key={label}><p className="muted">{label}</p><strong>{value}</strong></div>)}</div><div className="table-scroll"><table><thead><tr><th>Platform</th><th>Account</th><th>Published records</th><th>Posts with views</th></tr></thead><tbody>{evidence.accountCoverage.map(a=><tr key={a.platform+a.handle}><td>{a.platform}</td><td>@{a.handle}</td><td>{a.published}</td><td>{a.viewsMeasured}</td></tr>)}</tbody></table></div><p className="muted">Competitor records retrieved: {evidence.competitorRecords??0} ({evidence.competitorNames?.join(", ")||"none"}); {evidence.competitorRecordsInPrompt??Math.min(evidence.competitorRecords,12)} included in model context. Live private analytics are not connected. Coverage is limited to fetched records.</p></details>}{!proposals.length&&planningStatus&&<p role="status">{planningStatus}</p>}{proposals.length>0?<section className="proposal-section"><h2>Content proposals</h2>{planningStatus&&<p className="notice" role="status">{planningStatus}</p>}{revisionStatus&&<p className="notice">{revisionStatus}</p>}<label>Calendar campaign<input value={campaign} maxLength={150} onChange={e=>setCampaign(e.target.value)}/></label>{approvalMessage&&<p className="notice" role="status">{approvalMessage}</p>}{review&&<details className="agent-details"><summary>Final review before approving</summary><p style={{whiteSpace:"pre-wrap"}}>{review}</p></details>}<p className="muted">Passed field, account, date and title checks against loaded records. Review the content before adding it to the calendar.</p>{proposals.map((p,i)=>{const a=accounts.find(a=>a.id===p.accountId);return <article key={i} className="panel proposal-card"><p className="eyebrow">{a?.platform||"Account"} · {p.format} · {p.plannedDate}</p><h3>{p.title}</h3><p><b>Hook: </b>{p.hook}</p><details><summary>Creative brief</summary><p>{p.outline}</p><p><b>CTA: </b>{p.cta}</p><p><b>Measure: </b>{p.metric}</p></details><button className="primary" disabled={approvalBusy||busy||approved.includes(JSON.stringify(p))} onClick={()=>void approve(p)}>{approved.includes(JSON.stringify(p))?"Added to calendar":approvalBusy?"Saving…":"Approve and add as draft"}</button></article>})}</section>:answer&&<div className="panel" style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}><h3>Result / proposal</h3>{answer}</div>}{review&&proposals.length===0&&<div className="panel" style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}><h3>Advisory quality review</h3>{review}<p className="muted">Review manually before adding to your content calendar.</p></div>}<p className="muted">Recommendations require human review. Approvals save drafts only. Nothing is published automatically.</p></section>}{(tab==="Competitor Intelligence"||tab==="Historical Import")&&<Research key={tab+"-"+filter} token={token} tab={tab} brands={brands} accounts={accounts} brandId={filter}/>}{tab==="Media Library"&&<MediaLibrary key={filter} token={token} brands={brands} brandId={filter}/>}{tab==="Brand Studio"&&<div className="columns"><section className="panel"><h2>Your brands</h2>{!brands.length&&<p>No brands yet. Create your first one.</p>}{brands.map(b=><div className="brand" key={b.id}><button onClick={()=>{setSelected(b.id);setTab("Content Factory")}}><span className="dot" style={{background:b.identity.color||"#94a3b8"}}/>{b.name}</button><p>{b.niche} · {b.audience}</p><small>CAD {(b.monthly_budget_cents/100).toFixed(2)} monthly budget (planning only)</small><BrandContextEditor name={b.name} audience={b.audience} identity={b.identity} busy={busy} onSave={update=>run(async()=>{await api("/rest/v1/brands?id=eq."+b.id,token,"PATCH",update);await load(token);setMessage("Brand planning context saved.")})}/><select aria-label={"Status for "+b.name} value={b.status} disabled={busy} onChange={e=>void change("brands",b.id,e.target.value)}>{["draft","active","paused","archived"].map(s=><option key={s}>{s}</option>)}</select></div>)}</section><section className="panel"><h2>Create brand</h2><form onSubmit={createBrand}><label>Name<input name="name" required maxLength={100}/></label><label>Niche<input name="niche"/></label><label>Audience<input name="audience"/></label><label>Personality<input name="tone"/></label><label>Colour<input name="color" type="color" defaultValue="#75e1b5"/></label><label>Monthly budget (CAD)<input name="budget" type="number" min="0" max="1000000" step=".01" defaultValue="0" required/></label><button className="primary" disabled={busy}>Create brand</button></form></section></div>}{tab==="Research Library"&&<Library key={filter} token={token} brandId={filter} onPlan={(recordId,brand)=>{if(filter!==brand)changeScope(brand);navigate("Content Planning");setQuestion("Create three original content ideas inspired by the selected research and adapted to this brand.");setResearchIds([recordId]);setCount("3")}}/>}{tab==="Slide Editor"&&<SlideEditor key={filter} token={token} brands={brands} accounts={accounts} brandId={filter} onDirty={setEditorDirty} onPlan={()=>navigate("Content Planning")}/>}{tab==="Content Factory"&&<section className="editor-page"><div className="editor-callout"><div><h2>Create with your AI agents</h2><p className="muted">Turn research into original production briefs.</p></div><button className="primary" disabled={busy} onClick={()=>navigate("Content Planning")}>Open AI planner →</button></div><div className="section-heading"><h2>Projects</h2><small>Scripts and production briefs</small></div><label>Brand<select value={selected} onChange={e=>setSelected(e.target.value)}>{brands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>{selected?<><details className="create-project"><summary>+ New project</summary><form onSubmit={createItem}><label>Title<input name="title" required maxLength={200}/></label><label>Format<select name="format">{["carousel","short_video","image","article"].map(f=><option key={f}>{f}</option>)}</select></label><label>Script / notes<textarea name="script"/></label><button className="primary" disabled={busy}>Create project</button></form></details>{!items.some(i=>i.brand_id===selected)&&<div className="panel empty-state"><h3>No projects yet</h3><p>Start with a new brief or use the AI planner.</p></div>}{items.filter(i=>i.brand_id===selected).map(i=><div className="project-row" key={i.id}><span className="record-icon"><NavIcon tab="Content Factory"/></span><div><b>{i.title}</b><small>{i.format.replaceAll("_"," ")}</small></div><select aria-label={"Stage for "+i.title} disabled={busy} value={i.status} onChange={e=>void change("content_items",i.id,e.target.value)}>{["idea","script","review","approved","archived"].map(s=><option key={s}>{s}</option>)}</select><details><summary>Brief</summary><p style={{whiteSpace:"pre-wrap"}}>{i.script||"No script yet."}</p></details></div>)}</>:<p>Create a brand first.</p>}</section>}{tab==="Integrations"&&<section className="panel"><h2>Integration status</h2><p>Supabase: signed in</p><p>LangGraph: core workflow engine</p><p>Ollama: local inference; verify via AI Intelligence</p><p>n8n: optional, not required</p><p>External production and publishing: not connected.</p><p>No automated paid calls or publishing enabled.</p></section>}</>}</section></main>
 }
