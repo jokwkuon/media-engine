@@ -67,7 +67,11 @@ const mock = createServer(async (req, res) => {
     posts.push(post);
     return send(res,200,{id:post.id,alreadyAdded:false});
   }
-  if (url.pathname === "/rest/v1/marketing_posts") return send(res,200,posts.filter(p=>eq("account_id",p.account_id)));
+  if (url.pathname === "/rest/v1/marketing_posts") {
+    const scoped = posts.filter(post => eq("account_id",post.account_id) && eq("id",post.id)
+      && eq("social_accounts.brand_id",accounts.find(a=>a.id===post.account_id)?.brand_id));
+    return send(res,200,scoped.slice(0,Number(url.searchParams.get("limit") || scoped.length)));
+  }
   if (url.pathname === "/rest/v1/slide_projects") {
     if (req.method==="POST") {
       const row={...await json(),id:crypto.randomUUID(),revision:1,updated_at:new Date().toISOString()};
@@ -156,10 +160,12 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    await selector.selectOption(dailyId);
+    await page.getByLabel("Workspace area").selectOption("network");
+    assert.equal(await selector.inputValue(),dailyId);
     await nav("Library").click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
-    await selector.selectOption(brandId);
+    await page.getByLabel("Workspace area").selectOption("main");
+    assert.equal(await selector.inputValue(),brandId);
     await page.getByText(research.title,{exact:true}).click();
     const saveResearch=page.getByRole("button",{name:"Save ☆",exact:true});
     await saveResearch.first().click();
@@ -176,6 +182,12 @@ async function verifyBrowser() {
     await page.screenshot({path:folder+"/planner.png",fullPage:true});
     await page.getByRole("button",{name:"Approve and add as draft"}).first().click();
     await page.getByText("Saved as a calendar draft.").waitFor();
+    await nav("Home").click();
+    await page.getByText(posts[0].title,{exact:true}).waitFor();
+    await page.getByLabel("Workspace area").selectOption("network");
+    await page.getByText("No planned posts",{exact:true}).waitFor();
+    await page.getByLabel("Workspace area").selectOption("main");
+    await page.getByText(posts[0].title,{exact:true}).waitFor();
     await nav("Calendar").click();
     await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
