@@ -1,0 +1,52 @@
+{
+  "id": "elbow-arc",
+  "brand": "FitWithJim",
+  "format": "chart",
+  "sound": 7,
+  "subtitle": "MOVEMENT SCHEMATIC",
+  "style": {
+    "bg": "#102218",
+    "ink": "#f6efd9",
+    "accent": "#c7ff61",
+    "muted": "#345044",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "The elbow arc",
+      "caption": "An unloaded diagram of elbow flexion.",
+      "visual": "curl"
+    },
+    {
+      "heading": "Pivot here",
+      "caption": "Watch the marked elbow as the hand rises.",
+      "visual": "curl"
+    },
+    {
+      "heading": "Trace it back",
+      "caption": "Follow the same arc on the return.",
+      "visual": "curl"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

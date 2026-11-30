@@ -1,0 +1,59 @@
+{
+  "technicalPass": true,
+  "editorialReview": "required",
+  "publishing": "disabled",
+  "mediaBytes": 267692,
+  "paidCostUsd": 0,
+  "review": {
+    "findings": [],
+    "frames": 270,
+    "audio_peak_dbfs": -16.9
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "offsetFrames": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "injected": false,
+          "wallSeconds": 1.0623133339999986,
+          "findings": [],
+          "frames": 90,
+          "audio_peak_dbfs": -16.9
+        }
+      ],
+      "sha256": "2cdfeb8ac92efe96d567225f8e4b9e8ec96f50354ff7b00bfdd3f4d557b833c0"
+    },
+    {
+      "scene": 2,
+      "offsetFrames": 90,
+      "attempts": [
+        {
+          "attempt": 1,
+          "injected": false,
+          "wallSeconds": 1.0702942550000007,
+          "findings": [],
+          "frames": 90,
+          "audio_peak_dbfs": -17.8
+        }
+      ],
+      "sha256": "7999674f65b423316865072a39eaea2432876cf7de1b8f7d12747e4b9193d043"
+    },
+    {
+      "scene": 3,
+      "offsetFrames": 180,
+      "attempts": [
+        {
+          "attempt": 1,
+          "injected": false,
+          "wallSeconds": 1.0566890520000016,
+          "findings": [],
+          "frames": 90,
+          "audio_peak_dbfs": -16.9
+        }
+      ],
+      "sha256": "bd350dac33090d89b645ddc01f9c097411d94340dc0e4f33267f8ba27a7c4859"
+    }
+  ]
+}

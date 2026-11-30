@@ -1,0 +1,12 @@
+{"job":"curl-range","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"desk-march","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"elbow-arc","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"empty-bench","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"heel-rise","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"last-plate","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"neck-tilt","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"pencil-mark","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"rest-clock","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"set-count","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"shoulder-arc","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}
+{"job":"side-reach","dimensions":[1080,1920],"averageFrameRate":"30/1","frames":270,"videoCodec":"h264","audioCodec":"aac"}

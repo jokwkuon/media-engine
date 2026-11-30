@@ -1,0 +1,104 @@
+[
+  {
+    "case": "clean",
+    "expected": [],
+    "kinds": [],
+    "matched": true,
+    "report": {
+      "findings": [],
+      "frames": 90,
+      "audio_peak_dbfs": -16.9
+    }
+  },
+  {
+    "case": "black",
+    "expected": [
+      "black",
+      "freeze"
+    ],
+    "kinds": [
+      "black",
+      "freeze"
+    ],
+    "matched": true,
+    "report": {
+      "findings": [
+        {
+          "kind": "black",
+          "start_seconds": 0.0,
+          "end_seconds": 2.966667,
+          "start_frame": 0,
+          "end_frame_exclusive": 89
+        },
+        {
+          "kind": "freeze",
+          "start_seconds": 0.0,
+          "end_seconds": 3.0,
+          "start_frame": 0,
+          "end_frame_exclusive": 90
+        }
+      ],
+      "frames": 90,
+      "audio_peak_dbfs": -16.9
+    }
+  },
+  {
+    "case": "frozen",
+    "expected": [
+      "freeze"
+    ],
+    "kinds": [
+      "freeze"
+    ],
+    "matched": true,
+    "report": {
+      "findings": [
+        {
+          "kind": "freeze",
+          "start_seconds": 0.0,
+          "end_seconds": 3.0,
+          "start_frame": 0,
+          "end_frame_exclusive": 90
+        }
+      ],
+      "frames": 90,
+      "audio_peak_dbfs": -16.9
+    }
+  },
+  {
+    "case": "clipped",
+    "expected": [
+      "audio-missing-or-clipped"
+    ],
+    "kinds": [
+      "audio-missing-or-clipped"
+    ],
+    "matched": true,
+    "report": {
+      "findings": [
+        {
+          "kind": "audio-missing-or-clipped"
+        }
+      ],
+      "frames": 90,
+      "audio_peak_dbfs": 0.0
+    }
+  },
+  {
+    "case": "truncated",
+    "expected": [
+      "decode-error"
+    ],
+    "kinds": [
+      "decode-error"
+    ],
+    "matched": true,
+    "report": {
+      "findings": [
+        {
+          "kind": "decode-error"
+        }
+      ]
+    }
+  }
+]

@@ -56,4 +56,25 @@ assert.equal((await db.query("select id from public.slide_projects")).rows.lengt
 assert.equal((await db.query("select id from storage.objects")).rows.length,0);
 await assert.rejects(db.query("insert into storage.objects(bucket_id,name) values ('media-engine-assets',$1)",[owner+"/"+brand+"/denied.png"]),{code:"42501"});
 console.log("Approval retry, recurrence, adaptation, cancellation, direct insert, source FK and cross-owner RLS checks passed");
+await db.exec(`
+ reset role;
+ insert into public.content_items(id,owner_id,brand_id,title) values ('${slide}','${owner}','${brand}','Video fixture');
+ insert into public.production_jobs(id,owner_id,brand_id,content_id,kind)
+ values ('${slide}','${owner}','${brand}','${slide}','video');
+ insert into public.production_assets(owner_id,brand_id,id,source,creator,license,version,rights)
+ values ('${owner}','${brand}','${slide}','local fixture','test','original','1','{}');
+ insert into public.production_revisions(owner_id,brand_id,job_id,revision,manifest)
+ values ('${owner}','${brand}','${slide}',repeat('a',64),'{}');
+ insert into public.production_revision_assets(owner_id,brand_id,job_id,revision,asset_id)
+ values ('${owner}','${brand}','${slide}',repeat('a',64),'${slide}');
+`);
+await assert.rejects(db.query("delete from public.production_assets where id=$1",[slide]),{code:"23503"});
+await assert.rejects(db.query(`insert into public.production_revision_assets
+  values ($1,$2,$3,repeat('a',64),$3)`,[owner,otherBrand,slide]),{code:"23503"});
+await db.exec("set role authenticated");
+assert.equal((await db.query("select id from public.production_assets")).rows.length,0);
+await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
+assert.equal((await db.query("select id from public.production_assets")).rows.length,1);
+await assert.rejects(db.query("delete from public.production_assets where id=$1",[slide]),{code:"42501"});
+console.log("Production provenance owner scope and referenced asset protection passed");
 await db.close();
