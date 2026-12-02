@@ -51,7 +51,7 @@ export function TikTokAccounts({ token, brands, accounts, snapshots, refresh }: 
   const [brandId, setBrandId] = useState("");
   useEffect(() => {
     let active = true;
-    api("/rest/v1/social_connections?select=" + connectionFields, token).then(rows => {
+    api("/rest/v1/social_connections?platform=eq.tiktok&select=" + connectionFields, token).then(rows => {
       if (active) setConnections(rows);
     }).catch(() => { if (active) setMessage("TikTok connection data is unavailable. Check that the database migration has been applied."); });
     return () => { active = false; };
@@ -76,7 +76,7 @@ export function TikTokAccounts({ token, brands, accounts, snapshots, refresh }: 
       setMessage(error instanceof Error ? error.message : "TikTok request failed.");
     } finally {
       setBusy(false);
-      try { setConnections(await api("/rest/v1/social_connections?select=" + connectionFields, token)); } catch { /* Keep the visible error. */ }
+      try { setConnections(await api("/rest/v1/social_connections?platform=eq.tiktok&select=" + connectionFields, token)); } catch { /* Keep the visible error. */ }
     }
   }
 
