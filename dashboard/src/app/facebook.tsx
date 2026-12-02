@@ -21,7 +21,7 @@ export function FacebookAccounts({token,accounts,refresh}:{token:string;accounts
    await refresh();
   }catch(e){setMessage(e instanceof Error?e.message:"Facebook request failed.");}finally{setBusy(false);}
  }
- return <section className="panel"><h2>Facebook · GymScience</h2><p>Server-configured Page token. No OAuth required.</p><div className="toolbar-actions"><button disabled={busy} onClick={()=>void work("verify")}>Verify account</button><button disabled={busy} onClick={()=>void work("sync")}>{cursor?"Sync next page":"Sync analytics"}</button></div>{message&&<p role="status">{message}</p>}</section>;
+ return <section className="panel"><h2>Facebook · GymScience</h2><p>Server-configured Page token. No OAuth required. Views and unique viewers come from Meta when available; likes are total reactions.</p><div className="toolbar-actions"><button disabled={busy} onClick={()=>void work("verify")}>Verify account</button><button disabled={busy} onClick={()=>void work("sync")}>{cursor?"Sync next page":"Sync analytics"}</button></div>{message&&<p role="status">{message}</p>}</section>;
 }
 export function FacebookPublish({token,post,accountLabel,reload}:{token:string;post:{id:string;account_id:string;format:string;status:string;caption?:string|null};accountLabel:string;reload:()=>Promise<void>}){
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[job,setJob]=useState("");

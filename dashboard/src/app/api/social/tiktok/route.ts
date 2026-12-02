@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       if (!brand) throw new SocialError("Brand is unavailable.", 404);
       if (accountId) {
         const existing = checked(await db.from("social_connections").select("account_id").eq("owner_id", owner)
-          .eq("brand_id", brandId).eq("account_id", accountId).eq("environment", config.mode).maybeSingle());
+          .eq("brand_id", brandId).eq("account_id", accountId).eq("platform","tiktok").eq("environment", config.mode).maybeSingle());
         if (!existing) throw new SocialError("TikTok account is unavailable.", 404);
       }
       const state = randomBytes(32).toString("base64url");

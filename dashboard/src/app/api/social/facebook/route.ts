@@ -42,7 +42,17 @@ export async function POST(request:Request) {
         insightsAvailable=insightsAvailable&&insights.available;
         const metrics={views:insights.views,reach:insights.reach,likes:nonnegative(post.reactions?.summary?.total_count),comments:nonnegative(post.comments?.summary?.total_count),shares:nonnegative(post.shares?.count)};
         // Reuse the tracker; don't convert unavailable metrics to zeros.
-        const saved=safe(await db.from("marketing_posts").upsert({...base,platform_content_id:post.id,title:post.message?.trim().slice(0,200)||"Facebook post",format,status:"published",published_at:post.created_time,caption:post.message??null,post_url:post.permalink_url??null,cover_url:post.full_picture??null,...metrics,metrics_observed_at:observed,metrics_source:"Facebook Graph API"},{onConflict:"account_id,platform_content_id",defaultToNull:false}).select("id").single());
+        const imported={...base,platform_content_id:post.id,title:post.message?.trim().slice(0,200)||"Facebook post",format,status:"published",published_at:post.created_time,caption:post.message??null,post_url:post.permalink_url??null,cover_url:post.full_picture??null,...metrics,metrics_observed_at:observed,metrics_source:"Facebook Graph API"};
+        // Reconcile known pending submissions rather than creating a second tracker record.
+        const pending=safe(await db.from("social_publications").select("post_id,status").eq("owner_id",owner).eq("account_id",accountId).filter("approval_settings->>external_post_id","eq",post.id).maybeSingle());
+        const existing=safe(await db.from("marketing_posts").select("id").eq("owner_id",owner).eq("account_id",accountId).eq("platform_content_id",post.id).maybeSingle());
+        let saved;
+        if(pending && (!existing || existing.id===pending.post_id)){
+          saved=safe(await db.from("marketing_posts").update(imported).eq("id",pending.post_id).eq("owner_id",owner).eq("account_id",accountId).select("id").single());
+          await updateJob(db,pending.post_id,owner,{status:"published",last_error:null});
+        }else{
+          saved=safe(await db.from("marketing_posts").upsert(imported,{onConflict:"account_id,platform_content_id",defaultToNull:false}).select("id").single());
+        }
         safe(await db.from("post_metric_snapshots").upsert({...base,post_id:saved.id,observed_at:observed,...metrics},{onConflict:"post_id,observed_at"}));count++;
       }
       const next=result.paging?.cursors?.after;
@@ -78,6 +88,7 @@ export async function POST(request:Request) {
     }
     if(input.action!=="publish" || !form || form.get("consent")!=="yes") throw new SocialError("Explicit publication approval is required.");
     if(!["draft","scheduled"].includes(post.status)) throw new SocialError("Only a calendar draft may be published.",409);
+    if(process.env.FACEBOOK_ENABLE_PUBLISHING!=="true") throw new SocialError("Publishing is disabled. Replace the exposed Page token, verify permissions, then set FACEBOOK_ENABLE_PUBLISHING=true.",403);
     const caption=String(form.get("caption")??"").trim();
     if(caption.length>2200) throw new SocialError("Use a caption up to 2,200 characters.");
     const kind=post.format==="short_video"?"reel":post.format==="image"?"photo":post.format==="text"?"text":null;

@@ -1,4 +1,4 @@
-import { SocialError } from "./tiktok";
+import { SocialError } from "./tiktok.ts";
 
 type Count = { summary?: { total_count?: number } };
 export type FacebookPost = { id: string; message?: string; created_time: string; permalink_url?: string; full_picture?: string; reactions?: Count; comments?: Count; shares?: { count?: number }; attachments?: { data?: { media_type?: string }[] } };
@@ -27,13 +27,28 @@ export function facebook() {
     return result as T;
   }
   async function profile() {
-    const result = await graph<{id:string;name:string;followers_count?:number}>("me",{fields:"id,name,followers_count"});
+    let result: {id:string;name:string;followers_count?:number};
+    try { result = await graph("me",{fields:"id,name,followers_count"}); }
+    catch(e) {
+      if (!(e instanceof SocialError) || ![403,422].includes(e.status)) throw e;
+      result = await graph("me",{fields:"id,name"});
+    }
     if (result.id !== id) throw new SocialError("The token does not belong to the configured Facebook Page.",409);
     return result;
   }
   return {
     id, profile,
-    posts: (after?: string) => graph<{data:FacebookPost[];paging?:{next?:string;cursors?:{after?:string}}}>(id+"/published_posts",{fields:"id,message,created_time,permalink_url,full_picture,reactions.limit(0).summary(true),comments.limit(0).summary(true),shares,attachments{media_type}",limit:"20",...(after?{after}:{})}),
+    async posts(after?:string) {
+      type Page = {data:FacebookPost[];paging?:{next?:string;cursors?:{after?:string}}};
+      const params = {limit:"10",...(after?{after}:{})};
+      const base = "id,message,created_time,permalink_url,full_picture,attachments{media_type}";
+      try {
+        return await graph<Page>(id+"/published_posts",{...params,fields:base+",reactions.limit(0).summary(true),comments.limit(0).summary(true),shares"});
+      } catch(e) {
+        if (!(e instanceof SocialError) || ![403,422].includes(e.status)) throw e;
+        return graph<Page>(id+"/published_posts",{...params,fields:base});
+      }
+    },
     async insights(postId: string) {
       try {
         const result = await graph<{data:Insight[]}>(postId+"/insights",{metric:"post_media_view,post_total_media_view_unique",period:"lifetime"});
