@@ -171,17 +171,7 @@ export async function publish(db: SocialDb, api: TikTokClient, connection: Conne
     initializedRemotely = true;
     if (!initialized.publish_id) throw new SocialError("TikTok did not return a submission ID.", 502);
     await update({ publish_id: initialized.publish_id, status: "processing" });
-    if (data) {
-      const upload = new URL("upload_url" in initialized ? String(initialized.upload_url) : "");
-      if (upload.protocol !== "https:" || upload.username || upload.password ||
-          !upload.hostname.endsWith(".tiktokapis.com")) throw new SocialError("TikTok returned an unexpected upload host.", 502);
-      const response = await fetch(upload, {
-        method: "PUT", redirect: "error", signal: AbortSignal.timeout(20000),
-        headers: { "Content-Type": "video/mp4", "Content-Length": String(data.length), "Content-Range": `bytes 0-${data.length - 1}/${data.length}` },
-        body: new Uint8Array(data),
-      });
-      if (!response.ok) throw new SocialError("TikTok video transfer failed. Check the submission status.", 502);
-    }
+    if (data) await api.uploadVideo("upload_url" in initialized ? String(initialized.upload_url) : "", data);
   } catch (error) {
     const rejected = error instanceof SocialError && [
       "rate_limit_exceeded", "access_token_invalid", "scope_not_authorized", "url_ownership_unverified",

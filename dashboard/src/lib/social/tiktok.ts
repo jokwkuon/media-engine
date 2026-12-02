@@ -1,4 +1,4 @@
-import type { SocialAdapter, SocialPost, SocialProfile, SocialTokens } from "./adapter";
+import type { SocialAdapter, SocialPost, SocialProfile, SocialPublicationStatus, SocialPublishingAdapter, SocialTokens } from "./adapter";
 
 export const tiktokScopes = ["user.info.basic", "user.info.profile", "user.info.stats", "video.list", "video.upload", "video.publish"];
 const apiOrigin = "https://open.tiktokapis.com";
@@ -66,7 +66,17 @@ async function request<T>(path: string, options: RequestInit, wrapped = true): P
   return (wrapped ? payload.data : payload) as T;
 }
 
-export function tiktok(config = tiktokConfig()) {
+type TikTokCreator = {
+  creator_username: string;
+  creator_nickname: string;
+  privacy_level_options: string[];
+  comment_disabled: boolean;
+  duet_disabled: boolean;
+  stitch_disabled: boolean;
+  max_video_post_duration_sec: number;
+};
+
+export function tiktok(config = tiktokConfig()): SocialAdapter & SocialPublishingAdapter<TikTokCreator> {
   const form = (path: string, fields: Record<string, string>) => request<SocialTokens>(path, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -98,11 +108,25 @@ export function tiktok(config = tiktokConfig()) {
   } satisfies SocialAdapter;
   return {
     ...adapter,
-    creator: (token: string) => post<{ creator_username: string; creator_nickname: string; privacy_level_options: string[]; comment_disabled: boolean; duet_disabled: boolean; stitch_disabled: boolean; max_video_post_duration_sec: number }>("/v2/post/publish/creator_info/query/", token, {}),
+    creator: (token: string) => post<TikTokCreator>("/v2/post/publish/creator_info/query/", token, {}),
     initializeVideo: (token: string, direct: boolean, source_info: unknown, post_info: unknown) =>
       post<{ publish_id: string; upload_url: string }>(direct ? "/v2/post/publish/video/init/" : "/v2/post/publish/inbox/video/init/", token, { source_info, ...(direct ? { post_info } : {}) }),
     initializePhotos: (token: string, direct: boolean, source_info: unknown, post_info: unknown) =>
       post<{ publish_id: string }>("/v2/post/publish/content/init/", token, { media_type: "PHOTO", post_mode: direct ? "DIRECT_POST" : "MEDIA_UPLOAD", source_info, post_info }),
-    status: (token: string, publish_id: string) => post<{ status: string; fail_reason?: string; publicly_available_post_id?: (string | number)[]; publicaly_available_post_id?: (string | number)[] }>("/v2/post/publish/status/fetch/", token, { publish_id }),
+    async uploadVideo(url: string, data: Uint8Array) {
+      const upload = URL.parse(url);
+      if (!upload || upload.protocol !== "https:" || upload.port || upload.username || upload.password ||
+          !upload.hostname.endsWith(".tiktokapis.com")) throw new SocialError("TikTok returned an unexpected upload host.", 502);
+      try {
+        const response = await fetch(upload, {
+          method: "PUT", redirect: "error", signal: AbortSignal.timeout(20000),
+          headers: { "Content-Type": "video/mp4", "Content-Length": String(data.length), "Content-Range": `bytes 0-${data.length - 1}/${data.length}` },
+          body: new Uint8Array(data),
+        });
+        if (response.ok) return;
+      } catch { /* Keep transfer details and the signed URL on the server. */ }
+      throw new SocialError("TikTok video transfer failed. Check the submission status.", 502);
+    },
+    status: (token: string, publish_id: string) => post<SocialPublicationStatus>("/v2/post/publish/status/fetch/", token, { publish_id }),
   };
 }

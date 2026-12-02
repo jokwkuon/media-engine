@@ -306,7 +306,7 @@ async function verifyBrowser() {
       assert.equal(Buffer.from(files[name]).readUInt32BE(20),1920);
     }
     assert.equal(strFromU8(files["caption.txt"]),projects[0].caption);
-    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @fixture"));
+    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @getfitwithjim"));
     assert.ok(strFromU8(files["post.txt"]).includes(posts[0].planned_date));
     await page.screenshot({path:folder+"/editor-desktop.png"});
     assert.ok(await page.locator("nav svg").first().evaluate(svg=>svg.getBoundingClientRect().width<=24));

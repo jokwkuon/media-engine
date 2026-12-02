@@ -110,3 +110,21 @@ test("sandbox capabilities require the scope for each delivery method", () => {
   assert.equal(sandboxPostingAllowed("sandbox", ["video.publish"], "inbox"), false);
   assert.equal(sandboxPostingAllowed("sandbox", ["video.publish"], "direct"), true);
 });
+
+test("video transfer sends a bounded byte range and keeps ambiguous failures separate from publication", async t => {
+  const requests: RequestInit[] = [];
+  t.mock.method(globalThis, "fetch", async (_url: URL, init: RequestInit) => {
+    requests.push(init);
+    return new Response(null, { status: 503 });
+  });
+  const api = tiktok(fixtureConfig);
+  const bytes = Uint8Array.of(1, 2, 3, 4);
+  await assert.rejects(api.uploadVideo("https://upload.us.tiktokapis.com.evil.test/video", bytes), { status: 502 });
+  assert.equal(requests.length, 0);
+  await assert.rejects(api.uploadVideo("https://upload.us.tiktokapis.com/video/?upload_token=fixture", bytes), { message: /transfer failed/ });
+  assert.equal(requests[0].method, "PUT");
+  assert.equal(requests[0].redirect, "error");
+  assert.equal(new Headers(requests[0].headers).get("Content-Range"), "bytes 0-3/4");
+  assert.equal(new Headers(requests[0].headers).has("Authorization"), false);
+  assert.deepEqual(requests[0].body, bytes);
+});
