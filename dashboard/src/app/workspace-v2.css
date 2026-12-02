@@ -52,3 +52,33 @@ canvas.slide-mini{display:block;height:auto;padding:0}
   .shell>aside nav button{padding:6px;gap:5px;min-width:0}
   .planner-scope-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.tiktok-accounts {
+  margin-bottom: 15px;
+}
+.tiktok-connect-form {
+  align-items: end;
+}
+.tiktok-account-heading small {
+  display: block;
+  margin-top: 3px;
+}
+.tiktok-account-heading img {
+  object-fit: cover;
+}
+.tiktok-delivery {
+  margin-top: 15px;
+}
+.tiktok-delivery form .tiktok-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+}
+.tiktok-delivery .tiktok-check input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}

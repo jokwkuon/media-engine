@@ -56,4 +56,69 @@ assert.equal((await db.query("select id from public.slide_projects")).rows.lengt
 assert.equal((await db.query("select id from storage.objects")).rows.length,0);
 await assert.rejects(db.query("insert into storage.objects(bucket_id,name) values ('media-engine-assets',$1)",[owner+"/"+brand+"/denied.png"]),{code:"42501"});
 console.log("Approval retry, recurrence, adaptation, cancellation, direct insert, source FK and cross-owner RLS checks passed");
+
+await db.exec("reset role");
+const dummy = JSON.stringify({
+  access_token: "encrypted-access", refresh_token: "encrypted-refresh",
+  access_expires_at: "2026-12-03T00:00:00Z", refresh_expires_at: "2027-03-03T00:00:00Z",
+});
+const connect = async (brandId, stableId, username, target = null, lease = null) =>
+  (await db.query("select connect_tiktok($1,$2,$3,'sandbox',$4,$5,$6,$7) as id",
+    [owner, brandId, target, JSON.stringify({ open_id: stableId, username }), ["user.info.basic"], dummy, lease])).rows[0].id;
+const tiktokMain = await connect(brand, "tiktok-open-main", "fixture");
+const tiktokNetwork = await connect(otherBrand, "tiktok-open-network", "gymnetwork");
+assert.notEqual(tiktokMain, account, "An existing username alone never links a legacy account");
+assert.notEqual(tiktokMain, tiktokNetwork);
+const reconnectLease = "60000000-0000-4000-8000-000000000003";
+await db.query("update social_connections set lock_id=$1,lock_until=now()+interval '90 seconds' where account_id=$2", [reconnectLease,tiktokMain]);
+assert.equal(await connect(brand, "tiktok-open-main", "renamed", tiktokMain, reconnectLease), tiktokMain);
+await assert.rejects(connect(otherBrand, "tiktok-open-main", "renamed"));
+await assert.rejects(connect(brand, "tiktok-open-network", "gymnetwork", tiktokMain));
+
+const leaseOne = "60000000-0000-4000-8000-000000000001";
+const leaseTwo = "60000000-0000-4000-8000-000000000002";
+const acquire = lease => db.query(`
+  update public.social_connections set lock_id=$1, lock_until=now()+interval '90 seconds'
+  where account_id=$2 and (lock_until is null or lock_until < now()) returning account_id
+`, [lease, tiktokMain]);
+const contenders = await Promise.all([acquire(leaseOne), acquire(leaseTwo)]);
+assert.deepEqual(contenders.map(result => result.rows.length), [1, 0]);
+const rotate = async lease => (await db.query("select store_tiktok_credentials($1,$2,$3,$4) as saved",
+  [tiktokMain, lease, ["user.info.basic", "video.list"], dummy.replace("encrypted-refresh", "rotated-refresh")])).rows[0].saved;
+assert.equal(await rotate(leaseTwo), false);
+assert.equal(await rotate(leaseOne), true);
+assert.equal((await db.query("select refresh_token from social_credentials where account_id=$1", [tiktokMain])).rows[0].refresh_token, "rotated-refresh");
+assert.equal((await db.query("select refresh_token from social_credentials where account_id=$1", [tiktokNetwork])).rows[0].refresh_token, "encrypted-refresh");
+
+const imported = async () => (await db.query(`
+  insert into marketing_posts(owner_id,account_id,title,format,status,published_at,platform_content_id)
+  values ($1,$2,'Fixture','short_video','published',now(),'video-id')
+  on conflict (account_id,platform_content_id) do update set title=excluded.title returning id
+`,[owner,tiktokMain])).rows[0].id;
+const importedId = await imported();
+assert.equal(await imported(), importedId);
+const [draftOne, draftTwo] = (await db.query(`
+  insert into marketing_posts(owner_id,account_id,title,format) values
+  ($1,$2,'Video A','short_video'), ($1,$2,'Video B','short_video') returning id
+`,[owner,tiktokMain])).rows;
+const reserve = draft => db.query("insert into social_publications(post_id,owner_id,account_id,mode,fingerprint,caption) values ($1,$2,$3,'direct','same-media','Caption')",
+  [draft.id, owner, tiktokMain]);
+await reserve(draftOne);
+await assert.rejects(reserve(draftOne), {code: "23505"});
+await assert.rejects(reserve(draftTwo), {code: "23505"});
+
+await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${owner}',false);`);
+assert.equal((await db.query("select account_id,scopes from social_connections")).rows.length, 2);
+await assert.rejects(db.query("select * from social_credentials"), {code: "42501"});
+await assert.rejects(db.query("select * from social_oauth_attempts"), {code: "42501"});
+await assert.rejects(db.query("select platform_account_id from social_connections"), {code: "42501"});
+await assert.rejects(db.query("select publish_id from social_publications"), {code: "42501"});
+await assert.rejects(db.query("update social_connections set status='connected'"), {code: "42501"});
+await db.query("select set_config('request.jwt.claim.sub',$1,false)", [other]);
+assert.equal((await db.query("select account_id from social_connections")).rows.length, 0);
+assert.equal((await db.query("select post_id from social_publications")).rows.length, 0);
+await db.exec("reset role; set role anon;");
+await assert.rejects(db.query("select account_id from social_connections"), {code: "42501"});
+console.log("TikTok stable identity, brand and owner separation, credential rotation/lease, import and delivery deduplication, and RLS checks passed");
+
 await db.close();

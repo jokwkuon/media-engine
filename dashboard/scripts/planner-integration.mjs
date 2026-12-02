@@ -11,6 +11,7 @@ const browserMode = process.argv.includes("--browser");
 const real = process.argv.includes("--ollama");
 const brandId = "10000000-0000-4000-8000-000000000001";
 const tiktokId = "20000000-0000-4000-8000-000000000001";
+const networkTikTokId = "20000000-0000-4000-8000-000000000003";
 const instagramId = "20000000-0000-4000-8000-000000000002";
 const researchId = "30000000-0000-4000-8000-000000000001";
 const dailyId = "10000000-0000-4000-8000-000000000002";
@@ -20,7 +21,7 @@ const jwt = ["eyJhbGciOiJIUzI1NiJ9",Buffer.from(JSON.stringify({sub:user.id,exp:
 const session = { user, access_token: jwt, refresh_token: "fixture-refresh", token_type: "bearer", expires_in: 3600, expires_at:expires };
 const brands = [
   { id: brandId, name: "FitWithJim", audience: "People who track strength training",identity:{},status:"active" },
-  { id: dailyId, name: "DailyGym", audience: "Fitness readers",identity:{},status:"active" },
+  { id: dailyId, name: "GymScience", audience: "Fitness readers",identity:{},status:"active" },
 ];
 const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
 const posts = [], projects = [];
@@ -29,8 +30,14 @@ const tracks = [];
 let generated = 0;
 let calls = 0;
 let scenario = "recover";
+const tiktokConnections = [
+  { account_id:tiktokId, brand_id:brandId, display_name:"FitWithJim (fixture)", username:"getfitwithjim", environment:"sandbox",
+    scopes:["user.info.basic","user.info.profile","video.list","video.upload","video.publish"], status:"connected", last_sync_at:"2026-12-02T16:00:00Z" },
+  { account_id:networkTikTokId, brand_id:dailyId, display_name:"GymScience (fixture)", username:"gymscience8", environment:"sandbox",
+    scopes:["user.info.basic","video.list"], status:"connected", last_sync_at:null },
+];
 const accounts = [
-  { id: tiktokId, platform: "tiktok", handle: "fixture", brand_id: brandId, content_style: "Gym-floor micro sketches" },
+  { id: tiktokId, platform: "tiktok", handle: "getfitwithjim", brand_id: brandId, content_style: "Gym-floor micro sketches" },
   { id: instagramId, platform: "instagram", handle: "fixture", brand_id: dailyId },
 ];
 function send(res, status, value) {
@@ -54,6 +61,7 @@ const mock = createServer(async (req, res) => {
   const authorized = ["Bearer fixture","Bearer "+jwt].includes(req.headers.authorization);
   if (url.pathname === "/auth/v1/user") return send(res, authorized ? 200 : 401, user);
   if (url.pathname.startsWith("/rest/v1/") && !authorized) return send(res,401,{});
+  if (url.pathname === "/rest/v1/social_connections") return send(res,200,tiktokConnections);
   if (url.pathname === "/rest/v1/brands") return send(res, 200, brands.filter(row=>eq("id",row.id)));
   if (url.pathname === "/rest/v1/social_accounts") {
     tracks.push(url.searchParams.get("platform"));
@@ -124,6 +132,9 @@ const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "
   stdio: ["ignore","pipe","pipe"],
   env: {
     ...process.env, MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+    TIKTOK_REDIRECT_URI: "https://127.0.0.1:"+port+"/api/auth/tiktok/callback",
+    TIKTOK_CLIENT_KEY:"fixture-client-key", TIKTOK_CLIENT_SECRET:"fixture-client-secret",
+    TIKTOK_TOKEN_ENCRYPTION_KEY:Buffer.alloc(32,3).toString("base64"), SUPABASE_SERVICE_ROLE_KEY:"fixture",
     OLLAMA_BASE_URL: real ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434" : fixture,
     OLLAMA_MODEL: real ? process.env.OLLAMA_MODEL || "qwen3:8b" : "fixture",
   },
@@ -164,6 +175,42 @@ async function verifyBrowser() {
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
     await page.getByLabel("Workspace area").selectOption("network");
     assert.equal(await selector.inputValue(),dailyId);
+    const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
+    assert.equal(unauthenticated.status(),401);
+    const callback = await page.request.get("http://127.0.0.1:"+port+"/api/auth/tiktok/callback?state=tampered", {maxRedirects:0});
+    assert.equal(callback.status(),303);
+    assert.equal(new URL(callback.headers().location).searchParams.get("tiktok"),"invalid-state");
+    assert.equal(callback.headers()["referrer-policy"],"no-referrer");
+    const oauthStart = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{
+      headers:{Authorization:"Bearer "+jwt,Origin:"https://127.0.0.1:"+port},data:{action:"connect",brandId},
+    });
+    assert.equal(oauthStart.status(),200);
+    assert.match(oauthStart.headers()["set-cookie"],/HttpOnly/i);
+    assert.match(oauthStart.headers()["set-cookie"],/Secure/i);
+    assert.match(oauthStart.headers()["set-cookie"],/SameSite=lax/i);
+    const authorize = new URL((await oauthStart.json()).url);
+    assert.equal(authorize.hostname,"www.tiktok.com");
+    assert.equal(authorize.searchParams.has("client_secret"),false);
+    await page.route("**/api/social/tiktok", async route => {
+      const payload = route.request().postDataJSON();
+      assert.equal(route.request().headers().authorization,"Bearer "+jwt);
+      if (payload.action === "sync") return route.fulfill({json:{count:2,more:true}});
+      if (payload.action === "options") return route.fulfill({json:{inbox:true,direct:true,photo:false,creator:{
+        creator_nickname:"FitWithJim",creator_username:"getfitwithjim",comment_disabled:false,
+        duet_disabled:true,stitch_disabled:false,max_video_post_duration_sec:180,
+      }}});
+      throw Error("Unexpected TikTok browser fixture operation "+payload.action);
+    });
+    await nav("Analytics").click();
+    await page.getByRole("button",{name:"Accounts",exact:true}).click();
+    await page.getByText("GymScience (fixture)",{exact:true}).waitFor();
+    assert.equal(await page.getByText("FitWithJim (fixture)",{exact:true}).count(),0);
+    await page.getByLabel("Workspace area").selectOption("all");
+    await page.getByText("FitWithJim (fixture)",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"Synchronize content",exact:true}).first().click();
+    await page.getByText("2 TikTok records synchronized. Select Synchronize content again to continue.",{exact:true}).waitFor();
+    await page.screenshot({path:folder+"/tiktok-accounts.png",fullPage:true});
+    await page.getByLabel("Workspace area").selectOption("network");
     await nav("Library").click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
     await page.getByLabel("Workspace area").selectOption("main");
@@ -198,6 +245,13 @@ async function verifyBrowser() {
     await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
     await page.screenshot({path:folder+"/calendar.png"});
+    await page.getByText(posts[0].title,{exact:true}).first().click();
+    await page.getByRole("button",{name:"Review TikTok delivery",exact:true}).click();
+    await page.getByLabel("Delivery method").selectOption("direct");
+    await page.getByLabel("Visibility").selectOption("SELF_ONLY");
+    assert.equal(await page.getByLabel("Allow Duet").isDisabled(),true);
+    await page.getByRole("heading",{name:"TikTok delivery",exact:true}).locator("..").screenshot({path:folder+"/tiktok-delivery.png"});
+    await page.getByRole("button",{name:"Close",exact:true}).click();
     await nav("Editor").click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
@@ -252,7 +306,7 @@ async function verifyBrowser() {
       assert.equal(Buffer.from(files[name]).readUInt32BE(20),1920);
     }
     assert.equal(strFromU8(files["caption.txt"]),projects[0].caption);
-    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @fixture"));
+    assert.ok(strFromU8(files["post.txt"]).includes("tiktok · @getfitwithjim"));
     assert.ok(strFromU8(files["post.txt"]).includes(posts[0].planned_date));
     await page.screenshot({path:folder+"/editor-desktop.png"});
     assert.ok(await page.locator("nav svg").first().evaluate(svg=>svg.getBoundingClientRect().width<=24));
@@ -272,7 +326,7 @@ async function verifyBrowser() {
       await checkHosted(smoke,{url,email:user.email,password:"fixture-password",brandId,draftId:posts[0].id});
     }finally{await smoke.close()}
     assert.deepEqual(errors,[]);
-    console.log("Browser session, brand scoping, research, planner, calendar, editor, export and appearance checks passed.");
+    console.log("Browser session, TikTok OAuth entry and review fixtures, brand scoping, research, planner, calendar, editor, export and appearance checks passed.");
   }catch(error){await page.screenshot({path:folder+"/failure.png",fullPage:true});throw error}finally{await browser.close()}
 }
 

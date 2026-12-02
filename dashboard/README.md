@@ -38,7 +38,7 @@ The optional Ollama tests can take several minutes. The test servers use ports 3
 - The planner retains valid proposals through malformed batches and advisory review failures. The workflow details disclose rejections and source coverage. Calendar approval requires a human action.
 - One active normalized title per account and planned date identifies a calendar slot. Repeated approval returns the existing row. A different account, a different day, or a cancelled slot permits a new draft.
 - The editor uses revision-checked saves. A project created from a calendar draft keeps the source relationship. Individual PNGs export at 1080 × 1920 or 1080 × 1350. Contact sheets arrange reduced previews on one PNG.
-- Analytics show saved snapshots and observed post metrics. Missing measurements stay unknown. The dashboard has no publishing or paid generation integration.
+- Analytics show saved snapshots and observed post metrics. Missing measurements stay unknown. TikTok sandbox delivery is available after the [integration setup](../docs/TIKTOK.md).
 
 ## Network workspace and carousel export
 
