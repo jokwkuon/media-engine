@@ -30,7 +30,7 @@ export async function POST(request:Request) {
     if(input.action==="sync"){
       const base={owner_id:owner,account_id:accountId};
       safe(await db.from("account_snapshots").upsert({...base,observed_at:observed,source:"Facebook Graph API",followers:nonnegative(profile.followers_count)},{onConflict:"account_id,observed_at,source"}));
-      let cursor=typeof input.cursor==="string" && input.cursor.length<2000?input.cursor:undefined;
+      const cursor=typeof input.cursor==="string" && input.cursor.length<2000?input.cursor:undefined;
       let count=0,insightsAvailable=true,more=false;
       // One page per request to keep the local server responsive; the UI can resume.
       const result=await fb.posts(cursor);
