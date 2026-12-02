@@ -30,7 +30,7 @@ export async function POST(request:Request) {
     if(input.action==="sync"){
       const base={owner_id:owner,account_id:accountId};
       safe(await db.from("account_snapshots").upsert({...base,observed_at:observed,source:"Facebook Graph API",followers:nonnegative(profile.followers_count)},{onConflict:"account_id,observed_at,source"}));
-      let cursor=typeof input.cursor==="string" && input.cursor.length<2000?input.cursor:undefined;
+      const cursor=typeof input.cursor==="string" && input.cursor.length<2000?input.cursor:undefined;
       let count=0,insightsAvailable=true,more=false;
       // One page per request to keep the local server responsive; the UI can resume.
       const result=await fb.posts(cursor);
@@ -38,7 +38,7 @@ export async function POST(request:Request) {
         if(!post.id || !Number.isFinite(Date.parse(post.created_time))) continue;
         const media=post.attachments?.data?.[0]?.media_type;
         const format=media==="video"?"short_video":media==="photo"?"image":media==="album"?"carousel":"text";
-        const insights=insightsAvailable?await fb.insights(post.id):{views:null,reach:null,available:false};
+        const insights:{views:number|null;reach:number|null;available:boolean}=insightsAvailable?await fb.insights(post.id):{views:null,reach:null,available:false};
         insightsAvailable=insightsAvailable&&insights.available;
         const metrics={views:insights.views,reach:insights.reach,likes:nonnegative(post.reactions?.summary?.total_count),comments:nonnegative(post.comments?.summary?.total_count),shares:nonnegative(post.shares?.count)};
         // Reuse the tracker; don't convert unavailable metrics to zeros.
@@ -53,6 +53,7 @@ export async function POST(request:Request) {
         }else{
           saved=safe(await db.from("marketing_posts").upsert(imported,{onConflict:"account_id,platform_content_id",defaultToNull:false}).select("id").single());
         }
+        if(!saved) throw new SocialError("Facebook post could not be saved.",503);
         safe(await db.from("post_metric_snapshots").upsert({...base,post_id:saved.id,observed_at:observed,...metrics},{onConflict:"post_id,observed_at"}));count++;
       }
       const next=result.paging?.cursors?.after;
@@ -78,6 +79,7 @@ export async function POST(request:Request) {
         }
       } else {
         externalId=externalId||job.publish_id;
+        if(!externalId) throw new SocialError("Facebook post ID is unavailable.",409);
         const result=await fb.postStatus(externalId);
         if(result.is_published!==true) return socialResponse({status:"processing"});
       }

@@ -173,7 +173,8 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    await page.getByLabel("Workspace area").selectOption("network");
+    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Create","Calendar","Analytics"]);
+    await selector.selectOption(dailyId);
     assert.equal(await selector.inputValue(),dailyId);
     const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
     assert.equal(unauthenticated.status(),401);
@@ -201,19 +202,20 @@ async function verifyBrowser() {
       }}});
       throw Error("Unexpected TikTok browser fixture operation "+payload.action);
     });
-    await nav("Analytics").click();
-    await page.getByRole("button",{name:"Accounts",exact:true}).click();
+    await page.getByRole("button",{name:"Settings",exact:true}).click();
     await page.getByText("GymScience (fixture)",{exact:true}).waitFor();
     assert.equal(await page.getByText("FitWithJim (fixture)",{exact:true}).count(),0);
-    await page.getByLabel("Workspace area").selectOption("all");
+    await selector.selectOption("all");
     await page.getByText("FitWithJim (fixture)",{exact:true}).waitFor();
     await page.getByRole("button",{name:"Synchronize content",exact:true}).first().click();
     await page.getByText("2 TikTok records synchronized. Select Synchronize content again to continue.",{exact:true}).waitFor();
     await page.screenshot({path:folder+"/tiktok-accounts.png",fullPage:true});
-    await page.getByLabel("Workspace area").selectOption("network");
-    await nav("Library").click();
+    await selector.selectOption(dailyId);
+    await nav("Create").click();
+    await page.locator(".creation-tools summary").click();
+    await page.getByRole("button",{name:"Research",exact:true}).click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
-    await page.getByLabel("Workspace area").selectOption("main");
+    await selector.selectOption(brandId);
     assert.equal(await selector.inputValue(),brandId);
     await page.getByText(research.title,{exact:true}).click();
     const saveResearch=page.getByRole("button",{name:"Save ☆",exact:true});
@@ -221,6 +223,7 @@ async function verifyBrowser() {
     await page.screenshot({path:folder+"/library.png"});
     await page.getByRole("button",{name:"Develop original ideas"}).click();
     await page.getByLabel("Target account").selectOption(tiktokId);
+    await page.getByText("Optional dates & campaign",{exact:true}).click();
     await page.getByLabel("Start date").fill("2026-12-01");
     await page.getByLabel("End date").fill("2026-12-31");
     // The server sees the account and the explicit TikTok request.
@@ -233,12 +236,13 @@ async function verifyBrowser() {
     await page.getByText("Saved as a calendar draft.").waitFor();
     await nav("Home").click();
     await page.getByText(posts[0].title,{exact:true}).waitFor();
-    await page.getByLabel("Workspace area").selectOption("network");
+    page.once("dialog",dialog=>dialog.accept());
+    await selector.selectOption(dailyId);
     await page.getByText("No planned posts",{exact:true}).waitFor();
     // A crowded network account must never push out the main brand's single draft.
     const crowd=Array.from({length:1001},(_,i)=>({...posts[0],id:"network-"+i,account_id:instagramId}));
     posts.unshift(...crowd);
-    await page.getByLabel("Workspace area").selectOption("main");
+    await selector.selectOption(brandId);
     await page.locator(".record-row").filter({hasText:"tiktok"}).filter({hasText:posts.at(-1).title}).waitFor();
     posts.splice(0,crowd.length);
     await nav("Calendar").click();
@@ -252,7 +256,8 @@ async function verifyBrowser() {
     assert.equal(await page.getByLabel("Allow Duet").isDisabled(),true);
     await page.getByRole("heading",{name:"TikTok delivery",exact:true}).locator("..").screenshot({path:folder+"/tiktok-delivery.png"});
     await page.getByRole("button",{name:"Close",exact:true}).click();
-    await nav("Editor").click();
+    await nav("Create").click();
+    await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
     await page.getByLabel("Template",{exact:true}).selectOption("story");
@@ -282,7 +287,8 @@ async function verifyBrowser() {
     assert.equal(shape.w,500);
     assert.notEqual(shape.x,80);
     await page.reload();
-    await nav("Editor").click();
+    await nav("Create").click();
+    await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByText(projects[0].title,{exact:true}).first().click();
     await page.getByText("Revision 2",{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector(".slide-canvas")?.getContext("2d")?.getImageData(0,0,1,1).data[0]===255);

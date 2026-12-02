@@ -82,3 +82,6 @@ canvas.slide-mini{display:block;height:auto;padding:0}
   margin: 0;
   accent-color: var(--accent);
 }
+
+/* Simplified workflow navigation; existing editor and analytics components remain intact. */
+.creation-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.creation-tools{margin:0 0 2px;padding:0 4px;border:0;min-width:110px}.creation-tools summary{cursor:pointer;color:var(--muted);font-size:13px;white-space:nowrap}.creation-tools>div{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0}.creation-tools button{padding:6px 0!important;font-size:12px}.page-tabs:has(.creation-tools[open]){align-items:flex-start}.workspace-empty{margin-bottom:20px}.workspace-empty h2{font-size:17px}.workspace-empty p{max-width:720px}.proposal-card>button+button{margin-top:0}.creation-fields label{min-width:0}.creation-fields select{width:100%}@media(max-width:800px){.creation-fields{grid-template-columns:1fr}.page-tabs{gap:14px}.creation-tools{min-width:100px}}
