@@ -1,10 +1,10 @@
 "use client";
 import { PlatformIcon } from "./platform-icon";
-import { ProductionReview } from "./production-review";
+import { DurableProductionHistory, ProductionReview } from "./production-review";
 import { TikTokPublish } from "./tiktok";
 import { FacebookPublish } from "./facebook";
 import {calendarPosts} from "../lib/calendar-query";
-import {useState,useEffect,type FormEvent} from "react";
+import {useState,useEffect,useCallback,type FormEvent} from "react";
 type Account={id:string;brand_id:string;platform:string;handle:string;content_style?:string;content_goal?:string};
 type Post={id:string;creative_epoch?:number;approved_at?:string|null;caption?:string|null;account_id:string;title:string;format:string;campaign:string;hook:string;planned_date:string|null;status:string;post_url:string|null;published_at:string|null;metrics_observed_at:string|null;metrics_source?:string|null}&Record<Metric,number|null>;
 const metrics=["views","reach","likes","comments","shares","saves","follows","clicks","conversions"] as const;
@@ -28,6 +28,8 @@ function CalendarCreative({ token, post }: { token: string; post: Post }) {
  const [revision, setRevision] = useState<CreativeRevision | null>();
  const [failed, setFailed] = useState(false);
  const postId = post.id;
+ const readProduction = useCallback((table: string, query: URLSearchParams) =>
+  request(token, table + "?" + query), [token]);
  useEffect(() => {
   let active = true;
   const query = new URLSearchParams({ calendar_post_id: "eq." + postId, order: "creative_epoch.desc", limit: "1",
@@ -60,6 +62,8 @@ function CalendarCreative({ token, post }: { token: string; post: Post }) {
     {revision.evidence.views !== null && " · " + revision.evidence.views.toLocaleString() + " views"}
     {revision.evidence.likes !== null && " · " + revision.evidence.likes.toLocaleString() + " likes"}</p>}
   </details>
+  <DurableProductionHistory token={token} content={revision.content_id} revision={revision.id}
+   current={current && post.status === "draft"} read={readProduction} />
  </section>;
 }
 

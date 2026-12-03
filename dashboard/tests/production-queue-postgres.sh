@@ -71,3 +71,51 @@ test "$("${sql[@]}" -c "set role service_role;
   select acknowledge_production_cancellation('$second_job','$worker_two',1);")" = $'f\nt'
 test "$("${sql[@]}" -c "select string_agg(operation, ',' order by sequence) from production_events where job_id='$second_job'")" = queued,claimed,cancellation_requested,cancelled
 echo 'Owner cancellation, worker acknowledgement fencing, and cancellation events passed.'
+third_job=50000000-0000-4000-8000-000000000003
+artifact=60000000-0000-4000-8000-000000000001
+"${sql[@]}" -c "insert into public.production_jobs(id,owner_id,brand_id,content_id,revision_id,
+  kind,submission_id,specification,resource_class)
+  select '$third_job',owner_id,brand_id,content_id,revision_id,kind,gen_random_uuid(),specification,resource_class
+  from public.production_jobs where id='$job'"
+test "$(claim "$worker_two" | sed '/^$/d')" = 1
+reserve="select (reserve_production_artifact('$third_job','$worker_two',1,'$artifact','export',repeat('0',64),12,'video/mp4','{}','{}')).id"
+verify="select (verify_production_artifact('$third_job','$worker_two',1,'$artifact',repeat('0',64),12)).id"
+test "$("${sql[@]}" -c "set role service_role; $reserve")" = "$artifact"
+test "$("${sql[@]}" -c "set role service_role; $reserve")" = "$artifact"
+test "$("${sql[@]}" -c "set role authenticated; set \"request.jwt.claim.sub\" = '$owner'; select count(*) from production_artifacts")" = 0
+if "${sql[@]}" -c "set role service_role; $verify" > /dev/null 2>&1; then
+  echo 'Unexpected artifact finalization without storage identity' >&2
+  exit 1
+fi
+"${sql[@]}" -c "insert into storage.objects(bucket_id,name)
+  select 'media-engine-production',object_path from production_artifacts where id='$artifact'"
+if "${sql[@]}" -c "set role service_role; ${verify/12/13}" > /dev/null 2>&1; then
+  echo 'Unexpected artifact finalization with wrong byte count' >&2
+  exit 1
+fi
+test "$("${sql[@]}" -c "set role service_role; $verify")" = "$artifact"
+test "$("${sql[@]}" -c "set role service_role; $verify")" = "$artifact"
+test "$("${sql[@]}" -c "set role authenticated; set \"request.jwt.claim.sub\" = '$owner'; select count(*) from production_artifacts")" = 1
+test "$("${sql[@]}" -c "set role authenticated; set \"request.jwt.claim.sub\" = '$brand'; select count(*) from production_artifacts")" = 0
+if "${sql[@]}" -c "set role service_role; select verify_production_artifact('$third_job','$worker_two',0,'$artifact',repeat('0',64),12)" > /dev/null 2>&1; then
+  echo 'Unexpected artifact finalization with stale fence' >&2
+  exit 1
+fi
+echo 'Artifact reservation, storage identity, digest contract, idempotence, RLS and fencing passed.'
+complete="select complete_production_job('$third_job','$worker_two',1,'$artifact')"
+test "$("${sql[@]}" -c "set role service_role; $complete")" = t
+test "$("${sql[@]}" -c "set role service_role; $complete")" = t
+review="select review_production_artifact('$artifact',repeat('0',64),'revise','Check the opening')"
+reviewer="set role authenticated; set \"request.jwt.claim.sub\" = '$owner'"
+test -n "$("${sql[@]}" -c "$reviewer; $review")"
+if "${sql[@]}" -c "$reviewer; ${review/repeat(\'0\'/repeat(\'1\'}" > /dev/null 2>&1; then
+  echo 'Unexpected approval of different bytes' >&2
+  exit 1
+fi
+"${sql[@]}" -c "update marketing_posts set caption='Revised caption' where owner_id='$owner'"
+if "${sql[@]}" -c "$reviewer; $review" > /dev/null 2>&1; then
+  echo 'Unexpected review of stale revision' >&2
+  exit 1
+fi
+test "$("${sql[@]}" -c "$reviewer; select count(*) from production_reviews where job_id='$third_job'")" = 1
+echo 'Idempotent completion and exact-artifact review with stale revision rejection passed.'
