@@ -1,0 +1,172 @@
+[
+  {
+    "path": "intake/gym-studio/manifest.json",
+    "url": "https://3dassets.dev/api/v1/packs/gym-and-fitness-studio",
+    "sha256": "c5a9da896bd645aacebee7e88f40071946f66da23f92edaf660e73c109ba4167"
+  },
+  {
+    "path": "intake/poly-haven/studio_small_09_2k.exr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/studio_small_09_2k.exr",
+    "sha256": "a185f739a608da113dbe22d82c0cba7edefa03d27882c2c6beac370c0bd374b7"
+  },
+  {
+    "path": "intake/ambientcg/Rubber004_1K-JPG.zip",
+    "url": "https://ambientcg.com/get?file=Rubber004_1K-JPG.zip",
+    "sha256": "d8933e73c3b983892209bb143ca4bc13a48e4d55720ab12f6e6a303c96c84a31"
+  },
+  {
+    "path": "intake/human-base-meshes-v1.4.1.zip",
+    "url": "https://mirror.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+    "sha256": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515"
+  },
+  {
+    "path": "intake/gym-studio/barbell.glb",
+    "url": "https://cdn.3dassets.dev/assets/33563/v1/model.glb",
+    "sha256": "a102535ce2af643dfc1754f016affe1136abc36e4cd1018a2bbe5207d54c08a6"
+  },
+  {
+    "path": "intake/gym-studio/rack.glb",
+    "url": "https://cdn.3dassets.dev/assets/33574/v1/model.glb",
+    "sha256": "dcff3240193303f7a95bd22464e82b6eb854efaccd94d7bf2ea48ef201cc4677"
+  },
+  {
+    "path": "intake/gym-studio/bench.glb",
+    "url": "https://cdn.3dassets.dev/assets/33575/v1/model.glb",
+    "sha256": "62a99afef09e99df388edd85c045f5e3c7aa054d6e201a5111d3e6f7e56bbb37"
+  },
+  {
+    "path": "intake/gym-studio/dumbbell.glb",
+    "url": "https://cdn.3dassets.dev/assets/33560/v1/model.glb",
+    "sha256": "705147503b075e11850bdae12d24b8249dd2be17bb8fc8801cff9a1cb8b9b926"
+  },
+  {
+    "path": "intake/gym-studio/starter.glb",
+    "url": "https://cdn.3dassets.dev/assets/33602/v1/model.glb",
+    "sha256": "ca4e909ad53097127ecb444b66454a915655efa9ea4811201841b0f1ec643f35"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md",
+    "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/README.md",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/README.md",
+    "sha256": "bcf8013e3d5817a5dee5d1770b9943278189cd76b2d9b2abc243db99b703ecd6"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01.fbx",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01.fbx",
+    "sha256": "dc63f02885e37786e0ed5c4d441f565dcfab4eac71f31a208edca74fe5cea8ed"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01_facial.fbx",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01_facial.fbx",
+    "sha256": "b0e262262fef3d4fee50189ec34ec1bc73e053c42d65fca81cf0c3674742de06"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Sports_Male_01.png",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Sports_Male_01.png",
+    "sha256": "7d3693f6efada94938745a9f50b174f4f413b0f634709f423faaa6fa870ac029"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_color.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_color.tga",
+    "sha256": "339b846c274d2b8cb5d717ddd3cbc18a9623cc3f4fd8aa7430232c57376feb72"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_normal.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_normal.tga",
+    "sha256": "8c5e9d416e16b670b1e590200b026e936be266cbffd1e142b51aa5d9b84d8c77"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_specular.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_specular.tga",
+    "sha256": "4a8629cd55f77c46e69bc35311afc5ce3802cd9a7d1d80cd641353617473bb3c"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_color.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_color.tga",
+    "sha256": "8edb8b17ddcc2da63ae9531da3f6dccbe75dcfe26519b79faa4110c0c84e1664"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_normal.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_normal.tga",
+    "sha256": "d59b32f8baed259cf5cb2069031f935866dcdcddf3a8821fb08fb4ba180940fb"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_specular.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_specular.tga",
+    "sha256": "3e5eaa8e73e0629bdee82b2c89275afb181e864da4d14c7a14a8627a678ee5ea"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Export/Sports_Male_02.fbx",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Export/Sports_Male_02.fbx",
+    "sha256": "eb8e93c524cb7e741f87eac164ed58b05179e460458415bf0fbb9efaa4374665"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Export/Sports_Male_02_facial.fbx",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Export/Sports_Male_02_facial.fbx",
+    "sha256": "793cf4c3903744920169454c16392e1dd2675094459e19ca5fa970ba4692339e"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Sports_Male_02.png",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Sports_Male_02.png",
+    "sha256": "f9eaaaf87d108837c50e36f0f95b61430a5fcdfa644de6d392c84624f44a0aae"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_color.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_color.tga",
+    "sha256": "30c476ad54d334e54cdc976e818de9d44c5a6dc7a8d542011a9da301a2fde45c"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_normal.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_normal.tga",
+    "sha256": "cade8db63791243aae802012edd2c46ab2486899a9173a9497a6d1acd3ab3399"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_specular.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_specular.tga",
+    "sha256": "4571014cd35eab46ef5d15b7ad046043c6d1ee8d5e7039fe22bf70b413bb0812"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_color.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_color.tga",
+    "sha256": "85d9282454b3f9ed510a2664d3f851c24d4962c5b4af5942bb5413c6685047a3"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_normal.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_normal.tga",
+    "sha256": "9df640cc33a98815fa19b32b93055cf864edb6c2753a2a6968f099704873e7fb"
+  },
+  {
+    "path": "source-review/Microsoft-Rocketbox/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_specular.tga",
+    "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_specular.tga",
+    "sha256": "15fc06f0e38084355ce26446349319067ddc3a17a3934c9b4a8d9fe982f254a0"
+  },
+  {
+    "path": "source-review/desk-break/LICENSE",
+    "url": "https://raw.githubusercontent.com/shlomorsh/desk-break/8d475aa476b2c0e9ec6d09d8558faf17161e19ef/LICENSE",
+    "sha256": "bc10bb1b96ce2f12accf8ae26f50b7fe8146376f7cb6635dc11464eda425f23b"
+  },
+  {
+    "path": "source-review/desk-break/README.md",
+    "url": "https://raw.githubusercontent.com/shlomorsh/desk-break/8d475aa476b2c0e9ec6d09d8558faf17161e19ef/README.md",
+    "sha256": "b9feb92deb1536039a960fbcc1efeb8fdbacaaed3fc9fa890e53c53a66e21b3d"
+  },
+  {
+    "path": "source-review/desk-break/library/exercises.glb",
+    "url": "https://raw.githubusercontent.com/shlomorsh/desk-break/8d475aa476b2c0e9ec6d09d8558faf17161e19ef/library/exercises.glb",
+    "sha256": "e9e69eded7a865f576512d0ad401a4136649a25205a78b2c45946fee6587afb0"
+  },
+  {
+    "path": "source-review/opengym3d/motions/cc0/mesh2motion/LICENSE-CC0.md",
+    "url": "https://raw.githubusercontent.com/AssiamahS/opengym3d/ea3a60130fdcfb3c4771e44d09f84ebab4ee9bae/motions/cc0/mesh2motion/LICENSE-CC0.md",
+    "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f"
+  },
+  {
+    "path": "source-review/opengym3d/motions/cc0/mesh2motion/human-base-animations.glb",
+    "url": "https://raw.githubusercontent.com/AssiamahS/opengym3d/ea3a60130fdcfb3c4771e44d09f84ebab4ee9bae/motions/cc0/mesh2motion/human-base-animations.glb",
+    "sha256": "406eb0a8dc4ab366e623b79b6e3005a4951392e1bda78ae39c1099d31147733c"
+  }
+]

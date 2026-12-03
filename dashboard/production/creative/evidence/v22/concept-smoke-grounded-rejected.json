@@ -1,0 +1,46 @@
+{
+  "brief": "Make a tiny abstract film about asymmetric balance in a mechanical workshop. The story is told by two levers with an amber counterweight, one moving and the other steady. Use only the registered workshop footage and tell the story as a short visual fragment. The source clips contain 12 and 15 frames.",
+  "brand": "GymMindset",
+  "concepts": [
+    {
+      "title": "Asymmetric Equilibrium",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of force and counterbalance, with the amber counterweight tipping the",
+      "visualStory": "The steady lever remains anchored, while the moving lever swings with increasing intensity, its motion pulling the amber counterweight toward imbalance. As the motion crescendos, the counterweight detaches, causing the moving lever to collapse, and the steady lever to rise, symbolizing the cost of imbalance and the reward of stability."
+    },
+    {
+      "title": "Asymmetric Pulse",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of force and counterbalance, with the amber counterweight tipping the",
+      "visualStory": "The opening frames show the paired levers with 'Peak' at the pivot, then the camera shifts to a close-up of the amber counterweight, emphasizing its stillness. As the moving lever swings, the counterweight remains fixed, creating a visual tension. The final frames pull back to reveal the steady lever subtly rising as the moving one slows, symbolizing the quiet power of balance over motion."
+    },
+    {
+      "title": "Asymmetric Sway",
+      "premise": "In a mechanical workshop, two levers—one steady, one in motion—engage in a silent dialogue of force and counterbalance, with the amber counterweight tipping the",
+      "visualStory": "The opening frames show the paired levers with 'Peak' at the pivot, then the camera lingers on the steady lever as the moving one sways, its motion pulling the amber counterweight in a slow, deliberate arc. The counterweight resists, creating a visual tension, until the moving lever halts abruptly, and the steady lever subtly shifts, symbolizing the quiet power of balance over motion."
+    }
+  ],
+  "conceptReview": {
+    "reviews": [
+      {
+        "index": 0,
+        "relevant": true,
+        "overlap": "duplicate",
+        "priorId": "last-plate",
+        "reason": "The premise of 'Asymmetric Equilibrium' — two levers in dialogue, one steady, one moving, with an amber counterweight tipping the balance — mirrors the thematic structure of 'The last plate', which uses a small, overlooked object (the plate) as a symbol of quiet necessity and balance. Both use minimalism, mechanical imagery, and symbolic weight to tell a story of equilibrium. The visual progression — motion leading to collapse, then restoration — parallels the 'last plate'’s narrative arc of quiet resolution. The title is not a direct paraphrase, but the core concept and emotional arc are structurally and thematically identical to 'The last plate'."
+      },
+      {
+        "index": 1,
+        "relevant": true,
+        "overlap": "duplicate",
+        "priorId": "last-plate",
+        "reason": "Asymmetric Pulse"
+      },
+      {
+        "index": 2,
+        "relevant": true,
+        "overlap": "duplicate",
+        "priorId": "last-plate",
+        "reason": "Asymmetric Sway"
+      }
+    ]
+  }
+}

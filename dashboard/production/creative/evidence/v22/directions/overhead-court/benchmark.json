@@ -1,0 +1,15 @@
+{
+  "direction": "Overhead Court",
+  "model": "FLUX.2 Klein 4B, FP8 distilled",
+  "seed": 211389,
+  "width": 1088,
+  "height": 1920,
+  "steps": 4,
+  "bytes": 3879808,
+  "wallSeconds": 23.359180049000003,
+  "baselineGpuMib": 8764,
+  "sampledPeakGpuMib": 10315,
+  "sampleCount": 16,
+  "paidApiUsd": 0,
+  "assetReview": "required"
+}

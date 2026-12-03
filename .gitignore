@@ -8,3 +8,6 @@ node_modules/
 *.mov
 *.wav
 *.log
+
+/dashboard/production-output/
+__pycache__/

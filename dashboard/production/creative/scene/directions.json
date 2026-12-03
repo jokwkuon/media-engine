@@ -1,0 +1,14 @@
+{
+  "training-floor": {
+    "name": "Training Floor",
+    "prompt": "High-end photographed editorial campaign frame in vertical 9:16, wide low camera from foot end of two parallel realistic gym bench-press stations. Two distinct adult male athletes in different solid charcoal and desaturated teal training kits resting seated after putting the loaded Olympic bars back on metal racks. Both bodies, racks and feet comfortably within the portrait frame. Moody industrial gym, brushed steel uprights against matte dark blue, hard window light spilling from a high window, controlled rim light, unembellished documentary sports look. Believable geometry and contact. No lettering, badges, text, or logos."
+  },
+  "paired-studio": {
+    "name": "Paired Studio",
+    "prompt": "Polished original stylized 3D character animation film keyframe, vertical 9:16 composition. Two distinct adult male athletes in intentionally designed cream and burgundy training clothing, expressive recognizable faces, rendered in detailed fabrics and natural skin. Two parallel bench press rigs with accurately modeled straight silver barbells clearly racked on J-hooks. The foreground lifter sits upright on one bench while the other lifter rests in the back. Warm cream competition hall, cherry-red upholstered benches, crisp softbox shadows. Carefully separated silhouettes, full view of both bodies, clean vertical negative space. No text, logos, or diagrams."
+  },
+  "overhead-court": {
+    "name": "Overhead Court",
+    "prompt": "Original stylized CG sports film still, vertical 9:16, bold orthographic directly overhead camera framing two complete bench press stations as two staggered diagonal lanes on a rubber floor, whole silhouettes and clearly distinct athletes in cobalt and amber performance kit. One adult man sits with feet planted at the head of his workout bench, another rests seated at the second station. Straight knurled barbells sit safely in J-hook racks. Graphic white daylight from the left, soft shadows, charcoal rubber, painted subtle blue and orange floor accents, readable geometry at phone size. No text, logos, overlays, or charts."
+  }
+}

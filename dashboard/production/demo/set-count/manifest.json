@@ -1,0 +1,74 @@
+{
+  "id": "set-count",
+  "brand": "Gym Ranked",
+  "format": "experiment",
+  "sound": 3,
+  "subtitle": "",
+  "style": {
+    "bg": "#241d38",
+    "ink": "#fcf1ff",
+    "accent": "#f6a0df",
+    "muted": "#615176",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "Do sets add up?",
+      "caption": "Researchers compared one, three and five sets.",
+      "visual": "study",
+      "labels": [
+        "1 SET",
+        "5 SETS"
+      ]
+    },
+    {
+      "heading": "The endpoints.",
+      "caption": "Trained men followed their assigned plans for eight weeks.",
+      "visual": "study",
+      "labels": [
+        "1 SET",
+        "5 SETS"
+      ]
+    },
+    {
+      "heading": "Growth varied.",
+      "caption": "Higher volumes favored growth at some measured sites.",
+      "visual": "study",
+      "labels": [
+        "1 SET",
+        "5 SETS"
+      ]
+    }
+  ],
+  "evidence": {
+    "doi": "10.1249/MSS.0000000000001764",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6303131/",
+    "year": 2019,
+    "population": "34 resistance-trained men who completed the study",
+    "conditions": "One, three or five sets per exercise for eight weeks",
+    "measurements": "Squat and bench 1RM, bench endurance and ultrasound muscle thickness",
+    "limitation": "Short study with trained men and specific exercises",
+    "finding": "Higher volumes favored growth at some measured sites."
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

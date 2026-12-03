@@ -1,0 +1,396 @@
+{
+  "version": "2.2",
+  "title": "Between Sets",
+  "premise": "Two lifters follow the same program with different rest intervals.",
+  "editorialIntent": "Use matched movement to establish the comparison, then distinguish the assigned recovery intervals and show the trial outcome.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [
+    "https://pubmed.ncbi.nlm.nih.gov/26605807/"
+  ],
+  "shots": [
+    {
+      "id": "matched-rack",
+      "frames": 105,
+      "intent": "Open on two complete lifts finishing together at matched bench stations.",
+      "phases": [],
+      "overlays": [],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "formlab-training-floor",
+      "lighting": "formlab-cool-window",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "athlete-one",
+          "asset": "formlab-athlete-charcoal",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-bench-finish-rack",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "athlete-three",
+          "asset": "formlab-athlete-teal",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-bench-finish-rack",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "bench-one",
+          "asset": "formlab-approved-bench",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        },
+        {
+          "id": "bench-three",
+          "asset": "formlab-approved-bench",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "camera": {
+        "lens": 36,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              0,
+              -5,
+              1.75
+            ],
+            "target": [
+              0,
+              0,
+              0.9
+            ]
+          },
+          {
+            "frame": 104,
+            "position": [
+              0,
+              -4.8,
+              1.68
+            ],
+            "target": [
+              0,
+              0,
+              0.9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rest-assignment",
+      "frames": 135,
+      "intent": "Cut closer as the athletes recover. Establish the assigned rest conditions.",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 18,
+          "end": 120,
+          "text": "1 minute vs. 3 minutes between sets",
+          "anchor": "top"
+        }
+      ],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "formlab-training-floor",
+      "lighting": "formlab-cool-window",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "athlete-one",
+          "asset": "formlab-athlete-charcoal",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-quiet-rest",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "athlete-three",
+          "asset": "formlab-athlete-teal",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-quiet-rest",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "bench-one",
+          "asset": "formlab-approved-bench",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        },
+        {
+          "id": "bench-three",
+          "asset": "formlab-approved-bench",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "camera": {
+        "lens": 48,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              0,
+              -4.5,
+              1.5
+            ],
+            "target": [
+              0,
+              0,
+              1.12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resume",
+      "frames": 150,
+      "intent": "Compress elapsed rest with a match cut and show both athletes resume the same movement.",
+      "phases": [],
+      "overlays": [],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "formlab-training-floor",
+      "lighting": "formlab-cool-window",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "athlete-one",
+          "asset": "formlab-athlete-charcoal",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-bench-prep-and-press",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "athlete-three",
+          "asset": "formlab-athlete-teal",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-bench-prep-and-press",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "bench-one",
+          "asset": "formlab-approved-bench",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        },
+        {
+          "id": "bench-three",
+          "asset": "formlab-approved-bench",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "camera": {
+        "lens": 35,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              1,
+              -5.5,
+              2.25
+            ],
+            "target": [
+              0,
+              0,
+              0.95
+            ]
+          },
+          {
+            "frame": 149,
+            "position": [
+              0.4,
+              -4.9,
+              1.5
+            ],
+            "target": [
+              0,
+              0,
+              0.85
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trial-outcome",
+      "frames": 150,
+      "intent": "Hold the paired athletes as the study finding comes in.",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 8,
+          "end": 150,
+          "text": "8 weeks · 21 trained young men",
+          "anchor": "top"
+        },
+        {
+          "start": 18,
+          "end": 150,
+          "text": "Three minutes led to greater gains in tested maximal strength.",
+          "anchor": "bottom",
+          "study": {
+            "source": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+            "field": "finding"
+          }
+        }
+      ],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "blender",
+      "environment": "formlab-training-floor",
+      "lighting": "formlab-cool-window",
+      "materialPreset": "as-authored",
+      "actors": [
+        {
+          "id": "athlete-one",
+          "asset": "formlab-athlete-charcoal",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-quiet-rest",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        },
+        {
+          "id": "athlete-three",
+          "asset": "formlab-athlete-teal",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "action": "formlab-quiet-rest",
+          "actionStart": 0,
+          "rate": 1,
+          "expressions": []
+        }
+      ],
+      "props": [
+        {
+          "id": "bench-one",
+          "asset": "formlab-approved-bench",
+          "position": [
+            -0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        },
+        {
+          "id": "bench-three",
+          "asset": "formlab-approved-bench",
+          "position": [
+            0.85,
+            0,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "camera": {
+        "lens": 42,
+        "keys": [
+          {
+            "frame": 0,
+            "position": [
+              0,
+              -5.1,
+              1.7
+            ],
+            "target": [
+              0,
+              0,
+              0.95
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

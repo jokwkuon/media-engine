@@ -1,0 +1,101 @@
+{
+  "technicalPass": true,
+  "creative": {
+    "status": "pending-human-review",
+    "model": "qwen3-vl:8b-instruct",
+    "reviews": [
+      {
+        "scene": 1,
+        "startSeconds": 0,
+        "endSeconds": 3,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 0,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      },
+      {
+        "scene": 2,
+        "startSeconds": 3,
+        "endSeconds": 6,
+        "observations": {
+          "label": "framing=unhelpfully repeated framing",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": "unhelpfully repeated framing"
+        },
+        "findings": [
+          {
+            "scene": 2,
+            "startSeconds": 3,
+            "endSeconds": 6,
+            "category": "incorrect-label",
+            "element": "framing=unhelpfully repeated framing",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 2,
+            "startSeconds": 3,
+            "endSeconds": 6,
+            "category": "repetitive-composition",
+            "element": "unhelpfully repeated framing",
+            "repair": "Reframe this beat to show a distinct piece of evidence or action."
+          }
+        ]
+      },
+      {
+        "scene": 3,
+        "startSeconds": 6,
+        "endSeconds": 9,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 3,
+            "startSeconds": 6,
+            "endSeconds": 9,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "scientific": {
+    "status": "pending-human-review",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6303131/"
+  },
+  "movement": {
+    "status": "not-applicable"
+  },
+  "publishing": "disabled"
+}

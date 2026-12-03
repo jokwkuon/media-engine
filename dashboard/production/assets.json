@@ -1,0 +1,29 @@
+[
+  {
+    "id": "procedural-illustrations",
+    "source": "production/render.py and production/catalog.mjs",
+    "creator": "Media Engine project",
+    "version": "1",
+    "license": "Original project material",
+    "usageRights": "Project illustrations for prototype export. No third-party imagery.",
+    "dependencies": ["Pillow", "dejavu"]
+  },
+  {
+    "id": "procedural-audio",
+    "source": "production/render.py",
+    "creator": "Media Engine project",
+    "version": "1",
+    "license": "Original generated tone arrangement",
+    "usageRights": "Project audio for prototype export. No samples, performers or third-party compositions.",
+    "dependencies": ["FFmpeg aevalsrc"]
+  },
+  {
+    "id": "dejavu",
+    "source": "https://dejavu-fonts.github.io/",
+    "creator": "Bitstream and the DejaVu contributors",
+    "version": "2.37",
+    "license": "Bitstream Vera and public domain additions",
+    "usageRights": "Rendered typography. See upstream terms before redistributing font files.",
+    "dependencies": []
+  }
+]

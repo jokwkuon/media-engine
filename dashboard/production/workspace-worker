@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+: "${MEDIA_WORKSPACE_ROOT:?Configure MEDIA_WORKSPACE_ROOT}"
+mkdir -p "$MEDIA_WORKSPACE_ROOT"
+exec flock -n -E 75 "$MEDIA_WORKSPACE_ROOT/worker.lock" node "$(dirname "$0")/workspace-worker.mjs" "$@"

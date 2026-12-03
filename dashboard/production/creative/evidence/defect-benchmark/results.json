@@ -1,0 +1,416 @@
+{
+  "model": "qwen3-vl:8b-instruct",
+  "total": 9,
+  "evaluated": 9,
+  "detected": 2,
+  "expectedDefects": 8,
+  "missed": [
+    "tiny-text",
+    "cut-title",
+    "wide-body",
+    "reverse-motion",
+    "palette-shift",
+    "blank-hook"
+  ],
+  "complete": true,
+  "results": [
+    {
+      "id": "clean",
+      "file": "clean.jpg",
+      "expected": null,
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "wallSeconds": 9.468536994,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "movement=broken pose transition",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "broken pose transition",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "movement=broken pose transition",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "broken-movement",
+            "element": "broken pose transition",
+            "repair": "Inspect consecutive frames around this pose and repair the relevant keyframes or loop seam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-label",
+      "file": "wrong-label.jpg",
+      "expected": "incorrect-label",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label"
+      ],
+      "detected": true,
+      "otherPredictions": [],
+      "wallSeconds": 7.749280128999999,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiny-text",
+      "file": "tiny-text.jpg",
+      "expected": "poor-typography",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label"
+      ],
+      "wallSeconds": 8.140293949999998,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cut-title",
+      "file": "cut-title.jpg",
+      "expected": "clipping",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label"
+      ],
+      "wallSeconds": 6.324209353999999,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wide-body",
+      "file": "wide-body.jpg",
+      "expected": "distorted-character",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "wallSeconds": 7.085339016000002,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "movement",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "broken pose transition",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "movement",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "broken-movement",
+            "element": "broken pose transition",
+            "repair": "Inspect consecutive frames around this pose and repair the relevant keyframes or loop seam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reverse-motion",
+      "file": "reverse-motion.jpg",
+      "expected": "broken-movement",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label"
+      ],
+      "wallSeconds": 6.7458819619999995,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "wrong words",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "wrong words",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          }
+        ]
+      }
+    },
+    {
+      "id": "palette-shift",
+      "file": "palette-shift.jpg",
+      "expected": "visual-inconsistency",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label",
+        "repetitive-composition"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label",
+        "repetitive-composition"
+      ],
+      "wallSeconds": 6.775612317999999,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "framing",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": "unhelpfully repeated framing"
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "framing",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "repetitive-composition",
+            "element": "unhelpfully repeated framing",
+            "repair": "Reframe this beat to show a distinct piece of evidence or action."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blank-hook",
+      "file": "blank-hook.jpg",
+      "expected": "weak-hook",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "detected": false,
+      "otherPredictions": [
+        "incorrect-label",
+        "broken-movement"
+      ],
+      "wallSeconds": 7.319659383999999,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "movement",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "broken pose transition",
+          "consistency": "",
+          "hook": "",
+          "framing": ""
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "movement",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "broken-movement",
+            "element": "broken pose transition",
+            "repair": "Inspect consecutive frames around this pose and repair the relevant keyframes or loop seam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "same-frame",
+      "file": "same-frame.jpg",
+      "expected": "repetitive-composition",
+      "status": "evaluated",
+      "predicted": [
+        "incorrect-label",
+        "repetitive-composition"
+      ],
+      "detected": true,
+      "otherPredictions": [
+        "incorrect-label"
+      ],
+      "wallSeconds": 6.149290887999996,
+      "report": {
+        "scene": 1,
+        "startSeconds": 1,
+        "endSeconds": 3,
+        "observations": {
+          "label": "framing=unhelpfully repeated framing",
+          "type": "",
+          "clip": "",
+          "body": "",
+          "movement": "",
+          "consistency": "",
+          "hook": "",
+          "framing": "unhelpfully repeated framing"
+        },
+        "findings": [
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "incorrect-label",
+            "element": "framing=unhelpfully repeated framing",
+            "repair": "Replace this label with the corresponding text in the scene manifest and compare the rendered frame."
+          },
+          {
+            "scene": 1,
+            "startSeconds": 1,
+            "endSeconds": 3,
+            "category": "repetitive-composition",
+            "element": "unhelpfully repeated framing",
+            "repair": "Reframe this beat to show a distinct piece of evidence or action."
+          }
+        ]
+      }
+    }
+  ]
+}
