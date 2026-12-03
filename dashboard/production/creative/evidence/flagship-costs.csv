@@ -1,0 +1,5 @@
+film,graphics_composite_and_qc_seconds,blender_gpu_seconds,blender_cpu_repair_seconds,paid_api_usd,estimated_electricity_usd
+formlab,59.9,0,0,0,0.000374
+gymmindset,64.77,54.96,53.53,0,0.001426
+dailygym,49.96,157.14,0,0,0.002276
+walk-it-off,91.52,1926.97,0,0,0.024659

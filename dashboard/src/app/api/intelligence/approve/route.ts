@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { proposalSchema } from "../../../../lib/proposal";
+import { discoveryApprovalSchema, proposalSchema } from "../../../../lib/proposal";
 
 const approvalSchema = proposalSchema.extend({
+  opportunity: discoveryApprovalSchema.optional(),
   campaign: z.string().trim().max(150).default(""),
 });
 
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   const headers = { apikey: key, Authorization: auth, "Content-Type": "application/json" };
   const signal = AbortSignal.any([req.signal, AbortSignal.timeout(10000)]);
   try {
-    const response = await fetch(base + "/rest/v1/rpc/approve_content_proposal", {
+    const response = await fetch(base + "/rest/v1/rpc/approve_creative_opportunity", {
       method: "POST",
       headers,
       signal,
@@ -35,12 +36,17 @@ export async function POST(req: Request) {
         proposal_outline: p.outline,
         proposal_cta: p.cta,
         proposal_metric: p.metric,
+        opportunity: p.opportunity ?? null,
       }),
     });
     if (response.status === 401) return Response.json({ error: "Session expired." }, { status: 401 });
     const result = await response.json();
-    if (response.status === 403 || result.code === "P0002") return Response.json({ error: "Account not accessible." }, { status: 404 });
+    if (result.code === "PGRST202") return Response.json({ error: "Creative approval is unavailable until the production database migrations are applied." }, { status: 503 });
+    if (response.status === 403 || result.code === "P0002") return Response.json({ error: "Account or evidence not accessible." }, { status: 404 });
     if (result.code === "22023") return Response.json({ error: "Invalid proposal." }, { status: 400 });
+    if (result.code === "23505" || result.code === "40001") {
+      return Response.json({ error: "The Calendar slot or research has changed. Refresh the opportunity or choose another date." }, { status: 409 });
+    }
     if (!response.ok) throw Error("Approval database request failed");
     return Response.json(result, { status: result.alreadyAdded ? 200 : 201 });
   } catch {

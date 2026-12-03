@@ -1,0 +1,1189 @@
+{
+  "scope": "Deterministic encoding and pixel defects. Static sources receive a synthetic pan. No vision inference or professional creative claims.",
+  "sourceCount": 6,
+  "sources": [
+    "production/creative/evidence/v22/fixture/artifact-source.mp4",
+    "production/creative/evidence/v22/directions/overhead-court/style-frame.png",
+    "production/creative/evidence/v22/directions/paired-studio/style-frame.png",
+    "production/creative/evidence/v22/directions/training-floor/style-frame.png",
+    "production/creative/evidence/v22/wan/quiet/video.mp4",
+    "production/creative/evidence/v22/wan/glance/video.mp4"
+  ],
+  "split": "Disjoint source groups",
+  "metrics": {
+    "black-segment": {
+      "tp": 12,
+      "fp": 0,
+      "criticalMisses": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "frozen-motion": {
+      "tp": 6,
+      "fp": 0,
+      "criticalMisses": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "dimensions": {
+      "tp": 6,
+      "fp": 0,
+      "criticalMisses": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "frame-timing": {
+      "tp": 6,
+      "fp": 0,
+      "criticalMisses": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "cleanAcceptance": 1,
+  "criticalDetection": 1,
+  "uncertainty": 0,
+  "executionFailures": 0,
+  "examples": [
+    {
+      "id": "fixture-0-clean",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-0-black-hook",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-0-black-tail",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-0-frozen",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-0-resized",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-0-wrong-rate",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-1-clean",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-1-black-hook",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-1-black-tail",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-1-frozen",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-1-resized",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-1-wrong-rate",
+      "sourceGroup": 0,
+      "split": "calibration",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-2-clean",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-2-black-hook",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-2-black-tail",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-2-frozen",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-2-resized",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-2-wrong-rate",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-3-clean",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-3-black-hook",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-3-black-tail",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-3-frozen",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-3-resized",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-3-wrong-rate",
+      "sourceGroup": 1,
+      "split": "calibration",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-4-clean",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-4-black-hook",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-4-black-tail",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-4-frozen",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-4-resized",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-4-wrong-rate",
+      "sourceGroup": 2,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-5-clean",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-5-black-hook",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-5-black-tail",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-5-frozen",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-5-resized",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-5-wrong-rate",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-6-clean",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-6-black-hook",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-6-black-tail",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-6-frozen",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-6-resized",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-6-wrong-rate",
+      "sourceGroup": 3,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-7-clean",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-7-black-hook",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-7-black-tail",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-7-frozen",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-7-resized",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-7-wrong-rate",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-8-clean",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-8-black-hook",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-8-black-tail",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-8-frozen",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-8-resized",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-8-wrong-rate",
+      "sourceGroup": 4,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-9-clean",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": null,
+      "severity": null,
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-9-black-hook",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-9-black-tail",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": "black-segment",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "fail",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "fail",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-9-frozen",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": "frozen-motion",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "fail",
+        "dimensions": "pass",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "fail"
+      }
+    },
+    {
+      "id": "fixture-9-resized",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": "dimensions",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "fail",
+        "frame-timing": "pass"
+      },
+      "observed": {
+        "dimensions": "fail",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    },
+    {
+      "id": "fixture-9-wrong-rate",
+      "sourceGroup": 5,
+      "split": "held-out",
+      "fault": "frame-timing",
+      "severity": "critical",
+      "expected": {
+        "black-segment": "pass",
+        "frozen-motion": "pass",
+        "dimensions": "pass",
+        "frame-timing": "fail"
+      },
+      "observed": {
+        "dimensions": "pass",
+        "frame-timing": "fail",
+        "black-segment": "pass",
+        "frozen-motion": "pass"
+      }
+    }
+  ]
+}

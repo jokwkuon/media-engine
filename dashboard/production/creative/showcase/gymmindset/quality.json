@@ -1,0 +1,36 @@
+{
+  "technical": {
+    "status": "pass",
+    "findings": [],
+    "frames": 510,
+    "audio_peak_dbfs": -11.8
+  },
+  "creative": {
+    "status": "pending-editorial-playback-review",
+    "layout": {
+      "viewport": [
+        1080,
+        1920
+      ],
+      "margin": {
+        "top": 130,
+        "left": 96,
+        "right": 984,
+        "bottom": 1720
+      },
+      "findings": []
+    },
+    "editorialNotes": "../README.md#editorial-judgment"
+  },
+  "scientific": {
+    "status": "no-study-claim"
+  },
+  "movement": {
+    "status": "not-applicable"
+  },
+  "publishing": "disabled",
+  "sha256": "9edffe4444fd0c7dfe870a80a028970048a2c48d188a5fae590ce2903eb22e1f",
+  "bytes": 5121796,
+  "wallSeconds": 64.773914654,
+  "paidApiUsd": 0
+}

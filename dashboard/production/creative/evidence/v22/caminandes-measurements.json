@@ -1,0 +1,1574 @@
+{
+  "source": "caminandes_gran_dillama.mp4",
+  "sha256": "468e6743c674689a728726bbe4bb4b2a65bd8702a89f021af26a8bb4d450eebd",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24.0,
+  "frameCount": 3505,
+  "durationSeconds": 146.04166666666666,
+  "scenes": [
+    {
+      "scene": 1,
+      "startFrame": 0,
+      "endFrameExclusive": 46,
+      "startSeconds": 0.0,
+      "endSeconds": 1.9166666666666667,
+      "framesSampled": [
+        0,
+        22,
+        45
+      ],
+      "contactSheet": "scene-001.jpg",
+      "nativeSamples": [
+        "frame-0000000.jpg",
+        "frame-0000022.jpg",
+        "frame-0000045.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "startFrame": 46,
+      "endFrameExclusive": 347,
+      "startSeconds": 1.9166666666666667,
+      "endSeconds": 14.458333333333334,
+      "framesSampled": [
+        46,
+        196,
+        346
+      ],
+      "contactSheet": "scene-002.jpg",
+      "nativeSamples": [
+        "frame-0000046.jpg",
+        "frame-0000196.jpg",
+        "frame-0000346.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          10.0,
+          18.0,
+          20.0
+        ],
+        [
+          109.0,
+          183.0,
+          200.0
+        ],
+        [
+          80.0,
+          177.0,
+          192.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.001,
+          "medianDy": -0.0,
+          "p90Magnitude": 12.153
+        },
+        {
+          "medianDx": 0.002,
+          "medianDy": -0.098,
+          "p90Magnitude": 19.164
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "startFrame": 347,
+      "endFrameExclusive": 441,
+      "startSeconds": 14.458333333333334,
+      "endSeconds": 18.375,
+      "framesSampled": [
+        347,
+        393,
+        440
+      ],
+      "contactSheet": "scene-003.jpg",
+      "nativeSamples": [
+        "frame-0000347.jpg",
+        "frame-0000393.jpg",
+        "frame-0000440.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          78.0,
+          177.0,
+          193.0
+        ],
+        [
+          75.0,
+          175.0,
+          192.0
+        ],
+        [
+          78.0,
+          175.0,
+          193.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.003,
+          "medianDy": -0.0,
+          "p90Magnitude": 15.714
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 8.564
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "startFrame": 441,
+      "endFrameExclusive": 488,
+      "startSeconds": 18.375,
+      "endSeconds": 20.333333333333332,
+      "framesSampled": [
+        441,
+        464,
+        487
+      ],
+      "contactSheet": "scene-004.jpg",
+      "nativeSamples": [
+        "frame-0000441.jpg",
+        "frame-0000464.jpg",
+        "frame-0000487.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          95.0,
+          176.0,
+          200.0
+        ],
+        [
+          96.0,
+          177.0,
+          200.0
+        ],
+        [
+          56.0,
+          147.0,
+          198.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.723,
+          "medianDy": -0.027,
+          "p90Magnitude": 3.314
+        },
+        {
+          "medianDx": -0.156,
+          "medianDy": -0.0,
+          "p90Magnitude": 31.206
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "startFrame": 488,
+      "endFrameExclusive": 671,
+      "startSeconds": 20.333333333333332,
+      "endSeconds": 27.958333333333332,
+      "framesSampled": [
+        488,
+        579,
+        670
+      ],
+      "contactSheet": "scene-005.jpg",
+      "nativeSamples": [
+        "frame-0000488.jpg",
+        "frame-0000579.jpg",
+        "frame-0000670.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          49.0,
+          142.0,
+          198.0
+        ],
+        [
+          90.0,
+          177.0,
+          200.0
+        ],
+        [
+          91.0,
+          176.0,
+          200.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 2.827,
+          "p90Magnitude": 20.091
+        },
+        {
+          "medianDx": -4.635,
+          "medianDy": -0.0,
+          "p90Magnitude": 27.004
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "startFrame": 671,
+      "endFrameExclusive": 809,
+      "startSeconds": 27.958333333333332,
+      "endSeconds": 33.708333333333336,
+      "framesSampled": [
+        671,
+        739,
+        808
+      ],
+      "contactSheet": "scene-006.jpg",
+      "nativeSamples": [
+        "frame-0000671.jpg",
+        "frame-0000739.jpg",
+        "frame-0000808.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          76.0,
+          171.0,
+          192.0
+        ],
+        [
+          76.0,
+          170.0,
+          192.0
+        ],
+        [
+          75.0,
+          173.0,
+          193.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.001,
+          "medianDy": -0.0,
+          "p90Magnitude": 7.561
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 11.365
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "startFrame": 809,
+      "endFrameExclusive": 881,
+      "startSeconds": 33.708333333333336,
+      "endSeconds": 36.708333333333336,
+      "framesSampled": [
+        809,
+        844,
+        880
+      ],
+      "contactSheet": "scene-007.jpg",
+      "nativeSamples": [
+        "frame-0000809.jpg",
+        "frame-0000844.jpg",
+        "frame-0000880.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          59.0,
+          110.0,
+          172.0
+        ],
+        [
+          58.0,
+          109.0,
+          173.0
+        ],
+        [
+          55.0,
+          97.0,
+          170.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.002,
+          "medianDy": -3.762,
+          "p90Magnitude": 14.134
+        },
+        {
+          "medianDx": -0.002,
+          "medianDy": -0.137,
+          "p90Magnitude": 17.689
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "startFrame": 881,
+      "endFrameExclusive": 951,
+      "startSeconds": 36.708333333333336,
+      "endSeconds": 39.625,
+      "framesSampled": [
+        881,
+        915,
+        950
+      ],
+      "contactSheet": "scene-008.jpg",
+      "nativeSamples": [
+        "frame-0000881.jpg",
+        "frame-0000915.jpg",
+        "frame-0000950.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          55.0,
+          141.0,
+          188.0
+        ],
+        [
+          57.0,
+          144.0,
+          189.0
+        ],
+        [
+          55.0,
+          145.0,
+          192.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.053,
+          "medianDy": 1.484,
+          "p90Magnitude": 13.137
+        },
+        {
+          "medianDx": 0.027,
+          "medianDy": 4.797,
+          "p90Magnitude": 13.64
+        }
+      ]
+    },
+    {
+      "scene": 9,
+      "startFrame": 951,
+      "endFrameExclusive": 979,
+      "startSeconds": 39.625,
+      "endSeconds": 40.791666666666664,
+      "framesSampled": [
+        951,
+        964,
+        978
+      ],
+      "contactSheet": "scene-009.jpg",
+      "nativeSamples": [
+        "frame-0000951.jpg",
+        "frame-0000964.jpg",
+        "frame-0000978.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          54.0,
+          101.0,
+          196.0
+        ],
+        [
+          55.0,
+          103.0,
+          198.0
+        ],
+        [
+          58.0,
+          114.0,
+          202.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 0.227
+        },
+        {
+          "medianDx": -0.002,
+          "medianDy": 2.877,
+          "p90Magnitude": 41.657
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "startFrame": 979,
+      "endFrameExclusive": 1020,
+      "startSeconds": 40.791666666666664,
+      "endSeconds": 42.5,
+      "framesSampled": [
+        979,
+        999,
+        1019
+      ],
+      "contactSheet": "scene-010.jpg",
+      "nativeSamples": [
+        "frame-0000979.jpg",
+        "frame-0000999.jpg",
+        "frame-0001019.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          58.0,
+          111.0,
+          203.0
+        ],
+        [
+          67.0,
+          172.0,
+          209.0
+        ],
+        [
+          60.0,
+          157.0,
+          193.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -7.319,
+          "medianDy": -0.621,
+          "p90Magnitude": 43.575
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.467
+        }
+      ]
+    },
+    {
+      "scene": 11,
+      "startFrame": 1020,
+      "endFrameExclusive": 1136,
+      "startSeconds": 42.5,
+      "endSeconds": 47.333333333333336,
+      "framesSampled": [
+        1020,
+        1077,
+        1135
+      ],
+      "contactSheet": "scene-011.jpg",
+      "nativeSamples": [
+        "frame-0001020.jpg",
+        "frame-0001077.jpg",
+        "frame-0001135.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          92.0,
+          179.0,
+          200.0
+        ],
+        [
+          91.0,
+          179.0,
+          200.0
+        ],
+        [
+          96.0,
+          180.0,
+          200.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.001,
+          "medianDy": -0.0,
+          "p90Magnitude": 0.287
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 2.893
+        }
+      ]
+    },
+    {
+      "scene": 12,
+      "startFrame": 1136,
+      "endFrameExclusive": 1287,
+      "startSeconds": 47.333333333333336,
+      "endSeconds": 53.625,
+      "framesSampled": [
+        1136,
+        1211,
+        1286
+      ],
+      "contactSheet": "scene-012.jpg",
+      "nativeSamples": [
+        "frame-0001136.jpg",
+        "frame-0001211.jpg",
+        "frame-0001286.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          85.0,
+          184.0,
+          208.0
+        ],
+        [
+          86.0,
+          184.0,
+          207.0
+        ],
+        [
+          91.0,
+          183.0,
+          208.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.039,
+          "medianDy": -0.021,
+          "p90Magnitude": 1.796
+        },
+        {
+          "medianDx": -0.041,
+          "medianDy": 0.001,
+          "p90Magnitude": 4.613
+        }
+      ]
+    },
+    {
+      "scene": 13,
+      "startFrame": 1287,
+      "endFrameExclusive": 1406,
+      "startSeconds": 53.625,
+      "endSeconds": 58.583333333333336,
+      "framesSampled": [
+        1287,
+        1346,
+        1405
+      ],
+      "contactSheet": "scene-013.jpg",
+      "nativeSamples": [
+        "frame-0001287.jpg",
+        "frame-0001346.jpg",
+        "frame-0001405.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          71.0,
+          180.0,
+          192.0
+        ],
+        [
+          73.0,
+          180.0,
+          192.0
+        ],
+        [
+          73.0,
+          181.0,
+          192.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.808,
+          "medianDy": -0.0,
+          "p90Magnitude": 25.506
+        },
+        {
+          "medianDx": -0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 10.08
+        }
+      ]
+    },
+    {
+      "scene": 14,
+      "startFrame": 1406,
+      "endFrameExclusive": 1798,
+      "startSeconds": 58.583333333333336,
+      "endSeconds": 74.91666666666667,
+      "framesSampled": [
+        1406,
+        1601,
+        1797
+      ],
+      "contactSheet": "scene-014.jpg",
+      "nativeSamples": [
+        "frame-0001406.jpg",
+        "frame-0001601.jpg",
+        "frame-0001797.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          62.0,
+          167.0,
+          193.0
+        ],
+        [
+          62.0,
+          166.0,
+          193.0
+        ],
+        [
+          62.0,
+          167.0,
+          193.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.001,
+          "medianDy": 0.001,
+          "p90Magnitude": 19.096
+        },
+        {
+          "medianDx": -0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 0.115
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "startFrame": 1798,
+      "endFrameExclusive": 1845,
+      "startSeconds": 74.91666666666667,
+      "endSeconds": 76.875,
+      "framesSampled": [
+        1798,
+        1821,
+        1844
+      ],
+      "contactSheet": "scene-015.jpg",
+      "nativeSamples": [
+        "frame-0001798.jpg",
+        "frame-0001821.jpg",
+        "frame-0001844.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        }
+      ]
+    },
+    {
+      "scene": 16,
+      "startFrame": 1845,
+      "endFrameExclusive": 2058,
+      "startSeconds": 76.875,
+      "endSeconds": 85.75,
+      "framesSampled": [
+        1845,
+        1951,
+        2057
+      ],
+      "contactSheet": "scene-016.jpg",
+      "nativeSamples": [
+        "frame-0001845.jpg",
+        "frame-0001951.jpg",
+        "frame-0002057.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          66.0,
+          144.0,
+          188.0
+        ],
+        [
+          68.0,
+          146.0,
+          188.0
+        ],
+        [
+          67.0,
+          134.0,
+          188.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.02,
+          "medianDy": 1.041,
+          "p90Magnitude": 10.124
+        },
+        {
+          "medianDx": 8.957,
+          "medianDy": -1.956,
+          "p90Magnitude": 20.729
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "startFrame": 2058,
+      "endFrameExclusive": 2097,
+      "startSeconds": 85.75,
+      "endSeconds": 87.375,
+      "framesSampled": [
+        2058,
+        2077,
+        2096
+      ],
+      "contactSheet": "scene-017.jpg",
+      "nativeSamples": [
+        "frame-0002058.jpg",
+        "frame-0002077.jpg",
+        "frame-0002096.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          70.0,
+          134.0,
+          187.0
+        ],
+        [
+          86.0,
+          160.0,
+          177.0
+        ],
+        [
+          87.0,
+          161.0,
+          177.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 1.603,
+          "medianDy": 2.343,
+          "p90Magnitude": 21.993
+        },
+        {
+          "medianDx": 0.001,
+          "medianDy": -0.002,
+          "p90Magnitude": 13.768
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "startFrame": 2097,
+      "endFrameExclusive": 2114,
+      "startSeconds": 87.375,
+      "endSeconds": 88.08333333333333,
+      "framesSampled": [
+        2097,
+        2105,
+        2113
+      ],
+      "contactSheet": "scene-018.jpg",
+      "nativeSamples": [
+        "frame-0002097.jpg",
+        "frame-0002105.jpg",
+        "frame-0002113.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          86.0,
+          196.0,
+          212.0
+        ],
+        [
+          107.0,
+          195.0,
+          216.0
+        ],
+        [
+          111.0,
+          141.0,
+          199.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.083,
+          "medianDy": 2.314,
+          "p90Magnitude": 37.095
+        },
+        {
+          "medianDx": 0.057,
+          "medianDy": 0.454,
+          "p90Magnitude": 30.299
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "startFrame": 2114,
+      "endFrameExclusive": 2213,
+      "startSeconds": 88.08333333333333,
+      "endSeconds": 92.20833333333333,
+      "framesSampled": [
+        2114,
+        2163,
+        2212
+      ],
+      "contactSheet": "scene-019.jpg",
+      "nativeSamples": [
+        "frame-0002114.jpg",
+        "frame-0002163.jpg",
+        "frame-0002212.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          118.0,
+          186.0,
+          243.0
+        ],
+        [
+          3.0,
+          23.0,
+          124.0
+        ],
+        [
+          2.0,
+          15.0,
+          45.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.033,
+          "medianDy": -0.024,
+          "p90Magnitude": 24.451
+        },
+        {
+          "medianDx": -0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 8.566
+        }
+      ]
+    },
+    {
+      "scene": 20,
+      "startFrame": 2213,
+      "endFrameExclusive": 2384,
+      "startSeconds": 92.20833333333333,
+      "endSeconds": 99.33333333333333,
+      "framesSampled": [
+        2213,
+        2298,
+        2383
+      ],
+      "contactSheet": "scene-020.jpg",
+      "nativeSamples": [
+        "frame-0002213.jpg",
+        "frame-0002298.jpg",
+        "frame-0002383.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          28.0,
+          56.0,
+          193.0
+        ],
+        [
+          23.0,
+          47.0,
+          136.0
+        ],
+        [
+          15.0,
+          17.0,
+          22.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.47,
+          "medianDy": -0.0,
+          "p90Magnitude": 36.131
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 10.466
+        }
+      ]
+    },
+    {
+      "scene": 21,
+      "startFrame": 2384,
+      "endFrameExclusive": 2752,
+      "startSeconds": 99.33333333333333,
+      "endSeconds": 114.66666666666667,
+      "framesSampled": [
+        2384,
+        2567,
+        2751
+      ],
+      "contactSheet": "scene-021.jpg",
+      "nativeSamples": [
+        "frame-0002384.jpg",
+        "frame-0002567.jpg",
+        "frame-0002751.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          34.0,
+          75.0,
+          106.0
+        ],
+        [
+          56.0,
+          159.0,
+          211.0
+        ],
+        [
+          60.0,
+          177.0,
+          212.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.039,
+          "medianDy": 0.427,
+          "p90Magnitude": 26.312
+        },
+        {
+          "medianDx": -0.0,
+          "medianDy": 0.161,
+          "p90Magnitude": 33.906
+        }
+      ]
+    },
+    {
+      "scene": 22,
+      "startFrame": 2752,
+      "endFrameExclusive": 2850,
+      "startSeconds": 114.66666666666667,
+      "endSeconds": 118.75,
+      "framesSampled": [
+        2752,
+        2800,
+        2849
+      ],
+      "contactSheet": "scene-022.jpg",
+      "nativeSamples": [
+        "frame-0002752.jpg",
+        "frame-0002800.jpg",
+        "frame-0002849.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          76.0,
+          133.0,
+          193.0
+        ],
+        [
+          76.0,
+          134.0,
+          193.0
+        ],
+        [
+          76.0,
+          134.0,
+          193.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.002,
+          "medianDy": -0.001,
+          "p90Magnitude": 0.232
+        },
+        {
+          "medianDx": -0.001,
+          "medianDy": -0.001,
+          "p90Magnitude": 0.205
+        }
+      ]
+    },
+    {
+      "scene": 23,
+      "startFrame": 2850,
+      "endFrameExclusive": 3102,
+      "startSeconds": 118.75,
+      "endSeconds": 129.25,
+      "framesSampled": [
+        2850,
+        2975,
+        3101
+      ],
+      "contactSheet": "scene-023.jpg",
+      "nativeSamples": [
+        "frame-0002850.jpg",
+        "frame-0002975.jpg",
+        "frame-0003101.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          126.0,
+          190.0,
+          215.0
+        ],
+        [
+          129.0,
+          192.0,
+          214.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 9.501
+        },
+        {
+          "medianDx": -0.001,
+          "medianDy": -0.022,
+          "p90Magnitude": 6.18
+        }
+      ]
+    },
+    {
+      "scene": 24,
+      "startFrame": 3102,
+      "endFrameExclusive": 3126,
+      "startSeconds": 129.25,
+      "endSeconds": 130.25,
+      "framesSampled": [
+        3102,
+        3113,
+        3125
+      ],
+      "contactSheet": "scene-024.jpg",
+      "nativeSamples": [
+        "frame-0003102.jpg",
+        "frame-0003113.jpg",
+        "frame-0003125.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        }
+      ]
+    },
+    {
+      "scene": 25,
+      "startFrame": 3126,
+      "endFrameExclusive": 3216,
+      "startSeconds": 130.25,
+      "endSeconds": 134.0,
+      "framesSampled": [
+        3126,
+        3170,
+        3215
+      ],
+      "contactSheet": "scene-025.jpg",
+      "nativeSamples": [
+        "frame-0003126.jpg",
+        "frame-0003170.jpg",
+        "frame-0003215.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          68.0,
+          130.0,
+          189.0
+        ],
+        [
+          71.0,
+          134.0,
+          189.0
+        ],
+        [
+          69.0,
+          122.0,
+          186.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -3.815,
+          "medianDy": -2.52,
+          "p90Magnitude": 23.073
+        },
+        {
+          "medianDx": -0.889,
+          "medianDy": 0.18,
+          "p90Magnitude": 17.901
+        }
+      ]
+    },
+    {
+      "scene": 26,
+      "startFrame": 3216,
+      "endFrameExclusive": 3254,
+      "startSeconds": 134.0,
+      "endSeconds": 135.58333333333334,
+      "framesSampled": [
+        3216,
+        3234,
+        3253
+      ],
+      "contactSheet": "scene-026.jpg",
+      "nativeSamples": [
+        "frame-0003216.jpg",
+        "frame-0003234.jpg",
+        "frame-0003253.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          69.0,
+          121.0,
+          186.0
+        ],
+        [
+          46.0,
+          104.0,
+          181.0
+        ],
+        [
+          45.0,
+          131.0,
+          198.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 1.254,
+          "medianDy": 6.35,
+          "p90Magnitude": 20.942
+        },
+        {
+          "medianDx": 0.7,
+          "medianDy": -0.011,
+          "p90Magnitude": 19.376
+        }
+      ]
+    },
+    {
+      "scene": 27,
+      "startFrame": 3254,
+      "endFrameExclusive": 3388,
+      "startSeconds": 135.58333333333334,
+      "endSeconds": 141.16666666666666,
+      "framesSampled": [
+        3254,
+        3320,
+        3387
+      ],
+      "contactSheet": "scene-027.jpg",
+      "nativeSamples": [
+        "frame-0003254.jpg",
+        "frame-0003320.jpg",
+        "frame-0003387.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          46.0,
+          133.0,
+          199.0
+        ],
+        [
+          86.0,
+          168.0,
+          206.0
+        ],
+        [
+          94.0,
+          172.0,
+          208.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": -0.205,
+          "medianDy": -0.657,
+          "p90Magnitude": 19.343
+        },
+        {
+          "medianDx": -8.517,
+          "medianDy": 3.095,
+          "p90Magnitude": 35.111
+        }
+      ]
+    },
+    {
+      "scene": 28,
+      "startFrame": 3388,
+      "endFrameExclusive": 3504,
+      "startSeconds": 141.16666666666666,
+      "endSeconds": 146.0,
+      "framesSampled": [
+        3388,
+        3445,
+        3503
+      ],
+      "contactSheet": "scene-028.jpg",
+      "nativeSamples": [
+        "frame-0003388.jpg",
+        "frame-0003445.jpg",
+        "frame-0003503.jpg"
+      ],
+      "lumaP10P50P90": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sampledOpticalFlow": [
+        {
+          "medianDx": 0.0,
+          "medianDy": -0.0,
+          "p90Magnitude": 0.0
+        },
+        {
+          "medianDx": 0.0,
+          "medianDy": 0.0,
+          "p90Magnitude": 0.0
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "hasAudio": true,
+    "energyOnsetCandidates": [
+      {
+        "seconds": 7.55,
+        "rmsDbfs": -27.2
+      },
+      {
+        "seconds": 9.55,
+        "rmsDbfs": -27.9
+      },
+      {
+        "seconds": 14.75,
+        "rmsDbfs": -27.1
+      },
+      {
+        "seconds": 15.55,
+        "rmsDbfs": -31.3
+      },
+      {
+        "seconds": 17.55,
+        "rmsDbfs": -27.1
+      },
+      {
+        "seconds": 18.75,
+        "rmsDbfs": -17.0
+      },
+      {
+        "seconds": 21.55,
+        "rmsDbfs": -26.0
+      },
+      {
+        "seconds": 27.55,
+        "rmsDbfs": -26.6
+      },
+      {
+        "seconds": 29.55,
+        "rmsDbfs": -28.5
+      },
+      {
+        "seconds": 31.55,
+        "rmsDbfs": -24.0
+      },
+      {
+        "seconds": 44.05,
+        "rmsDbfs": -25.7
+      },
+      {
+        "seconds": 45.3,
+        "rmsDbfs": -28.3
+      },
+      {
+        "seconds": 47.4,
+        "rmsDbfs": -24.6
+      },
+      {
+        "seconds": 54.65,
+        "rmsDbfs": -20.4
+      },
+      {
+        "seconds": 56.475,
+        "rmsDbfs": -17.1
+      },
+      {
+        "seconds": 57.875,
+        "rmsDbfs": -30.4
+      },
+      {
+        "seconds": 58.325,
+        "rmsDbfs": -26.8
+      },
+      {
+        "seconds": 58.475,
+        "rmsDbfs": -28.7
+      },
+      {
+        "seconds": 58.825,
+        "rmsDbfs": -26.1
+      },
+      {
+        "seconds": 59.0,
+        "rmsDbfs": -18.1
+      },
+      {
+        "seconds": 59.8,
+        "rmsDbfs": -27.7
+      },
+      {
+        "seconds": 67.575,
+        "rmsDbfs": -27.3
+      },
+      {
+        "seconds": 69.1,
+        "rmsDbfs": -28.6
+      },
+      {
+        "seconds": 69.9,
+        "rmsDbfs": -22.1
+      },
+      {
+        "seconds": 70.525,
+        "rmsDbfs": -24.2
+      },
+      {
+        "seconds": 70.95,
+        "rmsDbfs": -32.7
+      },
+      {
+        "seconds": 73.7,
+        "rmsDbfs": -23.6
+      },
+      {
+        "seconds": 79.65,
+        "rmsDbfs": -12.8
+      },
+      {
+        "seconds": 82.575,
+        "rmsDbfs": -13.2
+      },
+      {
+        "seconds": 83.55,
+        "rmsDbfs": -13.4
+      },
+      {
+        "seconds": 103.375,
+        "rmsDbfs": -12.3
+      },
+      {
+        "seconds": 114.8,
+        "rmsDbfs": -26.0
+      },
+      {
+        "seconds": 115.675,
+        "rmsDbfs": -27.6
+      },
+      {
+        "seconds": 116.225,
+        "rmsDbfs": -30.5
+      },
+      {
+        "seconds": 117.65,
+        "rmsDbfs": -11.3
+      },
+      {
+        "seconds": 118.875,
+        "rmsDbfs": -8.0
+      },
+      {
+        "seconds": 119.3,
+        "rmsDbfs": -7.9
+      },
+      {
+        "seconds": 122.175,
+        "rmsDbfs": -11.3
+      },
+      {
+        "seconds": 122.875,
+        "rmsDbfs": -11.3
+      },
+      {
+        "seconds": 123.4,
+        "rmsDbfs": -13.9
+      },
+      {
+        "seconds": 124.2,
+        "rmsDbfs": -6.1
+      },
+      {
+        "seconds": 126.65,
+        "rmsDbfs": -6.6
+      }
+    ],
+    "onsetBasis": "25 ms RMS windows, 9 dB rise above the preceding window, -34 dBFS floor.",
+    "silenceThresholdDb": -38,
+    "silenceMarkers": [
+      {
+        "kind": "start",
+        "seconds": 0.0
+      },
+      {
+        "kind": "end",
+        "seconds": 1.866313
+      },
+      {
+        "kind": "start",
+        "seconds": 98.663313
+      },
+      {
+        "kind": "end",
+        "seconds": 99.361187
+      },
+      {
+        "kind": "start",
+        "seconds": 112.454542
+      },
+      {
+        "kind": "end",
+        "seconds": 112.918271
+      },
+      {
+        "kind": "start",
+        "seconds": 112.918667
+      },
+      {
+        "kind": "end",
+        "seconds": 113.710833
+      },
+      {
+        "kind": "start",
+        "seconds": 114.364854
+      },
+      {
+        "kind": "end",
+        "seconds": 114.742542
+      },
+      {
+        "kind": "start",
+        "seconds": 116.790417
+      },
+      {
+        "kind": "end",
+        "seconds": 117.159687
+      },
+      {
+        "kind": "start",
+        "seconds": 117.266479
+      },
+      {
+        "kind": "end",
+        "seconds": 117.444792
+      },
+      {
+        "kind": "start",
+        "seconds": 142.731458
+      },
+      {
+        "kind": "end",
+        "seconds": 146.048
+      }
+    ]
+  },
+  "sceneDetection": {
+    "method": "PySceneDetect ContentDetector",
+    "threshold": 27.0
+  },
+  "timingBasis": "Frame indices divided by nominal FPS. Variable-rate recordings require timestamp verification.",
+  "motionBasis": "Optical flow measures apparent movement between samples. Camera movement needs interpretation."
+}

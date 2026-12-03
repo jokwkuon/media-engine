@@ -1,0 +1,74 @@
+{
+  "id": "curl-range",
+  "brand": "FormLab",
+  "format": "experiment",
+  "sound": 2,
+  "subtitle": "",
+  "style": {
+    "bg": "#10292a",
+    "ink": "#e0f8ee",
+    "accent": "#60e6c2",
+    "muted": "#315556",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "How far to curl?",
+      "caption": "Researchers compared full and partial elbow flexion.",
+      "visual": "study",
+      "labels": [
+        "FULL RANGE",
+        "PARTIAL RANGE"
+      ]
+    },
+    {
+      "heading": "Two arcs.",
+      "caption": "Young untrained men lifted twice a week for ten weeks.",
+      "visual": "study",
+      "labels": [
+        "FULL RANGE",
+        "PARTIAL RANGE"
+      ]
+    },
+    {
+      "heading": "Strength test.",
+      "caption": "The full-range group gained more maximal elbow-flexion strength.",
+      "visual": "study",
+      "labels": [
+        "FULL RANGE",
+        "PARTIAL RANGE"
+      ]
+    }
+  ],
+  "evidence": {
+    "doi": "10.1519/JSC.0b013e31823a3b15",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22027847/",
+    "year": 2012,
+    "population": "Young untrained men in the two training groups",
+    "conditions": "Full versus partial elbow flexion, twice weekly for ten weeks",
+    "measurements": "Elbow flexion 1RM and ultrasound muscle thickness",
+    "limitation": "One exercise and an untrained sample",
+    "finding": "The full-range group gained more maximal elbow-flexion strength."
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

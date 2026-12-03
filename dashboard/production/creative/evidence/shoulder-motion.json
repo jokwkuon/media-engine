@@ -1,0 +1,20 @@
+{
+  "movement": "shoulder",
+  "framesChecked": 121,
+  "framesPerLoop": 120,
+  "fps": 30,
+  "angleMinDegrees": 1.946921303806628,
+  "angleMaxDegrees": 78.93646208689151,
+  "peakFrame": 61,
+  "troughFrame": 1,
+  "maxFrameStepDegrees": 2.014922880626685,
+  "seamDegrees": 0.0,
+  "maxLeftRightUpperArmDifferenceDegrees": 0.0,
+  "footBoneDisplacementMeters": 0.0,
+  "sampledSoleMinMeters": 0.0008810117142274976,
+  "sampledSoleMaxMeters": 0.0008810117724351585,
+  "rangeAndContinuityPass": true,
+  "sampledFloorContactWithin1Cm": true,
+  "equipment": "none",
+  "specialistReview": "required"
+}

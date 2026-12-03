@@ -1,0 +1,13 @@
+job,seconds,paid_usd,estimated_electricity_usd,assumed_watts,assumed_usd_per_kwh
+rest-clock,8.188,0,0.0000512,90,0.25
+curl-range,6.568,0,0.0000411,90,0.25
+set-count,8.787,0,0.0000549,90,0.25
+last-plate,7.674,0,0.0000480,90,0.25
+empty-bench,7.119,0,0.0000445,90,0.25
+pencil-mark,4.947,0,0.0000309,90,0.25
+elbow-arc,4.305,0,0.0000269,90,0.25
+shoulder-arc,4.262,0,0.0000266,90,0.25
+heel-rise,4.192,0,0.0000262,90,0.25
+desk-march,4.309,0,0.0000269,90,0.25
+side-reach,3.885,0,0.0000243,90,0.25
+neck-tilt,3.989,0,0.0000249,90,0.25

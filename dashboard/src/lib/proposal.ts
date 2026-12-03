@@ -10,6 +10,19 @@ export const proposalFields = {
   metric: z.string().trim().min(1).max(400),
 };
 export const proposalSchema = z.object({ accountId: z.uuid(), ...proposalFields });
+export const discoveryApprovalSchema = z.object({
+  id: z.uuid(),
+  sourceId: z.uuid(),
+  observedAt: z.iso.datetime({ offset: true }),
+  url: z.url({ protocol: /^https$/ }).max(2000),
+  views: z.number().int().nonnegative().nullable(),
+  likes: z.number().int().nonnegative().nullable(),
+  caption: z.string(),
+  source: z.string(),
+  creator: z.string(),
+  rationale: z.string().trim().min(1).max(400),
+  feasibility: z.string().trim().min(1).max(400),
+});
 export type Proposal = z.infer<typeof proposalSchema>;
 
 export function normalizeTitle(title: string) {

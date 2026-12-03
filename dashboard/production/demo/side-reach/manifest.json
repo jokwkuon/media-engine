@@ -1,0 +1,52 @@
+{
+  "id": "side-reach",
+  "brand": "Walk It Off",
+  "format": "mobility",
+  "sound": 11,
+  "subtitle": "DESK BREAK  /  ILLUSTRATED CUE",
+  "style": {
+    "bg": "#eee5d4",
+    "ink": "#242c49",
+    "accent": "#914529",
+    "muted": "#b4a692",
+    "font": "Serif-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "An easy reach",
+      "caption": "Let one arm rest by your side.",
+      "visual": "reach"
+    },
+    {
+      "heading": "Reach up",
+      "caption": "Sweep the arm up within a comfortable range.",
+      "visual": "reach"
+    },
+    {
+      "heading": "Back to start",
+      "caption": "Bring it down slowly and swap arms.",
+      "visual": "reach"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

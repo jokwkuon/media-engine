@@ -1,0 +1,151 @@
+{
+  "assets": {
+    "gym-studio-loaded-barbell": {
+      "sha256": "1ece2e8acbd5380d7bdf5b8f8547742375d4306c5c46cf955f6106b1f8b3bd33",
+      "location": "library/gym-studio-loaded-barbell.blend",
+      "kind": "prop",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "gym-studio-power-rack": {
+      "sha256": "62b274f1d3998c6cccaf4443df23e1523a9f9d7385163e434bb497e28bb9b3ca",
+      "location": "library/gym-studio-power-rack.blend",
+      "kind": "prop",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "gym-studio-flat-bench": {
+      "sha256": "ae64ea9c456c63130670363248d9e559964aa3839fc4d9f121b7ca0ea2d9eab3",
+      "location": "library/gym-studio-flat-bench.blend",
+      "kind": "prop",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "gym-studio-hex-dumbbell": {
+      "sha256": "0afa677b6ce142d0f4b039ff9ae791f2a468b0cd4542727004bd908be1e0959c",
+      "location": "library/gym-studio-hex-dumbbell.blend",
+      "kind": "prop",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "gym-studio-starter": {
+      "sha256": "c5af6a86fb816823c46f32b438319c39203429241df8f547384609e1c4d62125",
+      "location": "library/gym-studio-starter.blend",
+      "kind": "environment",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "rocketbox-sports-male-01": {
+      "sha256": "11f8ba9014ac82bfc7f61c2abd6c6b5d82e1d1f64daafa343c49aac1de3856b6",
+      "location": "library/rocketbox-sports-male-01.blend",
+      "kind": "character",
+      "rights": "MIT",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "rocketbox-sports-male-02": {
+      "sha256": "dfbc72f40e05c91fc83ad2c3b0f5c5ebf93cff1e544051fca7cdae52144ea36d",
+      "location": "library/rocketbox-sports-male-02.blend",
+      "kind": "character",
+      "rights": "MIT",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "rocketbox-sports-male-01-walk": {
+      "sha256": "78ef60f2c616bb95d430f6e8b8cd8232f9dba8faaf578df098eeb1545b84af47",
+      "location": "library/rocketbox-sports-male-01-walk.blend",
+      "kind": "action",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "rocketbox-sports-male-02-walk": {
+      "sha256": "96f9788cf3ba67090dbd33703d4b3ef93e09aa59bb44afacf8567ec4a9f555fe",
+      "location": "library/rocketbox-sports-male-02-walk.blend",
+      "kind": "action",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "walk-review-floor": {
+      "sha256": "e6a1fabe1d6b946dde9fbfacf4649a5488e492e0dbccb958f91f89467eb03c5c",
+      "location": "library/walk-review-stage.blend",
+      "kind": "environment",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    },
+    "walk-review-lights": {
+      "sha256": "e6a1fabe1d6b946dde9fbfacf4649a5488e492e0dbccb958f91f89467eb03c5c",
+      "location": "library/walk-review-stage.blend",
+      "kind": "lighting",
+      "rights": "CC0 1.0 Universal",
+      "permittedUses": [
+        "test"
+      ]
+    }
+  },
+  "renders": {
+    "walk-native-corrected": {
+      "file": "walk-review/native-sample/revision-pSwO5N/video.mp4",
+      "sha256": "2adcb43443a91ed436adb8b0a374d979b75a182e7e72dba50f3b4491c4cf04c8",
+      "frames": 12,
+      "wallSeconds": 16.235003631,
+      "fullDecode": true,
+      "status": "review-only"
+    },
+    "walk-preview-corrected": {
+      "file": "walk-review/preview/revision-vdtNL6/video.mp4",
+      "sha256": "27f2cc0b6883dd16f9997c094d4656e1652bbd17650e7009f31c42e3290b3281",
+      "frames": 51,
+      "wallSeconds": 43.614426781999995,
+      "fullDecode": true,
+      "status": "review-only"
+    }
+  },
+  "motions": [
+    {
+      "path": "source-review/desk-break/library/exercises.glb",
+      "sha256": "e9e69eded7a865f576512d0ad401a4136649a25205a78b2c45946fee6587afb0",
+      "clipCount": 435,
+      "skeletons": [
+        16
+      ],
+      "benchPressNamed": false
+    },
+    {
+      "path": "source-review/opengym3d/motions/cc0/mesh2motion/human-base-animations.glb",
+      "sha256": "406eb0a8dc4ab366e623b79b6e3005a4951392e1bda78ae39c1099d31147733c",
+      "clipCount": 87,
+      "skeletons": [
+        66
+      ],
+      "benchPressNamed": false
+    }
+  ],
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "totalMiB": 12288,
+    "peakDeviceMiB": 8059,
+    "peakUtilizationPct": 100,
+    "sampleCount": 494,
+    "concurrentActivity": true
+  },
+  "paidApiSpendUSD": 0,
+  "publishing": "disabled"
+}

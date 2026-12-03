@@ -55,3 +55,12 @@ export interface SocialPublishingAdapter<Creator> {
   uploadVideo(url: string, data: Uint8Array): Promise<void>;
   status(token: string, submissionId: string): Promise<SocialPublicationStatus>;
 }
+
+export interface ProviderAvailability {
+  id: "x" | "grok" | "cursor" | "reddit";
+  name: string;
+  purpose: string;
+  state: "disabled";
+  reason: string;
+  credentials: "present" | "missing" | "not-checked";
+}

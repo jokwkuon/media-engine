@@ -24,7 +24,10 @@ const brands = [
   { id: dailyId, name: "GymScience", audience: "Fitness readers",identity:{},status:"active" },
 ];
 const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
-const posts = [], projects = [];
+const posts = [], projects = [], creativeRevisions = [];
+const competitorObservations = [];
+const approvalRequests = [];
+const communitySources = [];
 let signouts = 0;
 const tracks = [];
 let generated = 0;
@@ -67,15 +70,32 @@ const mock = createServer(async (req, res) => {
     tracks.push(url.searchParams.get("platform"));
     return send(res, 200, accounts.filter(a=>eq("platform",a.platform)&&eq("brand_id",a.brand_id)&&eq("id",a.id)));
   }
+  if (url.pathname === "/rest/v1/competitor_observations") return send(res,200,competitorObservations.filter(row=>eq("brand_id",row.brand_id)&&eq("platform",row.platform)));
   if (url.pathname === "/rest/v1/research_library") {
+    if(req.method==="POST"){
+      const row={...await json(),id:crypto.randomUUID(),observed_at:new Date().toISOString()};
+      communitySources.push(row);
+      return send(res,201,[row]);
+    }
+    if(url.searchParams.get("platform")==="in.(x,reddit)") return send(res,200,communitySources.filter(row=>eq("brand_id",row.brand_id)));
     if (req.method==="PATCH") Object.assign(research,await json());
     return send(res,200,eq("brand_id",brandId)?[research]:[]);
   }
-  if (url.pathname === "/rest/v1/rpc/approve_content_proposal") {
+  if (url.pathname === "/rest/v1/rpc/approve_creative_opportunity") {
     const p = await json();
+    approvalRequests.push(p);
     const post = {id:crypto.randomUUID(), account_id:p.target_account,title:p.proposal_title,format:p.proposal_format,hook:p.proposal_hook,planned_date:p.proposal_date,status:"draft",campaign:p.proposal_campaign};
-    posts.push(post);
-    return send(res,200,{id:post.id,alreadyAdded:false});
+    const revision = { id: crypto.randomUUID(), content_id: crypto.randomUUID(), calendar_post_id: post.id,
+      creative_epoch: 0, brief: { hook: p.proposal_hook, outline: p.proposal_outline,
+        cta: p.proposal_cta, metric: p.proposal_metric, rationale: p.opportunity?.rationale, feasibility: p.opportunity?.feasibility },
+      evidence: p.opportunity ?? null };
+    creativeRevisions.push(revision);
+    posts.push({ ...post, owner_id: user.id, creative_epoch: 0, approved_at: new Date().toISOString(),
+      creative_revisions: [{ id: revision.id }] });
+    return send(res, 200, { id: post.id, revisionId: revision.id, contentId: revision.content_id, alreadyAdded: false });
+  }
+  if (url.pathname === "/rest/v1/creative_revisions") {
+    return send(res, 200, creativeRevisions.filter(row => eq("calendar_post_id", row.calendar_post_id)));
   }
   if (url.pathname === "/rest/v1/marketing_posts") {
     const scoped = posts.filter(post => eq("account_id",post.account_id) && eq("id",post.id)
@@ -105,7 +125,30 @@ const mock = createServer(async (req, res) => {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const body = JSON.parse(Buffer.concat(chunks));
-  if (!body.format) return send(res, 500, { error: "Fixture reviewer unavailable" });
+  if (!body.format) {
+    if (body.messages?.some(message => message.content?.includes("You are a media strategy analyst"))) {
+      await delay(400);
+      return reply("Analysis fixture result: measure saves on technique guides.");
+    }
+    return send(res, 500, { error: "Fixture reviewer unavailable" });
+  }
+  if (body.format.properties?.suggestions) {
+    const feedback={title:"Keep the current set visible",category:"tracking",insight:"Two lifters describe losing their place.",draft:"",pricingQuote:""};
+    return reply(JSON.stringify({suggestions:[
+      {...feedback,evidence:["C1","C2"]},
+      {...feedback,category:"pricing",pricingQuote:"I would pay $100",evidence:["C1","C2"]},
+      {...feedback,evidence:["C1","C1"]},
+    ]}));
+  }
+  if (body.format.properties?.ideas) {
+    const idea = {title:"The Unwritten Cooldown",hook:"The trainer leaves the clock unplugged.",outline:"Use a locked camera to show an athlete choosing when the scene ends.",format:"short_video",
+      cta:"Share your cooldown routine",metric:"Comments per post",rationale:"A single visual reveal opens a discussion about routines.",feasibility:"One performer, timer and locked camera."};
+    return reply(JSON.stringify({ideas:[
+      {...idea,sourceId:"S999"},
+      {...idea,sourceId:"S1"},
+      {...idea,sourceId:"S1"}
+    ]}));
+  }
   const schema = body.format.properties?.proposals;
   if (!schema || JSON.stringify(schema.items.properties.accountId.enum) !== '["A1"]') {
     return send(res, 400, { error: "Invalid format or account scope" });
@@ -131,10 +174,12 @@ const port = process.env.PLANNER_TEST_PORT ?? (real ? "3318" : "3317");
 const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1", "--port", port], {
   stdio: ["ignore","pipe","pipe"],
   env: {
-    ...process.env, MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+    ...process.env, MEDIA_WORKSPACE_ROOT: ".next/planner-workspace-fixture", MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
     TIKTOK_REDIRECT_URI: "https://127.0.0.1:"+port+"/api/auth/tiktok/callback",
     TIKTOK_CLIENT_KEY:"fixture-client-key", TIKTOK_CLIENT_SECRET:"fixture-client-secret",
     TIKTOK_TOKEN_ENCRYPTION_KEY:Buffer.alloc(32,3).toString("base64"), SUPABASE_SERVICE_ROLE_KEY:"fixture",
+    MEDIA_ENGINE_ASSET_VAULT: process.env.MEDIA_ENGINE_TEST_ASSET_VAULT ?? "",
+    MEDIA_ENGINE_ASSET_VAULT_OWNER: user.id,
     OLLAMA_BASE_URL: real ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434" : fixture,
     OLLAMA_MODEL: real ? process.env.OLLAMA_MODEL || "qwen3:8b" : "fixture",
   },
@@ -159,10 +204,36 @@ async function verifyBrowser() {
   const folder = process.env.MEDIA_ENGINE_SCREENSHOTS || ".next/screenshots";
   await mkdir(folder,{recursive:true});
   const browser = await chromium.launch({headless:true});
-  const page = await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+  const page = await browser.newPage({
+    viewport:{width:1440,height:1000},acceptDownloads:true,
+    ...(process.env.MEDIA_ENGINE_BROWSER_RECORDINGS ? {recordVideo:{dir:process.env.MEDIA_ENGINE_BROWSER_RECORDINGS}} : {}),
+  });
   try {
     const errors = [];
     page.on("pageerror",error=>errors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error" && /same key|unique "key" prop|hydration/i.test(message.text())) errors.push(message.text());
+    });
+    let inspectedAsset;
+    if (process.env.MEDIA_ENGINE_TEST_ASSET_VAULT) {
+      const endpoint = "http://127.0.0.1:" + port + "/api/assets/local";
+      assert.equal((await page.request.get(endpoint)).status(), 401);
+      const headers = { Authorization: "Bearer " + jwt };
+      const catalog = await page.request.get(endpoint, { headers });
+      assert.equal(catalog.status(), 200);
+      const { assets } = await catalog.json();
+      const asset = assets.find(entry => entry.located && entry.hasPreview);
+      assert.ok(asset, "Expected a located registry asset with an inspected preview");
+      inspectedAsset = asset;
+      assert.ok(!("location" in asset));
+      const preview = await page.request.get(endpoint + "?" + new URLSearchParams({ preview: asset.id }), { headers });
+      assert.equal(preview.status(), 200);
+      assert.equal(preview.headers()["content-type"], "image/png");
+      assert.equal(preview.headers()["cache-control"], "private, no-store");
+      assert.equal((await preview.body()).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      const traversal = await page.request.get(endpoint + "?preview=..%2Fregistry.json", { headers });
+      assert.equal(traversal.status(), 404);
+    }
     await page.goto("http://127.0.0.1:"+port);
     await page.getByLabel("Email").fill(user.email);
     await page.getByLabel("Password").fill("fixture-password");
@@ -173,7 +244,25 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Create","Calendar","Analytics"]);
+    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Studio","Assets","Community","Calendar","Analytics"]);
+    if (inspectedAsset) {
+      await nav("Assets").click();
+      await page.getByRole("searchbox", { name: "Search production assets" }).fill(inspectedAsset.id);
+      const card = page.locator(".asset-card").filter({ hasText: inspectedAsset.name });
+      await card.getByRole("button", { name: "Inspect asset" }).click();
+      await card.getByRole("img", { name: inspectedAsset.name, exact: true }).waitFor();
+      await page.screenshot({ path: folder + "/production-assets.png", fullPage: true });
+    }
+    if (process.env.MEDIA_ENGINE_TEST_LIVE_YOUTUBE === "1") {
+      await nav("Discover").click();
+      await page.getByRole("searchbox", { name: "Research topic" }).fill("resistance training reps in reserve exercise science");
+      await page.getByRole("button", { name: "Search public videos" }).click();
+      const video = page.getByRole("link", { name: "Open on YouTube" }).first();
+      await video.waitFor();
+      assert.match(await video.getAttribute("href"), /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({ path: folder + "/youtube-research.png", fullPage: true });
+    }
     await selector.selectOption(dailyId);
     assert.equal(await selector.inputValue(),dailyId);
     const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
@@ -211,8 +300,7 @@ async function verifyBrowser() {
     await page.getByText("2 TikTok records synchronized. Select Synchronize content again to continue.",{exact:true}).waitFor();
     await page.screenshot({path:folder+"/tiktok-accounts.png",fullPage:true});
     await selector.selectOption(dailyId);
-    await nav("Create").click();
-    await page.locator(".creation-tools summary").click();
+    await nav("Discover").click();
     await page.getByRole("button",{name:"Research",exact:true}).click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
     await selector.selectOption(brandId);
@@ -232,11 +320,24 @@ async function verifyBrowser() {
     await page.getByText("All 3 requested proposals passed validation.").waitFor();
     assert.equal(await page.locator(".proposal-card").count(),3);
     await page.screenshot({path:folder+"/planner.png",fullPage:true});
+    await nav("Discover").click();
+    await page.getByRole("button",{name:"Advanced analysis",exact:true}).click();
+    await page.getByRole("button",{name:"Run analysis",exact:true}).click();
+    await nav("Home").click();
+    await nav("Studio").click();
+    await page.getByRole("button",{name:"Plan & review",exact:true}).click();
+    assert.equal(await page.locator(".proposal-card").count(),3);
+    assert.equal(await page.getByText("Analysis fixture result:",{exact:false}).count(),0);
+    await nav("Discover").click();
+    await page.getByRole("button",{name:"Advanced analysis",exact:true}).click();
+    await page.getByText("Analysis fixture result:",{exact:false}).waitFor();
+    await nav("Studio").click();
+    await page.getByRole("button",{name:"Plan & review",exact:true}).click();
+
     await page.getByRole("button",{name:"Approve and add as draft"}).first().click();
     await page.getByText("Saved as a calendar draft.").waitFor();
     await nav("Home").click();
     await page.getByText(posts[0].title,{exact:true}).waitFor();
-    page.once("dialog",dialog=>dialog.accept());
     await selector.selectOption(dailyId);
     await page.getByText("No planned posts",{exact:true}).waitFor();
     // A crowded network account must never push out the main brand's single draft.
@@ -250,18 +351,19 @@ async function verifyBrowser() {
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
     await page.screenshot({path:folder+"/calendar.png"});
     await page.getByText(posts[0].title,{exact:true}).first().click();
+    await page.getByText("Approved brief and evidence", { exact: true }).waitFor();
     await page.getByRole("button",{name:"Review TikTok delivery",exact:true}).click();
     await page.getByLabel("Delivery method").selectOption("direct");
     await page.getByLabel("Visibility").selectOption("SELF_ONLY");
     assert.equal(await page.getByLabel("Allow Duet").isDisabled(),true);
     await page.getByRole("heading",{name:"TikTok delivery",exact:true}).locator("..").screenshot({path:folder+"/tiktok-delivery.png"});
     await page.getByRole("button",{name:"Close",exact:true}).click();
-    await nav("Create").click();
+    await nav("Studio").click();
     await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
     await page.getByLabel("Template",{exact:true}).selectOption("story");
-    await page.getByRole("button",{name:"Create project",exact:true}).or(page.getByRole("button",{name:"Open editor",exact:true})).or(page.getByRole("button",{name:"Create",exact:true})).click();
+    await page.locator("form.slide-create").getByRole("button",{name:"Create project",exact:true}).click();
     const canvas=page.getByLabel("Editable slide canvas");
     await canvas.waitFor();
     await page.getByRole("button",{name:"+ Text",exact:true}).click();
@@ -287,7 +389,7 @@ async function verifyBrowser() {
     assert.equal(shape.w,500);
     assert.notEqual(shape.x,80);
     await page.reload();
-    await nav("Create").click();
+    await nav("Studio").click();
     await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByText(projects[0].title,{exact:true}).first().click();
     await page.getByText("Revision 2",{exact:true}).waitFor();
@@ -365,6 +467,58 @@ try {
     assert.equal(result.status,"partial");
     assert.equal(result.proposals.length,2);
     console.log("Partial plans retain valid proposals and reject accounts outside the requested scope.");
+    const discover=()=>fetch("http://127.0.0.1:"+port+"/api/discover",{
+      method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},
+      body:JSON.stringify({brandId,accountId:tiktokId}),
+    });
+    assert.deepEqual((await (await discover()).json()).ideas,[]);
+    competitorObservations.push({id:researchId,brand_id:brandId,competitor:"Fixture creator",platform:"tiktok",
+      post_url:"https://example.test/training-log",caption:"A training session is shown through a series of journal entries.",
+      views:15234,likes:null,observed_at:"2026-11-27T00:00:00+00:00",source:"Fixture observation"});
+    const discovery=await discover();
+    assert.equal(discovery.status,200);
+    const found=await discovery.json();
+    assert.equal(found.ideas.length,1);
+    assert.equal(found.ideas[0].source.post_url,"https://example.test/training-log");
+    assert.equal(found.ideas[0].source.views,15234);
+    assert.equal(found.ideas[0].source.likes,null);
+    const idea = found.ideas[0];
+    const source = idea.source;
+    const opportunity = { id: idea.opportunityId, sourceId: source.id, observedAt: source.observed_at,
+      url: source.post_url, views: source.views, likes: source.likes, source: source.source, creator: source.competitor,
+      caption: source.caption, rationale: idea.rationale, feasibility: idea.feasibility };
+    const approval = await fetch("http://127.0.0.1:" + port + "/api/intelligence/approve", {
+      method: "POST", headers: { Authorization: "Bearer fixture", "Content-Type": "application/json" },
+      body: JSON.stringify({ accountId: tiktokId, title: idea.title, format: idea.format, plannedDate: "2026-12-16",
+        hook: idea.hook, outline: idea.outline, cta: idea.cta, metric: idea.metric, opportunity }),
+    });
+    assert.equal(approval.status, 201);
+    assert.deepEqual(approvalRequests.at(-1).opportunity, opportunity);
+    const canonical = creativeRevisions.at(-1);
+    const unrelated = await fetch("http://127.0.0.1:" + port + "/api/production?post=" + canonical.calendar_post_id, {
+      method: "POST", headers: { Authorization: "Bearer fixture" },
+      body: JSON.stringify({ version: "2.2", shots: [{ id: "unrelated" }] }),
+    });
+    assert.equal(unrelated.status, 409);
+    assert.match((await unrelated.json()).error, /approved production specification/);
+    console.log("Discover filters ungrounded ideas and approval forwards the exact displayed observation and feasibility.");
+    const community=body=>fetch("http://127.0.0.1:"+port+"/api/community?brand="+brandId,{
+      method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},body:JSON.stringify(body),
+    });
+    const analyze={action:"analyze",mode:"Product feedback"};
+    assert.deepEqual((await (await community(analyze)).json()).suggestions,[]);
+    assert.equal((await community({action:"save",url:"https://x.com.invalid/example/status/17",title:"Invalid source",excerpt:"Wrong host"})).status,400);
+    const x=await community({action:"save",url:"https://twitter.com/lifter/status/17?test=1",title:"Set uncertainty",excerpt:"I keep losing track of my set number."});
+    assert.equal(x.status,201);
+    assert.equal((await x.json()).sources[0].source_url,"https://x.com/lifter/status/17");
+    assert.equal((await community({action:"save",url:"https://www.reddit.com/r/fitness/comments/a8f11/log/abcde/",title:"Logging feedback",author:"second-lifter",excerpt:"I forget which set I am on."})).status,201);
+    const findings=await community(analyze);
+    assert.equal(findings.status,200);
+    const feedback=await findings.json();
+    assert.equal(feedback.suggestions.length,1);
+    assert.equal(feedback.suggestions[0].sources.length,2);
+    assert.equal(feedback.suggestions[0].category,"tracking");
+    console.log("Community resolves canonical source links and rejects fabricated pricing quotes and repeated evidence.");
   }
   }
 } catch (error) {

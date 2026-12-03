@@ -1,0 +1,52 @@
+{
+  "id": "empty-bench",
+  "brand": "GymMindset",
+  "format": "parable",
+  "sound": 5,
+  "subtitle": "ORIGINAL GYM FICTION",
+  "style": {
+    "bg": "#231622",
+    "ink": "#fce9d5",
+    "accent": "#ff9d77",
+    "muted": "#604452",
+    "font": "Serif-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "An empty bench",
+      "caption": "At closing time, it felt like the room had forgotten her.",
+      "visual": "bench"
+    },
+    {
+      "heading": "A place kept",
+      "caption": "The cleaner straightened the bench beside her bag.",
+      "visual": "bench"
+    },
+    {
+      "heading": "Six tomorrow",
+      "caption": "She booked the same spot for the morning.",
+      "visual": "bench"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

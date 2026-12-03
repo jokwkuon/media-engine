@@ -1,0 +1,438 @@
+{
+  "candidates": 60,
+  "records": [
+    {
+      "id": "fitness-mocap",
+      "priority": "P0",
+      "url": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "decision": "blocked",
+      "evidence": "Publisher lists 22 FBX animations at 60 FPS and Rokoko, iClone and Manny skeletons. The $0 Gumroad checkout delivers the archive. Public description did not expose the bench FBX name or checkout terms. Obtain the archive and receipt/license under intake/fitness-mocap/."
+    },
+    {
+      "id": "opengym3d",
+      "priority": "P0",
+      "url": "https://github.com/AssiamahS/opengym3d",
+      "decision": "verified",
+      "evidence": "Repository MIT, with separate asset and motion terms. Downloaded and inspected the specifically CC0 Mesh2Motion base GLB: 87 clips and 66 joints. No bench press in the downloaded GLB or exercise specs. Bicep curl spec is a separate lane. Private Mixamo and phone-capture permissions are not inherited. Used Walk for a review retarget.",
+      "revision": "ea3a60130fdcfb3c4771e44d09f84ebab4ee9bae"
+    },
+    {
+      "id": "gym-studio",
+      "priority": "P0",
+      "url": "https://3dassets.dev/packs/gym-and-fitness-studio",
+      "decision": "verified",
+      "evidence": "Publisher manifest explicitly labels the versioned GLBs CC0 and discloses AI generation. Imported bench, rack, loaded barbell, single dumbbell and commercial floor. The barbell and dumbbell lengths differ from the listing copy. Test only pending dimensional and material cleanup."
+    },
+    {
+      "id": "rocketbox",
+      "priority": "P0",
+      "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "decision": "verified",
+      "evidence": "Microsoft README explicitly extends its MIT release to the avatar library. Imported pinned Sports Male 01 and 02 facial FBXs with packed textures and inspected native renders. Both have a matching 80-bone hierarchy. Both need new wardrobe. Existing markings and garment appearance must be replaced before selection.",
+      "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9"
+    },
+    {
+      "id": "blender-mcp",
+      "priority": "P0",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "decision": "blocked",
+      "evidence": "Current pinned release is GPLv3; earlier MIT terms apply through 2.3.4. The add-on exposes execute_code and allows a configurable listener address. Reviewed addon.py and pyproject.toml. Kept the add-on disconnected and used local headless Blender for authoring and visual inspection.",
+      "revision": "3b8cb5d047408a1cc0d5430deea6d2d85ec67073"
+    },
+    {
+      "id": "blender-retargeter",
+      "priority": "P0",
+      "url": "https://github.com/webaverse/blender-retargeter",
+      "decision": "verified",
+      "evidence": "LGPLv3 code. Pinned operators/retargeting.py and README describe pose matching, bone mapping and autoscaling. Rokoko derivative, limited scope. Suitability of bundled examples and Blender 4.5 runtime are unverified; no installation.",
+      "revision": "f0b1097b4c5a56fff7c6afbc48667600e0456416"
+    },
+    {
+      "id": "rokoko",
+      "priority": "P0",
+      "url": "https://github.com/Rokoko/rokoko-studio-live-blender",
+      "decision": "verified",
+      "evidence": "LGPLv3 add-on. Pinned operators/retargeting.py and README describe retargeting separately from Studio streaming. Choose a matching rest pose and verify mapped bones. Standalone add-on execution and live Studio integration remain untested. The software license does not clear example captures.",
+      "revision": "a0741767d1be631dec889c7bf4e164e64b3cd9b6"
+    },
+    {
+      "id": "poly-haven",
+      "priority": "P0",
+      "url": "https://polyhaven.com/",
+      "decision": "verified",
+      "evidence": "Studio Small 09 2K EXR by Sergej Majboroda is CC0 and packed in review Blender sources. Downloaded directly from the asset CDN. Hosted API terms are separate."
+    },
+    {
+      "id": "ambientcg",
+      "priority": "P0",
+      "url": "https://ambientcg.com/",
+      "decision": "verified",
+      "evidence": "Rubber004 1K JPG release is CC0. Downloaded and packed selected color, roughness and OpenGL normal maps. Displacement and supplied Blender material were left as source evidence."
+    },
+    {
+      "id": "vinish-gym",
+      "priority": "P1",
+      "url": "https://vinish.dev/free-3d-models/gym-equipment",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Alternative gym equipment models. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "oxygen3d-gym",
+      "priority": "P1",
+      "url": "https://sketchfab.com/3d-models/game-ready-gym-environment-asset-pack-8aef4a478bbe49d483280968aff59064",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Alternate gym environment. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "grab3d-gym",
+      "priority": "P1",
+      "url": "https://grab3d.com/models/sports/home-gym/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Home gym scene. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blendkit",
+      "priority": "P1",
+      "url": "https://www.blendkit.com/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Alternative equipment, clothing and materials. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blender-base-meshes",
+      "priority": "P1",
+      "url": "https://www.blender.org/download/demo-files/",
+      "decision": "verified",
+      "evidence": "Official CC0 Human Base Meshes 1.4.1 archive downloaded and opened in Blender with auto-execution disabled. The realistic male source is anatomy geometry with separate eyes. The bundle did not supply a production athlete rig or wardrobe."
+    },
+    {
+      "id": "quaternius-characters",
+      "priority": "P1",
+      "url": "https://quaternius.com/packs/universalbasecharacters.html",
+      "decision": "verified",
+      "evidence": "Universal Base Characters item lists CC0. Free edition provides part of the pack; editable Blender source is listed in the paid edition. Useful for stylized acting, deferred for current gym comparison."
+    },
+    {
+      "id": "mesh2motion",
+      "priority": "P1",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-assets",
+      "decision": "verified",
+      "evidence": "CC0 base motion was acquired through OpenGym3D with its asset-specific license and used for the walking test. Upstream repository also contains an explicitly marked CC-SA area and third-party pack notices. Do not apply the root CC0 label to those folders.",
+      "revision": "4752820c88f998cd93e9fb8aeea2860fe137df11"
+    },
+    {
+      "id": "3d-gen",
+      "priority": "P1",
+      "url": "https://github.com/olatunde85/3d-gen",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Parametric human generation and clothing. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "avatar-studio",
+      "priority": "P2",
+      "url": "https://github.com/memoriesrohit/avatar-studio",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Rocketbox editor and animated GLB exports. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "charactercreator",
+      "priority": "P2",
+      "url": "https://github.com/kblood/CharacterCreator",
+      "decision": "deferred",
+      "evidence": "Catalog review only. MPFB-based character and clothing pipeline. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "mpfb",
+      "priority": "P1",
+      "url": "https://github.com/makehumancommunity/mpfb2",
+      "decision": "verified",
+      "evidence": "Existing MPFB checkout ships separate code and asset license files. Local Mara review file has one visible body mesh and an FK rig, with no production garment mesh. Individual model packages still need source-level clearance."
+    },
+    {
+      "id": "blender-rain",
+      "priority": "P1",
+      "url": "https://studio.blender.org/characters/rain/",
+      "decision": "verified",
+      "evidence": "Existing V2.2 archive and structure audit preserved. Blender Foundation attribution is required. Stylized rig and wardrobe are unresolved for this comparison."
+    },
+    {
+      "id": "blender-snow",
+      "priority": "P1",
+      "url": "https://studio.blender.org/characters/snow/",
+      "decision": "verified",
+      "evidence": "Existing V2.2 archive and structure audit preserved. Blender Foundation attribution is required. Stylized rig and wardrobe are unresolved for this comparison."
+    },
+    {
+      "id": "forge-motion",
+      "priority": "P1",
+      "url": "https://github.com/Dante3750/forge-motion",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Exercise animation and camera examples. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "exercise-animations",
+      "priority": "P1",
+      "url": "https://github.com/blwsk/exercise-animations",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Equipment collision and anatomy reference. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "desk-break",
+      "priority": "P1",
+      "url": "https://github.com/shlomorsh/desk-break",
+      "decision": "verified",
+      "evidence": "Pinned publisher README explicitly licenses the Blender and GLB exercise assets under MIT. Downloaded GLB contains 435 named clips on a 16-joint mannequin. Suitable for mobility reference after human retarget and movement review. No loaded bench press.",
+      "revision": "8d475aa476b2c0e9ec6d09d8558faf17161e19ef"
+    },
+    {
+      "id": "movement-lab",
+      "priority": "P2",
+      "url": "https://github.com/alex-chan/movement-lab",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Interactive anatomical exercise visualization. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "z-anatomy",
+      "priority": "P2",
+      "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Anatomical muscle overlays. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "muskemo",
+      "priority": "P2",
+      "url": "https://github.com/PashavanBijlert/MuSkeMo",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Musculoskeletal models and geometry validation research. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "kimodo",
+      "priority": "P1",
+      "url": "https://github.com/nv-tlabs/kimodo",
+      "decision": "blocked",
+      "evidence": "Apache-2.0 code and separately licensed public NVIDIA Open Model SOMA-RP-v1.2 checkpoint. The bundled local text encoder path depends on Meta Llama weights under separate access and memory constraints. No generation or benchmark result.",
+      "revision": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954"
+    },
+    {
+      "id": "ardy",
+      "priority": "P2",
+      "url": "https://github.com/nv-tlabs/ardy",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Alternative controllable skeletal motion model. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "mixamo",
+      "priority": "P1",
+      "url": "https://www.mixamo.com/",
+      "decision": "blocked",
+      "evidence": "Adobe account intake required. Film use described in the official FAQ; no cleared bench FBX has been supplied."
+    },
+    {
+      "id": "quaternius-animation",
+      "priority": "P1",
+      "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "decision": "deferred",
+      "evidence": "Catalog review only. General acting and locomotion. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "cmu-mocap",
+      "priority": "P2",
+      "url": "https://mocap.cs.cmu.edu/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Recorded movement library. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "moveset",
+      "priority": "P2",
+      "url": "https://extensions.blender.org/add-ons/moveset/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Configurable acting and locomotion. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "kinemiq",
+      "priority": "P2",
+      "url": "https://github.com/Kinemiq/free-game-animations",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Reusable humanoid game actions. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "action-library",
+      "priority": "P2",
+      "url": "https://github.com/CGstuff/Action-Library",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Action library management. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "riggermortis",
+      "priority": "P2",
+      "url": "https://github.com/xenoaitham/riggermortis",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Local pose, retarget and agent tools. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "freeclipmocap",
+      "priority": "P1",
+      "url": "https://github.com/rnsfh/FreeClipMoCap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Own-phone-footage mocap alternative. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "freemocap",
+      "priority": "P2",
+      "url": "https://github.com/freemocap/freemocap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Controlled multi-camera capture. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blendcap",
+      "priority": "P2",
+      "url": "https://github.com/Arcomade/BlendCap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Body and facial performance capture. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blendar-mocap",
+      "priority": "P2",
+      "url": "https://github.com/cgtinker/BlendArMocap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. MediaPipe motion capture. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "rigger",
+      "priority": "P2",
+      "url": "https://github.com/asu37/Rigger",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Rigging and bone mapping. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "autorig-workbench",
+      "priority": "P2",
+      "url": "https://github.com/sambena/autorig-workbench",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Batch rigging and skeleton audit. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "video-into-blender",
+      "priority": "P2",
+      "url": "https://github.com/s0ck3t/VideoIntoBlenderModel",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Video to character motion. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "open-mocap",
+      "priority": "P2",
+      "url": "https://github.com/Larenju-Rai/open-mocap-blender",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Offline body and hand tracking. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "posecap",
+      "priority": "P2",
+      "url": "https://github.com/CorridorTech/PoseCap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Video/webcam motion capture. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "rgbmocap",
+      "priority": "P2",
+      "url": "https://github.com/zwukong/RGBMocap",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Motion capture, contact correction and exports. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "justrigit",
+      "priority": "P2",
+      "url": "https://github.com/SuddleMercury/justrigit",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Rigging and cleanup. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blender-forge",
+      "priority": "P2",
+      "url": "https://github.com/robgallardof/blender-forge",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Agent-controlled modeling and lighting. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "animstudio",
+      "priority": "P2",
+      "url": "https://github.com/Sheggyb/AnimStudio",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Animation editor and agent integration. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "character-pipeline",
+      "priority": "P2",
+      "url": "https://github.com/ChilyerStudiosLLC/blender-character-pipeline",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Character production workflow examples. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "free-exercise-db",
+      "priority": "P1",
+      "url": "https://github.com/yuhonas/free-exercise-db",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Exercise names, categories and metadata. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "pexels",
+      "priority": "P1",
+      "url": "https://www.pexels.com/api/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Licensed real movement and wellness footage. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "sfxmint",
+      "priority": "P1",
+      "url": "https://sfxmint.com/sounds/gym-weights",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Gym weights and Foley. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "pixabay",
+      "priority": "P1",
+      "url": "https://pixabay.com/sound-effects/search/gym/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Ambience and equipment sounds. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "freesound",
+      "priority": "P1",
+      "url": "https://freesound.org/",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Foley and ambience. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "blendswap",
+      "priority": "P2",
+      "url": "https://blendswap.com/3d/gym",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Editable equipment models. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "awesome-animation-datasets",
+      "priority": "P2",
+      "url": "https://github.com/Shimingyi/awesome-animation-datasets",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Motion datasets index. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "free-game-dev-assets",
+      "priority": "P2",
+      "url": "https://github.com/TMHSDigital/Free-Game-Dev-Assets",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Asset index. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "awesome-blender-addons",
+      "priority": "P2",
+      "url": "https://github.com/naranyala/awesome-3d-blender-addons",
+      "decision": "deferred",
+      "evidence": "Catalog review only. Add-on discovery index. Revisit after the flagship assets and movement are cleared. Item-level rights and files remain unverified."
+    },
+    {
+      "id": "fit3d",
+      "decision": "rejected",
+      "evidence": "Research/noncommercial data excluded from the project. No download."
+    }
+  ]
+}
