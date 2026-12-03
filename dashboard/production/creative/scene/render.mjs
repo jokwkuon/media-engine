@@ -2,14 +2,13 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rename, stat, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { execFile } from "node:child_process";
+import { runProductionTool as run } from "../../subprocess.mjs";
 import { performance } from "node:perf_hooks";
-import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { registrySchema, validateScene } from "./manifest.mjs";
 import { writeJson } from "../vision.mjs";
 
-export const run = promisify(execFile);
+export { run };
 const script = fileURLToPath(new URL("assemble.py", import.meta.url));
 const ffmpeg = () => process.env.MEDIA_FFMPEG || "ffmpeg";
 const ffprobe = () => process.env.MEDIA_FFPROBE || "ffprobe";
@@ -50,21 +49,43 @@ async function probe(path) {
 async function verifyVideo(path, frames, scale) {
   const streams = await probe(path);
   const video = streams.find(stream => stream.codec_type === "video");
+  const audio = streams.find(stream => stream.codec_type === "audio");
   if (!video || video.width !== 1080 * scale / 100 || video.height !== 1920 * scale / 100 ||
       video.avg_frame_rate !== "30/1" || Number(video.nb_frames) !== frames ||
       video.codec_name !== "h264" || video.pix_fmt !== "yuv420p" ||
-      !streams.some(stream => stream.codec_type === "audio" && stream.codec_name === "aac" && stream.sample_rate === "48000" && stream.channels === 2)) {
+      !audio || audio.codec_name !== "aac" || audio.sample_rate !== "48000" || audio.channels !== 2) {
     throw new Error("Shot failed encoding verification");
   }
+  const durationError = Math.abs(Number(audio.duration) - frames / 30);
+  const startDifference = Math.abs(Number(audio.start_time) - Number(video.start_time));
+  if (!(durationError <= 1 / 30 && startDifference <= 1 / 30)) {
+    throw new Error("Audio timeline differs from the video timeline by more than one frame");
+  }
+}
+
+async function verifyAudioSamples(path, policy) {
+  const { stderr } = await run(ffmpeg(), ["-nostdin", "-hide_banner", "-nostats", "-i", path,
+    "-vn", "-af", "astats=measure_perchannel=none:measure_overall=Peak_level", "-f", "null", "-"],
+  { timeout: 120000 });
+  const peak = stderr.match(/Peak level dB: (-inf|-?\d+(?:\.\d+)?)/)?.[1];
+  if (!peak) throw new Error("Audio sample verification is unavailable");
+  if (policy === "intentional-silence") {
+    if (peak !== "-inf") throw new Error("Intentional silence contains audible samples");
+    return null;
+  }
+  if (peak === "-inf") throw new Error("Exported audio is silent");
+  if (Number(peak) >= 0) throw new Error("Exported audio reaches digital full scale");
+  return Number(peak);
 }
 
 async function conformedClip(shot, assets, scale) {
   const path = assets[shot.asset].path;
-  const stream = (await probe(path)).find(item => item.codec_type === "video");
+  const streams = await probe(path);
+  const stream = streams.find(item => item.codec_type === "video");
   if (scale !== 100 || !stream || stream.width !== 1080 || stream.height !== 1920 ||
       stream.avg_frame_rate !== "30/1" || Number(stream.nb_frames) < shot.inFrame + shot.frames ||
       !Number.isInteger(Number(stream.nb_frames))) throw new Error("Clip cannot satisfy native shot specifications");
-  return { input: ["-protocol_whitelist", "file,pipe", "-i", path], trim: shot.inFrame };
+  return { input: ["-protocol_whitelist", "file,pipe", "-i", path], trim: shot.inFrame, hasAudio: streams.some(item => item.codec_type === "audio") };
 }
 
 const adapters = {
@@ -97,9 +118,7 @@ const adapters = {
       const result = await run(process.execPath, [cli, "render", project, "--workers", "1",
         "--no-browser-gpu", "--no-best-effort", "--output", media, "--json"], {
         timeout: 360000, maxBuffer: 8 * 1024 * 1024,
-        env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1",
-          ...(process.env.MEDIA_FFMPEG ? { HYPERFRAMES_FFMPEG_PATH: ffmpeg() } : {}),
-          ...(process.env.MEDIA_FFPROBE ? { HYPERFRAMES_FFPROBE_PATH: ffprobe() } : {}) }
+        ffmpeg: process.env.MEDIA_FFMPEG, ffprobe: process.env.MEDIA_FFPROBE
       });
       await writeFile(join(output, "hyperframes.log"), result.stdout + result.stderr);
     } catch (error) {
@@ -117,6 +136,11 @@ async function editShot(shot, assets, source, output) {
   const audio = [
     ...(shot.ambience ? [{ frame: 0, asset: shot.ambience }] : []), ...shot.sound
   ];
+  const policy = shot.audioPolicy ?? (source.hasAudio
+    ? (audio.length ? "preserve-source-and-mix-cues" : "preserve-source")
+    : (audio.length ? "mix-declared-audio" : "intentional-silence"));
+  const preserveSource = policy.startsWith("preserve-source");
+  if (preserveSource && !source.hasAudio) throw new Error("Audio policy requires a source audio stream");
   const inputs = [...source.input, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"];
   const filters = [
     `[0:v]trim=start_frame=${source.trim}:end_frame=${source.trim + shot.frames},setpts=PTS-STARTPTS[v0]`
@@ -154,14 +178,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     inputs.push("-protocol_whitelist", "file,pipe", "-i", assets[event.asset].path);
     filters.push(`[${index + 2}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${event.frame * 1600}S:all=1[a${index}]`);
   }
-  const tracks = audio.map((_, index) => `[a${index}]`).join("");
-  filters.push(`[silence]${tracks}amix=inputs=${audio.length + 1}:duration=first:normalize=0,alimiter=limit=0.85:latency=1,asplit[aout][master]`);
+  const tracks = audio.map((_, index) => `[a${index}]`);
+  if (preserveSource) {
+    const firstSample = source.trim * 1600;
+    const lastSample = firstSample + shot.frames * 1600;
+    filters.push(`[0:a]aresample=48000:first_pts=0,aformat=channel_layouts=stereo,atrim=start_sample=${firstSample}:end_sample=${lastSample},asetpts=PTS-STARTPTS[source]`);
+    tracks.unshift("[source]");
+  }
+  const limiter = tracks.length > 1 ? ",alimiter=limit=0.85:latency=1" : "";
+  filters.push(`[silence]${tracks.join("")}amix=inputs=${tracks.length + 1}:duration=first:normalize=0${limiter},asplit[aout][master]`);
   await run(ffmpeg(), [
     "-nostdin", "-v", "error", ...inputs, "-filter_complex_threads", "2", "-filter_complex", filters.join(";"),
     "-map", `[${videoOutput}]`, "-map", "[aout]", "-t", duration,
     "-r", "30", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "shot.mp4",
     "-map", "[master]", "-t", duration, "-c:a", "pcm_s24le", "mix.wav"
   ], { cwd: output, timeout: 300000 });
+  return policy;
 }
 
 async function renderShot(shot, assets, root, scale, samples) {
@@ -184,10 +216,11 @@ async function renderShot(shot, assets, root, scale, samples) {
   const output = await mkdtemp(join(root, ".shot-"));
   const started = performance.now();
   const source = await adapters[shot.renderer](shot, assets, scale, samples, output);
-  await editShot(shot, assets, source, output);
+  const audioPolicy = await editShot(shot, assets, source, output);
   const localMedia = join(output, "shot.mp4");
   await verifyVideo(localMedia, shot.frames, scale);
-  checkpoint = { id: shot.id, renderer: shot.renderer, frames: shot.frames, key,
+  const audioPeakDbfs = await verifyAudioSamples(localMedia, audioPolicy);
+  checkpoint = { id: shot.id, renderer: shot.renderer, frames: shot.frames, key, audioPolicy, audioPeakDbfs,
     sha256: await hashFile(localMedia), audioSha256: await hashFile(join(output, "mix.wav")), wallSeconds: (performance.now() - started) / 1000 };
   await writeJson(join(output, "checkpoint.json"), checkpoint);
   try {
@@ -217,8 +250,11 @@ export async function renderScene(input, { registry, assetRoot, output, use = "p
   for (const shot of scene.shots) {
     const assets = Object.fromEntries(dependencyIds(shot).map(id => [id, allAssets[id]]));
     await onProgress({ stage: "rendering", completed: shots.length, total: scene.shots.length });
+    const operation = shot.renderer === "blender" ? "render_animation"
+      : shot.renderer === "hyperframes" && assets[shot.asset]?.format === "html" ? "render_template_composition"
+        : "trim_transcode_and_composite_existing_media";
     const context = {
-      shot: shots.length + 1, renderer: shot.renderer, frames: shot.frames,
+      shot: shots.length + 1, renderer: shot.renderer, operation, frames: shot.frames,
       assetHashes: Object.values(assets).map(asset => asset.sha256), scale, samples
     };
     await onShot("shot_started", context);
@@ -231,6 +267,7 @@ export async function renderScene(input, { registry, assetRoot, output, use = "p
     }
     await onShot(result.reused ? "shot_checkpoint_reused" : "shot_completed", {
       ...context, videoSha256: result.sha256, audioSha256: result.audioSha256,
+      audioPolicy: result.audioPolicy, audioPeakDbfs: result.audioPeakDbfs,
       ...(result.reused ? {} : { wallSeconds: result.wallSeconds })
     });
     shots.push(result);
@@ -245,6 +282,8 @@ export async function renderScene(input, { registry, assetRoot, output, use = "p
     "-f", "concat", "-safe", "0", "-i", join(revision, "audio.txt"),
     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-movflags", "+faststart", video], { timeout: 300000 });
   await verifyVideo(video, shots.reduce((sum, shot) => sum + shot.frames, 0), scale);
+  await verifyAudioSamples(video, shots.every(shot => shot.audioPolicy === "intentional-silence")
+    ? "intentional-silence" : "mix-declared-audio");
   const loudness = await run(ffmpeg(), ["-nostdin", "-hide_banner", "-nostats", "-i", video,
     "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], { timeout: 120000, maxBuffer: 2 * 1024 * 1024 });
   await writeFile(join(revision, "loudness.log"), loudness.stderr);

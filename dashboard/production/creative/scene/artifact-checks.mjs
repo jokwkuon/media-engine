@@ -1,7 +1,6 @@
-import { promisify } from "node:util";
-import { execFile } from "node:child_process";
+import { runProductionTool as exec } from "../../subprocess.mjs";
 
-const exec = promisify(execFile);
+
 const ffmpeg = () => process.env.MEDIA_FFMPEG || "ffmpeg";
 
 export async function checkArtifact(path, { width, height, frames, motionExpected }) {

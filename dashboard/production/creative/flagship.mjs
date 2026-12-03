@@ -1,10 +1,9 @@
-import { execFile } from "node:child_process";
+import { runProductionTool as exec } from "../subprocess.mjs";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { copyFile, mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { inspectLayout } from "./films/layout.mjs";
 import { composition } from "./films/editor.mjs";
 import { writeJson } from "./vision.mjs";
@@ -17,7 +16,7 @@ if (!destination || !plates || !Object.hasOwn(films, id) || !["reels", "tiktok"]
 }
 const hyperRoot = resolve(process.env.MEDIA_HYPERFRAMES_ROOT || join(here, "../../hyperframes/node_modules/hyperframes"));
 const fonts = process.env.MEDIA_FONT_DIR || "/usr/share/fonts/truetype/dejavu";
-const exec = promisify(execFile);
+
 const ffTools = process.env.MEDIA_PYTHON || "python3";
 const film = films[id];
 const serif = ["gymmindset", "walk-it-off"].includes(id);
@@ -76,8 +75,7 @@ if (saved?.technical.status === "pass" && saved.sha256 === await checksum(final)
   const { stdout, stderr } = await exec(join(hyperRoot, "bin/hyperframes.mjs"), [
     "render", output, "--workers", "1", "--no-browser-gpu", "--no-best-effort", "--output", graphics
   ], {
-    timeout: 360000, maxBuffer: 8 * 1024 * 1024,
-    env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1" }
+    timeout: 360000, maxBuffer: 8 * 1024 * 1024
   });
   await writeFile(join(output, "render.log"), stdout + stderr);
   if (movement) await deliver("composite", manifestPath, graphics, pending);

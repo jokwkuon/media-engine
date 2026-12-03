@@ -1,16 +1,16 @@
 import { Annotation, StateGraph, START, END } from "@langchain/langgraph";
-import { execFile } from "node:child_process";
+import { runProductionTool as execute } from "./subprocess.mjs";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile, copyFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDeepStrictEqual, promisify } from "node:util";
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { brands, jobs } from "./catalog.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const python = process.env.MEDIA_PYTHON || "python3";
-const execute = promisify(execFile);
+
 const controller = new AbortController();
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => controller.abort(new Error(signal)));

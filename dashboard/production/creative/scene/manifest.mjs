@@ -34,6 +34,8 @@ const base = {
   phases: z.array(z.strictObject({ id, frame })).max(30),
   overlays: z.array(overlay).max(12),
   ambience: id.optional(),
+  audioPolicy: z.enum(["preserve-source", "preserve-source-and-mix-cues",
+    "replace-source", "mix-declared-audio", "intentional-silence"]).optional(),
   sound: z.array(z.strictObject({ frame, asset: id, phase: id.optional() })).max(20),
   transition: z.enum(["cut", "fade-out"])
 };
@@ -112,6 +114,14 @@ export function validateScene(input, registry, use = "production", approvedEvide
           studies.get(overlay.study.source)?.[overlay.study.field] !== overlay.text)) {
         throw new Error("Study annotation does not match approved wording");
       }
+    }
+    const cues = Boolean(shot.ambience || shot.sound.length);
+    const policy = shot.audioPolicy;
+    const usesSource = policy === "preserve-source" || policy === "preserve-source-and-mix-cues";
+    if ((usesSource && shot.renderer === "blender") ||
+        (["preserve-source", "intentional-silence"].includes(policy) && cues) ||
+        (["replace-source", "mix-declared-audio", "preserve-source-and-mix-cues"].includes(policy) && !cues)) {
+      throw new Error("Audio policy conflicts with shot sources or cues");
     }
     if (shot.ambience) resolve(shot.ambience, "sound");
     for (const event of shot.sound) resolve(event.asset, "sound");

@@ -56,7 +56,7 @@ async function processJob(directory) {
       "-vf", "scale=360:640", join(directory, "poster.jpg")
     ], { timeout: 30000 });
     await event("export_validated", {
-      checks: ["dimensions", "frame_count", "frame_rate", "video_codec", "audio_encoding"],
+      checks: ["dimensions", "frame_count", "frame_rate", "video_codec", "audio_encoding", "audio_timeline", "audio_sample_peak"],
       videoSha256: await artifactDigest(join(directory, "video.mp4")),
       posterSha256: await artifactDigest(join(directory, "poster.jpg")),
       wallSeconds: (performance.now() - started) / 1000
