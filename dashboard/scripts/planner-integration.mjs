@@ -261,7 +261,7 @@ async function verifyBrowser() {
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
     await page.getByLabel("Template",{exact:true}).selectOption("story");
-    await page.getByRole("button",{name:"Create project",exact:true}).or(page.getByRole("button",{name:"Open editor",exact:true})).or(page.getByRole("button",{name:"Create",exact:true})).click();
+    await page.locator("form.slide-create").getByRole("button",{name:"Create project",exact:true}).click();
     const canvas=page.getByLabel("Editable slide canvas");
     await canvas.waitFor();
     await page.getByRole("button",{name:"+ Text",exact:true}).click();
