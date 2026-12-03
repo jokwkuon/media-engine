@@ -26,6 +26,7 @@ const brands = [
 const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
 const posts = [], projects = [];
 const competitorObservations = [];
+const communitySources = [];
 let signouts = 0;
 const tracks = [];
 let generated = 0;
@@ -70,6 +71,12 @@ const mock = createServer(async (req, res) => {
   }
   if (url.pathname === "/rest/v1/competitor_observations") return send(res,200,competitorObservations.filter(row=>eq("brand_id",row.brand_id)&&eq("platform",row.platform)));
   if (url.pathname === "/rest/v1/research_library") {
+    if(req.method==="POST"){
+      const row={...await json(),id:crypto.randomUUID(),observed_at:new Date().toISOString()};
+      communitySources.push(row);
+      return send(res,201,[row]);
+    }
+    if(url.searchParams.get("platform")==="in.(x,reddit)") return send(res,200,communitySources.filter(row=>eq("brand_id",row.brand_id)));
     if (req.method==="PATCH") Object.assign(research,await json());
     return send(res,200,eq("brand_id",brandId)?[research]:[]);
   }
@@ -108,6 +115,14 @@ const mock = createServer(async (req, res) => {
   for await (const chunk of req) chunks.push(chunk);
   const body = JSON.parse(Buffer.concat(chunks));
   if (!body.format) return send(res, 500, { error: "Fixture reviewer unavailable" });
+  if (body.format.properties?.suggestions) {
+    const feedback={title:"Keep the current set visible",category:"tracking",insight:"Two lifters describe losing their place.",draft:"",pricingQuote:""};
+    return reply(JSON.stringify({suggestions:[
+      {...feedback,evidence:["C1","C2"]},
+      {...feedback,category:"pricing",pricingQuote:"I would pay $100",evidence:["C1","C2"]},
+      {...feedback,evidence:["C1","C1"]},
+    ]}));
+  }
   if (body.format.properties?.ideas) {
     const idea = {title:"The Unwritten Cooldown",hook:"The trainer leaves the clock unplugged.",outline:"Use a locked camera to show an athlete choosing when the scene ends.",format:"short_video",
       cta:"Share your cooldown routine",metric:"Comments per post",rationale:"A single visual reveal opens a discussion about routines.",feasibility:"One performer, timer and locked camera."};
@@ -184,7 +199,7 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Create","Calendar","Analytics"]);
+    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Create","Community","Calendar","Analytics"]);
     await selector.selectOption(dailyId);
     assert.equal(await selector.inputValue(),dailyId);
     const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
@@ -392,6 +407,23 @@ try {
     assert.equal(found.ideas[0].source.views,15234);
     assert.equal(found.ideas[0].source.likes,null);
     console.log("Discover handles absent data, binds stored evidence and removes ungrounded and duplicate ideas.");
+    const community=body=>fetch("http://127.0.0.1:"+port+"/api/community?brand="+brandId,{
+      method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},body:JSON.stringify(body),
+    });
+    const analyze={action:"analyze",mode:"Product feedback"};
+    assert.deepEqual((await (await community(analyze)).json()).suggestions,[]);
+    assert.equal((await community({action:"save",url:"https://x.com.invalid/example/status/17",title:"Invalid source",excerpt:"Wrong host"})).status,400);
+    const x=await community({action:"save",url:"https://twitter.com/lifter/status/17?test=1",title:"Set uncertainty",excerpt:"I keep losing track of my set number."});
+    assert.equal(x.status,201);
+    assert.equal((await x.json()).sources[0].source_url,"https://x.com/lifter/status/17");
+    assert.equal((await community({action:"save",url:"https://www.reddit.com/r/fitness/comments/a8f11/log/abcde/",title:"Logging feedback",author:"second-lifter",excerpt:"I forget which set I am on."})).status,201);
+    const findings=await community(analyze);
+    assert.equal(findings.status,200);
+    const feedback=await findings.json();
+    assert.equal(feedback.suggestions.length,1);
+    assert.equal(feedback.suggestions[0].sources.length,2);
+    assert.equal(feedback.suggestions[0].category,"tracking");
+    console.log("Community resolves canonical source links and rejects fabricated pricing quotes and repeated evidence.");
   }
   }
 } catch (error) {
