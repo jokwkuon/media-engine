@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SystemHealth } from "./system-health";
 import type { ProviderAvailability } from "@/lib/social/adapter";
 
 export function ProviderSettings({ token }: { token: string }) {
@@ -24,7 +25,7 @@ export function ProviderSettings({ token }: { token: string }) {
     return () => controller.abort();
   }, [token]);
 
-  return <section className="panel">
+  return <><SystemHealth token={token}/><section className="panel">
     <h2>Provider availability</h2>
     {error ? <p role="alert">{error}</p> : providers ? <dl>
       {providers.map(provider => <div key={provider.id}>
@@ -33,5 +34,5 @@ export function ProviderSettings({ token }: { token: string }) {
           provider.credentials === "missing" ? " · Credentials missing" : ""}. {provider.reason}</dd>
       </div>)}
     </dl> : <p role="status">Loading provider status…</p>}
-  </section>;
+  </section></>;
 }

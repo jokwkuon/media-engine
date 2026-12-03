@@ -15,3 +15,8 @@ Supabase persistence, ownership constraints at the production data layer, leases
 ## Canonical creative inputs in V3.1
 
 Open the Calendar entry created by Planner or Discover and expand **Approved brief and evidence** in **Creative revision**. The record shows the saved creative intent, rationale, feasibility and the source observation when provided. Material Calendar edits invalidate the revision’s eligibility without changing its historical snapshot. Scheduling-only edits preserve eligibility. A new Calendar-linked slideshow starts with the current revision ID. These records precede render queue entry and are independent of the existing local event log. Canonical video drafts require a reviewed specification, so the legacy upload route returns a conflict for those drafts.
+
+
+## Deployment check
+
+The Settings health panel reports session and production Data API probe results and separates an installed Ollama model from inference verification. Intelligence responses include ranked retrieved record IDs and inclusion decisions alongside the actual model evidence. The deployed durable queue and artifact schema is available for integration. This checkpoint produced no canonical worker run or trace.

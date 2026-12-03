@@ -19,8 +19,8 @@ export function tiktokConfig() {
   if (!key || !secret || !redirect || !["sandbox", "production"].includes(mode)) {
     throw new SocialError("Configure TikTok server credentials and the registered HTTPS callback.", 503);
   }
-  const uri = new URL(redirect);
-  if (uri.protocol !== "https:" || uri.pathname !== "/api/auth/tiktok/callback" || uri.search || uri.hash || uri.username || uri.password) {
+  const uri = URL.parse(redirect);
+  if (!uri || uri.protocol !== "https:" || uri.pathname !== "/api/auth/tiktok/callback" || uri.search || uri.hash || uri.username || uri.password) {
     throw new SocialError("Configure an HTTPS TikTok callback without credentials, query parameters or fragments.", 503);
   }
   const scopes = [...new Set(["user.info.basic", ...(process.env.TIKTOK_REQUESTED_SCOPES ?? "").split(",").map(s => s.trim()).filter(s => tiktokScopes.includes(s))])];

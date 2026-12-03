@@ -15,7 +15,14 @@ const base=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPA
 async function request(token:string,path:string,method="GET",body?:unknown){
  if(!base||!key)throw Error("Missing Supabase configuration");
  const r=await fetch(base+"/rest/v1/"+path,{method,headers:{apikey:key,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=representation"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
- if(!r.ok)throw Error("Unable to save or load marketing data ("+r.status+").");
+ if(!r.ok){
+  const result = await r.json().catch(() => null);
+  if (["PGRST205", "42P01", "42703"].includes(result?.code)) {
+   throw Error("The database schema is out of date. Check system health in Settings → Integrations.");
+  }
+  if (r.status === 401) throw Error("Your session expired. Sign in again.");
+  throw Error("Unable to save or load marketing data ("+r.status+").");
+ }
  return r.json();
 }
 type CreativeRevision = {
@@ -26,7 +33,7 @@ type CreativeRevision = {
 
 function CalendarCreative({ token, post }: { token: string; post: Post }) {
  const [revision, setRevision] = useState<CreativeRevision | null>();
- const [failed, setFailed] = useState(false);
+ const [failure, setFailure] = useState("");
  const postId = post.id;
  const readProduction = useCallback((table: string, query: URLSearchParams) =>
   request(token, table + "?" + query), [token]);
@@ -36,10 +43,10 @@ function CalendarCreative({ token, post }: { token: string; post: Post }) {
    select: "id,content_id,creative_epoch,brief,evidence" });
   void request(token, "creative_revisions?" + query)
    .then(rows => { if (active) setRevision(rows[0] ?? null); })
-   .catch(() => { if (active) setFailed(true); });
+   .catch((error: unknown) => { if (active) setFailure(error instanceof Error ? error.message : "Try again."); });
   return () => { active = false; };
  }, [token, postId]);
- if (failed) return <p role="status">Creative history could not be loaded.</p>;
+ if (failure) return <p role="alert">Creative history could not be loaded. {failure}</p>;
  if (revision === undefined) return null;
  if (revision === null) return post.format === "short_video" && post.approved_at
   ? <ProductionReview token={token} post={post.id} approved={post.status === "draft"} /> : null;
@@ -109,7 +116,7 @@ export default function Marketing({token,tab,brandId="all",initialPostId}:{token
  {!visible.length&&<p className="muted">No matching posts yet. Add a draft below.</p>}
  {editorOpen&&<section className="panel" id="post-editor"><div className="section-heading"><h3>{edit?"Edit post: "+edit.title:"Plan or record a post"}</h3>
  <button onClick={()=>{setEdit(null);setEditorOpen(false)}} disabled={busy}>Close</button></div>
- <form key={(edit?.id||"new")+"-"+editorVersion} onSubmit={save}><label>Account<select name="account_id" required defaultValue={edit?.account_id??""}><option value="" disabled>Choose account</option>{scopedAccounts.map(a=><option key={a.id} value={a.id}>{labels(a.id)}</option>)}</select></label><label>Title<input name="title" required maxLength={200} defaultValue={edit?.title}/></label><label>Format<select name="format" defaultValue={edit?.format??"short_video"}>{formats.map(f=><option key={f}>{f}</option>)}</select></label><label>Campaign<input name="campaign" list="campaigns" defaultValue={edit?.campaign} maxLength={150}/><datalist id="campaigns"><option value="December organic"/><option value="New Year 2027"/>{Array.from(new Set(posts.map(p=>p.campaign).filter(Boolean))).filter(c=>!["December organic","New Year 2027"].includes(c)).map(c=><option key={c} value={c}/>)}</datalist></label><label>Hook / notes<textarea name="hook" defaultValue={edit?.hook} maxLength={4000}/></label><label>Caption<textarea name="caption" defaultValue={edit?.caption??""} maxLength={2200}/></label><label>Planned date<input type="date" name="planned_date" defaultValue={edit?.planned_date??newDate}/></label><label>Status<select name="status" defaultValue={edit?.status??"draft"}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label><details><summary>Manual publication details</summary><label>Published time<input type="datetime-local" name="published_at" defaultValue={localDate(edit?.published_at)}/></label><label>Post URL<input type="url" name="post_url" defaultValue={edit?.post_url??""}/></label></details><details><summary>Performance metrics (blank = unknown)</summary><div className="metrics">{metrics.map(m=><label key={m}>{m}<input name={m} type="number" min="0" step="1" defaultValue={edit?.[m]??""}/></label>)}</div></details><button className="primary" disabled={busy||!scopedAccounts.length}>{edit?"Save changes":"Add post"}</button></form><p className="muted">Metrics show the latest stored observation and its source. Facebook views include media displays, and unique viewers are not video plays. Facebook likes count all reactions. Manual edits are marked as manual. The first 1,000 records are loaded.</p>{tab==="Content Calendar" && edit && <CalendarCreative key={edit.id} token={token} post={edit}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="tiktok" && ["short_video","carousel","image"].includes(edit.format) &&
- <TikTokPublish key={edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="facebook" && ["short_video","image","text"].includes(edit.format) && <FacebookPublish key={edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>}</section>}</>}
+ <form key={(edit?.id||"new")+"-"+editorVersion} onSubmit={save}><label>Account<select name="account_id" required defaultValue={edit?.account_id??""}><option value="" disabled>Choose account</option>{scopedAccounts.map(a=><option key={a.id} value={a.id}>{labels(a.id)}</option>)}</select></label><label>Title<input name="title" required maxLength={200} defaultValue={edit?.title}/></label><label>Format<select name="format" defaultValue={edit?.format??"short_video"}>{formats.map(f=><option key={f}>{f}</option>)}</select></label><label>Campaign<input name="campaign" list="campaigns" defaultValue={edit?.campaign} maxLength={150}/><datalist id="campaigns"><option value="December organic"/><option value="New Year 2027"/>{Array.from(new Set(posts.map(p=>p.campaign).filter(Boolean))).filter(c=>!["December organic","New Year 2027"].includes(c)).map(c=><option key={c} value={c}/>)}</datalist></label><label>Hook / notes<textarea name="hook" defaultValue={edit?.hook} maxLength={4000}/></label><label>Caption<textarea name="caption" defaultValue={edit?.caption??""} maxLength={2200}/></label><label>Planned date<input type="date" name="planned_date" defaultValue={edit?.planned_date??newDate}/></label><label>Status<select name="status" defaultValue={edit?.status??"draft"}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label><details><summary>Manual publication details</summary><label>Published time<input type="datetime-local" name="published_at" defaultValue={localDate(edit?.published_at)}/></label><label>Post URL<input type="url" name="post_url" defaultValue={edit?.post_url??""}/></label></details><details><summary>Performance metrics (blank = unknown)</summary><div className="metrics">{metrics.map(m=><label key={m}>{m}<input name={m} type="number" min="0" step="1" defaultValue={edit?.[m]??""}/></label>)}</div></details><button className="primary" disabled={busy||!scopedAccounts.length}>{edit?"Save changes":"Add post"}</button></form><p className="muted">Metrics show the latest stored observation and its source. Facebook views include media displays, and unique viewers are not video plays. Facebook likes count all reactions. Manual edits are marked as manual. The first 1,000 records are loaded.</p>{tab==="Content Calendar" && edit && <CalendarCreative key={"creative-"+edit.id} token={token} post={edit}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="tiktok" && ["short_video","carousel","image"].includes(edit.format) &&
+ <TikTokPublish key={"tiktok-"+edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="facebook" && ["short_video","image","text"].includes(edit.format) && <FacebookPublish key={"facebook-"+edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>}</section>}</>}
  </section>
 }

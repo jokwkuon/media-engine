@@ -10,6 +10,8 @@ export const brandContextSchema = z.object({
   visualIdentity: z.string().trim().max(400).default(""),
   tone: z.string().trim().max(240).default(""),
 });
+type BrandContext = z.infer<typeof brandContextSchema>;
+
 const fitWithJim = {
   productFacts: [
     "Hands-free voice logging of workout reps and sets",
@@ -20,9 +22,55 @@ const fitWithJim = {
   campaignGoals: ["Waitlist signups at fitwithjim.com"],
   prohibitedClaims: ["The app is publicly available", "Features outside the approved product facts"],
 };
+const workingDirections: Record<string, Partial<BrandContext>> = {
+  fitwithjim: {
+    ...fitWithJim,
+    contentPillars: ["Voice logging", "Progressive overload", "Personalized workouts"],
+    visualIdentity: "Clean gym photography and genuine product capture. Keep the existing logo.",
+    creativeDecisions: ["Show a real logging moment and its effect on the training session"],
+  },
+  gymscience: {
+    visualIdentity: "Deep navy, slate, white and cyan. Use anatomical illustrations and evidence-led editorial layouts.",
+    tone: "Precise, approachable and explicit about limits of the evidence.",
+    contentPillars: ["Exercise science", "Biomechanics and anatomy", "Research findings"],
+    prohibitedClaims: ["Invented effect sizes", "Unqualified causal claims"],
+    creativeDecisions: ["Illustrate one mechanism at a time", "Make the controlled difference visible"],
+  },
+  repnotes: {
+    visualIdentity: "Premium editorial fitness layouts with strong typographic hierarchy and imagery tied to the training cue.",
+    tone: "Concise, specific and useful as a reference during training.",
+    contentPillars: ["Saveable training guides", "Technique cues", "Programming fundamentals"],
+    prohibitedClaims: ["Universal training prescriptions", "Unsupported claims about results"],
+    creativeDecisions: ["Build each slide around one useful takeaway", "Give the final slide a practical reference"],
+  },
+  dailygym: {
+    visualIdentity: "Graphite, off-white and orange. Use large exercise subjects and clear photos or reviewed demonstrations.",
+    tone: "Practical and direct.",
+    contentPillars: ["Daily workouts", "Exercise technique", "Movement comparisons"],
+    creativeDecisions: ["Show the complete movement or name the phase being demonstrated", "Use angles that reveal the cue"],
+    prohibitedClaims: ["Demonstrations with unreviewed movement presented as correct technique"],
+  },
+  gymranked: {
+    visualIdentity: "High-contrast sports editorial layouts with recognizable subjects and visible comparison criteria.",
+    tone: "Opinionated, fair and transparent about tradeoffs.",
+    contentPillars: ["Equipment comparisons", "Fitness rankings", "Criteria-led debates"],
+    creativeDecisions: ["State the ranking criteria before the reveal", "Label editorial judgments separately from measurements"],
+    prohibitedClaims: ["Fabricated test data", "Universal rankings without criteria"],
+  },
+};
+
 export function resolveBrandContext(name: string, identity: unknown) {
+  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const baseline = Object.hasOwn(workingDirections, key) ? workingDirections[key] : {};
   const stored = typeof identity === "object" && identity !== null ? identity : {};
-  const baseline = name === "FitWithJim" ? fitWithJim : {};
-  const result = brandContextSchema.safeParse({ ...baseline, ...stored });
-  return result.success ? result.data : brandContextSchema.parse(baseline);
+  const accepted = Object.fromEntries(Object.entries(brandContextSchema.shape).flatMap(([field, validator]) => {
+    if (!Object.hasOwn(stored, field)) return [];
+    const result = validator.safeParse((stored as Record<string, unknown>)[field]);
+    return result.success ? [[field, result.data]] : [];
+  }));
+  return {
+    ...brandContextSchema.parse({ ...baseline, ...accepted }),
+    directionVersion: Object.hasOwn(workingDirections, key) ? key + "/1" : null,
+    directionStatus: Object.hasOwn(workingDirections, key) ? "working direction" : "workspace identity",
+  };
 }

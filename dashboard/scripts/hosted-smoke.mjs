@@ -24,7 +24,7 @@ export async function checkHosted(page, {url,email,password,brandId,draftId}) {
   await page.reload();
   const scope = page.getByLabel("Working brand");
   await scope.selectOption(brandId);
-  await page.getByRole("navigation").getByRole("button",{name:"Create",exact:true}).click();
+  await page.getByRole("navigation").getByRole("button",{name:/^(Studio|Create)$/}).click();
   await page.getByRole("button",{name:"Slideshows",exact:true}).click();
   await page.locator(".toolbar").getByRole("button",{name:"+ Create slideshow",exact:true}).click();
   const picker = page.getByLabel("Start from calendar draft");

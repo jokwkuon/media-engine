@@ -32,3 +32,23 @@ Regression coverage includes T01, two overlapping PostgreSQL sessions for T02, d
 | E1, E5, V5 | `dashboard/tests/creative-audio.mjs` and `dashboard/tests/subprocess.test.mts` | Full A/V timing suite and OS-level sandbox controls |
 | B5, I5, V3 | Private artifacts migration, PostgreSQL fixture, mocked Storage transport tests and private preview API | Live Storage lifecycle, resumable worker uploads and client review test with a real owner session |
 | D1, D7–D9 | Calendar Inspector integration with revision-linked runs, timeline pagination, active polling and exact export review history | Failure attribution, stage/severity filters, export and evidence-linked comparisons |
+
+
+## Product defect checkpoint
+
+| Defect | Evidence or implementation |
+|---|---|
+| ME-P01 | Four migrations deployed and version IDs reconciled. Isolated database and PostgreSQL queue test passed. Hosted grant and private bucket checks passed. |
+| ME-P02 | Live YouTube public metadata search in Discover. Persistent runs and the stored library refresh workflow remain open. |
+| ME-P03 | YouTube thumbnails use validated provider URLs. Historical Volume references retain their existing source restriction. |
+| ME-P04 | Public discovery works without a target account. Canonical idea approval still requires same-brand, same-platform observations. |
+| ME-P05 | Discover carries saves, recorded outlier multiple and metric into model evidence and displays available values. Revision evidence remains on the existing approval snapshot contract. |
+| ME-P06 | Explicit ranking and candidate decisions in the intelligence response. Durable storage and feasibility-aware ranking remain open. |
+| ME-P07–P08 | Five working directions added to dashboard model context. Versioned kits and shared renderer integration remain open. |
+| ME-P09–P10 | Analysis and planning have separate brand-scoped state and request cancellation. Isolated browser verified navigation during analysis. Reload and server-side continuation remain open. |
+| ME-P11 | Studio groups projects, planning and slideshows. Canonical project lifecycle remains open. |
+| ME-P12–P13 | Assets can inspect configured local registry metadata and permitted private previews. Project binding, approval and worker capability remain open. |
+| ME-P14–P17 | Open. Hosted schema deployment supports the contracts while actual worker execution, intake and provenance remain open. |
+| ME-P18 | Calendar review siblings use component-specific keys. Existing Calendar fixture passed. Real provider-to-provider switching remains open. |
+| ME-P19–P20 | Server settings diagnose missing credentials and malformed callbacks. Live provider verification and account management remain open. |
+| ME-P21–P23 | Open. |

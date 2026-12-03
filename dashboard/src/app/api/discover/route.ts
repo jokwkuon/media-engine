@@ -8,6 +8,7 @@ import { SocialError } from "@/lib/social/tiktok";
 const observation = z.object({
   id: z.uuid(), competitor: z.string(), platform: z.string(), caption: z.string(),
   post_url: z.url({ protocol: /^https$/ }), views: z.number().nullable(), likes: z.number().nullable(),
+  saves: z.number().nullable(), outlier_multiple: z.number().nullable(), outlier_metric: z.enum(["views", "likes"]).nullable(),
   observed_at: z.iso.datetime({ offset: true }), source: z.string(),
 });
 const input = z.object({ brandId: z.uuid(), accountId: z.uuid() });
@@ -55,8 +56,8 @@ export async function POST(request: Request) {
     const [observations, prior] = await Promise.all([
       get("competitor_observations", {
         brand_id: "eq." + brandId, platform: "eq." + account.platform,
-        or: "(views.not.is.null,likes.not.is.null)", order: "observed_at.desc,id.asc", limit: "12",
-        select: "id,competitor,platform,caption,post_url,views,likes,observed_at,source",
+        or: "(views.not.is.null,likes.not.is.null,saves.not.is.null)", order: "observed_at.desc,id.asc", limit: "12",
+        select: "id,competitor,platform,caption,post_url,views,likes,saves,outlier_multiple,outlier_metric,observed_at,source",
       }),
       get("marketing_posts", { account_id: "eq." + accountId, select: "title", order: "created_at.desc", limit: "30" }),
     ]);
@@ -68,7 +69,9 @@ export async function POST(request: Request) {
     await checkModel(signal);
     const reference = sources.map((source, index) => ({
       id: "S" + (index + 1), caption: source.caption.slice(0, 350), views: source.views,
-      likes: source.likes, observedAt: source.observed_at,
+      likes: source.likes, saves: source.saves, observedAt: source.observed_at,
+      recordedOutlier: source.outlier_multiple !== null && source.outlier_metric
+        ? { multiple: source.outlier_multiple, metric: source.outlier_metric } : null,
     }));
     const modelOutput = z.object({
       ideas: z.array(idea.extend({ sourceId: z.enum(reference.map(item => item.id)) })).max(5),

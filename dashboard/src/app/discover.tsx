@@ -1,4 +1,5 @@
 "use client";
+import { YouTubeResearch } from "./youtube-research";
 import { PlatformIcon } from "./platform-icon";
 
 import { useState } from "react";
@@ -11,7 +12,8 @@ type Idea = Omit<Proposal, "accountId" | "plannedDate"> & {
   feasibility: string;
   source: {
     id: string; competitor: string; platform: string; post_url: string; views: number | null;
-    caption: string; likes: number | null; observed_at: string; source: string;
+    caption: string; likes: number | null; saves: number | null; outlier_multiple: number | null;
+    outlier_metric: "views" | "likes" | null; observed_at: string; source: string;
   };
 };
 
@@ -82,6 +84,7 @@ export default function Discover({ brands, accounts, token, openDraft }: {
   }
 
   return <section className="agent-page">
+    <YouTubeResearch token={token}/>
     <div className="panel">
       <div className="creation-fields">
         <label>Brand<select disabled={busy} value={brandId} onChange={event => {setBrandId(event.target.value); reset();}}>
@@ -91,8 +94,8 @@ export default function Discover({ brands, accounts, token, openDraft }: {
           {eligible.map(account => <option key={account.id} value={account.id}>{account.platform} · @{account.handle}</option>)}
         </select></label>
       </div>
-      <p className="muted">Uses stored competitor observations. Live external research is disabled.</p>
-      <button className="primary" disabled={busy || !accountId} onClick={() => void find()}>Find Viral Opportunities</button>
+      <p className="muted">Idea generation uses the target brand’s stored competitor observations.</p>
+      <button className="primary" disabled={busy || !accountId} onClick={() => void find()}>Develop ideas from observations</button>
     </div>
     {status && <p role="status">{status}</p>}
     {error && <p role="alert" className="notice">{error}</p>}
@@ -106,7 +109,10 @@ export default function Discover({ brands, accounts, token, openDraft }: {
       <p><a href={idea.source.post_url} target="_blank" rel="noreferrer">{idea.source.competitor} on {idea.source.platform}</a>
         <PlatformIcon platform={idea.source.platform}/>{" · Recorded "}{new Date(idea.source.observed_at).toLocaleDateString()}{" · "}{idea.source.source}
         {idea.source.views === null ? "" : " · " + idea.source.views.toLocaleString() + " views"}
-        {idea.source.likes === null ? "" : " · " + idea.source.likes.toLocaleString() + " likes"}</p>
+        {idea.source.likes === null ? "" : " · " + idea.source.likes.toLocaleString() + " likes"}
+        {idea.source.saves == null ? "" : " · " + idea.source.saves.toLocaleString() + " saves"}
+        {idea.source.outlier_multiple != null && idea.source.outlier_metric &&
+          ` · Recorded ${idea.source.outlier_multiple}× relative ${idea.source.outlier_metric}`}</p>
       <p className="muted">Passed source and wording checks against the loaded records. Review creative similarity before approving.</p>
       <button disabled={busy || !date} onClick={() => void approve(idea)}>
         {idea.format === "short_video" ? "Approve and open production draft" : "Approve and open calendar draft"}

@@ -13,3 +13,8 @@
 - Reapproval on an edited draft can be obtained by submitting a new opportunity to its current slot. A dedicated in-place review editor is pending. Existing slides retain their original binding unless their source relationship is explicitly changed.
 - Rep Notes and GymScience trials have not run. There are no trial media, contact sheets or owner creative decisions for V3.1.
 - Existing provider upload endpoints are preserved for historical/legacy drafts. Canonical posts require the future exact-artifact publication workflow.
+
+
+## Recovery dependencies
+
+The loaded dashboard configuration lacks the server-side Supabase role key and TikTok OAuth key, secret, callback and credential encryption key. The hosted connection inventory has zero connected accounts. Owner-authenticated browser validation requires the owner's normal session. The local asset vault has an explicit server-side assignment to the existing workspace owner. Other deployments need their own vault and assignment. All 21 entries in the examined registry retain test-only status. YouTube public search is live and ephemeral. Its API policies limit metadata retention and derived data. Persistent research history, the five creative trials, provider synchronization, worker execution and production publishing remain open. [YouTube Developer Policies](https://developers.google.com/youtube/terms/developer-policies)

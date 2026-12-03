@@ -21,3 +21,8 @@ Hosted baseline was inspected read-only. Applying the canonical migration and va
 Versioned creative revision preimages, campaign invalidation and protection against approving through Calendar inserts are implemented. The production queue migration introduces a database contract for leases, fencing, cancellation and ordered lifecycle transitions. The dashboard and production worker still need to adopt that contract. The clip compositor now preserves source audio by default when a stream is present and validates decoded sample peaks. See the [master status](MASTER_IMPLEMENTATION_STATUS.md).
 
 The private production artifact contract and exact-checksum creative review passed isolated database tests. Calendar's Inspector reads the durable timeline and can verify and review a private export by ID and digest when a durable export exists. Worker integration, approved specification intake and live Storage verification remain open.
+
+
+## Recovery checkpoint, 3 December 2026
+
+Located the workstation asset vault, its renderer registry and gallery, prior workspace jobs and renders, and the Anderson Rohr fitness pack through WSL. The main registry contains 21 entries, all tagged for test use. The two gallery inspections cover seven assets and the vault preview directory has 21 files. The source pack's mocap folder has 66 files. These counts establish presence, with licensing and motion approval still governed by the registry and individual reviews. Recovered GymScience and DailyGym draft directions from Git commit `3e6a9cb`. No historical owner approval was inferred.

@@ -31,3 +31,15 @@ Successful local fixture worker wall times were 4.81 and 3.83 seconds. Energy an
 - **Hosted Supabase** — Inventory and advisors read successfully. Migration application and owner lifecycle remain pending.
 - **Live external provider and human creative review** — Pending.
 - **Next.js** — TypeScript and production build passed after local subprocess execution was authorized. Browser review against hosted Storage is pending.
+
+
+## Recovery verification, 3 December 2026
+
+- Isolated PostgreSQL/PGlite replayed all 13 migrations and passed existing approval, revision, ownership and TikTok contract checks.
+- Isolated PostgreSQL 18 passed concurrent claims, heartbeat and cancellation fencing, retry exhaustion, ordered events, artifact reservation and verification, and stale review rejection.
+- Hosted catalog confirmed RLS, authenticated SELECT and no anonymous SELECT on the revision, event, artifact and review tables. Hosted Storage metadata confirmed a private production bucket. No live artifact upload was performed.
+- The JavaScript test suite passed all 25 cases with renderer subprocess access. Its restricted run could not execute the subprocess probe.
+- The fixture browser suite passed sign-in, session restoration, brand scoping, navigation during Advanced Analysis, separate planning results, Calendar, social review, editor export and appearance coverage. No live social authorization was exercised.
+- The fixture-authenticated Assets screen opened the actual workstation barbell preview. The asset route returned 401 to an unauthenticated request and 404 to a path-shaped preview parameter.
+- The configured YouTube key returned three results in a direct search and the Discover screen displayed eight live results in the browser with isolated workspace authentication. [YouTube search reference](https://developers.google.com/youtube/v3/docs/search/list)
+- Real application sign-in returned HTTP 200 with no page errors or horizontal overflow at widths 1440, 1024 and 390. Captures are under `dashboard/.next/screenshots/recovery-sign-in-*.png`. No real owner session or authenticated before-and-after captures were available.

@@ -41,6 +41,7 @@ export async function POST(req: Request) {
     });
     if (response.status === 401) return Response.json({ error: "Session expired." }, { status: 401 });
     const result = await response.json();
+    if (result.code === "PGRST202") return Response.json({ error: "Creative approval is unavailable until the production database migrations are applied." }, { status: 503 });
     if (response.status === 403 || result.code === "P0002") return Response.json({ error: "Account or evidence not accessible." }, { status: 404 });
     if (result.code === "22023") return Response.json({ error: "Invalid proposal." }, { status: 400 });
     if (result.code === "23505" || result.code === "40001") {

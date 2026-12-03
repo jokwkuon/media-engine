@@ -125,7 +125,13 @@ const mock = createServer(async (req, res) => {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const body = JSON.parse(Buffer.concat(chunks));
-  if (!body.format) return send(res, 500, { error: "Fixture reviewer unavailable" });
+  if (!body.format) {
+    if (body.messages?.some(message => message.content?.includes("You are a media strategy analyst"))) {
+      await delay(400);
+      return reply("Analysis fixture result: measure saves on technique guides.");
+    }
+    return send(res, 500, { error: "Fixture reviewer unavailable" });
+  }
   if (body.format.properties?.suggestions) {
     const feedback={title:"Keep the current set visible",category:"tracking",insight:"Two lifters describe losing their place.",draft:"",pricingQuote:""};
     return reply(JSON.stringify({suggestions:[
@@ -172,6 +178,8 @@ const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "
     TIKTOK_REDIRECT_URI: "https://127.0.0.1:"+port+"/api/auth/tiktok/callback",
     TIKTOK_CLIENT_KEY:"fixture-client-key", TIKTOK_CLIENT_SECRET:"fixture-client-secret",
     TIKTOK_TOKEN_ENCRYPTION_KEY:Buffer.alloc(32,3).toString("base64"), SUPABASE_SERVICE_ROLE_KEY:"fixture",
+    MEDIA_ENGINE_ASSET_VAULT: process.env.MEDIA_ENGINE_TEST_ASSET_VAULT ?? "",
+    MEDIA_ENGINE_ASSET_VAULT_OWNER: user.id,
     OLLAMA_BASE_URL: real ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434" : fixture,
     OLLAMA_MODEL: real ? process.env.OLLAMA_MODEL || "qwen3:8b" : "fixture",
   },
@@ -196,10 +204,36 @@ async function verifyBrowser() {
   const folder = process.env.MEDIA_ENGINE_SCREENSHOTS || ".next/screenshots";
   await mkdir(folder,{recursive:true});
   const browser = await chromium.launch({headless:true});
-  const page = await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+  const page = await browser.newPage({
+    viewport:{width:1440,height:1000},acceptDownloads:true,
+    ...(process.env.MEDIA_ENGINE_BROWSER_RECORDINGS ? {recordVideo:{dir:process.env.MEDIA_ENGINE_BROWSER_RECORDINGS}} : {}),
+  });
   try {
     const errors = [];
     page.on("pageerror",error=>errors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error" && /same key|unique "key" prop|hydration/i.test(message.text())) errors.push(message.text());
+    });
+    let inspectedAsset;
+    if (process.env.MEDIA_ENGINE_TEST_ASSET_VAULT) {
+      const endpoint = "http://127.0.0.1:" + port + "/api/assets/local";
+      assert.equal((await page.request.get(endpoint)).status(), 401);
+      const headers = { Authorization: "Bearer " + jwt };
+      const catalog = await page.request.get(endpoint, { headers });
+      assert.equal(catalog.status(), 200);
+      const { assets } = await catalog.json();
+      const asset = assets.find(entry => entry.located && entry.hasPreview);
+      assert.ok(asset, "Expected a located registry asset with an inspected preview");
+      inspectedAsset = asset;
+      assert.ok(!("location" in asset));
+      const preview = await page.request.get(endpoint + "?" + new URLSearchParams({ preview: asset.id }), { headers });
+      assert.equal(preview.status(), 200);
+      assert.equal(preview.headers()["content-type"], "image/png");
+      assert.equal(preview.headers()["cache-control"], "private, no-store");
+      assert.equal((await preview.body()).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      const traversal = await page.request.get(endpoint + "?preview=..%2Fregistry.json", { headers });
+      assert.equal(traversal.status(), 404);
+    }
     await page.goto("http://127.0.0.1:"+port);
     await page.getByLabel("Email").fill(user.email);
     await page.getByLabel("Password").fill("fixture-password");
@@ -210,7 +244,25 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Create","Community","Calendar","Analytics"]);
+    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Studio","Assets","Community","Calendar","Analytics"]);
+    if (inspectedAsset) {
+      await nav("Assets").click();
+      await page.getByRole("searchbox", { name: "Search production assets" }).fill(inspectedAsset.id);
+      const card = page.locator(".asset-card").filter({ hasText: inspectedAsset.name });
+      await card.getByRole("button", { name: "Inspect asset" }).click();
+      await card.getByRole("img", { name: inspectedAsset.name, exact: true }).waitFor();
+      await page.screenshot({ path: folder + "/production-assets.png", fullPage: true });
+    }
+    if (process.env.MEDIA_ENGINE_TEST_LIVE_YOUTUBE === "1") {
+      await nav("Discover").click();
+      await page.getByRole("searchbox", { name: "Research topic" }).fill("resistance training reps in reserve exercise science");
+      await page.getByRole("button", { name: "Search public videos" }).click();
+      const video = page.getByRole("link", { name: "Open on YouTube" }).first();
+      await video.waitFor();
+      assert.match(await video.getAttribute("href"), /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({ path: folder + "/youtube-research.png", fullPage: true });
+    }
     await selector.selectOption(dailyId);
     assert.equal(await selector.inputValue(),dailyId);
     const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
@@ -248,8 +300,7 @@ async function verifyBrowser() {
     await page.getByText("2 TikTok records synchronized. Select Synchronize content again to continue.",{exact:true}).waitFor();
     await page.screenshot({path:folder+"/tiktok-accounts.png",fullPage:true});
     await selector.selectOption(dailyId);
-    await nav("Create").click();
-    await page.locator(".creation-tools summary").click();
+    await nav("Discover").click();
     await page.getByRole("button",{name:"Research",exact:true}).click();
     await page.getByText(research.title,{exact:true}).waitFor({state:"hidden"});
     await selector.selectOption(brandId);
@@ -269,11 +320,24 @@ async function verifyBrowser() {
     await page.getByText("All 3 requested proposals passed validation.").waitFor();
     assert.equal(await page.locator(".proposal-card").count(),3);
     await page.screenshot({path:folder+"/planner.png",fullPage:true});
+    await nav("Discover").click();
+    await page.getByRole("button",{name:"Advanced analysis",exact:true}).click();
+    await page.getByRole("button",{name:"Run analysis",exact:true}).click();
+    await nav("Home").click();
+    await nav("Studio").click();
+    await page.getByRole("button",{name:"Plan & review",exact:true}).click();
+    assert.equal(await page.locator(".proposal-card").count(),3);
+    assert.equal(await page.getByText("Analysis fixture result:",{exact:false}).count(),0);
+    await nav("Discover").click();
+    await page.getByRole("button",{name:"Advanced analysis",exact:true}).click();
+    await page.getByText("Analysis fixture result:",{exact:false}).waitFor();
+    await nav("Studio").click();
+    await page.getByRole("button",{name:"Plan & review",exact:true}).click();
+
     await page.getByRole("button",{name:"Approve and add as draft"}).first().click();
     await page.getByText("Saved as a calendar draft.").waitFor();
     await nav("Home").click();
     await page.getByText(posts[0].title,{exact:true}).waitFor();
-    page.once("dialog",dialog=>dialog.accept());
     await selector.selectOption(dailyId);
     await page.getByText("No planned posts",{exact:true}).waitFor();
     // A crowded network account must never push out the main brand's single draft.
@@ -294,7 +358,7 @@ async function verifyBrowser() {
     assert.equal(await page.getByLabel("Allow Duet").isDisabled(),true);
     await page.getByRole("heading",{name:"TikTok delivery",exact:true}).locator("..").screenshot({path:folder+"/tiktok-delivery.png"});
     await page.getByRole("button",{name:"Close",exact:true}).click();
-    await nav("Create").click();
+    await nav("Studio").click();
     await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByRole("button",{name:"Create slideshow"}).first().click();
     await page.getByLabel("Start from calendar draft").selectOption(posts[0].id);
@@ -325,7 +389,7 @@ async function verifyBrowser() {
     assert.equal(shape.w,500);
     assert.notEqual(shape.x,80);
     await page.reload();
-    await nav("Create").click();
+    await nav("Studio").click();
     await page.getByRole("button",{name:"Slideshows",exact:true}).click();
     await page.getByText(projects[0].title,{exact:true}).first().click();
     await page.getByText("Revision 2",{exact:true}).waitFor();
