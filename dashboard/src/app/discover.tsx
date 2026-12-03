@@ -1,4 +1,5 @@
 "use client";
+import { PlatformIcon } from "./platform-icon";
 
 import { useState } from "react";
 import type { Account, Brand } from "@/lib/workspace-client";
@@ -96,7 +97,7 @@ export default function Discover({ brands, accounts, token, openDraft }: {
       <p>{idea.rationale}</p>
       <p><strong>Production feasibility</strong> {idea.feasibility}</p>
       <p><a href={idea.source.post_url} target="_blank" rel="noreferrer">{idea.source.competitor} on {idea.source.platform}</a>
-        {" · Recorded "}{new Date(idea.source.observed_at).toLocaleDateString()}{" · "}{idea.source.source}
+        <PlatformIcon platform={idea.source.platform}/>{" · Recorded "}{new Date(idea.source.observed_at).toLocaleDateString()}{" · "}{idea.source.source}
         {idea.source.views === null ? "" : " · " + idea.source.views.toLocaleString() + " views"}
         {idea.source.likes === null ? "" : " · " + idea.source.likes.toLocaleString() + " likes"}</p>
       <p className="muted">Passed source and wording checks against the loaded records. Review creative similarity before approving.</p>

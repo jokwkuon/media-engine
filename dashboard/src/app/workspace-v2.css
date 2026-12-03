@@ -85,3 +85,69 @@ canvas.slide-mini{display:block;height:auto;padding:0}
 
 /* Simplified workflow navigation; existing editor and analytics components remain intact. */
 .creation-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.creation-tools{margin:0 0 2px;padding:0 4px;border:0;min-width:110px}.creation-tools summary{cursor:pointer;color:var(--muted);font-size:13px;white-space:nowrap}.creation-tools>div{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0}.creation-tools button{padding:6px 0!important;font-size:12px}.page-tabs:has(.creation-tools[open]){align-items:flex-start}.workspace-empty{margin-bottom:20px}.workspace-empty h2{font-size:17px}.workspace-empty p{max-width:720px}.proposal-card>button+button{margin-top:0}.creation-fields label{min-width:0}.creation-fields select{width:100%}@media(max-width:800px){.creation-fields{grid-template-columns:1fr}.page-tabs{gap:14px}.creation-tools{min-width:100px}}
+
+.platform-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.platform-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -.12em;
+}
+.production-review {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+}
+.production-review video {
+  display: block;
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  border-radius: .45rem;
+  background: var(--subtle);
+}
+.production-review progress {
+  width: min(100%, 320px);
+  accent-color: var(--accent);
+}
+.checkbox-row {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+.checkbox-row input {
+  width: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .measured-trend {
+    stroke-dasharray: 1;
+    animation: reveal-measured-trend .45s ease-out both;
+  }
+  .production-review video, .proposal-card {
+    animation: reveal-result .18s ease-out both;
+  }
+}
+@keyframes reveal-measured-trend {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes reveal-result {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell button { transition: none; }
+}
+.format-tile {
+  overflow: hidden;
+}
+.format-tile img {
+  display: block;
+  width: 100%;
+  height: 63px;
+  object-fit: cover;
+}

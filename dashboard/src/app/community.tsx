@@ -1,4 +1,5 @@
 "use client";
+import { PlatformIcon } from "./platform-icon";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { modes, type CommunityMode, type CommunitySource, type CommunitySuggestion } from "@/lib/community";
@@ -105,7 +106,7 @@ export default function Community({ brands, token }: { brands: Brand[]; token: s
       <summary>Saved evidence · {records.length}</summary>
       {records.map(source => <article key={source.id}>
         <p><a href={source.source_url} target="_blank" rel="noreferrer">{source.title}</a>
-          {" · "}{source.platform}{" · Saved "}{new Date(source.observed_at).toLocaleDateString()}</p>
+          <PlatformIcon platform={source.platform}/>{" · "}{source.platform}{" · Saved "}{new Date(source.observed_at).toLocaleDateString()}</p>
         <blockquote>{source.description}</blockquote>
       </article>)}
     </details>}

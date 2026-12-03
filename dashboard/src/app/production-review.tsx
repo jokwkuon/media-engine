@@ -91,7 +91,7 @@ export function ProductionReview({ token, post, approved }: { token: string; pos
     if (manifest instanceof File && manifest.size) void mutate("POST", manifest);
   }
 
-  return <section className="panel">
+  return <section className="panel production-review">
     <h3>Production review</h3>
     {error && <p role="alert">{error}</p>}
     {state && <p role="status">{labels[state.stage]}{state.total ? ` · ${state.completed} / ${state.total} shots` : ""}</p>}
@@ -99,7 +99,8 @@ export function ProductionReview({ token, post, approved }: { token: string; pos
       <label>Reviewed V2.2 scene manifest<input name="manifest" type="file" accept=".json,application/json" required /></label>
       <button className="primary" disabled={busy}>Queue local render</button>
     </form>}
-    {video && <video controls preload="metadata" src={video} poster={poster || undefined} style={{ width: "min(100%, 320px)" }} />}
+    {state?.total && !ready ? <progress aria-label="Shots completed" value={state.completed ?? 0} max={state.total} /> : null}
+    {video && <video controls preload="metadata" src={video} poster={poster || undefined} />}
     {video && state?.reviewed && <p>Reviewed for this calendar draft</p>}
     {video && !state?.reviewed && <button disabled={busy || !approved} onClick={() => void mutate("PATCH")}>Mark preview reviewed</button>}
   </section>;
