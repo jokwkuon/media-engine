@@ -25,6 +25,7 @@ const brands = [
 ];
 const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
 const posts = [], projects = [];
+const competitorObservations = [];
 let signouts = 0;
 const tracks = [];
 let generated = 0;
@@ -67,6 +68,7 @@ const mock = createServer(async (req, res) => {
     tracks.push(url.searchParams.get("platform"));
     return send(res, 200, accounts.filter(a=>eq("platform",a.platform)&&eq("brand_id",a.brand_id)&&eq("id",a.id)));
   }
+  if (url.pathname === "/rest/v1/competitor_observations") return send(res,200,competitorObservations.filter(row=>eq("brand_id",row.brand_id)&&eq("platform",row.platform)));
   if (url.pathname === "/rest/v1/research_library") {
     if (req.method==="PATCH") Object.assign(research,await json());
     return send(res,200,eq("brand_id",brandId)?[research]:[]);
@@ -106,6 +108,15 @@ const mock = createServer(async (req, res) => {
   for await (const chunk of req) chunks.push(chunk);
   const body = JSON.parse(Buffer.concat(chunks));
   if (!body.format) return send(res, 500, { error: "Fixture reviewer unavailable" });
+  if (body.format.properties?.ideas) {
+    const idea = {title:"The Unwritten Cooldown",hook:"The trainer leaves the clock unplugged.",outline:"Use a locked camera to show an athlete choosing when the scene ends.",format:"short_video",
+      cta:"Share your cooldown routine",metric:"Comments per post",rationale:"A single visual reveal opens a discussion about routines.",feasibility:"One performer, timer and locked camera."};
+    return reply(JSON.stringify({ideas:[
+      {...idea,sourceId:"S999"},
+      {...idea,sourceId:"S1"},
+      {...idea,sourceId:"S1"}
+    ]}));
+  }
   const schema = body.format.properties?.proposals;
   if (!schema || JSON.stringify(schema.items.properties.accountId.enum) !== '["A1"]') {
     return send(res, 400, { error: "Invalid format or account scope" });
@@ -173,7 +184,7 @@ async function verifyBrowser() {
     const selector=page.getByLabel("Working brand");
     await selector.locator("option").filter({hasText:"FitWithJim"}).waitFor({state:"attached"});
     const nav=name=>page.getByRole("navigation").getByRole("button",{name,exact:true});
-    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Create","Calendar","Analytics"]);
+    assert.deepEqual(await page.getByRole("navigation").getByRole("button").allTextContents(),["Home","Discover","Create","Calendar","Analytics"]);
     await selector.selectOption(dailyId);
     assert.equal(await selector.inputValue(),dailyId);
     const unauthenticated = await page.request.post("http://127.0.0.1:"+port+"/api/social/tiktok",{data:{action:"sync"}});
@@ -365,6 +376,22 @@ try {
     assert.equal(result.status,"partial");
     assert.equal(result.proposals.length,2);
     console.log("Partial plans retain valid proposals and reject accounts outside the requested scope.");
+    const discover=()=>fetch("http://127.0.0.1:"+port+"/api/discover",{
+      method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},
+      body:JSON.stringify({brandId,accountId:tiktokId}),
+    });
+    assert.deepEqual((await (await discover()).json()).ideas,[]);
+    competitorObservations.push({id:researchId,brand_id:brandId,competitor:"Fixture creator",platform:"tiktok",
+      post_url:"https://example.test/training-log",caption:"A training session is shown through a series of journal entries.",
+      views:15234,likes:null,observed_at:"2026-11-27T00:00:00+00:00",source:"Fixture observation"});
+    const discovery=await discover();
+    assert.equal(discovery.status,200);
+    const found=await discovery.json();
+    assert.equal(found.ideas.length,1);
+    assert.equal(found.ideas[0].source.post_url,"https://example.test/training-log");
+    assert.equal(found.ideas[0].source.views,15234);
+    assert.equal(found.ideas[0].source.likes,null);
+    console.log("Discover handles absent data, binds stored evidence and removes ungrounded and duplicate ideas.");
   }
   }
 } catch (error) {
