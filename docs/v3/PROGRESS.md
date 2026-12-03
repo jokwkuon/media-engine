@@ -15,3 +15,9 @@ The hosted audit used read-only access. No hosted schema changes, paid model cal
 - **Milestones B–F — pending.** Next is the durable production job contract with leases, fenced state/event transitions, private immutable artifacts and exact-artifact review. Durable graph execution, audio and execution isolation, and the two creative trials follow. The original V3 live accounts, research acquisition, cost controls, publishing and remaining trials are open.
 
 Hosted baseline was inspected read-only. Applying the canonical migration and validating the owner flow against the hosted database remain pending. Public delivery of a canonical draft is held by a database gate until the exact-artifact publishing workflow exists.
+
+## Master implementation continuation
+
+Versioned creative revision preimages, campaign invalidation and protection against approving through Calendar inserts are implemented. The production queue migration introduces a database contract for leases, fencing, cancellation and ordered lifecycle transitions. The dashboard and production worker still need to adopt that contract. The clip compositor now preserves source audio by default when a stream is present and validates decoded sample peaks. See the [master status](MASTER_IMPLEMENTATION_STATUS.md).
+
+The private production artifact contract and exact-checksum creative review passed isolated database tests. Calendar's Inspector reads the durable timeline and can verify and review a private export by ID and digest when a durable export exists. Worker integration, approved specification intake and live Storage verification remain open.

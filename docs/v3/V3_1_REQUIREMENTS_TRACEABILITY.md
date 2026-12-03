@@ -22,3 +22,13 @@ Baseline `76c5a10155e1d07d1a6eb2055b4d09ed68b5e2a5`. The integration branch had 
 | ME-016 Brand drift | Partial. Canonical revisions scope targets and evidence by stable database brand IDs. Playbook versioning and account reconciliation await later work. |
 
 Regression coverage includes T01, two overlapping PostgreSQL sessions for T02, database evidence and account isolation for T03, Calendar material-edit and script protection for T04, and a database assertion that a new slide project binds to the latest approved revision. This is not the T13 generated-slide and artifact revision workflow. T05 requires compiled specification binding; T06–T12 and T13–T17 still require full coverage.
+
+## Master directive follow-up
+
+| Requirements | Evidence | Remaining |
+| --- | --- | --- |
+| A1–A3, V1 | Revision serialization v2 and approval insert/campaign tests in `dashboard/tests/database.mjs` | Planner provenance, in-place editing and downstream gates |
+| B2–B4, C1, V2 | Queue migration and `dashboard/tests/production-queue-postgres.sh` | Operational worker, artifact finalization, durable stage events and forced termination |
+| E1, E5, V5 | `dashboard/tests/creative-audio.mjs` and `dashboard/tests/subprocess.test.mts` | Full A/V timing suite and OS-level sandbox controls |
+| B5, I5, V3 | Private artifacts migration, PostgreSQL fixture, mocked Storage transport tests and private preview API | Live Storage lifecycle, resumable worker uploads and client review test with a real owner session |
+| D1, D7–D9 | Calendar Inspector integration with revision-linked runs, timeline pagination, active polling and exact export review history | Failure attribution, stage/severity filters, export and evidence-linked comparisons |

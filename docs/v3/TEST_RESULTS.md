@@ -22,3 +22,12 @@ Successful local fixture worker wall times were 4.81 and 3.83 seconds. Energy an
 - `npm run test:planner` passed with HTTP fixtures. `npm run test:browser` passed in Chromium with isolated owner, model and data fixtures and included Calendar creative detail. Hosted owner authentication and the canonical migration remain unverified.
 - Repeated the two-session PostgreSQL check for the same explicit Discover opportunity and source observation using the final migration. Both calls returned the same canonical IDs.
 - `npm run build` passed with normal subprocess permissions. Its first sandboxed run compiled the bundle but failed while reading TypeScript's `--showConfig` output.
+
+## Master directive follow-up
+
+- **Unit tests** — 25 passed, including a spawned-process environment sentinel. The executor's sandbox initially suppressed child stdout. The same suite passed with local subprocess execution authorized.
+- **Isolated database** — PGlite replays the migration chain. PostgreSQL 18 used a fresh UTF-8 cluster and separate client sessions for claims, lease checks and cancellation; artifact metadata tests covered reservation, finalization fencing, RLS, exact checksum, idempotent completion and stale review. Storage objects in this test are fixture rows. Mocked Storage tests separately covered ambiguous upload and corrupt downloads.
+- **Real FFmpeg fixture** — Synthetic 1080 × 1920 source with a deliberately silent segment verified source preservation, trim selection, declared cue mixing, intentional silence, accidental silence rejection and checkpoint reuse.
+- **Hosted Supabase** — Inventory and advisors read successfully. Migration application and owner lifecycle remain pending.
+- **Live external provider and human creative review** — Pending.
+- **Next.js** — TypeScript and production build passed after local subprocess execution was authorized. Browser review against hosted Storage is pending.
