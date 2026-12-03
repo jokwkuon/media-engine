@@ -11,7 +11,8 @@ const marks: Record<string, ReactNode> = {
 };
 
 export function PlatformIcon({ platform }: { platform: string }) {
-  const mark = marks[platform.toLowerCase()];
-  if (!mark) return null;
+  const key = platform.toLowerCase();
+  if (!Object.hasOwn(marks, key)) return null;
+  const mark = marks[key];
   return <svg className="platform-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{mark}</svg>;
 }
