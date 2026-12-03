@@ -20,3 +20,5 @@ Successful local fixture worker wall times were 4.81 and 3.83 seconds. Energy an
 
 - Two overlapping transactions against isolated UTF-8 PostgreSQL 18 yielded one Calendar post, one content item and one creative revision, with identical IDs in both responses. The first temporary server used SQL_ASCII and was corrected before testing the approval behavior.
 - `npm run test:planner` passed with HTTP fixtures. `npm run test:browser` passed in Chromium with isolated owner, model and data fixtures and included Calendar creative detail. Hosted owner authentication and the canonical migration remain unverified.
+- Repeated the two-session PostgreSQL check for the same explicit Discover opportunity and source observation using the final migration. Both calls returned the same canonical IDs.
+- `npm run build` passed with normal subprocess permissions. Its first sandboxed run compiled the bundle but failed while reading TypeScript's `--showConfig` output.
