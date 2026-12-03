@@ -91,7 +91,7 @@ export async function POST(request: Request) {
       if (!source || reserved.has(key) || sources.some(item =>
         resembles(candidate.title, item.caption) || resembles(candidate.hook, item.caption) || resembles(candidate.outline, item.caption))) return [];
       reserved.add(key);
-      return [{ ...candidate, source }];
+      return [{ ...candidate, opportunityId: crypto.randomUUID(), source }];
     });
     return Response.json({ ideas, reason: ideas.length ? "" : "No ideas passed the source and wording checks." });
   } catch (error) {

@@ -11,3 +11,7 @@ Events are separate atomically renamed JSON records in the existing local job di
 ## Acceptance gaps
 
 Supabase persistence, ownership constraints at the production data layer, leases, retry policy, revisions, retention and private artifact storage remain pending. The worker still uses the existing shared filesystem and its single-worker lock. Event coverage starts at render queue entry. Research, creative direction, model inputs and outputs, semantic validation, human creative decisions, publishing and provider costs have no records here. The local journal is an incremental instrumentation step for the current worker, with a future database event sink needed at the same call sites.
+
+## Canonical creative inputs in V3.1
+
+Open the Calendar entry created by Planner or Discover and expand **Approved brief and evidence** in **Creative revision**. The record shows the saved creative intent, rationale, feasibility and the source observation when provided. Material Calendar edits invalidate the revision’s eligibility without changing its historical snapshot. Scheduling-only edits preserve eligibility. A new Calendar-linked slideshow starts with the current revision ID. These records precede render queue entry and are independent of the existing local event log. Canonical video drafts require a reviewed specification, so the legacy upload route returns a conflict for those drafts.

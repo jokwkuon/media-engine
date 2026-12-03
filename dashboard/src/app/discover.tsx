@@ -6,11 +6,12 @@ import type { Account, Brand } from "@/lib/workspace-client";
 import type { Proposal } from "@/lib/proposal";
 
 type Idea = Omit<Proposal, "accountId" | "plannedDate"> & {
+  opportunityId: string;
   rationale: string;
   feasibility: string;
   source: {
     id: string; competitor: string; platform: string; post_url: string; views: number | null;
-    likes: number | null; observed_at: string; source: string;
+    caption: string; likes: number | null; observed_at: string; source: string;
   };
 };
 
@@ -56,6 +57,12 @@ export default function Discover({ brands, accounts, token, openDraft }: {
         body: JSON.stringify({
           accountId, plannedDate: date, title: idea.title, format: idea.format,
           hook: idea.hook, outline: idea.outline, cta: idea.cta, metric: idea.metric,
+          opportunity: {
+            id: idea.opportunityId, sourceId: idea.source.id, observedAt: idea.source.observed_at,
+            url: idea.source.post_url, views: idea.source.views, likes: idea.source.likes,
+            caption: idea.source.caption, source: idea.source.source, creator: idea.source.competitor,
+            rationale: idea.rationale, feasibility: idea.feasibility,
+          },
         }),
       });
       const result = await response.json();

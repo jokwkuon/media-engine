@@ -11,3 +11,12 @@
 | Hosted owner browser, provider verification, new database advisors, professional trials | Pending. No hosted migration changes. |
 
 Successful local fixture worker wall times were 4.81 and 3.83 seconds. Energy and GPU cost were unmeasured. Paid provider spend for this work was $0.
+
+## V3.1 canonical approval
+
+- `npm run test:db` passed after correcting the second owner's fixture brand. Ten migrations replayed in PGlite. Tests verify exact observation/rationale/feasibility snapshots, repeated approvals, conflicting proposals and edited evidence, cross-owner and wrong-brand rejection, revision write restrictions, schedule-only edits, material invalidation, parent linkage and a slide project’s revision binding.
+- `npm test` (22 tests), `npm run typecheck`, and `npm run lint` passed.
+- Baseline hosted security advisor reported leaked-password protection disabled and two intentional credential/OAuth tables with RLS and no client policy. Performance advisor reported four pre-existing uncovered foreign keys and unused indexes. This work does not modify authentication settings.
+
+- Two overlapping transactions against isolated UTF-8 PostgreSQL 18 yielded one Calendar post, one content item and one creative revision, with identical IDs in both responses. The first temporary server used SQL_ASCII and was corrected before testing the approval behavior.
+- `npm run test:planner` passed with HTTP fixtures. `npm run test:browser` passed in Chromium with isolated owner, model and data fixtures and included Calendar creative detail. Hosted owner authentication and the canonical migration remain unverified.

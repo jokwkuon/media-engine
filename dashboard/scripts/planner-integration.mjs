@@ -24,8 +24,9 @@ const brands = [
   { id: dailyId, name: "GymScience", audience: "Fitness readers",identity:{},status:"active" },
 ];
 const research = { id: researchId, brand_id: brandId, title: "Training between sets", source_url: "https://example.test/clip", source: "fixture", observed_at: "2026-11-27T00:00:00Z", description: "Show real interruptions between sets.", metric_basis: "views", kind:"post", platform:"tiktok", beats:[], saved:false };
-const posts = [], projects = [];
+const posts = [], projects = [], creativeRevisions = [];
 const competitorObservations = [];
+const approvalRequests = [];
 const communitySources = [];
 let signouts = 0;
 const tracks = [];
@@ -80,11 +81,21 @@ const mock = createServer(async (req, res) => {
     if (req.method==="PATCH") Object.assign(research,await json());
     return send(res,200,eq("brand_id",brandId)?[research]:[]);
   }
-  if (url.pathname === "/rest/v1/rpc/approve_content_proposal") {
+  if (url.pathname === "/rest/v1/rpc/approve_creative_opportunity") {
     const p = await json();
+    approvalRequests.push(p);
     const post = {id:crypto.randomUUID(), account_id:p.target_account,title:p.proposal_title,format:p.proposal_format,hook:p.proposal_hook,planned_date:p.proposal_date,status:"draft",campaign:p.proposal_campaign};
-    posts.push(post);
-    return send(res,200,{id:post.id,alreadyAdded:false});
+    const revision = { id: crypto.randomUUID(), content_id: crypto.randomUUID(), calendar_post_id: post.id,
+      creative_epoch: 0, brief: { hook: p.proposal_hook, outline: p.proposal_outline,
+        cta: p.proposal_cta, metric: p.proposal_metric, rationale: p.opportunity?.rationale, feasibility: p.opportunity?.feasibility },
+      evidence: p.opportunity ?? null };
+    creativeRevisions.push(revision);
+    posts.push({ ...post, owner_id: user.id, creative_epoch: 0, approved_at: new Date().toISOString(),
+      creative_revisions: [{ id: revision.id }] });
+    return send(res, 200, { id: post.id, revisionId: revision.id, contentId: revision.content_id, alreadyAdded: false });
+  }
+  if (url.pathname === "/rest/v1/creative_revisions") {
+    return send(res, 200, creativeRevisions.filter(row => eq("calendar_post_id", row.calendar_post_id)));
   }
   if (url.pathname === "/rest/v1/marketing_posts") {
     const scoped = posts.filter(post => eq("account_id",post.account_id) && eq("id",post.id)
@@ -157,7 +168,7 @@ const port = process.env.PLANNER_TEST_PORT ?? (real ? "3318" : "3317");
 const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1", "--port", port], {
   stdio: ["ignore","pipe","pipe"],
   env: {
-    ...process.env, MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+    ...process.env, MEDIA_WORKSPACE_ROOT: ".next/planner-workspace-fixture", MEDIA_ENGINE_PLANNER_TEST: real ? "ollama" : "1", NEXT_PUBLIC_SUPABASE_URL: fixture, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
     TIKTOK_REDIRECT_URI: "https://127.0.0.1:"+port+"/api/auth/tiktok/callback",
     TIKTOK_CLIENT_KEY:"fixture-client-key", TIKTOK_CLIENT_SECRET:"fixture-client-secret",
     TIKTOK_TOKEN_ENCRYPTION_KEY:Buffer.alloc(32,3).toString("base64"), SUPABASE_SERVICE_ROLE_KEY:"fixture",
@@ -276,6 +287,7 @@ async function verifyBrowser() {
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
     await page.screenshot({path:folder+"/calendar.png"});
     await page.getByText(posts[0].title,{exact:true}).first().click();
+    await page.getByText("Approved brief and evidence", { exact: true }).waitFor();
     await page.getByRole("button",{name:"Review TikTok delivery",exact:true}).click();
     await page.getByLabel("Delivery method").selectOption("direct");
     await page.getByLabel("Visibility").selectOption("SELF_ONLY");
@@ -406,7 +418,26 @@ try {
     assert.equal(found.ideas[0].source.post_url,"https://example.test/training-log");
     assert.equal(found.ideas[0].source.views,15234);
     assert.equal(found.ideas[0].source.likes,null);
-    console.log("Discover handles absent data, binds stored evidence and removes ungrounded and duplicate ideas.");
+    const idea = found.ideas[0];
+    const source = idea.source;
+    const opportunity = { id: idea.opportunityId, sourceId: source.id, observedAt: source.observed_at,
+      url: source.post_url, views: source.views, likes: source.likes, source: source.source, creator: source.competitor,
+      caption: source.caption, rationale: idea.rationale, feasibility: idea.feasibility };
+    const approval = await fetch("http://127.0.0.1:" + port + "/api/intelligence/approve", {
+      method: "POST", headers: { Authorization: "Bearer fixture", "Content-Type": "application/json" },
+      body: JSON.stringify({ accountId: tiktokId, title: idea.title, format: idea.format, plannedDate: "2026-12-16",
+        hook: idea.hook, outline: idea.outline, cta: idea.cta, metric: idea.metric, opportunity }),
+    });
+    assert.equal(approval.status, 201);
+    assert.deepEqual(approvalRequests.at(-1).opportunity, opportunity);
+    const canonical = creativeRevisions.at(-1);
+    const unrelated = await fetch("http://127.0.0.1:" + port + "/api/production?post=" + canonical.calendar_post_id, {
+      method: "POST", headers: { Authorization: "Bearer fixture" },
+      body: JSON.stringify({ version: "2.2", shots: [{ id: "unrelated" }] }),
+    });
+    assert.equal(unrelated.status, 409);
+    assert.match((await unrelated.json()).error, /approved production specification/);
+    console.log("Discover filters ungrounded ideas and approval forwards the exact displayed observation and feasibility.");
     const community=body=>fetch("http://127.0.0.1:"+port+"/api/community?brand="+brandId,{
       method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},body:JSON.stringify(body),
     });

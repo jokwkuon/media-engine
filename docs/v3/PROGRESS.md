@@ -8,3 +8,10 @@
 | Supabase lifecycle, revisions, creative director gates, brand playbooks, asset readiness, quality benchmark expansion, live account connections and research, budgets, exact-artifact publishing, and professional trials | Pending | Dependency starts with production ownership, revisions and worker state in Supabase |
 
 The hosted audit used read-only access. No hosted schema changes, paid model calls or public publication were performed. The pre-existing password recovery edit is outside these changes.
+
+## V3.1
+
+- **Milestone A — implemented and tested.** Discover and Planner approval now use a canonical content and creative revision transaction. Discover source evidence is ownership-checked and snapshotted. Legacy Calendar notes remain available. Calendar material edits invalidate the approval epoch and reapproval creates a child revision. See [traceability](V3_1_REQUIREMENTS_TRACEABILITY.md).
+- **Milestones B–F — pending.** Next is the durable production job contract with leases, fenced state/event transitions, private immutable artifacts and exact-artifact review. Durable graph execution, audio and execution isolation, and the two creative trials follow. The original V3 live accounts, research acquisition, cost controls, publishing and remaining trials are open.
+
+Hosted baseline was inspected read-only. Applying the canonical migration and validating the owner flow against the hosted database remain pending. Public delivery of a canonical draft is held by a database gate until the exact-artifact publishing workflow exists.

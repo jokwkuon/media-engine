@@ -9,7 +9,7 @@ import { Readable } from "node:stream";
 import { z } from "zod";
 
 
-async function job(request: Request) {
+async function job(request: Request, checkCreativeRevision = false) {
   const root = process.env.MEDIA_WORKSPACE_ROOT;
   if (!root) throw new SocialError("Local production is disabled on this dashboard.", 503);
   const owner = await actor(request);
@@ -19,7 +19,7 @@ async function job(request: Request) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
   const params = new URLSearchParams({
     id: "eq." + post.data, owner_id: "eq." + owner,
-    select: "format,status,approved_at"
+    select: checkCreativeRevision ? "format,status,approved_at,creative_revisions(id)" : "format,status,approved_at"
   });
   const response = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + "/rest/v1/marketing_posts?" + params, {
     headers: { apikey: key, Authorization: request.headers.get("authorization")! },
@@ -48,9 +48,12 @@ function failure(error: unknown) {
 
 export async function POST(request: Request) {
   try {
-    const { directory, draft } = await job(request);
+    const { directory, draft } = await job(request, true);
     if (draft.status !== "draft" || draft.format !== "short_video" || !draft.approved_at) {
       throw new SocialError("Approve a short-video concept before queuing a render.", 409);
+    }
+    if (draft.creative_revisions?.length) {
+      throw new SocialError("This creative revision requires an approved production specification.", 409);
     }
     const reader = request.body?.getReader();
     if (!reader) throw new SocialError("Upload a scene manifest.", 400);

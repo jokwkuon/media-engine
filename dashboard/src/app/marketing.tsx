@@ -6,7 +6,7 @@ import { FacebookPublish } from "./facebook";
 import {calendarPosts} from "../lib/calendar-query";
 import {useState,useEffect,type FormEvent} from "react";
 type Account={id:string;brand_id:string;platform:string;handle:string;content_style?:string;content_goal?:string};
-type Post={id:string;approved_at?:string|null;caption?:string|null;account_id:string;title:string;format:string;campaign:string;hook:string;planned_date:string|null;status:string;post_url:string|null;published_at:string|null;metrics_observed_at:string|null;metrics_source?:string|null}&Record<Metric,number|null>;
+type Post={id:string;creative_epoch?:number;approved_at?:string|null;caption?:string|null;account_id:string;title:string;format:string;campaign:string;hook:string;planned_date:string|null;status:string;post_url:string|null;published_at:string|null;metrics_observed_at:string|null;metrics_source?:string|null}&Record<Metric,number|null>;
 const metrics=["views","reach","likes","comments","shares","saves","follows","clicks","conversions"] as const;
 type Metric=typeof metrics[number];
 const formats=["short_video","carousel","image","text","article"];
@@ -18,6 +18,51 @@ async function request(token:string,path:string,method="GET",body?:unknown){
  if(!r.ok)throw Error("Unable to save or load marketing data ("+r.status+").");
  return r.json();
 }
+type CreativeRevision = {
+ id: string; content_id: string; creative_epoch: number;
+ brief: { hook: string; outline: string; cta: string; metric: string; rationale?: string; feasibility?: string };
+ evidence: { creator: string; url: string; views: number | null; likes: number | null; observedAt: string } | null;
+};
+
+function CalendarCreative({ token, post }: { token: string; post: Post }) {
+ const [revision, setRevision] = useState<CreativeRevision | null>();
+ const [failed, setFailed] = useState(false);
+ const postId = post.id;
+ useEffect(() => {
+  let active = true;
+  const query = new URLSearchParams({ calendar_post_id: "eq." + postId, order: "creative_epoch.desc", limit: "1",
+   select: "id,content_id,creative_epoch,brief,evidence" });
+  void request(token, "creative_revisions?" + query)
+   .then(rows => { if (active) setRevision(rows[0] ?? null); })
+   .catch(() => { if (active) setFailed(true); });
+  return () => { active = false; };
+ }, [token, postId]);
+ if (failed) return <p role="status">Creative history could not be loaded.</p>;
+ if (revision === undefined) return null;
+ if (revision === null) return post.format === "short_video" && post.approved_at
+  ? <ProductionReview token={token} post={post.id} approved={post.status === "draft"} /> : null;
+ const current = revision.creative_epoch === post.creative_epoch && !!post.approved_at;
+ return <section className="panel">
+  <h3>Creative revision</h3>
+  <p role="status">{current ? "Concept approved · awaiting reviewed production specification" : "Creative inputs changed · renewed approval required"}</p>
+  <details>
+   <summary>Approved brief and evidence</summary>
+   <dl>
+    <dt>Hook</dt><dd>{revision.brief.hook}</dd>
+    <dt>Outline</dt><dd>{revision.brief.outline}</dd>
+    <dt>Call to action</dt><dd>{revision.brief.cta}</dd>
+    <dt>Intended measure</dt><dd>{revision.brief.metric}</dd>
+    {revision.brief.rationale && <><dt>Why this idea</dt><dd>{revision.brief.rationale}</dd></>}
+    {revision.brief.feasibility && <><dt>Feasibility</dt><dd>{revision.brief.feasibility}</dd></>}
+   </dl>
+   {revision.evidence && <p><a href={revision.evidence.url} target="_blank" rel="noreferrer">{revision.evidence.creator}</a>
+    {" · Observed " + new Date(revision.evidence.observedAt).toLocaleDateString()}
+    {revision.evidence.views !== null && " · " + revision.evidence.views.toLocaleString() + " views"}
+    {revision.evidence.likes !== null && " · " + revision.evidence.likes.toLocaleString() + " likes"}</p>}
+  </details>
+ </section>;
+}
+
 const monthKey=(d:Date)=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const localDate=(value:string|null|undefined)=>value?new Date(new Date(value).getTime()-new Date(value).getTimezoneOffset()*60000).toISOString().slice(0,16):"";
 export default function Marketing({token,tab,brandId="all",initialPostId}:{token:string;tab:string;brandId?:string;initialPostId?:string}){
@@ -60,7 +105,7 @@ export default function Marketing({token,tab,brandId="all",initialPostId}:{token
  {!visible.length&&<p className="muted">No matching posts yet. Add a draft below.</p>}
  {editorOpen&&<section className="panel" id="post-editor"><div className="section-heading"><h3>{edit?"Edit post: "+edit.title:"Plan or record a post"}</h3>
  <button onClick={()=>{setEdit(null);setEditorOpen(false)}} disabled={busy}>Close</button></div>
- <form key={(edit?.id||"new")+"-"+editorVersion} onSubmit={save}><label>Account<select name="account_id" required defaultValue={edit?.account_id??""}><option value="" disabled>Choose account</option>{scopedAccounts.map(a=><option key={a.id} value={a.id}>{labels(a.id)}</option>)}</select></label><label>Title<input name="title" required maxLength={200} defaultValue={edit?.title}/></label><label>Format<select name="format" defaultValue={edit?.format??"short_video"}>{formats.map(f=><option key={f}>{f}</option>)}</select></label><label>Campaign<input name="campaign" list="campaigns" defaultValue={edit?.campaign} maxLength={150}/><datalist id="campaigns"><option value="December organic"/><option value="New Year 2027"/>{Array.from(new Set(posts.map(p=>p.campaign).filter(Boolean))).filter(c=>!["December organic","New Year 2027"].includes(c)).map(c=><option key={c} value={c}/>)}</datalist></label><label>Hook / notes<textarea name="hook" defaultValue={edit?.hook} maxLength={4000}/></label><label>Caption<textarea name="caption" defaultValue={edit?.caption??""} maxLength={2200}/></label><label>Planned date<input type="date" name="planned_date" defaultValue={edit?.planned_date??newDate}/></label><label>Status<select name="status" defaultValue={edit?.status??"draft"}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label><details><summary>Manual publication details</summary><label>Published time<input type="datetime-local" name="published_at" defaultValue={localDate(edit?.published_at)}/></label><label>Post URL<input type="url" name="post_url" defaultValue={edit?.post_url??""}/></label></details><details><summary>Performance metrics (blank = unknown)</summary><div className="metrics">{metrics.map(m=><label key={m}>{m}<input name={m} type="number" min="0" step="1" defaultValue={edit?.[m]??""}/></label>)}</div></details><button className="primary" disabled={busy||!scopedAccounts.length}>{edit?"Save changes":"Add post"}</button></form><p className="muted">Metrics show the latest stored observation and its source. Facebook views include media displays, and unique viewers are not video plays. Facebook likes count all reactions. Manual edits are marked as manual. The first 1,000 records are loaded.</p>{tab==="Content Calendar" && edit?.format==="short_video" && edit.approved_at && <ProductionReview key={edit.id} token={token} post={edit.id} approved={edit.status==="draft"}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="tiktok" && ["short_video","carousel","image"].includes(edit.format) &&
+ <form key={(edit?.id||"new")+"-"+editorVersion} onSubmit={save}><label>Account<select name="account_id" required defaultValue={edit?.account_id??""}><option value="" disabled>Choose account</option>{scopedAccounts.map(a=><option key={a.id} value={a.id}>{labels(a.id)}</option>)}</select></label><label>Title<input name="title" required maxLength={200} defaultValue={edit?.title}/></label><label>Format<select name="format" defaultValue={edit?.format??"short_video"}>{formats.map(f=><option key={f}>{f}</option>)}</select></label><label>Campaign<input name="campaign" list="campaigns" defaultValue={edit?.campaign} maxLength={150}/><datalist id="campaigns"><option value="December organic"/><option value="New Year 2027"/>{Array.from(new Set(posts.map(p=>p.campaign).filter(Boolean))).filter(c=>!["December organic","New Year 2027"].includes(c)).map(c=><option key={c} value={c}/>)}</datalist></label><label>Hook / notes<textarea name="hook" defaultValue={edit?.hook} maxLength={4000}/></label><label>Caption<textarea name="caption" defaultValue={edit?.caption??""} maxLength={2200}/></label><label>Planned date<input type="date" name="planned_date" defaultValue={edit?.planned_date??newDate}/></label><label>Status<select name="status" defaultValue={edit?.status??"draft"}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label><details><summary>Manual publication details</summary><label>Published time<input type="datetime-local" name="published_at" defaultValue={localDate(edit?.published_at)}/></label><label>Post URL<input type="url" name="post_url" defaultValue={edit?.post_url??""}/></label></details><details><summary>Performance metrics (blank = unknown)</summary><div className="metrics">{metrics.map(m=><label key={m}>{m}<input name={m} type="number" min="0" step="1" defaultValue={edit?.[m]??""}/></label>)}</div></details><button className="primary" disabled={busy||!scopedAccounts.length}>{edit?"Save changes":"Add post"}</button></form><p className="muted">Metrics show the latest stored observation and its source. Facebook views include media displays, and unique viewers are not video plays. Facebook likes count all reactions. Manual edits are marked as manual. The first 1,000 records are loaded.</p>{tab==="Content Calendar" && edit && <CalendarCreative key={edit.id} token={token} post={edit}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="tiktok" && ["short_video","carousel","image"].includes(edit.format) &&
  <TikTokPublish key={edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>} {edit && accounts.find(a=>a.id===edit.account_id)?.platform==="facebook" && ["short_video","image","text"].includes(edit.format) && <FacebookPublish key={edit.id} token={token} post={edit} accountLabel={labels(edit.account_id)} reload={reload}/>}</section>}</>}
  </section>
 }
