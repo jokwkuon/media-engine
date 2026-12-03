@@ -1,6 +1,7 @@
 import {PGlite} from "@electric-sql/pglite";
 import {readFile,readdir} from "node:fs/promises";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 const db = new PGlite();
 await db.exec(`
  create role anon;
@@ -46,7 +47,9 @@ await assert.rejects(db.query("insert into public.slide_projects(brand_id,title,
 await assert.rejects(createSlide(otherBrand),{code:"23503"});
 const slide=(await createSlide(brand)).rows[0].id;
 await db.query("update public.marketing_posts set status='cancelled' where id=$1",[first.id]);
-assert.notEqual((await approve()).id,first.id);
+const newDraft = await approve();
+assert.notEqual(newDraft.id,first.id);
+assert.equal((await db.query("select approved_at from marketing_posts where id=$1", [newDraft.id])).rows[0].approved_at, null);
 await db.query("delete from public.marketing_posts where id=$1",[first.id]);
 assert.equal((await db.query("select source_post_id from public.slide_projects where id=$1",[slide])).rows[0].source_post_id,null);
 await db.query("insert into storage.objects(bucket_id,name) values ('media-engine-assets',$1)",[owner+"/"+brand+"/fixture.png"]);
@@ -151,7 +154,16 @@ assert.equal(saved.evidence.url, opportunity.url);
 assert.equal(saved.brief.rationale, opportunity.rationale);
 assert.equal(saved.brief.feasibility, opportunity.feasibility);
 assert.equal(saved.brief.hook, "Show the contrast");
-assert.match(saved.input_sha256,/^[a-f0-9]{64}$/);
+assert.equal(saved.serialization_version, 2);
+assert.equal(createHash("sha256").update(saved.serialized_inputs, "utf8").digest("hex"), saved.input_sha256);
+assert.deepEqual(JSON.parse(saved.serialized_inputs), {
+  serializationVersion: 2, brandId: brand, accountId: account, opportunityId: opportunity.id,
+  caption: null, script: "", brief: saved.brief, evidence: saved.evidence,
+  constraints: null, playbookVersion: null,
+});
+const manual = (await db.query(`insert into public.marketing_posts(account_id,title,format,approved_at,creative_epoch)
+  values ($1,'Manual insert','image',now(),99) returning approved_at, creative_epoch`, [account])).rows[0];
+assert.deepEqual(manual, { approved_at: null, creative_epoch: 0 });
 await assert.rejects(canonical({...opportunity,id:crypto.randomUUID()}), {code:"23505"});
 await assert.rejects(canonical({...opportunity,id:crypto.randomUUID(),views:799}), {code:"23505"});
 await assert.rejects(canonical({...opportunity,id:crypto.randomUUID()}, undefined, otherAccount), {code:"P0002"});
@@ -177,6 +189,8 @@ const project = (await db.query(`insert into public.slide_projects(brand_id,titl
   values ($1,'Canonical slides','vertical',$4,$2,$3) returning creative_revision_id`,
   [brand,account,child.id,JSON.stringify([{id:account,background:"#18191b",layers:[]}])])).rows[0];
 assert.equal(project.creative_revision_id,child.revisionId);
+await db.query("update public.marketing_posts set campaign='Different campaign' where id=$1", [approved.id]);
+assert.equal((await calendar()).approved_at, null);
 
 await db.exec("reset role");
 await assert.rejects(db.query(`insert into public.social_publications
