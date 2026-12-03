@@ -12,7 +12,15 @@ type ProductionState = {
 const labels: Record<ProductionState["stage"], string> = {
   idle: "Ready to queue", queued: "Waiting for the local worker", validating: "Validating scene and assets",
   rendering: "Rendering shots", assembling: "Assembling and checking export",
-  ready: "Technical checks passed", failed: "Render failed. See the local worker log."
+  ready: "Technical checks passed", failed: "Render failed. Open Production Inspector for details."
+};
+
+type TimelineEvent = {
+  id: string;
+  timestamp: string;
+  type: string;
+  severity: string;
+  details: Record<string, unknown>;
 };
 
 export function ProductionReview({ token, post, approved }: { token: string; post: string; approved: boolean }) {
@@ -21,6 +29,9 @@ export function ProductionReview({ token, post, approved }: { token: string; pos
   const [busy, setBusy] = useState(false);
   const [video, setVideo] = useState("");
   const [poster, setPoster] = useState("");
+  const [history, setHistory] = useState<{ events: TimelineEvent[]; nextCursor: string | null } | null>(null);
+  const [historyBusy, setHistoryBusy] = useState(false);
+  const [historyError, setHistoryError] = useState("");
   const endpoint = "/api/production?post=" + encodeURIComponent(post);
   const authorization = "Bearer " + token;
 
@@ -85,6 +96,38 @@ export function ProductionReview({ token, post, approved }: { token: string; pos
     }
   }
 
+  async function loadHistory(cursor?: string) {
+    setHistoryBusy(true);
+    setHistoryError("");
+    try {
+      const query = cursor ? "&cursor=" + encodeURIComponent(cursor) : "";
+      const response = await fetch(endpoint + "&view=events" + query, { headers: { Authorization: authorization } });
+      if (!response.ok) throw new Error("Could not load production history.");
+      const page: { events: TimelineEvent[]; nextCursor: string | null } = await response.json();
+      setHistory(current => ({ ...page, events: cursor ? [...(current?.events ?? []), ...page.events] : page.events }));
+    } catch (error) {
+      setHistoryError(error instanceof Error ? error.message : "Could not load production history.");
+    } finally {
+      setHistoryBusy(false);
+    }
+  }
+
+  async function downloadHistory() {
+    setHistoryError("");
+    try {
+      const response = await fetch(endpoint + "&view=jsonl", { headers: { Authorization: authorization } });
+      if (!response.ok) throw new Error("Could not download production history.");
+      const href = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = "production-events.jsonl";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+    } catch {
+      setHistoryError("Could not download production history.");
+    }
+  }
+
   function queue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const manifest = new FormData(event.currentTarget).get("manifest");
@@ -102,6 +145,26 @@ export function ProductionReview({ token, post, approved }: { token: string; pos
     {state?.total && !ready ? <progress aria-label="Shots completed" value={state.completed ?? 0} max={state.total} /> : null}
     {video && <video controls preload="metadata" src={video} poster={poster || undefined} />}
     {video && state?.reviewed && <p>Reviewed for this calendar draft</p>}
+    {state && state.stage !== "idle" && <details onToggle={event => {
+      if (event.currentTarget.open) void loadHistory();
+    }}>
+      <summary>Production Inspector</summary>
+      <button disabled={historyBusy} onClick={() => void loadHistory()}>Refresh timeline</button>
+      <button onClick={() => void downloadHistory()}>Download JSONL</button>
+      {historyError && <p role="alert">{historyError}</p>}
+      {historyBusy && <p role="status">Loading production history</p>}
+      {history?.events.length === 0 && <p>No production events recorded.</p>}
+      <ol>{history?.events.map(event => <li key={event.id}><details>
+        <summary><time dateTime={event.timestamp}>{new Date(event.timestamp).toLocaleTimeString()}</time>
+          {" · " + event.type.replaceAll("_", " ")}
+          {event.details.shot ? " · Shot " + String(event.details.shot) : ""}
+          {event.severity === "error" ? " · Error" : ""}
+        </summary>
+        <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{JSON.stringify(event.details, null, 2)}</pre>
+      </details></li>)}</ol>
+      {history?.nextCursor && <button disabled={historyBusy}
+        onClick={() => void loadHistory(history.nextCursor ?? undefined)}>Load more</button>}
+    </details>}
     {video && !state?.reviewed && <button disabled={busy || !approved} onClick={() => void mutate("PATCH")}>Mark preview reviewed</button>}
   </section>;
 }

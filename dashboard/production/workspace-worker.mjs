@@ -1,5 +1,7 @@
 import { copyFile, mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
+import { artifactDigest, recordWorkspaceEvent } from "./workspace-events.mjs";
 import { jobs } from "./catalog.mjs";
 import { renderScene, run } from "./creative/scene/render.mjs";
 
@@ -29,20 +31,43 @@ async function processJob(directory) {
     await writeFile(state + ".tmp", JSON.stringify({ ...data, updatedAt: new Date().toISOString() }), { mode: 0o600 });
     await rename(state + ".tmp", state);
   };
+  const runId = input.runId || previous?.runId || randomUUID();
+  const attemptId = randomUUID();
+  let stage = "validating";
+  const started = performance.now();
+  const event = (type, details, severity) =>
+    recordWorkspaceEvent(directory, runId, stage, type, { attemptId, ...details }, severity);
+  const progress = async data => {
+    const previousStage = stage;
+    stage = data.stage;
+    await update({ ...data, runId });
+    if (stage !== previousStage) await event("stage_started");
+  };
   try {
-    await update({ stage: "validating" });
+    await progress({ stage: "validating" });
+    await event("worker_claimed", { requestSha256: await artifactDigest(join(directory, "request.json")) });
     const result = await renderScene(input.manifest, {
-      registry, assetRoot: MEDIA_ASSET_ROOT, output: directory, evidence, onProgress: update
+      registry, assetRoot: MEDIA_ASSET_ROOT, output: directory, evidence, onProgress: progress,
+      onShot: (type, details) => event(type, details, type === "shot_failed" ? "error" : "info")
     });
     await copyFile(result.video, join(directory, "video.mp4"));
     await run(process.env.MEDIA_FFMPEG || "ffmpeg", [
       "-nostdin", "-v", "error", "-y", "-i", result.video, "-frames:v", "1",
       "-vf", "scale=360:640", join(directory, "poster.jpg")
     ], { timeout: 30000 });
-    await update({ stage: "ready", updatedAt: new Date().toISOString() });
-  } catch (error) {
-    console.error(directory, error.message);
-    await update({ stage: "failed" });
+    await event("export_validated", {
+      checks: ["dimensions", "frame_count", "frame_rate", "video_codec", "audio_encoding"],
+      videoSha256: await artifactDigest(join(directory, "video.mp4")),
+      posterSha256: await artifactDigest(join(directory, "poster.jpg")),
+      wallSeconds: (performance.now() - started) / 1000
+    });
+    await update({ stage: "ready", runId });
+  } catch {
+    const code = { validating: "INPUT_OR_ASSET_VALIDATION_FAILED", rendering: "SHOT_EXECUTION_FAILED",
+      assembling: "EXPORT_FAILED" }[stage] || "WORKSPACE_EXECUTION_FAILED";
+    console.error(JSON.stringify({ runId, attemptId, code }));
+    await update({ stage: "failed", runId });
+    await event("render_failed", { code }, "error");
   }
 }
 

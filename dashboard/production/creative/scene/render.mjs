@@ -202,7 +202,7 @@ async function renderShot(shot, assets, root, scale, samples) {
 }
 
 export async function renderScene(input, { registry, assetRoot, output, use = "production",
-  evidence, scale = 100, samples = 24, onProgress = async () => {} }) {
+  evidence, scale = 100, samples = 24, onProgress = async () => {}, onShot = async () => {} }) {
   if (!["CPU", "CUDA"].includes(blenderDevice()) || ![25, 50, 100].includes(scale) || !Number.isInteger(samples) || samples < 1 || samples > 512) {
     throw new Error("Invalid render settings");
   }
@@ -217,7 +217,23 @@ export async function renderScene(input, { registry, assetRoot, output, use = "p
   for (const shot of scene.shots) {
     const assets = Object.fromEntries(dependencyIds(shot).map(id => [id, allAssets[id]]));
     await onProgress({ stage: "rendering", completed: shots.length, total: scene.shots.length });
-    shots.push(await renderShot(shot, assets, cache, scale, samples));
+    const context = {
+      shot: shots.length + 1, renderer: shot.renderer, frames: shot.frames,
+      assetHashes: Object.values(assets).map(asset => asset.sha256), scale, samples
+    };
+    await onShot("shot_started", context);
+    let result;
+    try {
+      result = await renderShot(shot, assets, cache, scale, samples);
+    } catch (error) {
+      await onShot("shot_failed", context);
+      throw error;
+    }
+    await onShot(result.reused ? "shot_checkpoint_reused" : "shot_completed", {
+      ...context, videoSha256: result.sha256, audioSha256: result.audioSha256,
+      ...(result.reused ? {} : { wallSeconds: result.wallSeconds })
+    });
+    shots.push(result);
   }
   await onProgress({ stage: "assembling", completed: shots.length, total: scene.shots.length });
   const revision = await mkdtemp(join(root, "revision-"));

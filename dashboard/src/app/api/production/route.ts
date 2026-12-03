@@ -1,3 +1,4 @@
+import { artifactDigest, readWorkspaceEvents, recordWorkspaceEvent } from "../../../../production/workspace-events.mjs";
 import { actor } from "@/lib/social/store";
 import { SocialError } from "@/lib/social/tiktok";
 import { createReadStream } from "node:fs";
@@ -71,15 +72,19 @@ export async function POST(request: Request) {
     if (!manifest.success) throw new SocialError("Use a V2.2 scene manifest with up to eight shots.", 400);
     await mkdir(directory, { recursive: true, mode: 0o700 });
     const temporary = join(directory, randomUUID() + ".tmp");
-    await writeFile(temporary, JSON.stringify({ manifest: JSON.parse(Buffer.concat(chunks).toString("utf8")) }), { mode: 0o600 });
+    const runId = randomUUID();
+    await writeFile(temporary, JSON.stringify({ runId, manifest: JSON.parse(Buffer.concat(chunks).toString("utf8")) }), { mode: 0o600 });
+    let created = false;
     try {
       await link(temporary, join(directory, "request.json"));
+      created = true;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
     } finally {
       await unlink(temporary);
     }
-    return Response.json({ accepted: true }, { status: 202 });
+    if (created) await recordWorkspaceEvent(directory, runId, "queued", "render_queued");
+    return Response.json({ accepted: true }, { status: 202, headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     return failure(error);
   }
@@ -88,6 +93,38 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   try {
     const { directory, query } = await job(request);
+    if (query.get("view") === "jsonl") {
+      const encoder = new TextEncoder();
+      let cursor: string | null | undefined;
+      const body = new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          try {
+            const page = await readWorkspaceEvents(directory, { cursor: cursor ?? undefined });
+            for (const event of page.events) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+            cursor = page.nextCursor;
+            if (!cursor) controller.close();
+          } catch {
+            controller.error(new Error("Production history could not be exported."));
+          }
+        }
+      });
+      return new Response(body, { headers: {
+        "Cache-Control": "private, no-store", "Content-Type": "application/x-ndjson",
+        "Content-Disposition": 'attachment; filename="production-events.jsonl"'
+      } });
+    }
+    if (query.get("view") === "events") {
+      const filters = z.object({
+        cursor: z.string().regex(/^\d{13}-[a-f0-9-]{36}\.json$/).optional(),
+        stage: z.enum(["queued", "validating", "rendering", "assembling", "review"]).optional(),
+        severity: z.enum(["info", "warning", "error"]).optional()
+      }).safeParse({ cursor: query.get("cursor") ?? undefined, stage: query.get("stage") ?? undefined,
+        severity: query.get("severity") ?? undefined });
+      if (!filters.success) throw new SocialError("Invalid production history filter.", 400);
+      return Response.json(await readWorkspaceEvents(directory, filters.data), {
+        headers: { "Cache-Control": "private, no-store" }
+      });
+    }
     const state = await readData(join(directory, "state.json")) ??
       { stage: await readData(join(directory, "request.json")) ? "queued" : "idle" };
     const media = query.get("media");
@@ -111,8 +148,10 @@ export async function PATCH(request: Request) {
     const state = await readData(join(directory, "state.json"));
     if (state?.stage !== "ready" || draft.status !== "draft") throw new SocialError("A rendered draft is required.", 409);
     const temporary = join(directory, randomUUID() + ".tmp");
-    await writeFile(temporary, JSON.stringify({ reviewedAt: new Date().toISOString() }), { mode: 0o600 });
+    const videoSha256 = await artifactDigest(join(directory, "video.mp4"));
+    await writeFile(temporary, JSON.stringify({ reviewedAt: new Date().toISOString(), videoSha256, runId: state.runId }), { mode: 0o600 });
     await rename(temporary, join(directory, "review.json"));
+    if (state.runId) await recordWorkspaceEvent(directory, state.runId, "review", "preview_review_acknowledged", { videoSha256 });
     return Response.json({ reviewed: true });
   } catch (error) {
     return failure(error);
