@@ -132,3 +132,51 @@ Both exports fully decoded and completed a rate-limited FFmpeg playback pass usi
 Per-frame render time is summed from Blender logs across concurrent invocations. The last recomposition was launched at about 11:46 UTC, roughly 23 minutes after the initial inspection. The save turn resumed with a later wall clock. Native DailyGym contact proof render took 45.36 s during concurrent work. Paid provider spend was $0. Computation and electricity were local and unmetered. `approval-sha256.txt` verifies the delivered style PNGs, MP4s and private boards. Compiled V2 Python with `python3 -m compileall -q dashboard/production/creative/viral-benchmark-v2`. Confirmed the dashboard file hash matches preflight.
 
 Save scope for the user's checkpoint request is `git add -- reportcardv2.md dashboard/production/creative/viral-benchmark-v2`, `git diff --cached --check`, and `git commit -m "Save Viral Benchmark V2 approval previews workflow"`. Delivery artifacts remain in the ignored output directory. The review gate remains open for the user's creative decision.
+
+## Recovery and revised approval previews
+
+Resumed from GitHub issue [#13 recovery checkpoint](https://github.com/jokwkuon/media-engine/issues/13#issuecomment-7399947657) and local commit `0ede87b187da8a988ee90cf61cc70a6cc89ed27f`. Read the reportcard and issue comments, then pushed the exact commit using `git push origin 0ede87b:refs/heads/backup/viral-benchmark-v2-2026-12-03`. The sandboxed readback could not resolve GitHub. The network-authorized `git ls-remote --heads origin refs/heads/backup/viral-benchmark-v2-2026-12-03` returned the exact full commit ID. The backup branch is reserved for that checkpoint. The unrelated dashboard edit remained in the worktree.
+
+Both original checksum manifests passed `sha256sum -c`. Blender 4.5.3 opened all 25 pre-existing V2 `.blend` files in background mode and printed their filenames and object counts to `revision-02/blender-checkpoint-audit.log`. Pillow decoded 19 checkpoint JPG/PNG images, including the comparison boards. Both prior motion tests passed `ffmpeg -v error -xerror -i INPUT -map 0:v:0 -map 0:a:0 -f null -`. Each prior lane has 120 saved source plates.
+
+### Private storage and production records
+
+Read the Supabase skill and product changelog. The connected Supabase tool queried the existing hosted project, using SELECT only. Both buckets are private. The asset library accepts JPEG, PNG and WebP up to 6 MiB and uses owner-scoped uploads. The production bucket had zero objects, and the hosted job and artifact tables had zero rows. Source lookup used `git grep -n 'storeProductionArtifact\|claim_production_job'` and the tracked `durable-artifacts.mjs` plus the private production artifact migration. The approved production path takes a genuine owner-approved creative revision and a current running job with an unexpired worker lease before reserving the object. The helper verifies bytes after download before finalizing the record. This run had no qualifying job or lease, and the requested creative gate is still pending. The cloud upload and remote record registration are blocked on that path. No SQL writes, fabricated state, alternate bucket writes, or paid operations occurred.
+
+Prepared the local archive `revision-02/original-assets-0ede87b.tar.gz` from an explicit 17-file allowlist of original production scenes, previews and style images. The working directory for the archive commands was the V2 output root. Used `xargs -d '\n' sha256sum < revision-02/backup-files.txt > revision-02/backup-contents.sha256`, `tar -czf revision-02/original-assets-0ede87b.tar.gz -T revision-02/backup-files.txt revision-02/backup-contents.sha256` and `sha256sum` for the archive. Python reopened the archive, checked its membership against the allowlist, and verified each file stream with `hashlib.file_digest(content, 'sha256')`. The restricted comparison boards, reference media, vendor library and credentials were excluded. This archive is a verified local backup; a verified Supabase upload remains pending.
+
+### Motion repair
+
+- DailyGym derives its shoulder lift from the rig's upper- and lower-arm lengths and a 5° target, then eases that lift out toward the bottom. It keeps the existing wrist/toe targets and original staging. A Blender bilateral check measured both elbows at 5.000° at frame 1, 104.816° at frame 46, and 4.999° at frame 80. The earlier high position measured about 30°. The 120-frame survey measured sub-millimeter hand and toe stability and sub-millimeter arm-length variation. At sampled frames, the palm remains within approximately 0.3–2.3 mm of the ground. This is a posed contact check.
+- GymScience uses the same athlete, studio and synchronized camera cuts. The lighter model is animated for two approximately two-second cycles. The existing verified heavier four-second source plates supply the other condition. Matching crop and load labels make the two motions comparable. The cadence is authored for illustration.
+- Saved revised scenes and new media under `revision-02`. Original files and source plates stayed in place.
+
+```bash
+p=dashboard/production-output/viral-reference-benchmark-v2
+r="$p/revision-02"
+s=dashboard/production/creative/viral-benchmark-v2
+tools_dir=dashboard/production-output/v21-tools
+b="$tools_dir/blender-4.5.3-linux-x64/blender"
+py="$tools_dir/venv/bin/python"
+"$b" -b dashboard/production-output/v21-character/mara.blend -t 5 --python-exit-code 1 --python "$s/stage.py" -- daily "$r" --motion --scene-only --extended-top
+"$b" -b "$p/athlete.blend" -t 5 --python-exit-code 1 --python "$s/stage.py" -- load "$r" --motion --scene-only
+for lane in daily load; do
+  "$b" -b "$r/$lane/motion.blend" -t 3 --python-exit-code 1 --python "$s/check_scene.py" -- "$r/$lane/geometry.json" || exit 1
+  while [ "$(find "$r/$lane" -name 'frame-*.png' | wc -l)" -lt 120 ]; do
+    "$b" -b "$r/$lane/motion.blend" -t 6 --python-exit-code 1 --python "$s/render_study.py" -- "$r/$lane" --limit 12 || exit 1
+  done
+done
+"$py" "$s/compose.py" "$r" motion --plates "$r" --heavy-plates "$p/final-studies/science"
+"$py" "$s/compare.py" "$r" --v2 --previous-v2 "$p"
+"$py" "$s/measure_edit.py" "$r"
+```
+
+The lane scene/check/render commands ran concurrently, with logs in `revision-02/{daily,load}.log`. Both clips remain approval previews.
+
+### Revised export verification and issue update
+
+Both revised previews passed the complete FFmpeg video/audio decode in the composer and a second `-readrate 1 -xerror` playback pass. FFprobe and OpenCV verified 120 frames, 4.000 seconds, 1080 × 1920 H.264 at 30 fps and AAC per export. Used `view_image` on working crop probes and the matching before/after JPGs. The first paired edit clipped a dumbbell at part of its arc. Retained that cut under `revision-02/first-edit/`, widened each panel's vertical framing, then reran `compose.py --lane science`, `compare.py --v2 --previous-v2`, `measure_edit.py`, and the GymScience rate-limited decode. Both loads and their grips are visible in the final paired comparison samples. Playback verification measures decoding, and the motion and mix still need human creative review.
+
+`revision-02/revised-approval.sha256` covers both revised clips, both before/after boards and both new editable scenes. Rechecked the original approval checksum manifest afterward. The local archive is 55,877,557 bytes and has SHA-256 `67dabfc5f32b2153d8946584f32de90b0daa86e2b0ced124230ce18f619720ae`. A presence-only configuration check found no hosted worker service-role or secret key in the current shell and dashboard configuration. No credential values were printed. Verified Python with `python3 -m compileall -q dashboard/production/creative/viral-benchmark-v2` and whitespace with `git diff --check`. Posted verified results and the Supabase blocker using the GitHub issue comment tool. [Issue #13 update](https://github.com/jokwkuon/media-engine/issues/13#issuecomment-7400344546)
+
+Saved the revised report and three production scripts as a local Git checkpoint. The isolated remote branch retains the exact original checkpoint. Human approval is pending for both four-second studies.

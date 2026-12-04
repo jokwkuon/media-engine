@@ -16,9 +16,10 @@ parser.add_argument("shot", choices=["daily", "science", "ink", "sculpture", "lo
 parser.add_argument("output", type=Path)
 parser.add_argument("--motion", action="store_true")
 parser.add_argument("--scene-only", action="store_true")
+parser.add_argument("--extended-top", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-if args.motion and args.shot not in {"daily", "science"}:
-    parser.error("Only the two approval motion tests have timelines.")
+if args.motion and args.shot not in {"daily", "science", "load"}:
+    parser.error("Only approval exercise studies have timelines.")
 
 out = args.output.resolve() / args.shot
 out.mkdir(parents=True, exist_ok=True)
@@ -110,6 +111,18 @@ def pushup(depth):
     root.x = 0
     root.y -= .035*depth
     place("pelvis", rotation, root)
+    if args.extended_top:
+        collar = bones["clavicle_l"].head.copy()
+        correction = Matrix.Rotation(.04 - .09*depth, 3, "Z").to_quaternion()
+        shoulder = collar + correction @ rotation @ (p("upperarm_l") - p("clavicle_l"))
+        wrist = Vector((.226, wrist_y, .024))
+        reach = shoulder - wrist
+        upper = (p("lowerarm_l") - p("upperarm_l")).length
+        lower = (p("hand_l") - p("lowerarm_l")).length
+        top_reach = math.sqrt(upper**2 + lower**2 + 2*upper*lower*math.cos(math.radians(5)))
+        top_rise = math.sqrt(top_reach**2 - reach.x**2 - reach.y**2) - reach.z
+        root.z += top_rise * (1-depth)**2
+        place("pelvis", rotation, root)
     place("neck_01", rx(angle-.07), bones["neck_01"].head.copy())
     for side, sign in (("l", 1), ("r", -1)):
         suffix = "_"+side
@@ -313,6 +326,9 @@ if args.motion:
             scene.frame_set(frame)
             if args.shot == "daily":
                 pushup(rep(t,.10,1.51,2.62) if t < 2.65 else rep(t,2.65,3.50,4.31))
+            elif args.shot == "load":
+                cycle = t % 1.99
+                curl(rep(cycle,.03,.86,1.98),handle)
             else:
                 curl(rep(t,.03,1.48,2.80) if t < 2.81 else rep(t,2.81,4.0,5.3),handle)
             key()

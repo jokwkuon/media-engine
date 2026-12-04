@@ -15,6 +15,7 @@ parser.add_argument("output", type=Path)
 parser.add_argument("mode", choices=["style","motion"])
 parser.add_argument("--plates", type=Path, required=True)
 parser.add_argument("--lane", choices=["both","daily","science"], default="both")
+parser.add_argument("--heavy-plates", type=Path)
 args = parser.parse_args()
 out = args.output.resolve()
 plates = args.plates.resolve()
@@ -113,14 +114,35 @@ def music(path, lane):
         handle.setparams((2,2,sr,0,"NONE","not compressed"))
         handle.writeframes(np.int16(np.clip(stereo,-1,1)*32767).tobytes())
 
+def load_comparison(frame):
+    top, bottom = (255, 1510) if frame < 75 else (270, 1750)
+    panel_height = size[1]//2
+    panel_width = round(size[0]*panel_height/(bottom-top))
+    crop = (0, top, size[0], bottom)
+    canvas = Image.new("RGB",size,"#1c2623")
+    sources = ((plates/"load", "Lighter load"), (args.heavy_plates, "Heavier load"))
+    for index,(folder,label) in enumerate(sources):
+        with Image.open(folder/f"frame-{frame:04d}.png") as source:
+            panel = source.convert("RGB").resize(size,Image.Resampling.LANCZOS).crop(crop)
+        panel = panel.resize((panel_width,panel_height),Image.Resampling.LANCZOS)
+        y = index*panel_height
+        canvas.paste(panel,((size[0]-panel_width)//2,y))
+        note(ImageDraw.Draw(canvas),(62,y+73),label,54,cream if index==0 else amber)
+    return canvas
+
 def motion(lane, name):
-    frames=plates/lane
+    paired = lane == "science" and args.heavy_plates is not None
+    frames = args.heavy_plates if paired else plates/lane
     anim=out/"edit"/lane
     anim.mkdir(parents=True,exist_ok=True)
     geometry=json.loads((frames/"geometry.json").read_text())
     critical={r["frame"]:r for r in geometry["critical_samples"]}
     for frame in range(1,121):
-        img=Image.open(frames/f"frame-{frame:04d}.png").convert("RGB").resize(size,Image.Resampling.LANCZOS)
+        if paired:
+            img = load_comparison(frame)
+        else:
+            with Image.open(frames/f"frame-{frame:04d}.png") as source:
+                img = source.convert("RGB").resize(size,Image.Resampling.LANCZOS)
         draw=ImageDraw.Draw(img)
         if lane=="daily":
             if frame<79:
@@ -130,7 +152,7 @@ def motion(lane, name):
             else:
                 note(draw,(78,395),"Bend at the elbows",62)
                 note(draw,(79,489),"Keep the palms planted",38)
-        else:
+        elif not paired:
             if frame<75:
                 note(draw,(81,260),"A heavier curl",70)
             else:

@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("output", type=Path)
 parser.add_argument("--root", type=Path, default=Path.cwd())
 parser.add_argument("--v2", action="store_true")
+parser.add_argument("--previous-v2", type=Path)
 args = parser.parse_args()
 output = args.output.resolve()
 out = output / "comparisons"
@@ -49,6 +50,10 @@ def sheet(name, rows):
 if args.v2:
     dv2 = output/"dailygym-motion-test.mp4"
     gv2 = output/"gymscience-motion-test.mp4"
+    if args.previous_v2:
+        for lane,video,times in (("dailygym",dv2,(0.10,1.50,2.63)),("gymscience",gv2,(.87,1.47,2.85))):
+            previous = args.previous_v2/video.name
+            sheet(f"{lane}-v2-before-after",[[("Original V2",previous,t),("Revised V2",video,t)] for t in times])
     sheet("dailygym-v1-v2-reference",[[("Fit Protocol",A,a),("DailyGym V1",D,d),("V2 study",dv2,n)]
            for a,d,n in [(0.8,1.2,.25),(8.9,4.10,1.51),(12.7,13.20,3.40)]])
     sheet("gymscience-v1-v2-references",[[("IRON load",B,b),("IRON focus",C,c),("GymScience V1",G,g),("V2 study",gv2,n)]
