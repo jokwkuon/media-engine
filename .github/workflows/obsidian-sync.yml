@@ -1,0 +1,61 @@
+name: Obsidian vault sync
+# Imports Inbox notes from the vault repository and writes Media Engine notes
+# back under "Media Engine/". Never writes inside Inbox.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show changes without importing or pushing
+        type: boolean
+        default: true
+  # Manual only until the owner approves scheduled runs. To enable, add:
+  # schedule:
+  #   - cron: "23 */3 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: obsidian-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment: obsidian-sync
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.VAULT_REPOSITORY || 'jokwkuon/media-engine-brain' }}
+          token: ${{ secrets.VAULT_REPO_TOKEN }}
+          path: vault
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci --omit=dev
+        working-directory: dashboard
+      - name: Sync
+        working-directory: dashboard
+        run: node scripts/obsidian-sync.mts --vault "$GITHUB_WORKSPACE/vault" ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          MEDIA_ENGINE_EMAIL: ${{ secrets.MEDIA_ENGINE_EMAIL }}
+          MEDIA_ENGINE_PASSWORD: ${{ secrets.MEDIA_ENGINE_PASSWORD }}
+          OBSIDIAN_VAULT_NAME: ${{ vars.OBSIDIAN_VAULT_NAME || 'Media Engine Brain' }}
+          OBSIDIAN_DEFAULT_BRAND: ${{ vars.OBSIDIAN_DEFAULT_BRAND }}
+      - name: Commit vault notes
+        if: ${{ !inputs.dry_run }}
+        working-directory: vault
+        run: |
+          git add -- "Media Engine"
+          if git diff --cached --quiet; then echo "No vault changes."; exit 0; fi
+          if git diff --cached --name-only | grep -v '^Media Engine/'; then echo "Refusing to commit outside Media Engine/"; exit 1; fi
+          git -c user.name="media-engine-sync" -c user.email="media-engine-sync@users.noreply.github.com" \
+            commit -q -m "media-engine sync $(date -u +%Y-%m-%dT%H:%MZ)" -m "Source: ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
+          for attempt in 1 2 3; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

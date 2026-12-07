@@ -22,7 +22,7 @@ Docker Desktop with WSL integration is required for a full local Supabase stack.
 | `npm run lint` | ESLint and React rules |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Proposal and slide document contracts |
-| `npm run test:db` | Migration replay, database uniqueness, foreign keys and RLS with local Auth and Storage stubs |
+| `npm run test:db` | Migration replay, database uniqueness, foreign keys and RLS with local Auth and Storage stubs, including Obsidian Inbox imports |
 | `npm run test:planner` | Next.js, LangGraph, structured model requests, invalid response recovery and partial plans with fixtures |
 | `npx playwright install --with-deps chromium` followed by `npm run test:browser` | Workspace workflow with isolated fixtures, with screenshots in `.next/screenshots` |
 | `npm run test:ollama` | Opt-in repeated three- and five-item plans using local inference and fixture evidence |
@@ -53,6 +53,15 @@ Open a slideshow and choose **Ready to post ZIP**. The archive contains full-res
 In GitHub, configure the **hosted-dashboard** environment with the variable `DASHBOARD_URL` set to the final HTTPS sign-in page. Run **Hosted dashboard check** from Actions on the main branch. With only the URL configured it verifies that the public sign-in page loads with Supabase configured.
 
 For the signed-in check, set secrets `SMOKE_EMAIL` and `SMOKE_PASSWORD` for a dedicated test user. Set variables `SMOKE_BRAND_ID` and `SMOKE_DRAFT_ID` to a brand and a draft or scheduled post visible to that user. The check signs in, reloads the session, selects the draft in the slideshow editor, verifies the title and brand, and signs out. It leaves the calendar and slideshow records untouched. CI separately exercises saving and exporting using disposable fixtures.
+
+## Obsidian vault sync
+
+Media Engine and the Obsidian vault exchange notes in both directions. Supabase stays the source of truth. The vault holds readable notes linked by stable `media_engine_id` values. See [docs/OBSIDIAN_SYNC.md](../docs/OBSIDIAN_SYNC.md) for safety behaviour, the authentication proposal, rollout and rollback.
+
+- **Vault to Media Engine (opt-in only).** An Inbox note is imported only when its properties have `media_engine: idea` (draft content idea) or `media_engine: brand-context` (planner context), or it is tagged `#media-engine/idea` or `#media-engine/brand-context`. It also needs `brand: <name>`. Each draft keeps an `obsidian://` link to its note. Syncing again updates the same draft while it is still an idea. Inbox files are never edited.
+- **Media Engine to vault.** Notes are written only under `Media Engine/` (Brands, Research, Decisions, Production reviews, Inbox imports). Media Engine owns only `media_engine_*` properties and the block between `<!-- media-engine:start -->` and `<!-- media-engine:end -->`. Everything else in a note is kept byte for byte. A hand edit inside the block is reported as a conflict and left alone unless you pass `--overwrite-conflicts`.
+
+Run locally from WSL: `npm run sync:obsidian -- --vault "<vault path>" --dry-run`. Add `--export-only` or `--import-only` to limit the direction. The **Obsidian vault sync** workflow is manual only and defaults to a dry run.
 
 ## Account reconciliation
 
