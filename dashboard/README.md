@@ -22,7 +22,7 @@ Docker Desktop with WSL integration is required for a full local Supabase stack.
 | `npm run lint` | ESLint and React rules |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Proposal and slide document contracts |
-| `npm run test:db` | Migration replay, database uniqueness, foreign keys and RLS with local Auth and Storage stubs |
+| `npm run test:db` | Migration replay, database uniqueness, foreign keys and RLS with local Auth and Storage stubs, including Obsidian Inbox imports |
 | `npm run test:planner` | Next.js, LangGraph, structured model requests, invalid response recovery and partial plans with fixtures |
 | `npx playwright install --with-deps chromium` followed by `npm run test:browser` | Workspace workflow with isolated fixtures, with screenshots in `.next/screenshots` |
 | `npm run test:ollama` | Opt-in repeated three- and five-item plans using local inference and fixture evidence |
@@ -53,6 +53,17 @@ Open a slideshow and choose **Ready to post ZIP**. The archive contains full-res
 In GitHub, configure the **hosted-dashboard** environment with the variable `DASHBOARD_URL` set to the final HTTPS sign-in page. Run **Hosted dashboard check** from Actions on the main branch. With only the URL configured it verifies that the public sign-in page loads with Supabase configured.
 
 For the signed-in check, set secrets `SMOKE_EMAIL` and `SMOKE_PASSWORD` for a dedicated test user. Set variables `SMOKE_BRAND_ID` and `SMOKE_DRAFT_ID` to a brand and a draft or scheduled post visible to that user. The check signs in, reloads the session, selects the draft in the slideshow editor, verifies the title and brand, and signs out. It leaves the calendar and slideshow records untouched. CI separately exercises saving and exporting using disposable fixtures.
+
+## Obsidian vault sync
+
+Media Engine and the Obsidian vault exchange notes in both directions. Supabase stays the source of truth for jobs, approvals and metrics. The vault holds readable copies linked by stable IDs.
+
+- **Vault to Media Engine.** Each note in `Inbox/` (subfolders included) becomes a draft content idea with status `idea`, or brand context for the planner when it has `type: brand-context` or the tag `#brand-context`. Set `brand: FitWithJim` (or `brand: "[[FitWithJim]]"`) in the note's properties, or set `OBSIDIAN_DEFAULT_BRAND`. Add `media_engine: ignore` to skip a note. The draft's script ends with an `obsidian://` link to the original note. A note is keyed by its vault path: syncing again updates the same draft while it is still an idea and has no approved creative revision. After that the draft is left alone. Inbox files are never edited.
+- **Media Engine to vault.** Notes are written under `Media Engine/`: `Brands/`, `Research/` (each research library record and one competitor table per brand), `Decisions/` (approved creative concepts) and `Production reviews/` (export reviews). `Media Engine/Inbox imports.md` lists every Inbox note and what it became. Each note carries `media_engine_id` in its properties. The sync rewrites only Media Engine's own properties and the block between `<!-- media-engine:start -->` and `<!-- media-engine:end -->`. Text you add elsewhere in the note stays, and you can rename or move a note within `Media Engine/`.
+
+Apply migration `20261207010000_obsidian_vault_notes.sql` first. Run locally from WSL with `npm run sync:obsidian -- --vault "/mnt/c/Users/USER/Downloads/Media-Engine-Brain/Media Engine Brain"` after setting the Obsidian entries in `.env.local`. Add `--dry-run` to list changes without importing or writing.
+
+The **Obsidian vault sync** workflow runs the same sync in GitHub Actions every three hours and on demand. It checks out the vault repository, syncs, and commits only `Media Engine/` changes. Configure the **obsidian-sync** environment with secrets `VAULT_REPO_TOKEN` (a fine-grained token with Contents read and write on the vault repository), `MEDIA_ENGINE_EMAIL` and `MEDIA_ENGINE_PASSWORD`, and variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and optionally `OBSIDIAN_DEFAULT_BRAND`. Scheduled runs use the default branch. Pull the vault before editing so local work includes the sync commits.
 
 ## Account reconciliation
 
