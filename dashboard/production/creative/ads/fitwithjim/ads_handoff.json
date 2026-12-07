@@ -1,0 +1,1380 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-06 PT",
+  "status": "Handoff only. No footage exists yet; nothing rendered, queued, posted, or written to the database.",
+  "repo": {
+    "name": "jokwkuon/media-engine",
+    "branch": "integration/media-engine-operational",
+    "base_commit_checked": "f1ec566",
+    "directory": "dashboard/production/creative/ads/fitwithjim",
+    "conventions": "Production specs and scene tooling live under dashboard/production/creative/ (V2.2 scene manifest + registry, scene/, films/, evidence/); local assets live in git-ignored dashboard/production-output/ (asset-vault). All commands run from dashboard/."
+  },
+  "constraints": [
+    "Use only verified claims (see claims). Unverified/contradicted items stay out of every script, caption and card.",
+    "Real Jim build screen recordings only; never mock the app UI.",
+    "No sampled or licensed music; synthesized audio only.",
+    "No publishing, scheduling, spending or database writes. Dashboard queue (POST /api/production) needs an approved short_video draft, which this handoff does not create.",
+    "Higgsfield and Blender are not used."
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Voice logging: say the set in your own words and Jim turns it into a formatted workout log (exercise, sets, reps, weight)",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com (FAQ: 'Instead of typing in your sets, you just tell Jim what you did ... Jim formats it into your workout log, with the exercise, sets, reps and weight')"
+      ],
+      "note": "Stated on the live site. The app is unreleased, so the ads must show it working in Jim's own screen recording."
+    },
+    {
+      "id": "C2",
+      "claim": "Input through the phone's microphone or a headphone mic",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com (FAQ: 'You talk to Jim through your phone's microphone or the mic on your headphones')"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "claim": "You can edit anything Jim got wrong",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com (FAQ: 'you can edit anything it got wrong')"
+      ],
+      "note": "The editing method isn't stated. Show only the method the real build uses."
+    },
+    {
+      "id": "C3v",
+      "claim": "Editing BY VOICE (e.g. 'no, 175')",
+      "status": "unverified",
+      "sources": [
+        "https://fitwithjim.com (method unspecified)",
+        "/workspace/media-engine-research/run-2026-12-06/ads/raw/fitwithjim_snapshot_2026-11-30.html (Nov 30 copy said a miscount is fixed 'with a tap')"
+      ],
+      "note": "Never script a spoken correction until Jim confirms it."
+    },
+    {
+      "id": "C4",
+      "claim": "Reads back last session's numbers ('Last week you got 8 at 185')",
+      "status": "unverified",
+      "sources": [
+        "/workspace/media-engine-research/run-2026-12-06/ads/raw/fitwithjim_snapshot_2026-11-30.html (claimed on the Nov 30 site copy)",
+        "https://fitwithjim.com (removed from the live site on Dec 6)"
+      ],
+      "note": "The claim was removed from the site, so treat it as unconfirmed."
+    },
+    {
+      "id": "C5",
+      "claim": "Workout history is stored",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com/privacy (data collected: 'Exercises, sets, reps, weights, duration, workout history, notes')"
+      ],
+      "note": "The privacy policy confirms history is collected. Whether a history screen exists in the current build is unverified; Jim must show it on screen or Ad 2 uses its fallback ending."
+    },
+    {
+      "id": "C6",
+      "claim": "Apple Watch support",
+      "status": "contradicted",
+      "sources": [
+        "https://fitwithjim.com (FAQ: 'What do I need? Just an iPhone.' / 'Jim starts on iPhone')",
+        "https://x.com/fit_with_jim (bio: 'a rep counter on your wrist ... iPhone + Apple Watch')",
+        "/workspace/media-engine-research/run-2026-12-06/ads/raw/fitwithjim_snapshot_2026-11-30.html (Nov 30 copy: 'iPhone and Apple Watch app')"
+      ],
+      "note": "The live site contradicts the X bio and the earlier site copy. Keep it out of the ads."
+    },
+    {
+      "id": "C7",
+      "claim": "Rep counting (Watch motion sensors)",
+      "status": "contradicted",
+      "sources": [
+        "https://fitwithjim.com (no rep counting; 'Just an iPhone')",
+        "https://x.com/fit_with_jim",
+        "/workspace/media-engine-research/run-2026-12-06/ads/raw/fitwithjim_snapshot_2026-11-30.html"
+      ],
+      "note": "Keep it out of the ads."
+    },
+    {
+      "id": "C8",
+      "claim": "Coach voices talking in your headphones (Drill Sergeant, Gym Bro, etc.)",
+      "status": "unverified",
+      "sources": [
+        "/workspace/media-engine-research/run-2026-12-06/ads/raw/fitwithjim_snapshot_2026-11-30.html (Nov 30 copy only)",
+        "https://fitwithjim.com (removed)"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C9",
+      "claim": "Platform: iPhone only at launch; not on Android",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com (FAQ)"
+      ],
+      "note": "Minimum iOS version is 'to be confirmed' on the site."
+    },
+    {
+      "id": "C10",
+      "claim": "Price: free download, 7-day free trial, then a monthly subscription",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com (FAQ)",
+        "https://fitwithjim.com/terms (auto-renewal, free trial terms)"
+      ],
+      "note": "The price is '[Price to be confirmed]'. Don't show a price."
+    },
+    {
+      "id": "C10p",
+      "claim": "A specific monthly price",
+      "status": "unverified",
+      "sources": [
+        "https://fitwithjim.com"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C11",
+      "claim": "Launch timing and waitlist ('Coming December 2026', 'One email on launch day. Nothing else.')",
+      "status": "verified",
+      "sources": [
+        "https://fitwithjim.com"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C12",
+      "claim": "App Store or TestFlight listing",
+      "status": "unverified",
+      "sources": [
+        "iTunes Search API, US store, 2026-12-06 ~3:46 PM PT: no app from Two20 Software Development Ltd (the operator named in the Terms)"
+      ],
+      "note": "Name collision risk: 'jim - workout logger' (Jared Krajewski, https://apps.apple.com/us/app/jim-workout-logger/id6766997118) and 'Coach Jim: Gym Workout Tracker' (https://apps.apple.com/us/app/coach-jim-gym-workout-tracker/id6821619331) already exist, so the CTA must say fitwithjim.com, not 'search Jim on the App Store'."
+    },
+    {
+      "id": "C13",
+      "claim": "Works with the phone locked or in a pocket; works over music; accuracy in a noisy gym",
+      "status": "unverified",
+      "sources": [
+        "https://fitwithjim.com (not stated)"
+      ],
+      "note": "Ad 3's noisy-gym shot is proof of what was filmed, not a general accuracy claim."
+    },
+    {
+      "id": "C14",
+      "claim": "Logs RPE or effort by voice",
+      "status": "unverified",
+      "sources": [
+        "https://fitwithjim.com (only exercise, sets, reps, weight are stated)"
+      ],
+      "note": "Ad 1 answers the RPE thread with tiny-button friction only. Never claim RPE."
+    }
+  ],
+  "paths": {
+    "asset_root": "dashboard/production-output/asset-vault/fwj-ads (git-ignored)",
+    "output_root": "dashboard/production-output/fwj-ads (git-ignored)"
+  },
+  "engine_constraints": [
+    "Manifest v2.2: 1080x1920, 30 fps, evidence must be [] (only catalog study URLs are approved), shots <= 24 (queue <= 8).",
+    "licensed-footage clips must be exactly 1080x1920, 30/1 fps, integer nb_frames, nb_frames >= inFrame+frames (conform.sh guarantees).",
+    "Shot audio policies: preserve-source for raw camera audio with no cues; preserve-source-and-mix-cues for footage + original bed; mix-declared-audio for generated cards with cues. preserve-source requires non-silent audio, so screen clips use mix-declared-audio with the bed.",
+    "Engine overlays are white DejaVu Sans 52 on a translucent box; every overlay here uses anchor 'top' (starts y=224) to stay clear of TikTok's bottom UI. Bed pulse restarts per shot on the beat because every shot length is a multiple of 15 frames."
+  ],
+  "inputs_from_jim": [
+    {
+      "item": "01",
+      "id": "noisy-cam",
+      "filename_pattern": "fwj-raw-01-noisy-cam-t{n}.mov",
+      "takes": "3-5",
+      "kind": "camera",
+      "used_by": [
+        "fwj-ad-03"
+      ],
+      "what": "NOISY-GYM DEMO, one continuous take, over-the-shoulder, earbuds in, spoken line, entry appears on the phone.",
+      "spec": "Phone B vertical 9:16, 4K 30 fps (or 1080p 30 fps), 1x lens, locked exposure/focus; busy floor, ambient audio untouched.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "01",
+      "id": "noisy-screen",
+      "filename_pattern": "fwj-raw-01-noisy-screen-t{n}.mp4",
+      "takes": "3-5",
+      "kind": "screen",
+      "used_by": [
+        "fwj-ad-03"
+      ],
+      "what": "iPhone screen recording of the same take (evidence and fallback insert). Mic OFF.",
+      "spec": "iOS screen recording, mic off, Do Not Disturb on.",
+      "screen_recording_on": true,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "02",
+      "id": "hesitate",
+      "filename_pattern": "fwj-raw-02-hesitate-t{n}.mov",
+      "takes": "3",
+      "kind": "camera",
+      "used_by": [
+        "fwj-ad-02"
+      ],
+      "what": "Jim at a loaded bar, hands on the bar, looks at the plates and hesitates (6 s). No speech.",
+      "spec": "Phone B vertical, 4K 30 fps, side view, eye level, 2.5 m from the bench.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "03",
+      "id": "speak-cam",
+      "filename_pattern": "fwj-raw-03-speak-cam-t{n}.mov",
+      "takes": "4",
+      "kind": "camera",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-02"
+      ],
+      "what": "Jim finishes a set, racks, sits up, says the line into earbuds.",
+      "spec": "Phone B vertical, 4K 30 fps, same side position as item 02.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "03",
+      "id": "speak-screen",
+      "filename_pattern": "fwj-raw-03-speak-screen-t{n}.mp4",
+      "takes": "4",
+      "kind": "screen",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-02"
+      ],
+      "what": "iPhone screen recording of the same take showing the spoken line becoming a log entry. Mic OFF.",
+      "spec": "Same take as the camera file, same take number.",
+      "screen_recording_on": true,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "04",
+      "id": "squint-ecu",
+      "filename_pattern": "fwj-raw-04-squint-ecu-t{n}.mov",
+      "takes": "2",
+      "kind": "camera",
+      "used_by": [
+        "fwj-ad-03"
+      ],
+      "what": "Extreme close-up of Jim squinting down at a phone screen (his lock screen, no other app). No speech.",
+      "spec": "Phone B vertical, 4K 30 fps, tripod 40 cm from face.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "05",
+      "id": "screen-edit",
+      "filename_pattern": "fwj-raw-05-screen-edit-t{n}.mp4",
+      "takes": "2",
+      "kind": "screen",
+      "used_by": [
+        "fwj-ad-01"
+      ],
+      "what": "Screen recording: log the line, then correct one value with whatever edit control the build has. Skip if the build can't edit.",
+      "spec": "Mic off.",
+      "screen_recording_on": true,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "06",
+      "id": "screen-history",
+      "filename_pattern": "fwj-raw-06-screen-history-t{n}.mp4",
+      "takes": "1-2",
+      "kind": "screen",
+      "used_by": [
+        "fwj-ad-02"
+      ],
+      "what": "Screen recording of the workout history showing a past bench entry. Only if the build has a history screen.",
+      "spec": "Mic off.",
+      "screen_recording_on": true,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "06",
+      "id": "screen-finished-log",
+      "filename_pattern": "fwj-raw-06-screen-finished-log-t{n}.mp4",
+      "takes": "1-2",
+      "kind": "screen",
+      "used_by": [
+        "fwj-ad-02"
+      ],
+      "what": "Screen recording of a finished workout with 3 exercises (fallback if no history screen).",
+      "spec": "Mic off.",
+      "screen_recording_on": true,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "07",
+      "id": "vo-ad1",
+      "filename_pattern": "fwj-raw-07-vo-ad1.m4a",
+      "takes": "1",
+      "kind": "audio",
+      "used_by": [
+        "fwj-ad-01"
+      ],
+      "what": "Voice-over: \"Jim. Say your sets.\"",
+      "spec": "Voice Memos, Lossless, 20 cm from mouth, quiet spot.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "07",
+      "id": "vo-ad2",
+      "filename_pattern": "fwj-raw-07-vo-ad2.m4a",
+      "takes": "1",
+      "kind": "audio",
+      "used_by": [
+        "fwj-ad-02"
+      ],
+      "what": "Voice-over: \"Say your sets. Keep your numbers.\"",
+      "spec": "As above.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    },
+    {
+      "item": "07",
+      "id": "vo-ad3",
+      "filename_pattern": "fwj-raw-07-vo-ad3.m4a",
+      "takes": "1",
+      "kind": "audio",
+      "used_by": [
+        "fwj-ad-03"
+      ],
+      "what": "Voice-over: \"Jim. Talk, don't tap.\"",
+      "spec": "As above.",
+      "screen_recording_on": false,
+      "asset_root_path": "raw/"
+    }
+  ],
+  "generated_assets": [
+    {
+      "id": "fwj-card-keypad-hook",
+      "tool": "HyperFrames",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-keypad-hook.html",
+      "spec": "1080x1920, 30 fps, 3 s static; generic keypad, wrong key lime, wrong digit red; no brand UI.",
+      "used_by": [
+        "fwj-ad-01"
+      ]
+    },
+    {
+      "id": "fwj-card-ad3-readout",
+      "tool": "HyperFrames",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad3-readout.html",
+      "spec": "1.5 s static; 22 px generic stats blurred 1.4 px; no logo, no brand UI.",
+      "used_by": [
+        "fwj-ad-03"
+      ]
+    },
+    {
+      "id": "fwj-card-ad1-end",
+      "tool": "HyperFrames",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad1-end.html",
+      "spec": "2.5 s end card, text wordmark 'jim' (replace with Jim's logo file if supplied), waitlist CTA.",
+      "used_by": [
+        "fwj-ad-01"
+      ]
+    },
+    {
+      "id": "fwj-card-ad2-end",
+      "tool": "HyperFrames",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad2-end.html",
+      "spec": "3 s end card.",
+      "used_by": [
+        "fwj-ad-02"
+      ]
+    },
+    {
+      "id": "fwj-card-ad3-end",
+      "tool": "HyperFrames",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad3-end.html",
+      "spec": "3 s end card.",
+      "used_by": [
+        "fwj-ad-03"
+      ]
+    },
+    {
+      "id": "fwj-bed-pulse",
+      "tool": "FFmpeg (aevalsrc)",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/scripts/make-audio.sh",
+      "spec": "5 s, 120 BPM soft pulse, stereo 48 kHz 24-bit, about -24 dBFS peak; original, no samples.",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-02"
+      ]
+    },
+    {
+      "id": "fwj-tick",
+      "tool": "FFmpeg (aevalsrc)",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/scripts/make-audio.sh",
+      "spec": "0.3 s soft tick at 1.8 kHz.",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-03"
+      ]
+    },
+    {
+      "id": "fwj-sting",
+      "tool": "FFmpeg (aevalsrc)",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/scripts/make-audio.sh",
+      "spec": "1.2 s rising two-note sting.",
+      "used_by": [
+        "fwj-ad-03"
+      ]
+    },
+    {
+      "id": "captions-ass",
+      "tool": "node make-captions.mjs + FFmpeg ass filter",
+      "repo_path": "dashboard/production/creative/ads/fitwithjim/scripts/make-captions.mjs",
+      "spec": "Spoken-word captions, DejaVu Sans Bold 60 px, cream on translucent forest box, baseline y=1440 (above TikTok's bottom 440 px zone).",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-02",
+        "fwj-ad-03"
+      ]
+    },
+    {
+      "id": "covers",
+      "tool": "FFmpeg frame grab",
+      "repo_path": null,
+      "spec": "1080x1920 JPG from the end card's first frame (ffmpeg -ss 0 on the end-card shot) or the hook frame at 0.5 s.",
+      "used_by": [
+        "fwj-ad-01",
+        "fwj-ad-02",
+        "fwj-ad-03"
+      ]
+    }
+  ],
+  "selection_rules": {
+    "fwj-speak-a": "Pick the take where the logged entry matches the spoken line. inFrame = speechOnsetFrame - 10. The clip must still run >= 135 frames after inFrame.",
+    "fwj-speak-b": "Different take from fwj-speak-a. inFrame = speechOnsetFrame - 10. >= 135 frames after inFrame.",
+    "fwj-screen-speak-a": "Same take number as fwj-speak-a. inFrame = first frame where the Jim screen is listening (or the log is first visible); entry must be visible by inFrame+60.",
+    "fwj-screen-speak-b": "Same take number as fwj-speak-b. Same rule; 60 frames.",
+    "fwj-screen-edit": "inFrame = just before the edit starts; the corrected value must be visible by inFrame+45. Skip asset and use the no-edit variant if no edit take exists.",
+    "fwj-screen-history": "inFrame = the first frame a past bench entry is readable and still; 75 frames of stillness. Use the no-history variant if absent.",
+    "fwj-screen-finished-log": "Only for the no-history variant. 75 stable frames showing 3 exercises.",
+    "fwj-hesitate": "inFrame where hands are on the bar and Jim is already looking at the plates (about frame 15). 90 frames of continuous action.",
+    "fwj-squint-ecu": "Best-lit take; inFrame about 15. 45 frames.",
+    "fwj-noisy-oner": "Choose a take where the correct entry appears on the phone and is legible in frame, with gym noise audible. inFrame = speechOnsetFrame - 60. 270 continuous frames, no cuts, no speed change, no noise reduction. If no take logs the correct entry, do NOT produce Ad 3; report to Jim."
+  },
+  "pipeline_steps": [
+    {
+      "n": 1,
+      "what": "Prepare dirs and drop Jim's footage",
+      "cmds": [
+        "cd dashboard",
+        "export ROOT=production-output/asset-vault/fwj-ads OUT=production-output/fwj-ads HF=production/creative/ads/fitwithjim",
+        "mkdir -p $ROOT/raw $ROOT/compositions $OUT/final",
+        "# copy Jim's files into $ROOT/raw with the exact filenames in FILMING_CHECKLIST.md (ads_handoff.json input_footage)",
+        "cp $HF/compositions/*.html $ROOT/compositions/"
+      ]
+    },
+    {
+      "n": 2,
+      "what": "Install tools (once)",
+      "cmds": [
+        "npm ci",
+        "npm --prefix production/hyperframes ci --ignore-scripts",
+        "export PUPPETEER_EXECUTABLE_PATH=/path/to/chromium-headless-shell HYPERFRAMES_NO_TELEMETRY=1 MEDIA_BLENDER_DEVICE=CPU XDG_RUNTIME_DIR=$PWD/production-output"
+      ]
+    },
+    {
+      "n": 3,
+      "what": "Synthesize original audio",
+      "cmds": [
+        "bash $HF/scripts/make-audio.sh $ROOT"
+      ]
+    },
+    {
+      "n": 4,
+      "what": "Conform raw files (cover-crop cameras, contain screens, VO to wav)",
+      "cmds": [
+        "bash $HF/scripts/conform.sh $ROOT",
+        "for f in $ROOT/conformed/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames -of csv \"$f\"; done  # every clip must be h264 1080x1920 30/1"
+      ]
+    },
+    {
+      "n": 5,
+      "what": "Select takes (watch footage; fill selections.json)",
+      "cmds": [
+        "cp $HF/selections.template.json $ROOT/selections.json",
+        "# edit file, inFrame, speechOnsetFrame per shot.selection_rule in ads_handoff.json; spot-check frames with: ffmpeg -ss S -i FILE -frames:v 1 f.png"
+      ]
+    },
+    {
+      "n": 6,
+      "what": "Build registry + patched manifests (validates with the repo's Zod schemas)",
+      "cmds": [
+        "node $HF/scripts/build-registry.mjs $ROOT   # add --distribution only after Jim's written approval"
+      ]
+    },
+    {
+      "n": 7,
+      "what": "Render each ad through the existing scene engine (previews are not available: the engine requires native-scale clips)",
+      "cmds": [
+        "production/creative/run scene $ROOT/manifests/fwj-ad-03-talk-through-your-earbuds.json $ROOT/registry.json $ROOT $OUT/fwj-ad-03",
+        "production/creative/run scene $ROOT/manifests/fwj-ad-01-say-it-dont-tap.json $ROOT/registry.json $ROOT $OUT/fwj-ad-01",
+        "production/creative/run scene $ROOT/manifests/fwj-ad-02-what-you-actually-lifted.json $ROOT/registry.json $ROOT $OUT/fwj-ad-02",
+        "# Use the -no-edit / -no-history manifest instead where variant_notes apply. Each command prints JSON with `video` (path to the engine MP4). Do ad 03 first: it is the priority."
+      ]
+    },
+    {
+      "n": 8,
+      "what": "Captions, loudness, export",
+      "cmds": [
+        "node $HF/scripts/make-captions.mjs $HF/ads_handoff.json fwj-ad-01 $ROOT/manifests/fwj-ad-01-say-it-dont-tap.json $ROOT/selections.json $OUT/final/fwj-ad-01.captions.ass",
+        "bash $HF/scripts/finish.sh $OUT/fwj-ad-01/revision-*/video.mp4 $OUT/final/fwj-ad-01.captions.ass $OUT/final/fwj-ad-01-say-it-dont-tap_9x16_1080x1920_30fps_v1.mp4",
+        "# repeat for fwj-ad-02 and fwj-ad-03 (use the same manifest file you rendered)"
+      ]
+    },
+    {
+      "n": 9,
+      "what": "QC",
+      "cmds": [
+        "ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames,duration -of json FINAL.mp4",
+        "ffmpeg -v error -i FINAL.mp4 -f null -",
+        "ffmpeg -nostdin -i FINAL.mp4 -vf blackdetect=d=0.2:pix_th=0.03,freezedetect=n=-60dB:d=1 -an -f null - 2>&1 | rg 'black_start|freeze_start'  # only the screen holds may freeze",
+        "ffmpeg -nostdin -i FINAL.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | tail -12",
+        "ffmpeg -y -ss 0.5 -i FINAL.mp4 -frames:v 1 COVER.jpg",
+        "# write caption text from ads_handoff.json post.caption + hashtags to *_caption.txt",
+        "# run the acceptance_criteria checklist; write a short QC note"
+      ]
+    },
+    {
+      "n": 10,
+      "what": "Stop. Do not publish.",
+      "cmds": [
+        "# creativeStatus stays pending. Present finals to Jim; posting happens only after his explicit approval of each exact caption."
+      ]
+    }
+  ],
+  "ads": [
+    {
+      "id": "fwj-ad-01",
+      "title": "Stop tapping tiny buttons. Say the set.",
+      "duration_s": 15,
+      "platforms": [
+        "TikTok (primary)",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "benefit": "Log a set by saying it instead of tapping small number keys between sets.",
+      "audience": "iPhone lifters (18-35) who already log workouts in an app and find tapping between sets fiddly.",
+      "complaint": {
+        "summary": "Logging-input friction in a competitor's redesigned set keyboard and RPE slider: tiny targets, mis-taps, broken muscle memory.",
+        "evidence": [
+          "https://www.reddit.com/r/hevy/comments/1xsyj2p (214 upvotes, 86 comments)",
+          "https://www.reddit.com/r/hevy/comments/1xxz6jl (173 upvotes, 49 comments)",
+          "https://www.reddit.com/r/hevy/comments/1xwfr1o (121 upvotes, 38 comments)"
+        ],
+        "note": "Competitor never named or shown; the keypad is generic."
+      },
+      "claims_used": [
+        {
+          "id": "C1",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'Instead of typing in your sets, you just tell Jim what you did ... Jim formats it into your workout log, with the exercise, sets, reps and weight')"
+          ]
+        },
+        {
+          "id": "C2",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'You talk to Jim through your phone's microphone or the mic on your headphones')"
+          ]
+        },
+        {
+          "id": "C3",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'you can edit anything it got wrong')"
+          ]
+        },
+        {
+          "id": "C9",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ)"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com"
+          ]
+        }
+      ],
+      "hook_first_3s": {
+        "text": "Tiny buttons. Mid-set. Again.",
+        "visual": "Generic keypad, wrong key highlighted, wrong digit shown, two soft error ticks."
+      },
+      "manifest": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-01-say-it-dont-tap.json",
+      "manifest_variants": {
+        "no-edit": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-01-say-it-dont-tap-no-edit.json"
+      },
+      "variant_notes": {
+        "no-edit": "Use if the build has no edit control: drop s4 and extend s3 to 150 frames."
+      },
+      "shots": [
+        {
+          "id": "s1-keypad-hook",
+          "renderer": "hyperframes",
+          "asset": "fwj-card-keypad-hook",
+          "start_s": 0.0,
+          "end_s": 3.0,
+          "frames": 90,
+          "default_conformed_file": null,
+          "selection_rule": null,
+          "on_screen_text": [
+            "Tiny buttons. Mid-set. Again."
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 15,
+              "asset": "fwj-tick"
+            },
+            {
+              "frame": 50,
+              "asset": "fwj-tick"
+            }
+          ],
+          "intent": "Hook: generic keypad mis-tap"
+        },
+        {
+          "id": "s2-rack-speak",
+          "renderer": "licensed-footage",
+          "asset": "fwj-speak-a",
+          "start_s": 3.0,
+          "end_s": 7.5,
+          "frames": 135,
+          "default_conformed_file": "conformed/fwj-raw-03-speak-cam-t1.mp4",
+          "selection_rule": "Pick the take where the logged entry matches the spoken line. inFrame = speechOnsetFrame - 10. The clip must still run >= 135 frames after inFrame.",
+          "on_screen_text": [
+            "Just say it."
+          ],
+          "audio_policy": "preserve-source-and-mix-cues",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Jim sits up after a set and says it once"
+        },
+        {
+          "id": "s3-log-appears",
+          "renderer": "licensed-footage",
+          "asset": "fwj-screen-speak-a",
+          "start_s": 7.5,
+          "end_s": 10.5,
+          "frames": 90,
+          "default_conformed_file": "conformed/fwj-raw-03-speak-screen-t1.mp4",
+          "selection_rule": "Same take number as fwj-speak-a. inFrame = first frame where the Jim screen is listening (or the log is first visible); entry must be visible by inFrame+60.",
+          "on_screen_text": [
+            "Said out loud. Logged."
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Real screen recording: the spoken set becomes a log entry"
+        },
+        {
+          "id": "s4-edit",
+          "renderer": "licensed-footage",
+          "asset": "fwj-screen-edit",
+          "start_s": 10.5,
+          "end_s": 12.5,
+          "frames": 60,
+          "default_conformed_file": "conformed/fwj-raw-05-screen-edit-t1.mp4",
+          "selection_rule": "inFrame = just before the edit starts; the corrected value must be visible by inFrame+45. Skip asset and use the no-edit variant if no edit take exists.",
+          "on_screen_text": [
+            "Got it wrong? Edit it."
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Real screen recording: correct one value"
+        },
+        {
+          "id": "s5-endcard",
+          "renderer": "hyperframes",
+          "asset": "fwj-card-ad1-end",
+          "start_s": 12.5,
+          "end_s": 15.0,
+          "frames": 75,
+          "default_conformed_file": null,
+          "selection_rule": null,
+          "on_screen_text": [],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            },
+            {
+              "frame": 0,
+              "asset": "fwj-vo-ad1"
+            }
+          ],
+          "intent": "End card with waitlist CTA"
+        }
+      ],
+      "spoken_caption_cues": [
+        {
+          "shot": "s2-rack-speak",
+          "text": "Bench press,\\Nthree sets of eight\\Nat one eighty-five.",
+          "duration_s": 3.5
+        }
+      ],
+      "input_footage": [
+        "fwj-raw-03-speak-cam-t{n}.mov",
+        "fwj-raw-03-speak-screen-t{n}.mp4",
+        "fwj-raw-05-screen-edit-t{n}.mp4",
+        "fwj-raw-07-vo-ad1.m4a"
+      ],
+      "engine_command_preview": "production/creative/run scene $ROOT/manifests/fwj-ad-01-say-it-dont-tap.json $ROOT/registry.json $ROOT $OUT/fwj-ad-01 --preview",
+      "engine_command_full": "production/creative/run scene $ROOT/manifests/fwj-ad-01-say-it-dont-tap.json $ROOT/registry.json $ROOT $OUT/fwj-ad-01",
+      "output": {
+        "engine_video": "production-output/fwj-ads/fwj-ad-01/revision-*/video.mp4 (path printed as `video` in the command's JSON result)",
+        "captions_ass": "production-output/fwj-ads/final/fwj-ad-01.captions.ass",
+        "final_master": "production-output/fwj-ads/final/fwj-ad-01-say-it-dont-tap_9x16_1080x1920_30fps_v1.mp4",
+        "cover": "production-output/fwj-ads/final/fwj-ad-01-say-it-dont-tap_cover.jpg",
+        "post_caption_txt": "production-output/fwj-ads/final/fwj-ad-01-say-it-dont-tap_caption.txt"
+      },
+      "post": {
+        "caption": "Tapping tiny buttons between sets? Just say it. Jim turns \"bench press, three sets of eight at 185\" into your workout log. iPhone, coming December. Waitlist at fitwithjim.com",
+        "hashtags": [
+          "#gymtok",
+          "#workoutlog",
+          "#gymapp",
+          "#weightlifting",
+          "#progressiveoverload",
+          "#iphoneapp"
+        ],
+        "cta": "Join the waitlist at fitwithjim.com (one email on launch day)."
+      },
+      "acceptance_criteria": [
+        "Final master: 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo, +faststart; 14.5-15.5 s (450 frames in the engine video, 450-451 in the final); zero decode errors (ffmpeg -v error -i F -f null -).",
+        "Engine technical.json shows technicalPass true; the revision's manifest.json equals the patched manifest.",
+        "Product shots are real recordings of the Jim build; no mocked, generated or edited app UI anywhere.",
+        "Only claims in claims_used appear in on-screen text, VO, caption or hashtags. No Apple Watch, rep counting, voice editing, RPE, read-back, price, App Store, locked-phone or pocket claims; no competitor name or UI.",
+        "All text inside x 60-940 and y 220-1480 except spoken-word captions (baseline y=1440, inside the zone). Hook text visible by 1.0 s.",
+        "Every spoken word is captioned and caption timing matches the audio within 0.2 s.",
+        "Loudness -14 LUFS integrated (+/-1.5), true peak <= -1 dBTP; speech intelligible; synthetic bed under speech is at least 12 dB below it.",
+        "End card shows fitwithjim.com for >= 2 s. Cover JPG exists.",
+        "No sampled or licensed music. Gym ambience is Jim's own recording.",
+        "creativeStatus remains pending: Jim approves in writing before anything is posted. Nothing is published, scheduled or paid for by this task.",
+        "Spoken line, on-screen log entry and any numbers in text agree."
+      ]
+    },
+    {
+      "id": "fwj-ad-02",
+      "title": "Your log says what you actually lifted.",
+      "duration_s": 15,
+      "platforms": [
+        "TikTok (primary)",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "benefit": "Every set is saved exactly as you said it, so next session you know what you really did.",
+      "audience": "Intermediate lifters chasing progressive overload who forget or second-guess last week's numbers; iPhone.",
+      "complaint": {
+        "summary": "Lifters don't trust or understand pre-filled targets ('always suggesting lower weight/reps') and ask how progression is tracked.",
+        "evidence": [
+          "https://www.reddit.com/r/hevy/comments/1ydzc59 (posted 2026-12-06; 17 upvotes, 37 comments)",
+          "https://www.reddit.com/r/hevy/comments/1ye9no8 (1 upvote, 6 comments)",
+          "https://www.tiktok.com/@hevyapp/video/7439025855621385504 (531,900 views, demand signal only)"
+        ],
+        "note": "No claim that Jim suggests or reads back weights (C4 unverified)."
+      },
+      "claims_used": [
+        {
+          "id": "C1",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'Instead of typing in your sets, you just tell Jim what you did ... Jim formats it into your workout log, with the exercise, sets, reps and weight')"
+          ]
+        },
+        {
+          "id": "C2",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'You talk to Jim through your phone's microphone or the mic on your headphones')"
+          ]
+        },
+        {
+          "id": "C5",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com/privacy (data collected: 'Exercises, sets, reps, weights, duration, workout history, notes')"
+          ]
+        },
+        {
+          "id": "C9",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ)"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com"
+          ]
+        }
+      ],
+      "hook_first_3s": {
+        "text": "Was it 175 or 185 last week?",
+        "visual": "Jim at a loaded bar, hands on it, hesitating."
+      },
+      "manifest": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-02-what-you-actually-lifted.json",
+      "manifest_variants": {
+        "no-history": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-02-what-you-actually-lifted-no-history.json"
+      },
+      "variant_notes": {
+        "no-history": "Use if the build has no history screen: s4 shows the finished-workout recording and its text becomes 'Every set, saved.'"
+      },
+      "shots": [
+        {
+          "id": "s1-hesitate",
+          "renderer": "licensed-footage",
+          "asset": "fwj-hesitate",
+          "start_s": 0.0,
+          "end_s": 3.0,
+          "frames": 90,
+          "default_conformed_file": "conformed/fwj-raw-02-hesitate-t1.mp4",
+          "selection_rule": "inFrame where hands are on the bar and Jim is already looking at the plates (about frame 15). 90 frames of continuous action.",
+          "on_screen_text": [
+            "Was it 175 or 185 last week?"
+          ],
+          "audio_policy": "preserve-source",
+          "sound_cues": [],
+          "intent": "Hook: Jim hesitates at the bar"
+        },
+        {
+          "id": "s2-speak",
+          "renderer": "licensed-footage",
+          "asset": "fwj-speak-b",
+          "start_s": 3.0,
+          "end_s": 7.5,
+          "frames": 135,
+          "default_conformed_file": "conformed/fwj-raw-03-speak-cam-t2.mp4",
+          "selection_rule": "Different take from fwj-speak-a. inFrame = speechOnsetFrame - 10. >= 135 frames after inFrame.",
+          "on_screen_text": [
+            "Say it once."
+          ],
+          "audio_policy": "preserve-source-and-mix-cues",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Jim says the set once"
+        },
+        {
+          "id": "s3-entry",
+          "renderer": "licensed-footage",
+          "asset": "fwj-screen-speak-b",
+          "start_s": 7.5,
+          "end_s": 9.5,
+          "frames": 60,
+          "default_conformed_file": "conformed/fwj-raw-03-speak-screen-t2.mp4",
+          "selection_rule": "Same take number as fwj-speak-b. Same rule; 60 frames.",
+          "on_screen_text": [
+            "Saved exactly as you said it."
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Real screen recording: entry saved as spoken"
+        },
+        {
+          "id": "s4-history",
+          "renderer": "licensed-footage",
+          "asset": "fwj-screen-history",
+          "start_s": 9.5,
+          "end_s": 12.0,
+          "frames": 75,
+          "default_conformed_file": "conformed/fwj-raw-06-screen-history-t1.mp4",
+          "selection_rule": "inFrame = the first frame a past bench entry is readable and still; 75 frames of stillness. Use the no-history variant if absent.",
+          "on_screen_text": [
+            "Next week: no guessing."
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            }
+          ],
+          "intent": "Real screen recording: a past session in history"
+        },
+        {
+          "id": "s5-endcard",
+          "renderer": "hyperframes",
+          "asset": "fwj-card-ad2-end",
+          "start_s": 12.0,
+          "end_s": 15.0,
+          "frames": 90,
+          "default_conformed_file": null,
+          "selection_rule": null,
+          "on_screen_text": [],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-bed-pulse"
+            },
+            {
+              "frame": 0,
+              "asset": "fwj-vo-ad2"
+            }
+          ],
+          "intent": "End card with waitlist CTA"
+        }
+      ],
+      "spoken_caption_cues": [
+        {
+          "shot": "s2-speak",
+          "text": "Bench press,\\Nthree sets of eight\\Nat one eighty-five.",
+          "duration_s": 3.5
+        }
+      ],
+      "input_footage": [
+        "fwj-raw-02-hesitate-t{n}.mov",
+        "fwj-raw-03-speak-cam-t{n}.mov",
+        "fwj-raw-03-speak-screen-t{n}.mp4",
+        "fwj-raw-06-screen-history-t{n}.mp4",
+        "fwj-raw-06-screen-finished-log-t{n}.mp4",
+        "fwj-raw-07-vo-ad2.m4a"
+      ],
+      "engine_command_preview": "production/creative/run scene $ROOT/manifests/fwj-ad-02-what-you-actually-lifted.json $ROOT/registry.json $ROOT $OUT/fwj-ad-02 --preview",
+      "engine_command_full": "production/creative/run scene $ROOT/manifests/fwj-ad-02-what-you-actually-lifted.json $ROOT/registry.json $ROOT $OUT/fwj-ad-02",
+      "output": {
+        "engine_video": "production-output/fwj-ads/fwj-ad-02/revision-*/video.mp4 (path printed as `video` in the command's JSON result)",
+        "captions_ass": "production-output/fwj-ads/final/fwj-ad-02.captions.ass",
+        "final_master": "production-output/fwj-ads/final/fwj-ad-02-what-you-actually-lifted_9x16_1080x1920_30fps_v1.mp4",
+        "cover": "production-output/fwj-ads/final/fwj-ad-02-what-you-actually-lifted_cover.jpg",
+        "post_caption_txt": "production-output/fwj-ads/final/fwj-ad-02-what-you-actually-lifted_caption.txt"
+      },
+      "post": {
+        "caption": "Stop guessing last week's numbers. Say your set and Jim saves it exactly as you said it. iPhone, coming December. Waitlist at fitwithjim.com",
+        "hashtags": [
+          "#progressiveoverload",
+          "#gymtok",
+          "#workouttracker",
+          "#benchpress",
+          "#gymapp"
+        ],
+        "cta": "Join the waitlist at fitwithjim.com (one email on launch day)."
+      },
+      "acceptance_criteria": [
+        "Final master: 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo, +faststart; 14.5-15.5 s (450 frames in the engine video, 450-451 in the final); zero decode errors (ffmpeg -v error -i F -f null -).",
+        "Engine technical.json shows technicalPass true; the revision's manifest.json equals the patched manifest.",
+        "Product shots are real recordings of the Jim build; no mocked, generated or edited app UI anywhere.",
+        "Only claims in claims_used appear in on-screen text, VO, caption or hashtags. No Apple Watch, rep counting, voice editing, RPE, read-back, price, App Store, locked-phone or pocket claims; no competitor name or UI.",
+        "All text inside x 60-940 and y 220-1480 except spoken-word captions (baseline y=1440, inside the zone). Hook text visible by 1.0 s.",
+        "Every spoken word is captioned and caption timing matches the audio within 0.2 s.",
+        "Loudness -14 LUFS integrated (+/-1.5), true peak <= -1 dBTP; speech intelligible; synthetic bed under speech is at least 12 dB below it.",
+        "End card shows fitwithjim.com for >= 2 s. Cover JPG exists.",
+        "No sampled or licensed music. Gym ambience is Jim's own recording.",
+        "creativeStatus remains pending: Jim approves in writing before anything is posted. Nothing is published, scheduled or paid for by this task.",
+        "Spoken line, on-screen log entry and any numbers in text agree.",
+        "If the history shot is a real past session, its dates are untouched; otherwise the no-history variant is used."
+      ]
+    },
+    {
+      "id": "fwj-ad-03",
+      "title": "Squinting at tiny numbers mid-set? Talk through your earbuds.",
+      "duration_s": 15,
+      "platforms": [
+        "TikTok (primary)",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "benefit": "Log by speaking through your headphone mic in a real, noisy gym, with no squinting at a small screen.",
+      "audience": "Lifters who train with earbuds in; iPhone; frustrated by small screens mid-set.",
+      "complaint": {
+        "summary": "Small, cramped logging UIs are hard to read mid-set (a competitor's Watch update; tiny RPE controls).",
+        "evidence": [
+          "https://www.reddit.com/r/hevy/comments/1ydoikw (31 upvotes, 26 comments)",
+          "https://www.reddit.com/r/hevy/comments/1yeidpw",
+          "https://www.reddit.com/r/hevy/comments/1xsyj2p (214 upvotes, 86 comments)"
+        ],
+        "note": "No Watch imagery or claims (C6 contradicted); no pocket or locked-phone claims (C13 unverified)."
+      },
+      "claims_used": [
+        {
+          "id": "C1",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'Instead of typing in your sets, you just tell Jim what you did ... Jim formats it into your workout log, with the exercise, sets, reps and weight')"
+          ]
+        },
+        {
+          "id": "C2",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ: 'You talk to Jim through your phone's microphone or the mic on your headphones')"
+          ]
+        },
+        {
+          "id": "C9",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com (FAQ)"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "verified",
+          "source": [
+            "https://fitwithjim.com"
+          ]
+        }
+      ],
+      "hook_first_3s": {
+        "text": "Squinting at tiny numbers mid-set?",
+        "visual": "Squint close-up, then a tiny blurred generic readout."
+      },
+      "manifest": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-03-talk-through-your-earbuds.json",
+      "manifest_variants": {},
+      "variant_notes": {},
+      "shots": [
+        {
+          "id": "s1a-squint",
+          "renderer": "licensed-footage",
+          "asset": "fwj-squint-ecu",
+          "start_s": 0.0,
+          "end_s": 1.5,
+          "frames": 45,
+          "default_conformed_file": "conformed/fwj-raw-04-squint-ecu-t1.mp4",
+          "selection_rule": "Best-lit take; inFrame about 15. 45 frames.",
+          "on_screen_text": [
+            "Squinting at tiny numbers mid-set?"
+          ],
+          "audio_policy": "preserve-source",
+          "sound_cues": [],
+          "intent": "Hook: squint close-up"
+        },
+        {
+          "id": "s1b-readout",
+          "renderer": "hyperframes",
+          "asset": "fwj-card-ad3-readout",
+          "start_s": 1.5,
+          "end_s": 3.0,
+          "frames": 45,
+          "default_conformed_file": null,
+          "selection_rule": null,
+          "on_screen_text": [
+            "Squinting at tiny numbers mid-set?"
+          ],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-tick"
+            },
+            {
+              "frame": 24,
+              "asset": "fwj-tick"
+            }
+          ],
+          "intent": "Hook: tiny blurred generic readout"
+        },
+        {
+          "id": "s2-noisy-oner",
+          "renderer": "licensed-footage",
+          "asset": "fwj-noisy-oner",
+          "start_s": 3.0,
+          "end_s": 12.0,
+          "frames": 270,
+          "default_conformed_file": "conformed/fwj-raw-01-noisy-cam-t1.mp4",
+          "selection_rule": "Choose a take where the correct entry appears on the phone and is legible in frame, with gym noise audible. inFrame = speechOnsetFrame - 60. 270 continuous frames, no cuts, no speed change, no noise reduction. If no take logs the correct entry, do NOT produce Ad 3; report to Jim.",
+          "on_screen_text": [
+            "Busy gym. Earbuds in. Just say it.",
+            "Unedited take · real gym noise"
+          ],
+          "audio_policy": "preserve-source",
+          "sound_cues": [],
+          "intent": "ONE continuous unedited take in a busy gym"
+        },
+        {
+          "id": "s3-endcard",
+          "renderer": "hyperframes",
+          "asset": "fwj-card-ad3-end",
+          "start_s": 12.0,
+          "end_s": 15.0,
+          "frames": 90,
+          "default_conformed_file": null,
+          "selection_rule": null,
+          "on_screen_text": [],
+          "audio_policy": "mix-declared-audio",
+          "sound_cues": [
+            {
+              "frame": 0,
+              "asset": "fwj-sting"
+            },
+            {
+              "frame": 0,
+              "asset": "fwj-vo-ad3"
+            }
+          ],
+          "intent": "End card with waitlist CTA"
+        }
+      ],
+      "spoken_caption_cues": [
+        {
+          "shot": "s2-noisy-oner",
+          "text": "Bench press,\\Nthree sets of eight\\Nat one eighty-five.",
+          "duration_s": 3.5
+        }
+      ],
+      "input_footage": [
+        "fwj-raw-01-noisy-cam-t{n}.mov",
+        "fwj-raw-01-noisy-screen-t{n}.mp4",
+        "fwj-raw-04-squint-ecu-t{n}.mov",
+        "fwj-raw-07-vo-ad3.m4a"
+      ],
+      "engine_command_preview": "production/creative/run scene $ROOT/manifests/fwj-ad-03-talk-through-your-earbuds.json $ROOT/registry.json $ROOT $OUT/fwj-ad-03 --preview",
+      "engine_command_full": "production/creative/run scene $ROOT/manifests/fwj-ad-03-talk-through-your-earbuds.json $ROOT/registry.json $ROOT $OUT/fwj-ad-03",
+      "output": {
+        "engine_video": "production-output/fwj-ads/fwj-ad-03/revision-*/video.mp4 (path printed as `video` in the command's JSON result)",
+        "captions_ass": "production-output/fwj-ads/final/fwj-ad-03.captions.ass",
+        "final_master": "production-output/fwj-ads/final/fwj-ad-03-talk-through-your-earbuds_9x16_1080x1920_30fps_v1.mp4",
+        "cover": "production-output/fwj-ads/final/fwj-ad-03-talk-through-your-earbuds_cover.jpg",
+        "post_caption_txt": "production-output/fwj-ads/final/fwj-ad-03-talk-through-your-earbuds_caption.txt"
+      },
+      "post": {
+        "caption": "Recorded in a busy gym, one take. Earbuds in, say the set, Jim logs it. iPhone, coming December. Waitlist at fitwithjim.com",
+        "hashtags": [
+          "#gymtok",
+          "#gymapp",
+          "#workoutlog",
+          "#gymlife",
+          "#liftingtips"
+        ],
+        "cta": "Join the waitlist at fitwithjim.com (one email on launch day)."
+      },
+      "acceptance_criteria": [
+        "Final master: 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo, +faststart; 14.5-15.5 s (450 frames in the engine video, 450-451 in the final); zero decode errors (ffmpeg -v error -i F -f null -).",
+        "Engine technical.json shows technicalPass true; the revision's manifest.json equals the patched manifest.",
+        "Product shots are real recordings of the Jim build; no mocked, generated or edited app UI anywhere.",
+        "Only claims in claims_used appear in on-screen text, VO, caption or hashtags. No Apple Watch, rep counting, voice editing, RPE, read-back, price, App Store, locked-phone or pocket claims; no competitor name or UI.",
+        "All text inside x 60-940 and y 220-1480 except spoken-word captions (baseline y=1440, inside the zone). Hook text visible by 1.0 s.",
+        "Every spoken word is captioned and caption timing matches the audio within 0.2 s.",
+        "Loudness -14 LUFS integrated (+/-1.5), true peak <= -1 dBTP; speech intelligible; synthetic bed under speech is at least 12 dB below it.",
+        "End card shows fitwithjim.com for >= 2 s. Cover JPG exists.",
+        "No sampled or licensed music. Gym ambience is Jim's own recording.",
+        "creativeStatus remains pending: Jim approves in writing before anything is posted. Nothing is published, scheduled or paid for by this task.",
+        "Segment s2-noisy-oner is ONE continuous clip: inFrame+270 <= clip frames; no cuts, speed ramps or noise reduction (verify the shot's source sha256 equals the registry's raw-derived asset); gym noise audible while Jim speaks; the phone entry is legible at 100% zoom and matches the spoken line; 'Unedited take' label stays only if these hold."
+      ]
+    }
+  ],
+  "approvals": {
+    "required_before_distribution_use": "Jim confirms in writing that each final represents the product truthfully; then re-run build-registry.mjs --distribution.",
+    "not_covered": "Posting, paid promotion, and creating marketing_posts/production_jobs rows."
+  },
+  "needs_jim_to_confirm": [
+    {
+      "id": "C3v",
+      "claim": "Editing BY VOICE (e.g. 'no, 175')",
+      "status": "unverified",
+      "note": "Never script a spoken correction until Jim confirms it."
+    },
+    {
+      "id": "C4",
+      "claim": "Reads back last session's numbers ('Last week you got 8 at 185')",
+      "status": "unverified",
+      "note": "The claim was removed from the site, so treat it as unconfirmed."
+    },
+    {
+      "id": "C6",
+      "claim": "Apple Watch support",
+      "status": "contradicted",
+      "note": "The live site contradicts the X bio and the earlier site copy. Keep it out of the ads."
+    },
+    {
+      "id": "C7",
+      "claim": "Rep counting (Watch motion sensors)",
+      "status": "contradicted",
+      "note": "Keep it out of the ads."
+    },
+    {
+      "id": "C8",
+      "claim": "Coach voices talking in your headphones (Drill Sergeant, Gym Bro, etc.)",
+      "status": "unverified",
+      "note": ""
+    },
+    {
+      "id": "C10p",
+      "claim": "A specific monthly price",
+      "status": "unverified",
+      "note": ""
+    },
+    {
+      "id": "C12",
+      "claim": "App Store or TestFlight listing",
+      "status": "unverified",
+      "note": "Name collision risk: 'jim - workout logger' (Jared Krajewski, https://apps.apple.com/us/app/jim-workout-logger/id6766997118) and 'Coach Jim: Gym Workout Tracker' (https://apps.apple.com/us/app/coach-jim-gym-workout-tracker/id6821619331) already exist, so the CTA must say fitwithjim.com, not 'search Jim on the App Store'."
+    },
+    {
+      "id": "C13",
+      "claim": "Works with the phone locked or in a pocket; works over music; accuracy in a noisy gym",
+      "status": "unverified",
+      "note": "Ad 3's noisy-gym shot is proof of what was filmed, not a general accuracy claim."
+    },
+    {
+      "id": "C14",
+      "claim": "Logs RPE or effort by voice",
+      "status": "unverified",
+      "note": "Ad 1 answers the RPE thread with tiny-button friction only. Never claim RPE."
+    },
+    {
+      "id": "F1",
+      "claim": "The example phrase 'bench press, three sets of 8 at 185' (from the site FAQ) logs correctly in the current build with earbuds and with the phone mic",
+      "status": "unverified",
+      "note": "Test at home before filming; if it doesn't, stop."
+    },
+    {
+      "id": "F2",
+      "claim": "iOS screen recording with mic OFF does not disturb Jim's listening",
+      "status": "unverified",
+      "note": "Checklist keeps mic off; test once."
+    },
+    {
+      "id": "F3",
+      "claim": "Where to upload the raw files",
+      "status": "open",
+      "note": "Codex needs them in ASSET_ROOT/raw with the exact names."
+    },
+    {
+      "id": "F4",
+      "claim": "Jim agrees to appear on camera and use his own voice for the VO",
+      "status": "open",
+      "note": ""
+    }
+  ],
+  "repo_files": [
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/FILMING_CHECKLIST.md",
+      "bytes": 9187
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/README.md",
+      "bytes": 3197
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/ads_handoff.json",
+      "bytes": 56924
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/assets.sources.json",
+      "bytes": 3502
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad1-end.html",
+      "bytes": 954
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad2-end.html",
+      "bytes": 956
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad3-end.html",
+      "bytes": 936
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-ad3-readout.html",
+      "bytes": 912
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/compositions/fwj-card-keypad-hook.html",
+      "bytes": 1487
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-01-say-it-dont-tap-no-edit.json",
+      "bytes": 2673
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-01-say-it-dont-tap.json",
+      "bytes": 3233
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-02-what-you-actually-lifted-no-history.json",
+      "bytes": 3065
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-02-what-you-actually-lifted.json",
+      "bytes": 3066
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/manifests/fwj-ad-03-talk-through-your-earbuds.json",
+      "bytes": 2682
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/build-registry.mjs",
+      "bytes": 4726
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/conform.sh",
+      "bytes": 2256
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/finish.sh",
+      "bytes": 994
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/make-audio.sh",
+      "bytes": 1126
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/make-captions.mjs",
+      "bytes": 2580
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/scripts/validate-handoff.mjs",
+      "bytes": 2270
+    },
+    {
+      "path": "dashboard/production/creative/ads/fitwithjim/selections.template.json",
+      "bytes": 1433
+    }
+  ],
+  "validation": {
+    "json_parses": true,
+    "dry_run": "2026-12-06 PT, clone of integration/media-engine-operational @ f1ec566 plus these files: synthetic test footage (colour bars/test patterns, NOT Jim's footage) went through make-audio -> conform -> build-registry (registrySchema + validateScene pass for all 5 manifests) -> production/creative/run scene (technicalPass) -> make-captions -> finish -> ffprobe/decode. All three ads rendered 450 frames at 1080x1920/30 fps, H.264/AAC 48 kHz; final loudness within 1.5 LU of -14 LUFS. validate-handoff.mjs passes.",
+    "not_tested": [
+      "Real footage (none exists); caption timing against real speech",
+      "Real iPhone screen-recording dimensions/codecs (HEVC); ffmpeg handles them but conform output should be spot-checked",
+      "Whether HyperFrames cards look right on a phone (reviewed as stills only)",
+      "Dashboard queue path (POST /api/production)"
+    ],
+    "notes": [
+      "The first ad-03 render in a concurrent batch failed with render_cancelled_parent_exited (parent shell backgrounded); a clean rerun succeeded in about 10 s. Run renders sequentially in the foreground or with nohup.",
+      "`production/creative/run` takes a lock; run one scene render at a time."
+    ]
+  }
+}

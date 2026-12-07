@@ -1,0 +1,109 @@
+{
+  "version": "2.2",
+  "title": "Squinting at tiny numbers mid-set? Talk through your earbuds.",
+  "premise": "Log by speaking through your headphone mic in a real, noisy gym, with no squinting at a small screen.",
+  "editorialIntent": "FitWithJim product ad answering a documented competitor-user complaint; real product footage only, no fabricated functionality",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [],
+  "shots": [
+    {
+      "id": "s1a-squint",
+      "frames": 45,
+      "intent": "Hook: squint close-up",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "Squinting at tiny numbers mid-set?",
+          "anchor": "top"
+        }
+      ],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-squint-ecu",
+      "inFrame": 0,
+      "audioPolicy": "preserve-source"
+    },
+    {
+      "id": "s1b-readout",
+      "frames": 45,
+      "intent": "Hook: tiny blurred generic readout",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "Squinting at tiny numbers mid-set?",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-tick"
+        },
+        {
+          "frame": 24,
+          "asset": "fwj-tick"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "hyperframes",
+      "asset": "fwj-card-ad3-readout",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s2-noisy-oner",
+      "frames": 270,
+      "intent": "ONE continuous unedited take in a busy gym",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 120,
+          "text": "Busy gym. Earbuds in. Just say it.",
+          "anchor": "top"
+        },
+        {
+          "start": 120,
+          "end": 270,
+          "text": "Unedited take · real gym noise",
+          "anchor": "top"
+        }
+      ],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-noisy-oner",
+      "inFrame": 0,
+      "audioPolicy": "preserve-source"
+    },
+    {
+      "id": "s3-endcard",
+      "frames": 90,
+      "intent": "End card with waitlist CTA",
+      "phases": [],
+      "overlays": [],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-sting"
+        },
+        {
+          "frame": 0,
+          "asset": "fwj-vo-ad3"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "hyperframes",
+      "asset": "fwj-card-ad3-end",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    }
+  ]
+}

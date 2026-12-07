@@ -1,0 +1,33 @@
+# FitWithJim ads: production handoff for Codex
+
+Three 15-second 9:16 ads (TikTok first, then Reels and Shorts), built on the existing V2.2 scene engine (`production/creative/run scene`). Everything Codex needs is in **`ads_handoff.json`** (inputs, assets, shots, steps, acceptance criteria). This README is the short version.
+
+**Status:** handoff only. No footage exists yet; Jim records it using `FILMING_CHECKLIST.md`. Nothing here posts, spends money, writes to the database, or creates a `marketing_posts` draft.
+
+## Product truth (do not exceed)
+Verified (2026-12-06, fitwithjim.com): iPhone app; say a set in your own words ("bench press, three sets of 8 at 185") and Jim formats it into an editable log (exercise, sets, reps, weight); works through the phone or headphone mic; iPhone only at launch; free download, 7-day trial then monthly (price TBC); coming December 2026; waitlist emails once at launch. Workout history is collected (privacy policy).
+**Never in an ad:** Apple Watch, rep counting, last-session read-back, spoken corrections, RPE, coach voices, a price, an App Store listing, works-in-pocket/locked-phone, or any competitor name/UI. See `claims` in the JSON.
+
+## Layout (all paths relative to the repo root)
+```
+dashboard/production/creative/ads/fitwithjim/
+  README.md                  this file
+  FILMING_CHECKLIST.md       what Jim records, with exact filenames
+  ads_handoff.json           machine-readable handoff (source of truth)
+  assets.sources.json        asset ids -> kinds/files for the registry
+  selections.template.json   take selection + in-points (copy to ASSET_ROOT/selections.json)
+  manifests/                 V2.2 scene manifests: 3 ads + no-edit and no-history variants
+  compositions/              HyperFrames HTML cards (1080x1920, 30 fps)
+  scripts/                   make-audio.sh, conform.sh, build-registry.mjs, make-captions.mjs, finish.sh, validate-handoff.mjs
+```
+Footage and renders live in git-ignored `dashboard/production-output/` (`asset-vault/fwj-ads` for inputs, `fwj-ads` for output). Never commit raw footage.
+
+## Run order (from `dashboard/`)
+See `pipeline_steps` in the JSON for the exact commands: make-audio → conform → select takes → build-registry (validates manifests with the repo's Zod schemas) → render ad 03 first, then 01 and 02 → captions + finish → QC → stop. `node production/creative/ads/fitwithjim/scripts/validate-handoff.mjs` checks the handoff itself (no footage needed).
+
+## Engine facts that shaped the design
+- Clips must be exactly 1080x1920 at 30/1 fps; `conform.sh` guarantees it (cameras are cover-cropped, screen recordings are contained at 1600 px tall on forest so UI stays out of TikTok's chrome).
+- Manifest `evidence` must be `[]` (only catalog study URLs are approved). Complaint evidence links are in the JSON, not in manifests.
+- Engine overlays (white text, translucent box) are all anchored **top** (y>=224). Spoken-word captions are burned afterwards by `finish.sh` at y=1440 baseline.
+- Scene previews (`--preview`) don't work for clip shots; render at native scale.
+- Ad 3's noisy-gym take uses `preserve-source` with no cues and no processing, so the gym noise is the proof.

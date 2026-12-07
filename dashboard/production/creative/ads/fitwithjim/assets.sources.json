@@ -1,0 +1,124 @@
+{
+  "note": "Asset ids used by manifests/. Clip assets take their file and in-point from selections.json (see selections.template.json). Generated assets have fixed locations under ASSET_ROOT.",
+  "assets": [
+    {
+      "id": "fwj-noisy-oner",
+      "kind": "licensed-footage",
+      "description": "Noisy-gym over-the-shoulder take (cam)"
+    },
+    {
+      "id": "fwj-squint-ecu",
+      "kind": "licensed-footage",
+      "description": "Squint close-up"
+    },
+    {
+      "id": "fwj-hesitate",
+      "kind": "licensed-footage",
+      "description": "Hesitation at the bar"
+    },
+    {
+      "id": "fwj-speak-a",
+      "kind": "licensed-footage",
+      "description": "Speak-the-set side view, take for Ad 1"
+    },
+    {
+      "id": "fwj-speak-b",
+      "kind": "licensed-footage",
+      "description": "Speak-the-set side view, take for Ad 2"
+    },
+    {
+      "id": "fwj-screen-speak-a",
+      "kind": "licensed-footage",
+      "description": "Screen recording matching fwj-speak-a"
+    },
+    {
+      "id": "fwj-screen-speak-b",
+      "kind": "licensed-footage",
+      "description": "Screen recording matching fwj-speak-b"
+    },
+    {
+      "id": "fwj-screen-edit",
+      "kind": "licensed-footage",
+      "description": "Screen recording of editing one value"
+    },
+    {
+      "id": "fwj-screen-history",
+      "kind": "licensed-footage",
+      "description": "Screen recording of workout history"
+    },
+    {
+      "id": "fwj-screen-finished-log",
+      "kind": "licensed-footage",
+      "description": "Screen recording of finished workout (history fallback)"
+    },
+    {
+      "id": "fwj-card-keypad-hook",
+      "kind": "hyperframes",
+      "description": "Generic keypad mis-tap hook",
+      "location": "compositions/fwj-card-keypad-hook.html"
+    },
+    {
+      "id": "fwj-card-ad3-readout",
+      "kind": "hyperframes",
+      "description": "Tiny blurred generic stat readout",
+      "location": "compositions/fwj-card-ad3-readout.html"
+    },
+    {
+      "id": "fwj-card-ad1-end",
+      "kind": "hyperframes",
+      "description": "Ad 1 end card",
+      "location": "compositions/fwj-card-ad1-end.html"
+    },
+    {
+      "id": "fwj-card-ad2-end",
+      "kind": "hyperframes",
+      "description": "Ad 2 end card",
+      "location": "compositions/fwj-card-ad2-end.html"
+    },
+    {
+      "id": "fwj-card-ad3-end",
+      "kind": "hyperframes",
+      "description": "Ad 3 end card",
+      "location": "compositions/fwj-card-ad3-end.html"
+    },
+    {
+      "id": "fwj-bed-pulse",
+      "kind": "sound",
+      "description": "Original 120 BPM soft pulse, 5 s",
+      "location": "audio/fwj-bed-pulse.wav"
+    },
+    {
+      "id": "fwj-tick",
+      "kind": "sound",
+      "description": "Original soft error tick",
+      "location": "audio/fwj-tick.wav"
+    },
+    {
+      "id": "fwj-sting",
+      "kind": "sound",
+      "description": "Original rising sting",
+      "location": "audio/fwj-sting.wav"
+    },
+    {
+      "id": "fwj-vo-ad1",
+      "kind": "sound",
+      "description": "Jim voice-over, Ad 1",
+      "location": "conformed/fwj-raw-07-vo-ad1.wav",
+      "owner_recorded": true
+    },
+    {
+      "id": "fwj-vo-ad2",
+      "kind": "sound",
+      "description": "Jim voice-over, Ad 2",
+      "location": "conformed/fwj-raw-07-vo-ad2.wav",
+      "owner_recorded": true
+    },
+    {
+      "id": "fwj-vo-ad3",
+      "kind": "sound",
+      "description": "Jim voice-over, Ad 3",
+      "location": "conformed/fwj-raw-07-vo-ad3.wav",
+      "owner_recorded": true
+    }
+  ]
+}
