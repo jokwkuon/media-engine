@@ -203,6 +203,14 @@ if (!existsSync(plate) || argv.includes("--force-plate")) {
   run(FFMPEG, plateArgs); plateBuilt = true;
 } else console.error(`plate ${plateKey}: cached`);
 
+// --plate-only: used by produce.mjs (v2), which adds its own graphics, captions and mix on top of this plate.
+if (argv.includes("--plate-only")) {
+  console.log(JSON.stringify({ plate, plate_key: plateKey, rebuilt: plateBuilt, duration_s: DUR, frames, edl,
+    sources: Object.fromEntries(Object.entries(recipe.sources).map(([k2, s]) => [k2, { ...s, path: resolved[k2].path, source_audio: resolved[k2].hasAudio }])),
+    command: [FFMPEG, ...plateArgs].map(q).join(" "), filtergraph: graphFile }));
+  process.exit(0);
+}
+
 // ---------- overlays -> ASS ----------
 const ass = buildAss(recipe.overlays);
 const outDir = join(outRoot, recipe.id, variantName);

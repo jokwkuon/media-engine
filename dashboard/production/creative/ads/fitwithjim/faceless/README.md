@@ -50,3 +50,42 @@ Times accept seconds or `segN` / `segN+0.5`, so text stays attached to a beat wh
 ## Checks before a cut leaves your machine
 
 `ffprobe` the result (1080×1920, 30/1, AAC track). Then review a 10 fps strip of the window top for status bars and notifications. Watch the whole cut on a phone at normal speed, muted. Both sources have no audio, so the export carries a silent track. Captions quote on-screen text only.
+
+## v2: narrated product demos (`produce.mjs`)
+
+`produce.mjs` builds a finished demo on top of the v1 plate pass (`render.mjs --plate-only`). Each stage caches on a content hash, so a text or caption edit re-encodes in about 8 s.
+
+| Stage | Tool | Output (under `production-output/fwj-faceless-v2/<id>/`) |
+|---|---|---|
+| plate | `render.mjs --plate-only` (segments, masks, camera) | `plate-<hash>.mp4` |
+| voice | `audio/voice.py`: Kokoro-82M (Apache-2.0) via kokoro-onnx, local | `voice-<hash>/l*.wav`, `lines.json` |
+| alignment | HyperFrames `transcribe` (local whisper small.en), **one clip per line** | `align/<wav hash>/transcript.json` |
+| sound | `audio/sound.py`: original numpy synthesis (bed + tick/impact/whoosh/arrive/sting) | `sound-<hash>/` |
+| graphics | `graphics/*.html` (GSAP) rendered by HyperFrames: alpha MOV overlays, MP4 end card | `graphics/<id>-<hash>/` |
+| captions | libass karaoke, script words timed by the aligned ASR words | `<variant>/<id>.<variant>.ass` |
+| mix | voice + sidechain-ducked bed + cues, two-pass linear loudnorm (I −14, PCM TP −2.0) | `<variant>/stems/{voice,music,sfx,mix}.wav` |
+
+```bash
+# from dashboard/
+node production/creative/ads/fitwithjim/faceless/produce.mjs production/creative/ads/fitwithjim/faceless/recipes/v2/siri-demo.json \
+  --bundle ~/fwj-inbox/fitwithjim_capture_2026_12_07 [--variant voice-af_heart|hook-b]
+node production/creative/ads/fitwithjim/faceless/produce.mjs production/creative/ads/fitwithjim/faceless/recipes/v2/chatgpt-demo.json \
+  [--variant handoff-a|alt-prompt-1|alt-prompt-2]
+# edits without touching the recipe:
+#   --set overlays.hook.text="Mid-rest? Say it."   --set narration.l2.text="..."   --set narration.voice=af_heart
+```
+
+Recipe times accept numbers, `segN[+x]`, `tail[+x]`, `line:ID`, `lineEnd:ID` and `word:ID:WORD[+x]`. A word reference resolves to the aligned spoken word. For example, the Siri impact cue and chip landing use `word:l2:logged`, so they stay on the word if the voice changes.
+
+Every `render.json` records the source hashes, EDL, the placed narration lines, the ASR text per line with its 1:1 or proportional mapping, cue times with their purpose, stem and final loudness, every command, and stage timings.
+
+Setup (local, no paid calls):
+- **Voice venv:** `python3 -m venv ~/.local/share/media-engine-voice && …/bin/pip install kokoro-onnx soundfile`. Put the model files from the kokoro-onnx `model-files-v1.0` release in `~/.local/share/media-engine-voice/models`.
+- **Headless Chrome on WSL** needs `libnss3` and `libnspr4`. Without sudo, run `apt-get download libnss3 libnspr4` and `dpkg-deb -x` both into `~/.local/share/media-engine-chrome-libs/root`; `produce.mjs` adds that to `LD_LIBRARY_PATH` (override with `CHROME_LIBS`).
+- **HyperFrames CLI** comes from `production/hyperframes/node_modules` in this checkout or `~/projects/media-engine` (override with `HYPERFRAMES_BIN`). Telemetry is turned off per call.
+
+Gotchas found while building v2:
+- Whisper timestamps drift across the silence between lines when the whole placed stem is transcribed. Align each line on its own clip and offset the words by the line's placement.
+- AAC encoding overshoots the PCM true peak by about 0.1 dB. Mix to −2.0 dBTP so the delivered file stays under −1.5.
+- Clamp each caption chunk to the start of the next chunk across lines, not only within a line.
+- A plate render once stalled on a 9p read of the USB source. A timed retry completed in 12 s. Use `timeout` when running from `/mnt/*` sources.

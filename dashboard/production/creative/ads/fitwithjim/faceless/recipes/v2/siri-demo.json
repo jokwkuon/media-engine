@@ -1,0 +1,123 @@
+{
+  "id": "fwj-v2-siri-demo",
+  "title": "FitWithJim: Siri logs 220 lb × 5 (narrated demo, v2)",
+  "status": "private review draft",
+  "approval": "review_required (unchanged; this file never grants approval)",
+  "brief": {
+    "audience": "Lifters who log sets on their phone between sets and find typing mid-workout annoying.",
+    "promise": "Log a set by voice.",
+    "proof": "The real Siri confirmation for 5 reps at 220 lb, then the real 'Logged' result in the app.",
+    "payoff": "220 lb × 5 logged, the rest timer restarted at 2:30, and Set 3 lined up."
+  },
+  "claims_supported": [
+    "On this build, a Siri Shortcut named fitwithjim showed 'Logged 5 reps at 220 pounds' for Barbell Bench Press after asking '5 reps at 220 pounds? Say yes, or what changed.'",
+    "After logging, the rest timer restarted at 2:30 and Up next showed Set 3 · 220 lb × 5.",
+    "Footage is synthetic persona data (demo_lb_nerd), labelled Demo data."
+  ],
+  "claims_not_supported": [
+    "What the user said or how Siri was invoked: the clip is silent and shows neither.",
+    "Hands-free / no-touch use, Apple Watch, adaptive targets, exercise replacement, cross-unit PRs."
+  ],
+  "plate": {
+    "output": { "width": 1080, "height": 1920, "fps": 30 },
+    "sources": {
+      "siri": {
+        "asset_id": "f10_f11_siri_logging_demo_lb_nerd_siri_bench_220_video",
+        "sha256": "f3f4b0ea6e7ed323fff0a0c897d3292fb16f96688f2f1b8dc832ee65e0b53576",
+        "label": "Demo data"
+      }
+    },
+    "segments": [
+      { "source": "siri", "in": 12.08, "out": 14.58, "note": "Siri confirmation '5 reps at 220 pounds? Say yes, or what changed.' fully legible from frame 0 (legible from 12.100; status bar already hidden at 12.08, so no mask and no v1 mask-edge frames)." },
+      { "source": "siri", "in": 18.267, "out": 26.267, "note": "Cut 14.58-18.267 (rest of the confirmation hold + Siri processing). 'Logged 5 reps at 220 pounds...' legible 18.400; rest timer restarts at 2:30; Up next Set 3 · 220 lb × 5." }
+    ],
+    "masks": [],
+    "layout": {
+      "window": { "x": 90, "y": 280, "w": 900, "h": 1400, "radius": 44 },
+      "source_pad": { "w": 1800, "h": 2800, "x": 297, "y": 89 },
+      "background": { "top": "#0B1712", "bottom": "#122A1E" },
+      "border": [70, 110, 88],
+      "border_alpha": 0.9
+    },
+    "camera": [
+      { "t": 0, "s": 0.88, "cx": 603, "cy": 895.5, "note": "top of screen at src y 100: confirmation banner, timer, Up next Set 2" },
+      { "t": "seg1", "s": 0.90, "cx": 603, "cy": 877.8, "note": "slow push-in lands as the cut to 'Logged' happens" },
+      { "t": "seg1+2.6", "s": 0.90, "cx": 603, "cy": 877.8, "note": "hold: the chip outlines the real phrase at these coordinates" },
+      { "t": "seg1+3.6", "s": 0.66, "cx": 603, "cy": 1160.6, "note": "pull back: full next state, timer ring + Up next Set 3 visible" },
+      { "t": "end", "s": 0.66, "cx": 603, "cy": 1160.6 }
+    ]
+  },
+  "tail": {
+    "template": "graphics/endcard.html", "duration": 2.6, "xfade": 0.35,
+    "vars": { "top": 640, "line": "Log your workout by voice.", "sub": "", "url": "fitwithjim.com" }
+  },
+  "narration": {
+    "voice": "am_michael",
+    "speed": 1.0,
+    "lines": [
+      { "id": "l1", "at": 0.15, "text": "Between sets, Siri checks what you lifted." },
+      { "id": "l2", "at": "seg1+0.35", "text": "Two-twenty for five. Logged.", "say": "Two twenty, for five. Logged.", "caption": "220 for 5. Logged." },
+      { "id": "l3", "at": "seg1+2.75", "text": "Your rest timer restarts, and set three is lined up.", "caption": "Your rest timer restarts, and Set 3 is lined up." },
+      { "id": "l4", "at": "tail+0.25", "text": "Jim. Log your workout by voice.", "caption": false }
+    ]
+  },
+  "sound": {
+    "seed": 7,
+    "bed": { "gain_db": -13, "duck": { "threshold": 0.05, "ratio": 4, "attack": 15, "release": 320 } },
+    "cues": [
+      { "name": "tick", "at": "seg1+0.13", "gain_db": -12, "purpose": "confirmation: 'Logged' appears on the real banner" },
+      { "name": "impact", "at": "word:l2:logged", "gain_db": -9, "purpose": "the set lands: chip hits the headline slot on the spoken word 'Logged'" },
+      { "name": "whoosh", "at": "seg1+2.55", "gain_db": -17, "purpose": "camera pull-back to the next state" },
+      { "name": "sting", "at": "tail+0.05", "gain_db": -11, "purpose": "end card" }
+    ]
+  },
+  "mix": { "voice_gain_db": 0, "target_lufs": -14, "true_peak": -2.0, "delivery_true_peak_max": -1.5, "note": "PCM ceiling -2.0 so the AAC encode stays under -1.5 dBTP" },
+  "graphics": [
+    {
+      "id": "chip", "template": "graphics/result-chip.html", "start": "word:l2:logged-1.48", "end": "tail+0.35",
+      "purpose": "outline the real phrase 'Logged 5 reps at 220 pounds.' then morph it into '220 lb × 5 · LOGGED'",
+      "vars": {
+        "from_x": 109, "from_y": 362, "from_w": 650, "from_h": 64,
+        "to_x": 90, "to_y": 122, "to_w": 500, "to_h": 136, "dx": -19, "dy": -240,
+        "kicker": "LOGGED", "big": "220 lb × 5", "big_size": 80,
+        "outline_in": 0.3, "outline_at": 0.05, "morph": 0.5, "morph_at": 0.98, "fill": 0.3, "fill_at": 1.2, "land_at": 1.48
+      }
+    }
+  ],
+  "captions": { "x": 540, "y": 1884, "max_chars": 30, "min_chars": 10, "lead": 0.05, "hold": 0.35 },
+  "styles": {
+    "margin": 90,
+    "headline": { "font": "Lato Black", "size": 86, "color": "#FFFFFF" },
+    "caption": { "font": "Lato", "size": 56, "bold": true, "color": "#FFFFFF", "color2": "#9AB0A4", "border": 0, "shadow": 2 },
+    "kicker": { "font": "Lato Black", "size": 28, "color": "#FFFFFF", "spacing": 3 },
+    "pill": { "font": "Lato Black", "size": 30, "color": "#FFFFFF", "spacing": 2, "pad_x": 20, "pad_y": 12 },
+    "marker": { "font": "Lato", "size": 26, "bold": true, "color": "#B9C8BF" },
+    "panel": { "radius": 22, "pad": 22, "margin_l": 112, "margin_r": 112 },
+    "panel_text": { "font": "Lato", "size": 36, "bold": true, "color": "#1C1A12" },
+    "highlight": { "color": "#C7FF61", "radius": 18, "border_w": 5 },
+    "tones": {
+      "muted": { "fill": "#A9C2B4", "text": "#0B1712" },
+      "demo_data": { "fill": "#F2C14E", "text": "#1C1A12" },
+      "recorded": { "fill": "#9BE3B8", "text": "#0B1712" },
+      "demo": { "fill": "#F4E3B2", "text": "#1C1A12" }
+    }
+  },
+  "overlays": [
+    { "id": "label", "type": "pill", "tone": "demo_data", "text": "Demo data", "x": 90, "y": 64, "start": 0, "end": "tail+0.2", "fade_in": 0 },
+    { "id": "source", "type": "marker", "text": "Real app screen recording", "size": 26, "x": 990, "y": 74, "start": 0, "end": "tail+0.2", "fade_in": 0 },
+    { "id": "hook", "type": "headline", "text": "Log a set by voice.", "x": 90, "y": 136, "start": 0, "end": "seg1+0.2", "fade_in": 0 },
+    { "id": "cut", "type": "marker", "text": "3.7 s cut", "x": 990, "y": 244, "start": "seg1", "end": "seg1+0.9", "fade_in": 0 },
+    { "id": "timer_ring", "type": "ring", "cx": 540, "cy": 792, "r": 250, "start": "seg1+3.6", "end": "word:l3:three+0.6" },
+    { "id": "upnext_box", "type": "highlight", "x": 176, "y": 1425, "w": 728, "h": 178, "grow": 104, "start": "word:l3:three-0.1", "end": "tail" }
+  ],
+  "variants": {
+    "voice-af_heart": {
+      "description": "Audition B: same script, Kokoro af_heart. Text and timing unchanged; voice stem, alignment and captions regenerate.",
+      "narration": { "voice": "af_heart" }
+    },
+    "hook-b": {
+      "description": "Alternate hook text only.",
+      "overlays": { "hook": { "text": "Mid-rest? Say it." } }
+    }
+  }
+}

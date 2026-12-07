@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Result chip: outlines a phrase in the real UI, then morphs into a lime chip in the headline slot.
+     Rendered by produce.mjs with HyperFrames as a transparent MOV and composited over the plate.
+     {{placeholders}} come from the recipe's graphics[].vars (geometry in 1080x1920 canvas px). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Lato",sans-serif;background:transparent}
+#box{position:absolute;left:{{from_x}}px;top:{{from_y}}px;width:{{from_w}}px;height:{{from_h}}px;opacity:0;box-sizing:border-box;border:4px solid #c7ff61;border-radius:14px}
+#fill{position:absolute;inset:0;border-radius:inherit;background:#c7ff61;opacity:0;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+#txt{position:absolute;left:{{to_x}}px;top:{{to_y}}px;width:{{to_w}}px;height:{{to_h}}px;opacity:0;color:#0b1712}
+#kick{position:absolute;left:30px;top:16px;font-weight:900;font-size:30px;letter-spacing:4px;display:flex;align-items:center;gap:12px}
+#kick svg{width:30px;height:30px}
+#big{position:absolute;left:30px;top:46px;font-weight:900;font-size:{{big_size}}px;letter-spacing:-1px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{{duration}}" data-fps="30">
+  <div id="box"><div id="fill"></div></div>
+  <div id="txt">
+    <div id="kick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#0b1712" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{kicker}}</div>
+    <div id="big">{{big}}</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  // 1. outline the real phrase
+  tl.fromTo("#box", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: {{outline_in}}, ease: "power2.out" }, {{outline_at}});
+  // 2. morph the outline into the chip slot (translate + resize), fill fades in as it lands
+  tl.to("#box", { x: {{dx}}, y: {{dy}}, width: {{to_w}}, height: {{to_h}}, duration: {{morph}}, ease: "power3.inOut" }, {{morph_at}});
+  tl.to("#fill", { opacity: 1, duration: {{fill}}, ease: "power1.out" }, {{fill_at}});
+  // 3. land: small overshoot, then the text
+  tl.fromTo("#box", { scale: 1 }, { scale: 1.035, duration: 0.09, ease: "power1.out" }, {{land_at}});
+  tl.to("#box", { scale: 1, duration: 0.22, ease: "back.out(2)" }, {{land_at}} + 0.09);
+  tl.fromTo("#txt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, {{land_at}} + 0.02);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>
