@@ -42,5 +42,17 @@
     "After the answer it shows: \"Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4. Rest 150 seconds.\"",
     "The app's rest timer restarts at 2:30 and Up next moves to Set 3 · 220 lb × 5"
   ],
-  "banned_for_this_brand": ["colour accents other than the app's own UI", "HUD chips over UI", "corner edit labels", "small grey tutorial captions", "phone frame in a void"]
+  "banned_for_this_brand": ["colour accents other than the app's own UI", "HUD chips over UI", "corner edit labels", "small grey tutorial captions", "phone frame in a void"],
+  "tokens": {
+    "_note": "Machine-readable subset for brand-agnostic templates (production/creative/templates/*). The prose above stays the authority.",
+    "ground": "#000000", "ink": "#FFFFFF", "muted": "#8C8C8C", "dim": "#5A5A5A", "light": "#BDBDBD",
+    "card_ground": "#FFFFFF", "card_ink": "#000000", "accent": null,
+    "display_font": {"family": "Inter Display", "files": {"300": "InterDisplay-Light.ttf", "600": "InterDisplay-SemiBold.ttf", "700": "InterDisplay-Bold.ttf", "900": "InterDisplay-Black.ttf"}},
+    "text_font": {"family": "Inter", "files": {"400": "Inter-Regular.ttf", "500": "Inter-Medium.ttf"}},
+    "display_case": "uppercase", "display_tracking_em": -0.035,
+    "wordmark": {"parts": [["FitWith", 300], ["Jim", 900]], "case": "uppercase", "tracking_em": 0.62},
+    "ask": "Join the waitlist", "url": "fitwithjim.com",
+    "footage_label": "Demo account · real app recording",
+    "screen_aspect": [1206, 2622]
+  }
 }

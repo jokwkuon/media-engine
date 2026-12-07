@@ -1,0 +1,32 @@
+{
+  "_note": "Reference records, kept apart from techniques (spec v0.2 §3.3). Evidence states per spec §2. No asset from these sources is stored or reused.",
+  "references": [
+    {
+      "id": "ref-2026-12-07-motion-loop",
+      "source": "Owner upload (TikTok screen recording, creator handle visible on the watermark), 85 s, 576x1024",
+      "observed": "2026-12-07",
+      "evidence_state": "source-observed (about 30 stills; audio not transcribed, captions read from frames)",
+      "seen": "A page titled 'Motion graphics built by Claude': a numbered library of motion pieces; the rule 'Ideas only: [the creator] picks from options before anything is built'; an idea traced to a transcript and checked against the library; Approve/Pass cards; three still directions (A/B/C) before animation; built pieces: a single marker stepping down across five readings with the line 'The data moved first', a large counter beside a particle runner.",
+      "techniques": ["options-before-build", "data-trail", "hero-number"],
+      "rights": "Third-party. Technique only; no layouts, figures, copy or code copied."
+    },
+    {
+      "id": "ref-2026-12-07-run-app-carousel",
+      "source": "Owner upload IMG_4777.jpeg (a running app's three-panel promo); related Instagram/TikTok links were not reachable from the build environment",
+      "observed": "2026-12-07",
+      "evidence_state": "source-observed (one still)",
+      "seen": "Three panels, one verb each in heavy condensed white capitals ('… IT.'), flat saturated ground, a tilted phone with a real app screen per panel showing the matching state, one dashed route line running continuously across all three panels.",
+      "techniques": ["product-panel"],
+      "rights": "Third-party. Technique only; no screens, colours as a brand, copy or layout copied."
+    },
+    {
+      "id": "ref-2026-12-07-lost-won",
+      "source": "Owner upload (TikTok motivational edit, creator handle visible on the watermark), 37 s, 768x576",
+      "observed": "2026-12-07",
+      "evidence_state": "source-observed (30 stills plus a 6 fps strip of 7-11 s; audio not heard)",
+      "seen": "One hatched line-drawn figure alternating slumped and upright; the word LOST or WON flashes on the beat; the background washes red for LOST and green for WON, pulsing about twice a second; then engraving-style illustrations (statues, a boulder pusher), short serif lines on paper texture with highlighter bars, torn-label type 'It's you vs you', blur and flash cuts.",
+      "techniques": ["state-flip"],
+      "rights": "Third-party. Technique only; the figure, illustrations and copy are not reused."
+    }
+  ]
+}

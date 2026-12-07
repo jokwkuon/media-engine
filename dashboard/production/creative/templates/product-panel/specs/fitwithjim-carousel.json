@@ -1,0 +1,12 @@
+{
+  "brand": "fitwithjim",
+  "_claims": "Three real states from one recording: the prompt, the logged banner, the restarted rest timer.",
+  "footage": { "lock": "production/creative/ads/fitwithjim/v3/inputs.lock.json", "key": "siri_bench_220" },
+  "jobs": [
+    { "name": "carousel", "layout": "carousel", "size": [3240, 1350], "panel_w": 1080,
+      "copy": { "panels": [ {"verb": "Say it."}, {"verb": "Logged."}, {"verb": "Rest."} ] },
+      "screens": [ { "at": 13.0, "note": "src 13.0 s<br>Siri asks \"5 reps at 220 pounds?\"" },
+                   { "at": 19.0, "note": "src 19.0 s<br>\"Logged 5 reps at 220 pounds\"" },
+                   { "at": 21.0, "note": "src 21.0 s<br>rest timer from 2:30" } ] }
+  ]
+}

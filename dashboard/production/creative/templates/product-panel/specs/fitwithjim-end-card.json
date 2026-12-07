@@ -1,0 +1,19 @@
+{
+  "brand": "fitwithjim",
+  "_claims": "Copy uses only the verified claims in brands/fitwithjim.json: Siri logged 5 reps at 220 lb, next is set 3 of 4, rest timer restarts at 2:30.",
+  "footage": { "lock": "production/creative/ads/fitwithjim/v3/inputs.lock.json", "key": "siri_bench_220" },
+  "jobs": [
+    { "name": "a-panel", "layout": "panel", "size": [1080, 1920],
+      "copy": { "kicker": "Between sets", "verbs": ["Lift.", "Say it.", "Logged."] },
+      "screens": [ { "at": 19.0, "note": "siri_bench_220 · src 19.0 s<br>Siri \"Logged…\" banner, timer 2:30" } ] },
+    { "name": "b-hero-number", "layout": "hero-number", "size": [1080, 1920],
+      "copy": { "kicker": "Logged by voice", "numeral": "220", "unit": "lb × 5", "line": "Set 3 of 4 is next.",
+                "steps": [ {"label": "SET 1", "state": "done"}, {"label": "SET 2", "state": "done"},
+                           {"label": "SET 3", "state": "next"}, {"label": "SET 4", "state": "todo"} ] },
+      "screens": [ { "at": 19.0, "note": "siri_bench_220 · src 19.0 s<br>Siri \"Logged…\" banner" } ] },
+    { "name": "c-single-word", "layout": "single-word", "size": [1080, 1920],
+      "copy": { "kicker": "Say the set.<br>Jim logs it.", "word": "Logged.", "line": "5 reps · 220 lb · rest 2:30",
+                "steps": [ {"state": "done"}, {"state": "done"}, {"state": "next"}, {"state": "todo"} ] },
+      "screens": [ { "at": 19.0, "note": "siri_bench_220 · src 19.0 s<br>timer at 2:30" } ] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "_test-colour-ground",
+  "status": "TEST TOKENS ONLY. Not a real brand and never used for publishing. It exists to prove that templates read their look from a brand file: a saturated flat ground with a condensed-weight feel, the opposite of FitWithJim's black and white.",
+  "applies_to": "Template reuse checks only.",
+  "tokens": {
+    "ground": "#E4572E", "ink": "#FFFFFF", "muted": "#FFD9CC", "dim": "#F09A80", "light": "#FFFFFF",
+    "card_ground": "#FFFFFF", "card_ink": "#1B1B1B", "accent": "#1B1B1B",
+    "display_font": {"family": "Inter Display", "files": {"300": "InterDisplay-Light.ttf", "600": "InterDisplay-SemiBold.ttf", "700": "InterDisplay-Bold.ttf", "900": "InterDisplay-Black.ttf"}},
+    "text_font": {"family": "Inter", "files": {"400": "Inter-Regular.ttf", "500": "Inter-Medium.ttf"}},
+    "display_case": "uppercase", "display_tracking_em": -0.045,
+    "wordmark": {"parts": [["Test", 900], ["Product", 300]], "case": "uppercase", "tracking_em": 0.3},
+    "ask": "Get early access", "url": "example.com",
+    "footage_label": "Placeholder screen · test tokens",
+    "screen_aspect": [1179, 2556]
+  }
+}
