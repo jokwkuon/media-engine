@@ -28,7 +28,7 @@ async function request(token:string,path:string,method="GET",body?:unknown){
 type CreativeRevision = {
  id: string; content_id: string; creative_epoch: number;
  brief: { hook: string; outline: string; cta: string; metric: string; rationale?: string; feasibility?: string };
- evidence: { creator: string; url: string; views: number | null; likes: number | null; observedAt: string } | null;
+ evidence: { creator: string; url: string; platform?: string; views: number | null; likes: number | null; observedAt: string } | null;
 };
 
 function CalendarCreative({ token, post }: { token: string; post: Post }) {
@@ -64,7 +64,7 @@ function CalendarCreative({ token, post }: { token: string; post: Post }) {
     {revision.brief.rationale && <><dt>Why this idea</dt><dd>{revision.brief.rationale}</dd></>}
     {revision.brief.feasibility && <><dt>Feasibility</dt><dd>{revision.brief.feasibility}</dd></>}
    </dl>
-   {revision.evidence && <p><a href={revision.evidence.url} target="_blank" rel="noreferrer">{revision.evidence.creator}</a>
+   {revision.evidence && <p><a href={revision.evidence.url} target="_blank" rel="noreferrer">{revision.evidence.creator}{revision.evidence.platform ? " on " + revision.evidence.platform : ""}</a>
     {" · Observed " + new Date(revision.evidence.observedAt).toLocaleDateString()}
     {revision.evidence.views !== null && " · " + revision.evidence.views.toLocaleString() + " views"}
     {revision.evidence.likes !== null && " · " + revision.evidence.likes.toLocaleString() + " likes"}</p>}

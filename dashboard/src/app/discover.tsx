@@ -94,7 +94,7 @@ export default function Discover({ brands, accounts, token, openDraft }: {
           {eligible.map(account => <option key={account.id} value={account.id}>{account.platform} · @{account.handle}</option>)}
         </select></label>
       </div>
-      <p className="muted">Idea generation uses the target brand’s stored competitor observations.</p>
+      <p className="muted">Idea generation uses this brand’s measured observations from any platform. Same-platform evidence is preferred, and each idea keeps its source platform.</p>
       <button className="primary" disabled={busy || !accountId} onClick={() => void find()}>Develop ideas from observations</button>
     </div>
     {status && <p role="status">{status}</p>}
