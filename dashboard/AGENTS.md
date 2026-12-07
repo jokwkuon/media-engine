@@ -7,3 +7,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Video work: skills and resources
+
+- HyperFrames skills (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`) are vendored at release v0.9.104 in `.agents/skills/` (Claude Code reads them through `.claude/skills/`). They must match the pinned CLI in `production/hyperframes/package.json`.
+- Where a skill says to run `npx hyperframes` or its `plugin-cli.mjs` launcher, run the pinned CLI instead: `node production/hyperframes/node_modules/hyperframes/bin/hyperframes.mjs <command>` (the same binary `creative/scene/render.mjs` uses). The launcher otherwise picks the newest published CLI.
+- Skip the skills' usage-note beacon (`hyperframes events`). Never run `share`, `publish`, `cloud`, `lambda`, `cloudrun`, `auth`, `billing`, `templates` or `--engine heygen` without the owner's approval: they upload, publish or bill.
+- Before choosing any framework, asset library or tool, look it up in `production/resources/registry.json` (`node production/resources/find.mjs --horizon v0`). See `production/resources/README.md`.
