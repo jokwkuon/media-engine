@@ -17,7 +17,7 @@ CTranslate2 4.x needs CUDA 12 cuBLAS and cuDNN 9. They can come from pip, inside
 
 ```bash
 .venv-asr/bin/pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
-export LD_LIBRARY_PATH=$(.venv-asr/bin/python -c 'import os, nvidia.cublas.lib, nvidia.cudnn.lib; print(os.path.dirname(nvidia.cublas.lib.__file__) + ":" + os.path.dirname(nvidia.cudnn.lib.__file__))')
+export LD_LIBRARY_PATH=$(.venv-asr/bin/python -c 'import nvidia.cublas.lib, nvidia.cudnn.lib; print(list(nvidia.cublas.lib.__path__)[0] + ":" + list(nvidia.cudnn.lib.__path__)[0])')
 .venv-asr/bin/python production/creative/transcribe/poc_evaluate.py /tmp/asr-test --model small.en --device cuda --out /tmp/asr-report-gpu.json
 ```
 

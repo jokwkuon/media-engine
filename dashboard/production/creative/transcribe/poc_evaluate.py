@@ -44,10 +44,11 @@ def main():
     if a.engine == "stub":
         stub = Stub(truth); onset.transcribe = lambda _m, path, language="en": stub.words(path); model = None
     else:
+        print(f"loading {a.model} on {a.device} (first run downloads the model)...", flush=True)
         t0 = time.time(); model = onset.load_model(a.model, a.model_dir, a.device,
                                                    a.compute_type or ("float16" if a.device == "cuda" else "int8")); load_s = time.time() - t0
     rows = []
-    for t in truth:
+    for n, t in enumerate(truth, 1):
         t0 = time.time(); r = onset.analyse(model, d / t["file"], t["line"]); secs = time.time() - t0
         hyp = r.get("transcript", "")
         for key in ("whisperOnsetS", "refinedOnsetS"):
@@ -58,6 +59,7 @@ def main():
                      "lineMatches": r.get("lineMatches"), "whisperErrFrames": w_err,
                      "refined": r.get("refinedOnsetS") is not None, "suggestedErrFrames": s_err,
                      "seconds": round(secs, 2)})
+        print(f"{n}/{len(truth)} {t['file']} {secs:.1f}s onset err {s_err} frames, match={r.get('lineMatches')}", flush=True)
     def summ(sel):
         rs = [x for x in rows if sel(x)]
         errs = [abs(x["suggestedErrFrames"]) for x in rs if x["suggestedErrFrames"] is not None]
