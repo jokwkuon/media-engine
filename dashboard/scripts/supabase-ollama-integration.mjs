@@ -87,8 +87,13 @@ try {
   const layer={id:crypto.randomUUID(),kind:"image",x:0,y:0,w:1080,h:1920,color:"#ffffff",text:"",fontSize:90,align:"center",weight:700,asset:filename};
   const document={brand_id:brand.id,source_account_id:account.id,source_post_id:a.id,title:"Local fixture",format:"vertical",slides:[{id:crypto.randomUUID(),background:"#18191b",layers:[layer]}]};
   const crossBrand=await req("/rest/v1/slide_projects",{token:owner.token,method:"POST",body:{...document,brand_id:otherBrand.id}});
-  assert.equal(crossBrand.status,409);
+  // Canonical binding checks the approval before the foreign key runs.
+  assert.equal(crossBrand.status,400,JSON.stringify(crossBrand.data));
+  assert.equal(crossBrand.data.code,"23514");
+  assert.equal(crossBrand.data.message,"Renew concept approval before starting a slide project");
   const project=await insert("slide_projects",owner.token,document);
+  assert.ok(a.revisionId,"Expected a canonical creative revision");
+  assert.equal(project.creative_revision_id,a.revisionId);
   const saved=ok(await req("/rest/v1/slide_projects?id=eq."+project.id+"&revision=eq.1",{token:owner.token,method:"PATCH",body:{title:"Saved fixture",revision:2}}),"Editor save");
   assert.equal(saved[0].revision,2);
   const stale=ok(await req("/rest/v1/slide_projects?id=eq."+project.id+"&revision=eq.1",{token:owner.token,method:"PATCH",body:{title:"Stale",revision:2}}),"Stale revision request");
