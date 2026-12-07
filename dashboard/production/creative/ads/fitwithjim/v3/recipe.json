@@ -1,6 +1,6 @@
 {
  "recipe": "fwj-v3-product-demo",
- "version": "0.1.0-candidate",
+ "version": "0.2.0-candidate",
  "status": "candidate: NOT approved; do not freeze as an example until the owner accepts an exact artifact",
  "renderer": {
   "compose": "HyperFrames 0.9.104 (concepts/<id>/index.html)",
@@ -32,50 +32,45 @@
  "future_inputs_note": "Fields above map 1:1 to an eventual App Factory / Product Simulation handoff (identity, claims, version, guidelines, footage, persona, audience, objective). Nothing here depends on those systems.",
  "scene_structure": [
   {
-   "id": "S1",
-   "t": "0–2.35",
-   "role": "hook: set as grey numerals + real question",
+   "id": "W1",
+   "t": "0–1.5",
+   "src": "16.1–17.6 (frames 483–527)",
+   "role": "hook: 'Log sets by voice.' over Siri's real prompt and the real timer (1:13 → 1:12 at 1.167)",
    "source": "MIX"
   },
   {
-   "id": "S2",
-   "t": "2.35–3.4",
-   "role": "the answer as type on a white iris",
-   "source": "AD"
-  },
-  {
-   "id": "S3",
-   "t": "3.4–3.95",
-   "role": "real timer restart in frame; numerals fill white",
+   "id": "P",
+   "t": "1.5–3.0",
+   "src": "17.6–19.1 (frames 528–572)",
+   "role": "punch-in on the real ring: 1:12 large, real reset to 2:30 at 2.033 (export frame 61 = src frame 544), 2:30 held 0.7 s; caption '220 lb × 5 logged.' from 2.1",
    "source": "MIX"
   },
   {
-   "id": "S4",
-   "t": "3.95–6.9",
-   "role": "pull to Siri's real Logged banner; 'Back to your rest.'",
+   "id": "W2",
+   "t": "3.0–5.6",
+   "src": "19.1–21.7 (frames 573–650)",
+   "role": "back to the wide: Siri's real 'Logged 5 reps at 220 pounds…' banner over the counting timer, caption held",
    "source": "MIX"
   },
   {
-   "id": "S5",
-   "t": "6.9–9.9",
-   "role": "J along its slant, wordmark, tag, ask, url",
+   "id": "END",
+   "t": "5.6–9.4",
+   "role": "J along its slant, wordmark, 'Log sets by voice.', 'Join the waitlist', fitwithjim.com (url from 6.45, 2.95 s)",
    "source": "AD"
   }
  ],
  "editable_text": {
-  "kicker": "Bench press · set 2",
-  "numerals": "220×5",
-  "answer": "Yes. (variant one-answer: 'One answer.')",
-  "headline": "Back to your rest.",
+  "hook": "Log sets by voice.",
+  "caption": "220 lb × 5 logged.",
   "tag": "Log sets by voice.",
   "ask": "Join the waitlist",
   "url": "fitwithjim.com",
-  "label": "Demo account · real app recording, edited for time"
+  "label": "Demo account · real app recording, real time"
  },
- "narration": "none (muted-first; the recording's own Siri text carries the dialogue)",
+ "narration": "none (muted-first; no authorized voice asset or local TTS in this environment; the recording's own Siri text carries the dialogue)",
  "motion": {
   "beat_table": "const T in index.html; audio/cues.<id>.json mirrors it",
-  "eases": "words power2.out 0.14–0.22 s; iris power3.in 0.26 s; camera power2.inOut 0.8 s; window open power3.out 0.3 s; J expo.out 0.62 s"
+  "eases": "W1 linear push 0.75→0.77 over 1.5 s; hard cuts at 1.5 and 3.0; hook out 0.06 s at the reset; caption power2.out 0.16 s; J expo.out 0.62 s; words power2.out 0.18 s"
  },
  "audio": {
   "generator": "audio/score.py (original)",
@@ -84,7 +79,8 @@
    "sfx.wav",
    "mix.wav"
   ],
-  "loudness": "-14 LUFS integrated, true peak <= -1.5 dBTP on the encoded MP4"
+  "loudness": "-14 LUFS integrated, true peak <= -1.5 dBTP on the encoded MP4",
+  "cues": "tension bed (tension_gain 0.45) to 1.98; one accented cue on the reset at 2.033 (click + low fifth + dry hit, logged_hit 1.0); resolved bed (rest_gain 0.5); swell and low resolve on the J at 5.65"
  },
  "output_profile": {
   "video": "H.264 High yuv420p 1080x1920 30 fps bt709 tv-range, faststart",
@@ -102,22 +98,31 @@
  ],
  "rights_requirements": "footage asset approved for the intended use (currently review_required → internal review only); fonts OFL; score original; no third-party reference material",
  "known_limitations": [
-  "Siri's full logged sentence (21 words) is on screen ~3 s: only its first clause reads in time",
-  "'Yes.' voices an unrecorded reply; use variant one-answer if that is unacceptable",
+  "Siri's full logged sentence (21 words) is on screen 2.6 s in W2 (plus its arrival in P): its first clause reads in time, the rest does not",
+  "1:12 is real and on screen 0.87 s in all (0.33 s wide, 0.53 s large): that is all the recording holds before the reset",
+  "the user's spoken reply is not in the recording (silent) and is not shown or implied",
   "no human or gym context (no licensed footage)",
-  "3.15 s of real wait time removed (disclosed in the label)",
-  "audio never listened to by a human",
-  "the soft crop mask darkens the banner's lower-left glow in S1"
+  "the screen's own 'Rest' label shows half under Siri's glass in W1, and as a faint ghost behind 'seconds.' in W2 (real UI, unmasked)",
+  "audio never listened to by a human; measured only",
+  "variant one-answer applies to v14 only (its patch target, the card, no longer exists; render.mjs refuses it)"
  ],
  "example_output": {
-  "artifact": "production-output/creative-overhaul-2026-12-07/04-candidate/b-say-the-set/v14/fwj-v3-b-say-the-set_v14_1080x1920_30fps.mp4",
-  "sha256": "342fd9936861fe0b9f1bc2f45c3de4231a5f2495214cb3dcdc33302db4b5b920",
+  "artifact": "production-output/creative-overhaul-2026-12-07/04-candidate/b-say-the-set/v15/fwj-v3-b-say-the-set_v15_1080x1920_30fps.mp4",
+  "sha256": "7077108214251aa7c36132a7cbc19848d9e77afa8be795cd02ba99f7ee2c270b",
   "approved": false,
-  "blind_review": "64/100 revise (v13); see docs/05-review.md"
+  "review": "no blind or human review of v15 yet; see docs/08-v15-revision.md"
  },
  "previous_rejection": "docs/01-forensic-review.md (Siri V2, faceless/recipes/v2/siri-demo.json, commit 0c3cce6)",
  "targeted_change_demo": {
   "text": "variants/b-say-the-set.one-answer.json: one exact-text patch; full re-render 43.9 s",
   "range": "--repair-from … --frames A B: 28 frames 10–13 s, 50 frames 15.6 s, 80 frames 19 s; PSNR vs full re-render avg 57.2 dB / min 51.4 dB"
+ },
+ "continuity": "One continuous real-time take: export frame k = source frame 483 + k for k < 168. Cuts change framing only. Waiting removed: 0 s (v14: 3.15 s).",
+ "previous_example": {
+  "artifact": "…/04-candidate/b-say-the-set/v14/fwj-v3-b-say-the-set_v14_1080x1920_30fps.mp4",
+  "sha256": "342fd9936861fe0b9f1bc2f45c3de4231a5f2495214cb3dcdc33302db4b5b920",
+  "variant_one_answer_sha256": "74917f4788fdae2704be4f19f98c26d1f5457425b31d04f9de523a14911697ce",
+  "composition": "git f3d27b4",
+  "blind_review": "64/100 revise (v13)"
  }
 }
