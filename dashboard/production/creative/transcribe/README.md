@@ -31,6 +31,24 @@ The `export` lasts for that terminal only. CPU is fast enough for 60 short clips
 
 ## Status (2026-12-07)
 
-- Harness: built and run with the stub on all 60 clips. Slot parsing matched 60/60. The energy refinement put the onset within 2 frames on 15/15 clean clips; 15/15 at 20 dB, 12/15 at 10 dB and 11/15 at 5 dB (largest miss 7 frames), because clanks near speech look like onsets. The stub's raw times alone landed within 2 frames on 25/60.
-- faster-whisper 1.2.1 installs from PyPI, but its models download from huggingface.co, which the cloud sandbox blocks. **No Whisper accuracy or timing has been measured yet.** Run the evaluation where huggingface.co is reachable (the owner's PC), or point `--model-dir` at a local CTranslate2 model.
-- FitWithJim footage: not tested. Nothing about real takes is verified.
+**First real run (owner's PC, small.en, CPU, 60 eSpeak clips):** mean WER 0.511, slots matched on 8/60, Whisper-based onsets within 2 frames on 21/60 (median 8 frames off, worst 53). Whisper's own first-word time: 9/60 within 2 frames.
+
+**Verdict.**
+- *Transcripts:* WER was about the same on clean audio (0.475) as at 10 dB (0.439), so noise is not what breaks it. The robotic eSpeak voices are the most likely cause (not confirmed: per-clip transcripts were not inspected; the evaluation now prints them). A synthetic voice cannot measure accuracy. Next test: the owner's own voice via `--voice-dir`. Model size and a vocabulary prompt (`--prompt`) are decided after that run, not before. The prompt must never contain the expected line, or the line check would grade itself.
+- *Onset:* Whisper word times are too loose for frame-accurate captions. `onset.py` now takes the start from Silero VAD (bundled with faster-whisper, no download), nudged to the nearest energy rise within 0.1 s, and keeps Whisper only for the transcript. On the same 60 synthetic clips this put 55/60 onsets within 2 frames (median 0, worst 5); by noise level 15/15 clean, 14/15 at 20 dB, 14/15 at 10 dB, 12/15 at 5 dB. Measured in the cloud sandbox with the stub transcriber, which does not affect the VAD onset. Synthetic pink noise and clanks are not a real gym: music and other voices may fool VAD.
+- Nothing here is verified for FitWithJim footage.
+
+## Next test: your own voice
+
+Record each line once in a quiet room (Voice Memos is fine), with about 1 s of silence before speaking, and save them as `line0.m4a` … `line4.m4a` in the order of `LINES` in `poc_make_audio.py`:
+
+0. Bench press, three sets of eight at one eighty-five.
+1. Incline dumbbell press, three sets of ten at sixty.
+2. Cable row, three sets of twelve at one hundred ten.
+3. Squat, five sets of five at two twenty-five.
+4. Deadlift, three sets of three at three fifteen.
+
+```bash
+.venv-asr/bin/python production/creative/transcribe/poc_make_audio.py /tmp/asr-own --voice-dir ~/asr-lines
+.venv-asr/bin/python production/creative/transcribe/poc_evaluate.py /tmp/asr-own --model small.en --out /tmp/asr-own.json
+```

@@ -4,7 +4,12 @@ Speech: espeak-ng (the program is GPL; its audio output is ours to use). Noise: 
 pink/brown noise plus synthetic plate clanks. Nothing here is real footage or a real voice,
 so passing this test says nothing about FitWithJim takes until those are run too.
 
-Usage: python poc_make_audio.py OUT_DIR
+Usage: python poc_make_audio.py OUT_DIR                      # eSpeak NG voices
+       python poc_make_audio.py OUT_DIR --voice-dir REC_DIR     # your own recordings
+
+--voice-dir takes one quiet recording per line, named line0.* .. line4.* (any format FFmpeg
+reads, e.g. Voice Memos .m4a), in the order of LINES below. Leave about 1 s of silence before
+speaking. The true onset is measured on the quiet recording, then noise is mixed in.
 """
 import json, random, subprocess, sys, wave
 from array import array
@@ -34,7 +39,13 @@ def write(path, x):
 
 
 def first_sound(x, thresh=0.01):
-    """Ground-truth onset in clean speech: first 10 ms block whose peak exceeds 1% FS."""
+    """Ground-truth onset in clean speech: first 10 ms block whose peak exceeds the threshold.
+
+    The threshold is 1% FS, or 6x the RMS of the first 0.2 s for a real (not perfectly silent) recording.
+    """
+    head = x[:3200]
+    if head:
+        thresh = max(thresh, 6 * (sum(s * s for s in head) / len(head)) ** 0.5)
     for i in range(0, len(x), 160):
         if max(abs(s) for s in x[i:i + 160]) > thresh:
             return i
@@ -59,16 +70,24 @@ def power(x):
     return sum(s * s for s in x) / max(1, len(x))
 
 
-def main(out):
+def main(out, voice_dir=None):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(7); truth = []
+    voices = [("owner", None)] if voice_dir else VOICES
     for li, line in enumerate(LINES):
-        for vi, (voice, wpm) in enumerate(VOICES):
+        for vi, (voice, wpm) in enumerate(voices):
             tmp = out / f"_tts-{li}-{vi}.wav"
-            subprocess.run(["espeak-ng", "-v", voice, "-s", str(wpm), "-w", str(tmp), line], check=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-ar", str(RATE), "-ac", "1",
+            if voice_dir:
+                found = sorted(Path(voice_dir).glob(f"line{li}.*"))
+                if not found:
+                    raise SystemExit(f"missing {voice_dir}/line{li}.* for: {line}")
+                src = found[0]
+            else:
+                subprocess.run(["espeak-ng", "-v", voice, "-s", str(wpm), "-w", str(tmp), line], check=True)
+                src = tmp
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-ar", str(RATE), "-ac", "1",
                             str(tmp.with_suffix(".16k.wav"))], check=True)
-            speech = read(tmp.with_suffix(".16k.wav")); tmp.unlink(); tmp.with_suffix(".16k.wav").unlink()
+            speech = read(tmp.with_suffix(".16k.wav")); tmp.unlink(missing_ok=True); tmp.with_suffix(".16k.wav").unlink()
             peak = max(abs(s) for s in speech) or 1; speech = [s / peak * 0.5 for s in speech]
             for snr in SNRS:
                 pad = rnd.uniform(0.6, 2.4)
@@ -91,4 +110,6 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    import argparse
+    p = argparse.ArgumentParser(); p.add_argument("out"); p.add_argument("--voice-dir")
+    a = p.parse_args(); main(a.out, a.voice_dir)

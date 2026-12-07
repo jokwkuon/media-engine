@@ -38,9 +38,11 @@ class Stub:
 def main():
     p = argparse.ArgumentParser(); p.add_argument("dir"); p.add_argument("--engine", default="faster-whisper")
     p.add_argument("--model", default="small.en"); p.add_argument("--model-dir"); p.add_argument("--out", required=True)
+    p.add_argument("--prompt", help="vocabulary-only initial prompt (never the expected line)")
     p.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"])
     p.add_argument("--compute-type", default=None, help="default int8 on cpu, float16 on cuda")
     a = p.parse_args(); d = Path(a.dir); truth = json.loads((d / "truth.json").read_text())
+    onset.PROMPT = a.prompt
     if a.engine == "stub":
         stub = Stub(truth); onset.transcribe = lambda _m, path, language="en": stub.words(path); model = None
     else:
@@ -59,7 +61,7 @@ def main():
                      "lineMatches": r.get("lineMatches"), "whisperErrFrames": w_err,
                      "refined": r.get("refinedOnsetS") is not None, "suggestedErrFrames": s_err,
                      "seconds": round(secs, 2)})
-        print(f"{n}/{len(truth)} {t['file']} {secs:.1f}s onset err {s_err} frames, match={r.get('lineMatches')}", flush=True)
+        print(f"{n}/{len(truth)} {t['file']} {secs:.1f}s onset err {s_err} frames, match={r.get('lineMatches')} | {hyp}", flush=True)
     def summ(sel):
         rs = [x for x in rows if sel(x)]
         errs = [abs(x["suggestedErrFrames"]) for x in rs if x["suggestedErrFrames"] is not None]
@@ -71,7 +73,7 @@ def main():
                 "suggestedMaxAbsErrFrames": max(errs) if errs else None,
                 "whisperOnlyWithin2Frames": round(sum(e <= 2 for e in werrs) / len(rs), 3),
                 "whisperOnlyMedianAbsErrFrames": statistics.median(werrs) if werrs else None}
-    report = {"engine": a.engine, "model": None if a.engine == "stub" else a.model, "device": a.device,
+    report = {"engine": a.engine, "model": None if a.engine == "stub" else a.model, "device": a.device, "prompt": a.prompt,
               "modelLoadSeconds": None if a.engine == "stub" else round(load_s, 1),
               "overall": summ(lambda x: True),
               "bySnr": {str(s): summ(lambda x, s=s: x["snr_db"] == s) for s in sorted({x["snr_db"] for x in rows}, key=lambda v: -1 if v is None else v)},
