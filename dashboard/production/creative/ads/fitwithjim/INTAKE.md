@@ -26,56 +26,27 @@ Conformed clips and renders stay in git-ignored `dashboard/production-output/`. 
 
 ## Checksum manifest
 
-Before conform, write `intake-manifest.json` in the same shoot directory (it is git-ignored with the media). One object per media file: `filename`, `bytes`, `sha256`, `duration` (seconds, from ffprobe).
-
-From `dashboard/`, with the files already in place:
+Run from `dashboard/` after the owner confirms the home test and drops the originals.
 
 ```bash
 export SHOOT_DATE=YYYY-MM-DD
 export INTAKE="production-intake/fitwithjim/$SHOOT_DATE"
-export MEDIA_FFPROBE="${MEDIA_FFPROBE:-ffprobe}"
-python3 - << 'PY'
-import hashlib, json, os, subprocess
-intake = os.environ["INTAKE"]
-ffprobe = os.environ["MEDIA_FFPROBE"]
-suffixes = (".mov", ".mp4", ".m4a", ".wav", ".png")
-files = []
-for name in sorted(os.listdir(intake)):
-    if name == "intake-manifest.json" or not name.lower().endswith(suffixes):
-        continue
-    path = os.path.join(intake, name)
-    if not os.path.isfile(path):
-        continue
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    probe = subprocess.run(
-        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-        check=True, capture_output=True, text=True)
-    files.append({
-        "filename": name,
-        "bytes": os.path.getsize(path),
-        "sha256": digest.hexdigest(),
-        "duration": round(float(probe.stdout.strip()), 3),
-    })
-document = {"shoot_date": os.environ["SHOOT_DATE"], "files": files}
-with open(os.path.join(intake, "intake-manifest.json"), "w", encoding="utf-8") as handle:
-    json.dump(document, handle, indent=2)
-    handle.write("\n")
-print(f"wrote {len(files)} entries to {intake}/intake-manifest.json")
-PY
+export HF=production/creative/ads/fitwithjim
+python3 "$HF/scripts/intake.py" record "$SHOOT_DATE"
+python3 "$HF/scripts/intake.py" verify "$SHOOT_DATE" --home-test-passed --edit --history
 ```
 
-Confirm every checklist keeper is listed, then leave the manifest next to the files. Do not copy it into the repo.
+Use `--no-edit` or `--no-history` if the owner confirms the corresponding feature is absent. The verifier checks the shot inventory, camera/screen pairs, media containers and streams, and streams each file through SHA-256. PNG screenshots and optional logos have a null duration. Keep the manifest next to the originals. Recording preserves any existing checksum baseline.
+
+Review the camera and screen pairs for correct logging, intelligible audio, permission, framing and alignment. Select the real keepers and the appropriate edit/history fallback manifests before rendering.
 
 ## Conform reads this directory
 
 `scripts/conform.sh` reads `$ASSET_ROOT/raw`. Point that path at the intake directory with a symlink so the bytes stay in `production-intake/` and are not duplicated into a tracked tree. Still from `dashboard/`:
 
 ```bash
-export ROOT=production-output/asset-vault/fwj-ads
-export OUT=production-output/fwj-ads
+export ROOT="production-output/asset-vault/fwj-ads/$SHOOT_DATE"
+export OUT="production-output/fwj-ads/$SHOOT_DATE"
 export HF=production/creative/ads/fitwithjim
 mkdir -p "$INTAKE" "$ROOT/compositions" "$OUT/final"
 if [ -d "$ROOT/raw" ] && [ ! -L "$ROOT/raw" ]; then

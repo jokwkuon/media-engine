@@ -1,0 +1,46 @@
+{
+  "eyebrow": "GYMSCIENCE / TRAINING NOTES",
+  "headline": [
+    "Is one minute",
+    "enough rest?"
+  ],
+  "sides": [
+    {
+      "value": "01:00",
+      "label": "SHORT REST",
+      "seconds": 60
+    },
+    {
+      "value": "03:00",
+      "label": "LONG REST",
+      "seconds": 180
+    }
+  ],
+  "study": [
+    "21 resistance-trained men",
+    "8 weeks \u00b7 same lifting program"
+  ],
+  "results": [
+    [
+      "Bench press + squat",
+      "Greater 1-rep max gains"
+    ],
+    [
+      "Front thigh",
+      "Greater increase in muscle thickness"
+    ]
+  ],
+  "winner": "3 MIN GROUP",
+  "takeaway": [
+    "Try a longer break",
+    "between hard sets."
+  ],
+  "action": [
+    "On your next heavy lift, try 3 minutes.",
+    "See how your next set feels."
+  ],
+  "citation": "Schoenfeld et al. \u00b7 2016 \u00b7 PMID 26605807",
+  "context": "BETWEEN STRENGTH SETS",
+  "resultNote": "Results from this eight-week study",
+  "actionValue": "03:00"
+}

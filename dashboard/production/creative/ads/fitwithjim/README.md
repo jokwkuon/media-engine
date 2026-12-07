@@ -19,12 +19,12 @@ dashboard/production/creative/ads/fitwithjim/
   selections.template.json   take selection + in-points (copy to ASSET_ROOT/selections.json)
   manifests/                 V2.2 scene manifests: 3 ads + no-edit and no-history variants
   compositions/              HyperFrames HTML cards (1080x1920, 30 fps)
-  scripts/                   make-audio.sh, conform.sh, build-registry.mjs, make-captions.mjs, finish.sh, validate-handoff.mjs
+  scripts/                   intake.py, make-audio.sh, conform.sh, build-registry.mjs, make-captions.mjs, finish.sh, validate-handoff.mjs
 ```
-Raw footage never enters Git. It stays in git-ignored `dashboard/production-intake/fitwithjim/<shoot-date>/` (`INTAKE.md`), using the checklist filenames. Conform reads that directory: `production-output/asset-vault/fwj-ads/raw` is a symlink to the intake folder, and `conform.sh` reads `$ASSET_ROOT/raw`. Conformed clips and renders stay in git-ignored `dashboard/production-output/` (`fwj-ads` for output). Never commit raw footage.
+Raw footage never enters Git. It stays in git-ignored `dashboard/production-intake/fitwithjim/<shoot-date>/` (`INTAKE.md`), using the checklist filenames. Conform reads that directory: `production-output/asset-vault/fwj-ads/<shoot-date>/raw` is a symlink to the intake folder, and `conform.sh` reads `$ASSET_ROOT/raw`. Conformed clips and renders stay in git-ignored `dashboard/production-output/` (`fwj-ads` for output). Never commit raw footage.
 
 ## Run order (from `dashboard/`)
-See `pipeline_steps` in the JSON for the exact commands: place files in the intake directory and write `intake-manifest.json` → make-audio → conform (reads the intake path) → select takes → build-registry (validates manifests with the repo's Zod schemas) → render ad 03 first, then 01 and 02 → captions + finish → QC → stop. `node production/creative/ads/fitwithjim/scripts/validate-handoff.mjs` checks the handoff itself (no footage needed).
+See `pipeline_steps` in the JSON for the exact commands: place files in the intake directory and record and verify `intake-manifest.json` as described in `INTAKE.md` → make-audio → conform (reads the intake path) → select takes → build-registry (validates manifests with the repo's Zod schemas) → render ad 03 first, then 01 and 02 → captions + finish → QC → stop. `node production/creative/ads/fitwithjim/scripts/validate-handoff.mjs` checks the handoff itself (no footage needed).
 
 ## Engine facts that shaped the design
 - Clips must be exactly 1080x1920 at 30/1 fps; `conform.sh` guarantees it (cameras are cover-cropped, screen recordings are contained at 1600 px tall on forest so UI stays out of TikTok's chrome).

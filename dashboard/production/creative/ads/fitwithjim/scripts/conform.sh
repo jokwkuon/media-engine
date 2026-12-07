@@ -14,7 +14,8 @@ has_audio(){ [ -n "$("$ffprobe" -v error -select_streams a -show_entries stream=
 for f in "$raw"/fwj-raw-*.mov "$raw"/fwj-raw-*.mp4; do
   b="$(basename "${f%.*}")"
   case "$b" in
-    *-screen-*) vf="scale=-2:1600,pad=1080:1920:(ow-iw)/2:160:color=0x102218,fps=30,format=yuv420p" ;;
+    fwj-raw-00-consent-*) continue ;;
+    *-screen-*) vf="scale=1080:1600:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x102218,fps=30,format=yuv420p" ;;
     *) vf="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p" ;;
   esac
   if has_audio "$f"; then

@@ -1,5 +1,7 @@
 # Media Engine dashboard
 
+[Local editorial production and finished media](production/editorial/README.md)
+
 Media Engine is a private, multi-brand workspace for research, analytics, content planning, calendar drafts and slideshow production. LangGraph runs the intelligence workflow and ChatOllama provides local inference.
 
 ## Local setup
