@@ -14,6 +14,21 @@ node production/creative/templates/product-panel/render.mjs production/creative/
   --fonts <fonts> --mark <work>/brand/j-mark-alpha.png --footage ~/fwj-inbox/fitwithjim_capture_2026_12_07/assets/f10_f11_siri_logging/demo_lb_nerd/siri_bench_220.mp4
 ```
 
+Motion: `animate.mjs` turns each non-carousel job into a HyperFrames project (the same `index.html`, the spec inlined,
+GSAP from the pinned 0.9.104 install), runs `hyperframes check --json` and renders 1080×1920 30 fps:
+
+```sh
+(cd production/hyperframes && npm ci)
+node production/creative/templates/product-panel/animate.mjs production/creative/templates/product-panel/specs/fitwithjim-end-card.json \
+  --fonts <fonts> --duration 5.5 [--mark <J png>] [--footage <siri_bench_220.mp4>]
+```
+
+The timeline follows the brand file's motion rules: blur-in words with no bounce, the last word filling from dim to ink
+left to right, a count-up that lands on the verified number, and a held sign-off of at least 2 s. Direction C ends on a
+sign-off beat that replaces the product, so its still (above) has no sign-off. Cloud run, placeholder screens: `check`
+passes for all three with no errors. The remaining warnings are the footage label at the phone edge, one trail label
+at the left rail, and C's URL held 1.8 s. Renders: 165 frames each, about 20 s per direction.
+
 Output goes to `production-output/templates/product-panel/<spec>/` (git-ignored) with `stills.json`: template and brand
 sha256, footage sha256 and approval state, and per-still `use`. Without `--footage`, files end in `-placeholder` and
 must never be shown as product footage. The siri_bench_220 asset is `review_required`, so even real-frame stills are
@@ -32,7 +47,7 @@ review only (same rule as the rights gate in PR #21).
   here; judge the work only after the `--footage` run.
 - Source times 13.0 / 19.0 / 21.0 s come from the v3 scene spec (prompt 12.0–14.7 s, timer jump at 18.1 s, banner after).
   They have not been checked against the frames; adjust in the spec after the first real run.
-- Stills only. Motion for these layouts should come from the registry items named in each technique card, in a HyperFrames composition, not from new code here.
+- Silent. Sound cues follow the beat table in a later pass (`v3/audio/score.py` pattern).
 
 ## Why current output reads as slop (evidence, then cause)
 
