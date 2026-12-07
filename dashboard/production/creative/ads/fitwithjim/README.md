@@ -2,7 +2,7 @@
 
 Three 15-second 9:16 ads (TikTok first, then Reels and Shorts), built on the existing V2.2 scene engine (`production/creative/run scene`). Everything Codex needs is in **`ads_handoff.json`** (inputs, assets, shots, steps, acceptance criteria). This README is the short version.
 
-**Status:** handoff only. No footage exists yet; Jim records it using `FILMING_CHECKLIST.md`. Nothing here posts, spends money, writes to the database, or creates a `marketing_posts` draft.
+**Status:** FitWithJim functionality checks and filming are **PENDING** the owner's confirmation. No footage exists yet. Jim records it with `FILMING_CHECKLIST.md` only after those checks pass (the home-test line logs correctly, and he reports whether the edit control and history screen exist). Nothing here posts, spends money, writes to the database, or creates a `marketing_posts` draft.
 
 ## Product truth (do not exceed)
 Verified (2026-12-06, fitwithjim.com): iPhone app; say a set in your own words ("bench press, three sets of 8 at 185") and Jim formats it into an editable log (exercise, sets, reps, weight); works through the phone or headphone mic; iPhone only at launch; free download, 7-day trial then monthly (price TBC); coming December 2026; waitlist emails once at launch. Workout history is collected (privacy policy).
@@ -12,6 +12,7 @@ Verified (2026-12-06, fitwithjim.com): iPhone app; say a set in your own words (
 ```
 dashboard/production/creative/ads/fitwithjim/
   README.md                  this file
+  INTAKE.md                  git-ignored raw-footage drop, checksum manifest, unrun backup bucket
   FILMING_CHECKLIST.md       what Jim records, with exact filenames
   ads_handoff.json           machine-readable handoff (source of truth)
   assets.sources.json        asset ids -> kinds/files for the registry
@@ -20,10 +21,10 @@ dashboard/production/creative/ads/fitwithjim/
   compositions/              HyperFrames HTML cards (1080x1920, 30 fps)
   scripts/                   make-audio.sh, conform.sh, build-registry.mjs, make-captions.mjs, finish.sh, validate-handoff.mjs
 ```
-Footage and renders live in git-ignored `dashboard/production-output/` (`asset-vault/fwj-ads` for inputs, `fwj-ads` for output). Never commit raw footage.
+Raw footage never enters Git. It stays in git-ignored `dashboard/production-intake/fitwithjim/<shoot-date>/` (`INTAKE.md`), using the checklist filenames. Conform reads that directory: `production-output/asset-vault/fwj-ads/raw` is a symlink to the intake folder, and `conform.sh` reads `$ASSET_ROOT/raw`. Conformed clips and renders stay in git-ignored `dashboard/production-output/` (`fwj-ads` for output). Never commit raw footage.
 
 ## Run order (from `dashboard/`)
-See `pipeline_steps` in the JSON for the exact commands: make-audio → conform → select takes → build-registry (validates manifests with the repo's Zod schemas) → render ad 03 first, then 01 and 02 → captions + finish → QC → stop. `node production/creative/ads/fitwithjim/scripts/validate-handoff.mjs` checks the handoff itself (no footage needed).
+See `pipeline_steps` in the JSON for the exact commands: place files in the intake directory and write `intake-manifest.json` → make-audio → conform (reads the intake path) → select takes → build-registry (validates manifests with the repo's Zod schemas) → render ad 03 first, then 01 and 02 → captions + finish → QC → stop. `node production/creative/ads/fitwithjim/scripts/validate-handoff.mjs` checks the handoff itself (no footage needed).
 
 ## Engine facts that shaped the design
 - Clips must be exactly 1080x1920 at 30/1 fps; `conform.sh` guarantees it (cameras are cover-cropped, screen recordings are contained at 1600 px tall on forest so UI stays out of TikTok's chrome).

@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
   "generated": "2026-12-06 PT",
-  "status": "Handoff only. No footage exists yet; nothing rendered, queued, posted, or written to the database.",
+  "status": "Handoff only. FitWithJim functionality checks and filming are PENDING the owner's confirmation. No footage exists yet; nothing rendered, queued, posted, or written to the database.",
   "repo": {
     "name": "jokwkuon/media-engine",
     "branch": "integration/media-engine-operational",
     "base_commit_checked": "f1ec566",
     "directory": "dashboard/production/creative/ads/fitwithjim",
-    "conventions": "Production specs and scene tooling live under dashboard/production/creative/ (V2.2 scene manifest + registry, scene/, films/, evidence/); local assets live in git-ignored dashboard/production-output/ (asset-vault). All commands run from dashboard/."
+    "conventions": "Production specs and scene tooling live under dashboard/production/creative/ (V2.2 scene manifest + registry, scene/, films/, evidence/). Raw footage lives only in git-ignored dashboard/production-intake/fitwithjim/<shoot-date>/ (INTAKE.md). Conformed assets and renders live in git-ignored dashboard/production-output/. All commands run from dashboard/."
   },
   "constraints": [
     "Use only verified claims (see claims). Unverified/contradicted items stay out of every script, caption and card.",
     "Real Jim build screen recordings only; never mock the app UI.",
     "No sampled or licensed music; synthesized audio only.",
     "No publishing, scheduling, spending or database writes. Dashboard queue (POST /api/production) needs an approved short_video draft, which this handoff does not create.",
+    "Raw footage never enters Git. Drop it only in dashboard/production-intake/fitwithjim/<shoot-date>/ and do not create the optional fwj-raw-intake Storage bucket (INTAKE.md).",
     "Higgsfield and Blender are not used."
   ],
   "claims": [
@@ -171,7 +172,8 @@
     }
   ],
   "paths": {
-    "asset_root": "dashboard/production-output/asset-vault/fwj-ads (git-ignored)",
+    "intake": "dashboard/production-intake/fitwithjim/<shoot-date>/ (git-ignored; checklist filenames; intake-manifest.json; see INTAKE.md)",
+    "asset_root": "dashboard/production-output/asset-vault/fwj-ads (git-ignored). raw/ is a symlink to the intake directory so conform.sh reads intake, not a Git path.",
     "output_root": "dashboard/production-output/fwj-ads (git-ignored)"
   },
   "engine_constraints": [
@@ -193,7 +195,7 @@
       "what": "NOISY-GYM DEMO, one continuous take, over-the-shoulder, earbuds in, spoken line, entry appears on the phone.",
       "spec": "Phone B vertical 9:16, 4K 30 fps (or 1080p 30 fps), 1x lens, locked exposure/focus; busy floor, ambient audio untouched.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "01",
@@ -207,7 +209,7 @@
       "what": "iPhone screen recording of the same take (evidence and fallback insert). Mic OFF.",
       "spec": "iOS screen recording, mic off, Do Not Disturb on.",
       "screen_recording_on": true,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "02",
@@ -221,7 +223,7 @@
       "what": "Jim at a loaded bar, hands on the bar, looks at the plates and hesitates (6 s). No speech.",
       "spec": "Phone B vertical, 4K 30 fps, side view, eye level, 2.5 m from the bench.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "03",
@@ -236,7 +238,7 @@
       "what": "Jim finishes a set, racks, sits up, says the line into earbuds.",
       "spec": "Phone B vertical, 4K 30 fps, same side position as item 02.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "03",
@@ -251,7 +253,7 @@
       "what": "iPhone screen recording of the same take showing the spoken line becoming a log entry. Mic OFF.",
       "spec": "Same take as the camera file, same take number.",
       "screen_recording_on": true,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "04",
@@ -265,7 +267,7 @@
       "what": "Extreme close-up of Jim squinting down at a phone screen (his lock screen, no other app). No speech.",
       "spec": "Phone B vertical, 4K 30 fps, tripod 40 cm from face.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "05",
@@ -279,7 +281,7 @@
       "what": "Screen recording: log the line, then correct one value with whatever edit control the build has. Skip if the build can't edit.",
       "spec": "Mic off.",
       "screen_recording_on": true,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "06",
@@ -293,7 +295,7 @@
       "what": "Screen recording of the workout history showing a past bench entry. Only if the build has a history screen.",
       "spec": "Mic off.",
       "screen_recording_on": true,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "06",
@@ -307,7 +309,7 @@
       "what": "Screen recording of a finished workout with 3 exercises (fallback if no history screen).",
       "spec": "Mic off.",
       "screen_recording_on": true,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "07",
@@ -321,7 +323,7 @@
       "what": "Voice-over: \"Jim. Say your sets.\"",
       "spec": "Voice Memos, Lossless, 20 cm from mouth, quiet spot.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "07",
@@ -335,7 +337,7 @@
       "what": "Voice-over: \"Say your sets. Keep your numbers.\"",
       "spec": "As above.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     },
     {
       "item": "07",
@@ -349,7 +351,7 @@
       "what": "Voice-over: \"Jim. Talk, don't tap.\"",
       "spec": "As above.",
       "screen_recording_on": false,
-      "asset_root_path": "raw/"
+      "asset_root_path": "dashboard/production-intake/fitwithjim/<shoot-date>/"
     }
   ],
   "generated_assets": [
@@ -465,12 +467,16 @@
   "pipeline_steps": [
     {
       "n": 1,
-      "what": "Prepare dirs and drop Jim's footage",
+      "what": "Place raw footage in the git-ignored intake directory (never git add) and point conform at it",
       "cmds": [
         "cd dashboard",
+        "export SHOOT_DATE=YYYY-MM-DD",
+        "export INTAKE=production-intake/fitwithjim/$SHOOT_DATE",
         "export ROOT=production-output/asset-vault/fwj-ads OUT=production-output/fwj-ads HF=production/creative/ads/fitwithjim",
-        "mkdir -p $ROOT/raw $ROOT/compositions $OUT/final",
-        "# copy Jim's files into $ROOT/raw with the exact filenames in FILMING_CHECKLIST.md (ads_handoff.json input_footage)",
+        "mkdir -p \"$INTAKE\" \"$ROOT/compositions\" \"$OUT/final\"",
+        "# Files already live in $INTAKE with the exact FILMING_CHECKLIST.md names. Do not copy them into the repo. See INTAKE.md.",
+        "if [ -d \"$ROOT/raw\" ] && [ ! -L \"$ROOT/raw\" ]; then echo \"refusing to replace a real $ROOT/raw directory\" >&2; exit 1; fi",
+        "ln -sfn \"$PWD/$INTAKE\" \"$ROOT/raw\"",
         "cp $HF/compositions/*.html $ROOT/compositions/"
       ]
     },
@@ -492,8 +498,9 @@
     },
     {
       "n": 4,
-      "what": "Conform raw files (cover-crop cameras, contain screens, VO to wav)",
+      "what": "Write intake-manifest.json, then conform from the intake path (cover-crop cameras, contain screens, VO to wav)",
       "cmds": [
+        "# $ROOT/raw is the symlink to $INTAKE from step 1. Write $INTAKE/intake-manifest.json (filename, bytes, sha256, duration) with the command in INTAKE.md. Do not git add it.",
         "bash $HF/scripts/conform.sh $ROOT",
         "for f in $ROOT/conformed/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames -of csv \"$f\"; done  # every clip must be h264 1080x1920 30/1"
       ]
@@ -1268,7 +1275,7 @@
       "id": "F3",
       "claim": "Where to upload the raw files",
       "status": "open",
-      "note": "Codex needs them in ASSET_ROOT/raw with the exact names."
+      "note": "Raw files stay in git-ignored dashboard/production-intake/fitwithjim/<shoot-date>/ with the exact checklist names. conform.sh reads that directory through the ASSET_ROOT/raw symlink. See INTAKE.md. The optional private bucket fwj-raw-intake is documented there and is not created by this handoff."
     },
     {
       "id": "F4",
@@ -1283,12 +1290,16 @@
       "bytes": 9187
     },
     {
+      "path": "dashboard/production/creative/ads/fitwithjim/INTAKE.md",
+      "bytes": 7165
+    },
+    {
       "path": "dashboard/production/creative/ads/fitwithjim/README.md",
-      "bytes": 3197
+      "bytes": 3874
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/ads_handoff.json",
-      "bytes": 56924
+      "bytes": 59475
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/assets.sources.json",
