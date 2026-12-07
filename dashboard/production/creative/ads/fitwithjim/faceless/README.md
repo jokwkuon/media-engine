@@ -58,7 +58,7 @@ Times accept seconds or `segN` / `segN+0.5`, so text stays attached to a beat wh
 | Stage | Tool | Output (under `production-output/fwj-faceless-v2/<id>/`) |
 |---|---|---|
 | plate | `render.mjs --plate-only` (segments, masks, camera) | `plate-<hash>.mp4` |
-| voice | `audio/voice.py`: Kokoro-82M (Apache-2.0) via kokoro-onnx, local | `voice-<hash>/l*.wav`, `lines.json` |
+| voice | `production/creative/audio/voice.py` (shared): Kokoro-82M (Apache-2.0) via kokoro-onnx, local | `voice-<hash>/l*.wav`, `lines.json` |
 | alignment | HyperFrames `transcribe` (local whisper small.en), **one clip per line** | `align/<wav hash>/transcript.json` |
 | sound | `audio/sound.py`: original numpy synthesis (bed + tick/impact/whoosh/arrive/sting) | `sound-<hash>/` |
 | graphics | `graphics/*.html` (GSAP) rendered by HyperFrames: alpha MOV overlays, MP4 end card | `graphics/<id>-<hash>/` |

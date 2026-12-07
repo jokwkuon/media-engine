@@ -154,11 +154,11 @@ const layouts = {
     const parts = S.beats.map((b, i) => {
       const at = `data-start="${b.start}" data-duration="${b.dur}"`;
       if (b.kind === "signoff") return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
-          ${S.mark ? `<img class="mark" id="b${i}-mark" src="${S.mark}" style="left:96px;top:${b.y - 560}px;height:460px">` : ""}
-          <div class="abs wordmark" id="b${i}-wm" style="left:128px;top:${b.y}px;font-size:46px">${T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>
-          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 80}px;font-size:76px;text-transform:none;letter-spacing:-0.025em">${b.line}</div>
-          <div class="abs ask" id="b${i}-ask" style="left:126px;top:${b.y + 200}px;font-size:60px">${T.ask}</div>
-          <div class="abs url" id="b${i}-url" style="left:128px;top:${b.y + 278}px;font-size:52px;color:var(--ink)">${T.url}</div></div>`;
+          ${S.mark ? `<img class="mark" id="b${i}-mark" src="${S.mark}" style="left:104px;top:${b.y - 640}px;height:540px">` : ""}
+          <div class="abs wordmark" id="b${i}-wm" style="left:130px;top:${b.y}px;font-size:56px">${T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>
+          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 96}px;font-size:96px;text-transform:none;letter-spacing:-0.03em">${b.line}</div>
+          <div class="abs ask" id="b${i}-ask" style="left:126px;top:${b.y + 250}px;font-size:66px">${T.ask}</div>
+          <div class="abs url" id="b${i}-url" style="left:128px;top:${b.y + 336}px;font-size:56px;color:var(--ink)">${T.url}</div></div>`;
       const sc = scr[b.screen] || {};
       const cam = b.cam[0];
       const media = sc.src && /\.mp4$/i.test(sc.src)
@@ -254,7 +254,9 @@ if (window.gsap && S.duration) {
     tl.to([$("phone"), $("kicker"), $("trail")], { opacity: 0, y: -40, duration: .3, ease: "power2.in" }, 3.0);
     signoffIn(3.25);
   } else if (S.layout === "story") {
-    const beats = window.__beats = { hits: S.beats.flatMap(b => (b.hits || []).map(h => b.start + h)), voice: S.beats.filter(b => b.voice).map(b => ({ screen: b.screen, at: b.start, dur: b.dur })) };
+    const end = S.beats.find(b => b.kind === "signoff");
+    window.__beats = { hits: S.beats.flatMap(b => (b.hits || []).map(h => b.start + h)),
+      confirms: S.beats.flatMap(b => (b.confirms || []).map(h => b.start + h)), ...(end ? { signoff: end.start } : {}) };
     S.beats.forEach((b, i) => {
       if (b.kind === "signoff") {
         const m = $(`b${i}-mark`);

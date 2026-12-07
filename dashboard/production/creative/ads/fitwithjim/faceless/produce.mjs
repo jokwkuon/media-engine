@@ -2,7 +2,7 @@
 // v2 producer: narrated, sound-designed product demos built on the v1 plate pass.
 //
 //   plate      render.mjs --plate-only (segments, masks, camera; cached by hash)
-//   voice      audio/voice.py (Kokoro-82M, local) -> one WAV per narration line (cached by spec hash)
+//   voice      creative/audio/voice.py (shared) (Kokoro-82M, local) -> one WAV per narration line (cached by spec hash)
 //   alignment  HyperFrames transcribe (local whisper small.en) on the placed voice stem -> word timings
 //   captions   script words timed from the ASR words, burned with libass (karaoke fill)
 //   sound      audio/sound.py (original synthesis) -> bed + cues, placed by recipe
@@ -89,10 +89,10 @@ const voiceSpec = { voice: N.voice, speed: N.speed ?? 1, lang: "en-us", lines: N
 const voiceDir = join(work, `voice-${hash(voiceSpec)}`);
 if (!existsSync(join(voiceDir, "lines.json"))) {
   mkdirSync(voiceDir, { recursive: true }); writeFileSync(join(voiceDir, "spec.json"), JSON.stringify(voiceSpec, null, 2));
-  stage("voice", () => run(VOICE_PY, ["-I", join(here, "audio/voice.py"), join(voiceDir, "spec.json"), voiceDir]));
+  stage("voice", () => run(VOICE_PY, ["-I", join(here, "../../../audio/voice.py"), join(voiceDir, "spec.json"), voiceDir]));
 } else timings.voice = "cached";
 const voiced = JSON.parse(readFileSync(join(voiceDir, "lines.json"), "utf8"));
-commands.voice = [VOICE_PY, "-I", join(here, "audio/voice.py"), join(voiceDir, "spec.json"), voiceDir].map(q).join(" ");
+commands.voice = [VOICE_PY, "-I", join(here, "../../../audio/voice.py"), join(voiceDir, "spec.json"), voiceDir].map(q).join(" ");
 
 // time references: number | "segN[+x]" | "tail[+x]" | "line:ID[+x]" | "lineEnd:ID[+x]" | "word:ID:WORD[+x]" (resolved after alignment)
 let words = null;

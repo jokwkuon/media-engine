@@ -6,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { actor, socialDb } from "@/lib/social/store";
 import { SocialError } from "@/lib/social/tiktok";
-import { loadProductLibrary, ProductAssetError, resolveProductAsset } from "../../../../../production/creative/assets/product-library.mjs";
+import { loadProductLibrary, ProductAssetError, productKnowledge, resolveProductAsset, unrecordedQuotes } from "../../../../../production/creative/assets/product-library.mjs";
 import { resolveRecipe } from "../../../../../production/recipes/registry.mjs";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -48,6 +48,18 @@ export async function POST(request: Request) {
     }
     for (const asset of spec.assets) {
       await resolveProductAsset({ productId: spec.product.productId, owner, brand: brand.name, assetId: asset.asset_id, use: spec.use, expectSha256: asset.sha256 });
+    }
+
+    // A recreated assistant voice may only say what the recordings show the assistant saying.
+    const voice = (spec.inputs as { voice?: { lines: { id: string; text: string; role?: string }[] } }).voice;
+    const assistant = voice?.lines.filter(line => line.role === "assistant") ?? [];
+    if (assistant.length) {
+      const knowledge = await productKnowledge({ owner, brand: brand.name, query: "" });
+      for (const line of assistant) {
+        if (!knowledge || unrecordedQuotes(`"${line.text}"`, knowledge.recordedText).length) {
+          throw new SocialError(`Assistant line ${line.id} is not text the recordings show.`, 422);
+        }
+      }
     }
 
     const service = socialDb();

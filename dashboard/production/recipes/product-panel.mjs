@@ -24,6 +24,11 @@ const videoInputs = z.strictObject({
   beats: z.array(z.record(z.string(), z.unknown())).max(12).optional(),
   duration: z.number().min(3).max(30),
   sound: z.record(z.string(), z.unknown()).optional(),
+  // Synthetic voice (local Kokoro). role "assistant" marks a recreation of on-screen assistant text: its text must be
+  // recorded product text, and the picture must label the voice as recreated.
+  voice: z.strictObject({ voice: z.string(), speed: z.number().min(0.7).max(1.4).optional(),
+    lines: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9_]+$/), text: z.string().min(1).max(300), say: z.string().max(300).optional(),
+      voice: z.string().optional(), speed: z.number().min(0.7).max(1.4).optional(), at: z.number().min(0), role: z.enum(["narrator", "assistant"]).optional() })).min(1).max(12) }).optional(),
   mark_asset: z.string().optional(),
 });
 const carouselInputs = z.strictObject({
@@ -54,13 +59,14 @@ export async function productPanelVideo({ spec, owner, brandSlug, dir, signal, o
   const fonts = process.env.FWJ_FONTS || process.env.MEDIA_BRAND_FONTS;
   if (!fonts) throw Object.assign(new Error("Brand fonts are not configured (FWJ_FONTS)"), { code: "FONTS_MISSING" });
   const job = { name: "main", layout: inputs.layout, size: [spec.export.width, spec.export.height], copy: inputs.copy,
-    ...(inputs.beats ? { beats: inputs.beats } : {}), ...(inputs.sound ? { sound: inputs.sound } : {}) };
+    ...(inputs.beats ? { beats: inputs.beats } : {}), ...(inputs.sound || inputs.voice ? { sound: inputs.sound ?? {} } : {}),
+    ...(inputs.voice ? { voice: inputs.voice } : {}) };
   const specPath = join(dir, "template-spec.json");
   await writeFile(specPath, JSON.stringify(templateSpec(spec, brandSlug, job, inputs), null, 2));
   await onProgress?.("rendering", 20);
   const out = join(dir, "render");
   const run = await exec("node", [join(template, "animate.mjs"), specPath, "--fonts", fonts, "--use", spec.use,
-    "--duration", String(inputs.duration), "--out", out, "--jobs", "main", ...(inputs.sound ? [] : ["--silent"])],
+    "--duration", String(inputs.duration), "--out", out, "--jobs", "main", ...(inputs.sound || inputs.voice ? [] : ["--silent"])],
     { cwd: dashboard, env: env(owner), signal, maxBuffer: 64 << 20, timeout: 20 * 60000 });
   const record = JSON.parse(await readFile(join(out, "animate.json"), "utf8"));
   const result = record.jobs.find(j => j.job === "main");
@@ -68,7 +74,7 @@ export async function productPanelVideo({ spec, owner, brandSlug, dir, signal, o
   const video = resolve(dashboard, result.file);
   await onProgress?.("verifying", 80);
   const technical = await verifyVideo(video, { width: spec.export.width, height: spec.export.height, fps: spec.export.fps ?? 30,
-    minSeconds: inputs.duration - 0.2, maxSeconds: inputs.duration + 0.5, loudness: Boolean(inputs.sound) });
+    minSeconds: inputs.duration - 0.2, maxSeconds: inputs.duration + 0.5, loudness: Boolean(inputs.sound || inputs.voice) });
   if (!technical.technicalPass) throw Object.assign(new Error("Export failed technical checks: " + technical.findings.join("; ")), { code: "TECHNICAL_FAIL" });
   const posterFile = await poster(video, join(dir, "poster.jpg"), Math.min(1.0, inputs.duration / 2));
   const sheet = await contactSheet(video, join(dir, "contact.jpg"));

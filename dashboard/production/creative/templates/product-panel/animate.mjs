@@ -16,13 +16,17 @@
 // animate.json (hashes, approval state, check result). Nothing here publishes; unapproved assets stay review-only.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveScreens, useOf } from "./screens.mjs";
+
+// Vault blobs are read-only (0440); a working copy must be replaceable on the next render.
+function copyPrivate(from, to) { rmSync(to, { force: true }); copyFileSync(from, to); chmodSync(to, 0o600); }
 import { authorizeRenderAsset } from "../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const voicePy = join(here, "../../audio/voice.py");
 const dashboard = resolve(here, "../../../..");
 const repo = resolve(dashboard, "..");
 const args = process.argv.slice(2);
@@ -68,7 +72,7 @@ for (const job of spec.jobs.filter(j => j.layout !== "carousel" && (!only || onl
   for (const d of ["assets/fonts", "assets/vendor", "assets/screens", "assets/brand"]) mkdirSync(join(dir, d), { recursive: true });
   for (const f of [...Object.values(tokens.display_font.files), ...Object.values(tokens.text_font.files)]) copyFileSync(join(fonts, f), join(dir, "assets/fonts", f));
   copyFileSync(gsap, join(dir, "assets/vendor/gsap.min.js"));
-  if (markFile) copyFileSync(markFile, join(dir, "assets/brand/mark.png"));
+  if (markFile) copyPrivate(markFile, join(dir, "assets/brand/mark.png"));
   let screens;
   let inputs = [];
   if (screenPng) screens = (job.screens || []).map((s, i) => { copyFileSync(screenPng, join(dir, `assets/screens/${i}.png`)); return { src: `assets/screens/${i}.png`, note: s.note }; });
@@ -115,17 +119,38 @@ async function addSound(job, dir, picture, mp4) {
   const beats = await page.evaluate(() => window.__beats);
   await browser.close();
   if (!beats) throw new Error(`${job.layout} has no beat table (window.__beats); render with --silent`);
-  const cues = join(dir, "cues.json"), wav = join(dir, "sound.wav");
+  const cues = join(dir, "cues.json");
+  let wav = join(dir, "sound.wav");
   writeFileSync(cues, JSON.stringify({ duration, beats, ...job.sound }, null, 2));
   execFileSync("python3", ["-I", join(here, "sound.py"), cues, wav], { stdio: "inherit" });
-  const target = "I=-14:TP=-1.5:LRA=7";
+  let voice = null;
+  if (job.voice) {
+    // Synthetic voice, local (Kokoro-82M via the shared voice.py): lines placed at spec times, the bed ducked under them.
+    const vdir = join(dir, "voice"), vspec = join(dir, "voice.json");
+    writeFileSync(vspec, JSON.stringify({ voice: job.voice.voice, speed: job.voice.speed ?? 1.0, lang: "en-us", lines: job.voice.lines }, null, 2));
+    execFileSync(process.env.MEDIA_VOICE_PYTHON || join(process.env.HOME, ".local/share/media-engine-voice/bin/python"),
+      ["-I", voicePy, vspec, vdir], { stdio: "inherit" });
+    const made = JSON.parse(readFileSync(join(vdir, "lines.json"), "utf8"));
+    const placed = job.voice.lines.map(l => ({ ...made.lines.find(m => m.id === l.id), at: l.at, role: l.role ?? "narrator" }));
+    for (const l of placed) if (l.at + l.duration > duration) throw new Error(`voice line ${l.id} ends at ${(l.at + l.duration).toFixed(2)} s, after the ${duration} s cut`);
+    const ins = placed.flatMap(l => ["-i", l.wav]);
+    const delays = placed.map((l, i) => `[${i + 1}:a]adelay=${Math.round(l.at * 1000)}|${Math.round(l.at * 1000)},apad[v${i}]`).join(";");
+    const mixed = join(dir, "mix.wav");
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", wav, ...ins, "-filter_complex",
+      `${delays};${placed.map((_, i) => `[v${i}]`).join("")}amix=inputs=${placed.length}:normalize=0:duration=longest,pan=stereo|c0=c0|c1=c0,asplit[vo][sc];` +
+      `[0:a][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[bed];[bed][vo]amix=inputs=2:normalize=0:weights=1 1.6:duration=first[out]`,
+      "-map", "[out]", "-t", String(duration), "-c:a", "pcm_s24le", "-ar", "48000", mixed]);
+    wav = mixed;
+    voice = { engine: made.model, voice: made.voice, lines: placed.map(({ wav: _w, ...l }) => l), note: "synthetic voice; no recorded speech is used" };
+  }
+  const target = "I=-14:TP=-2.0:LRA=7";   // PCM target; AAC encoding adds up to ~0.5 dB of true peak
   const m = JSON.parse((execFileSync("sh", ["-c", `ffmpeg -hide_banner -i "${wav}" -af loudnorm=${target}:print_format=json -f null - 2>&1`], { encoding: "utf8" })).match(/\{[\s\S]*\}/)[0]);
   const ln = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", picture, "-i", wav, "-filter_complex", `[1:a]${ln},aresample=48000[a]`, "-map", "0:v", "-map", "[a]",
     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4]);
   const scan = execFileSync("sh", ["-c", `ffmpeg -hide_banner -nostats -i "${mp4}" -af ebur128=peak=true -f null - 2>&1`], { encoding: "utf8" });
   const I = +scan.match(/Integrated loudness:\s+I:\s+(-?[\d.]+)/)[1], TP = +scan.match(/True peak:\s+Peak:\s+(-?[\d.]+)/)[1];
-  return { synth: "sound.py (original, code-synthesized)", cues: job.sound, beats, encoded_lufs: I, encoded_true_peak_dbtp: TP,
+  return { synth: "sound.py (original, code-synthesized)", voice, cues: job.sound, beats, encoded_lufs: I, encoded_true_peak_dbtp: TP,
     within_target: Math.abs(I + 14) <= 1 && TP <= -1.5 };
 }
 

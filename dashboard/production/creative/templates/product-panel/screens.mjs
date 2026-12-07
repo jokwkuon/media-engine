@@ -7,8 +7,11 @@
 // Video assets give a frame at `at` seconds; screenshots and images are used as they are.
 // Every reference is authorized for one explicit use through assets/product-library.mjs.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+
+// Vault blobs are read-only (0440); a working copy must be replaceable on the next render.
+function copyPrivate(from, to) { rmSync(to, { force: true }); copyFileSync(from, to); chmodSync(to, 0o600); }
 import { authorizeRenderAsset } from "../../assets/product-library.mjs";
 
 function defaultRef(spec, dashboard) {
@@ -66,7 +69,7 @@ export async function resolveScreens(spec, job, { use, dashboard, outDir, placeh
       if (typeof s.at !== "number") throw new Error(`screen ${i}: ${ref.asset_id} is a video; give "at" seconds`);
       execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(s.at), "-i", a.path, "-frames:v", "1", "-vf", frameFilter(a.path), png]);
     } else if (existsSync(a.path)) {
-      copyFileSync(a.path, png);
+      copyPrivate(a.path, png);
     }
     screens.push({ file: png, note: s.note });
     inputs.push({ screen: i, asset_id: ref.asset_id, sha256: a.sha256, at: s.at ?? null, approval: a.approval,

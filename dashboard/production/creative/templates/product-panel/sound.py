@@ -83,24 +83,26 @@ if "bed" in voices:
     t = np.arange(N) / SR
     shape = np.clip(t / 0.6, 0, 1) * np.clip((cues["duration"] - t) / 0.6, 0, 1)
     fifth = np.sin(2 * np.pi * hz(root + 12) * t) + 0.6 * np.sin(2 * np.pi * hz(root + 19) * t + 1.3)
-    third = 0.45 * np.sin(2 * np.pi * hz(root + 16) * t + 0.4) * np.clip((t - b["signoff"]) / 0.5, 0, 1)  # resolves to major
+    third = 0.45 * np.sin(2 * np.pi * hz(root + 16) * t + 0.4) * np.clip((t - b.get("signoff", cues["duration"])) / 0.5, 0, 1)  # resolves to major
     bed = lowpass((fifth + third) * shape, 900) * 0.06
     L += bed
     R += bed * 0.97
-if "tick" in voices:
+if "tick" in voices and "count_start" in b:
     a, d = b["count_start"], b["count_dur"]
     for k in range(1, 10):                                 # power2.out: progress p = 1-(1-u)^2  ->  u = 1-sqrt(1-p)
         u = 1 - np.sqrt(1 - k / 10)
         place(tick(), a + u * d, 0.22, pan=(-0.25 if k % 2 else 0.25))
-if "hit" in voices:
+if "hit" in voices and "count_start" in b:
     place(thump(), b["count_start"] + b["count_dur"], 0.9)
-if "step" in voices:
+for at in b.get("hits", []) if "hit" in voices else []:    # story layout: one dry thump per proof moment
+    place(thump(), at, 0.7)
+if "step" in voices and "steps" in b:
     scale = [0, 2, 4, 7]
     for i, at in enumerate(b["steps"]):
         place(tone(root + 24 + scale[i % 4], 0.35, d=0.09, partials=((1, 1), (2.0, 0.15))), at, 0.16, pan=-0.3 + 0.2 * i)
-if "confirm" in voices:
-    place(tone(root + 12, 0.7, d=0.22) + 0.7 * tone(root + 19, 0.7, d=0.22), b["line"], 0.22)
-if "resolve" in voices:
+for at in ([b["line"]] if "line" in b else []) + b.get("confirms", []) if "confirm" in voices else []:
+    place(tone(root + 12, 0.7, d=0.22) + 0.7 * tone(root + 19, 0.7, d=0.22), at, 0.22)
+if "resolve" in voices and "signoff" in b:
     ring = cues["duration"] - b["signoff"]
     place(tone(root, ring, a=0.01, d=ring / 4) + 0.5 * tone(root + 12, ring, a=0.01, d=ring / 5), b["signoff"], 0.24)
 
