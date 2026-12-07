@@ -165,8 +165,8 @@ export async function productKnowledge({ vault, owner, brand, query = "", limit 
   const { root, library, approvals } = found;
   const profile = await readJson(join(root, "products", library.product_id, "knowledge", "profile.json"), null);
   const interactions = await readJson(join(root, "products", library.product_id, "knowledge", "interactions.json"), { interactions: [], never_claim: [] });
-  const words = new Set(String(query).toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
-  const score = text => [...new Set(String(text).toLowerCase().match(/[a-z0-9]{4,}/g) ?? [])].filter(w => words.has(w)).length;
+  const words = new Set((String(query).toLowerCase().match(/[a-z0-9]{4,}/g) ?? []).map(stem));
+  const score = text => [...new Set((String(text).toLowerCase().match(/[a-z0-9]{4,}/g) ?? []).map(stem))].filter(w => words.has(w)).length;
   const features = Object.values(library.features).map(f => {
     const ix = interactions.interactions.filter(i => i.feature_id === f.feature_id);
     const claims = [...ix.filter(i => i.claim).map(i => ({ text: i.claim, status: i.claim_status, interaction: i.id })),
@@ -177,7 +177,7 @@ export async function productKnowledge({ vault, owner, brand, query = "", limit 
       relevance: score([f.name, ...claims.map(c => c.text), ...ix.map(i => `${i.user_action} ${i.app_response}`)].join(" ")),
     };
   }).sort((a, b) => b.relevance - a.relevance || a.featureId.localeCompare(b.featureId));
-  const relevant = new Set(features.filter(f => f.relevance > 0 && f.status === "verified").slice(0, 4).map(f => f.featureId));
+  const relevant = new Set(features.filter(f => f.relevance > 0 && f.status === "verified").slice(0, 6).map(f => f.featureId));
   const verified = new Set(features.filter(f => f.status === "verified").map(f => f.featureId));
   const notProof = new Set((profile?.assets_not_for_proof ?? []).map(a => a.asset_id));
   const assets = Object.values(library.assets)
@@ -189,6 +189,7 @@ export async function productKnowledge({ vault, owner, brand, query = "", limit 
       relevance: score(`${a.asset_id} ${a.note ?? ""}`) + (a.kind === "video" ? 1 : 0) }))
     .filter(a => a.permittedUses.length)
     .sort((a, b) => b.relevance - a.relevance || a.assetId.localeCompare(b.assetId))
+    .filter((a, _, all) => all.filter(b => b.featureId === a.featureId).indexOf(a) < 2)   // at most 2 per feature
     .slice(0, limit);
   return {
     productId: library.product_id, brand: library.brand,
@@ -218,6 +219,9 @@ export function unrecordedQuotes(text, recorded) {
   const quoted = [...String(text).matchAll(/["'\u201c\u2018]([^"'\u201d\u2019]{6,200})["'\u201d\u2019]/g)].map(m => m[1]);
   return quoted.filter(q => { const n = norm(q); return n.length >= 6 && !known.some(k => k.includes(n)); });
 }
+
+// Light suffix stemming so "drag" matches "drags" and "logged" matches "logging" (no dictionary, no model).
+const stem = w => w.length > 5 ? w.replace(/(ing|ed|es|s)$/, "") : w.replace(/s$/, "");
 
 /**
  * Check a model's product references against retrieved knowledge. Returns a list of problems (empty = valid).
