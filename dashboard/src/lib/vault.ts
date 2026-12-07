@@ -71,34 +71,45 @@ export function obsidianLink(vaultName: string, path: string) {
 export type Brand = { id: string; name: string };
 export type InboxImport = {
   path: string; link: string; kind: "content_idea" | "brand_context"; brandId: string; brandName: string;
-  title: string; body: string; sha256: string; format: Format;
+  title: string; body: string; sha256: string; format: Format; explicitId: string | null;
 };
-export type InboxSkip = { path: string; skipped: string };
+/**
+ * consent says what a skipped note means for anything imported from it earlier:
+ * "none"      the note does not opt in (or names an unrecognised mode): withdraw it.
+ * "withdrawn" the note explicitly says media_engine: withdrawn: withdraw it.
+ * "unknown"   the note still opts in but cannot be imported right now (e.g. unknown brand): leave it as it is.
+ */
+export type InboxSkip = { path: string; skipped: string; consent: "none" | "withdrawn" | "unknown" };
+/** Optional owner-written property that pins a note's identity across renames. Media Engine never writes it. */
+export const EXPLICIT_ID_KEY = "media_engine_note_id";
 
 /** Decides whether an Inbox note becomes a content idea or brand context, and for which brand. */
 export function classifyInboxNote(input: { path: string; raw: string; brands: Brand[]; defaultBrand?: string; vaultName: string }): InboxImport | InboxSkip {
   const { path, raw, brands } = input;
-  if (!path.startsWith(INBOX_ROOT + "/") || !path.endsWith(".md")) return { path, skipped: "Outside Inbox" };
-  if (IGNORED_INBOX.has(path)) return { path, skipped: "Inbox instructions" };
+  if (!path.startsWith(INBOX_ROOT + "/") || !path.endsWith(".md")) return { path, skipped: "Outside Inbox", consent: "none" };
+  if (IGNORED_INBOX.has(path)) return { path, skipped: "Inbox instructions", consent: "none" };
   const { frontmatter, body } = parseNote(raw);
   // Explicit opt-in: media_engine: idea | brand-context, or tag media-engine/idea | media-engine/brand-context.
   const control = nameKey(asText(frontmatter.media_engine));
+  if (control === "withdrawn" || control === "withdraw" || control === "optout" || control === "off") return { path, skipped: "Withdrawn by the note", consent: "withdrawn" };
   const tags = [...asList(frontmatter.tags), ...asList(frontmatter.tag), ...Array.from(body.matchAll(/(?:^|\s)#([\w/-]+)/g), m => m[1])].map(t => t.toLowerCase());
   const kind = control === "idea" || control === "contentidea" || tags.includes("media-engine/idea") ? "content_idea"
     : control === "brandcontext" || tags.includes("media-engine/brand-context") ? "brand_context" : null;
-  if (kind === null) return { path, skipped: control ? "Unrecognized media_engine value" : "Not opted in" };
+  if (kind === null) return { path, skipped: control ? "Unrecognized media_engine value" : "Not opted in", consent: "none" };
   const brandText = asText(frontmatter.brand) || input.defaultBrand || "";
   const brand = brandText ? brands.find(b => nameKey(b.name) === nameKey(wikiTarget(brandText))) : undefined;
-  if (!brand) return { path, skipped: brandText ? "Unknown brand: " + wikiTarget(brandText) : "No brand: add brand: <name> to the note's properties" };
+  if (!brand) return { path, skipped: brandText ? "Unknown brand: " + wikiTarget(brandText) : "No brand: add brand: <name> to the note's properties", consent: "unknown" };
   const heading = /^#\s+(.+)$/m.exec(body);
   const fileTitle = path.split("/").at(-1)!.replace(/\.md$/, "");
   const title = (asText(frontmatter.title) || heading?.[1] || fileTitle).trim().slice(0, 200);
   let text = body.trim();
   if (heading && text.startsWith(heading[0]) && heading[1].trim() === title) text = text.slice(heading[0].length).trim();
-  if (!title) return { path, skipped: "Empty title" };
+  if (!title) return { path, skipped: "Empty title", consent: "unknown" };
+  const explicit = asText(frontmatter[EXPLICIT_ID_KEY]);
+  if (explicit && (explicit.length > 200 || /[\u0000-\u001f]/.test(explicit))) return { path, skipped: "Invalid " + EXPLICIT_ID_KEY, consent: "unknown" };
   const requested = nameKey(asText(frontmatter.format));
   const format: Format = ({ carousel: "carousel", shortvideo: "short_video", video: "short_video", reel: "short_video", short: "short_video", image: "image", article: "article" } as Record<string, Format>)[requested] ?? "carousel";
-  return { path, link: obsidianLink(input.vaultName, path), kind, brandId: brand.id, brandName: brand.name, title, body: text.slice(0, 19000), sha256: sha256(raw), format };
+  return { path, link: obsidianLink(input.vaultName, path), kind, brandId: brand.id, brandName: brand.name, title, body: text.slice(0, 19000), sha256: sha256(raw), format, explicitId: explicit || null };
 }
 
 /** Windows-safe file name for a note title. */
@@ -276,22 +287,54 @@ export function brandNote(brand: BrandRow, context: Record<string, unknown>, imp
   };
 }
 
-export type ImportResult = (InboxImport & { status: string; contentItemId: string | null }) | InboxSkip | (InboxImport & { error: string });
-export function importReport(results: ImportResult[]): ManagedNote {
-  const rows = [...results].sort((a, b) => a.path.localeCompare(b.path)).map(r => {
+export type InboxState = {
+  path: string; title: string; brandName: string; kind: "content_idea" | "brand_context";
+  state: "active" | "kept" | "failed" | "blocked"; detail?: string;
+};
+/**
+ * The report lists opted-in notes only. Notes that never opted in, and notes whose
+ * consent was withdrawn, are counted but not named, so personal Inbox file names
+ * do not leave the Inbox through this report.
+ */
+export function importReport(input: { notes: InboxState[]; notOptedIn: number; withdrawn: number; available: boolean }): ManagedNote {
+  const rows = [...input.notes].sort((a, b) => a.path.localeCompare(b.path)).map(r => {
     const note = "[[" + r.path.replace(/\.md$/, "") + "]]";
-    if ("skipped" in r) return "| " + note + " | skipped | " + r.skipped + " |";
-    if ("error" in r) return "| " + note + " | failed | " + r.error.replace(/\|/g, "/").slice(0, 160) + " |";
-    const what = r.kind === "brand_context" ? "Brand context for [[" + r.brandName + "]]" : "Content idea for [[" + r.brandName + "]]" + (r.status === "kept" ? " (draft has moved past idea, left unchanged)" : "");
-    return "| " + note + " | " + (r.status === "kept" ? "kept" : "imported") + " | " + what + " |";
+    const what = (r.kind === "brand_context" ? "Brand context for [[" : "Content idea for [[") + r.brandName + "]]";
+    const state = { active: "imported", kept: "imported, draft kept", failed: "failed", blocked: "not imported" }[r.state];
+    const detail = r.state === "kept" ? " (draft has moved past idea, left unchanged)" : r.detail ? ": " + r.detail.replace(/\|/g, "/").slice(0, 160) : "";
+    return "| " + note + " | " + state + " | " + what + detail + " |";
   });
   return {
     key: "inbox-imports", folder: MANAGED_ROOT, title: "Inbox imports",
     frontmatter: { media_engine_type: "import-report" },
     block: [
       "# Inbox imports", "",
-      "Only Inbox notes that opt in are imported: set `media_engine: idea` (draft content idea) or `media_engine: brand-context` in the note's properties, or tag it `#media-engine/idea` or `#media-engine/brand-context`. Set `brand:` too. Other notes are listed as not opted in. Media Engine never edits Inbox.", "",
-      "| Note | Status | Result |", "|---|---|---|", ...(rows.length ? rows : ["| None | | |"]),
+      "Only Inbox notes that opt in are imported: set `media_engine: idea` (draft content idea) or `media_engine: brand-context` in the note's properties, or tag it `#media-engine/idea` or `#media-engine/brand-context`. Set `brand:` too. To stop using a note, set `media_engine: withdrawn`, remove the opt-in or delete the note: its imported text is deleted from Media Engine and it no longer informs planning. Media Engine never edits Inbox.", "",
+      ...(input.available ? [] : ["**Import is unavailable:** the vault tables are not deployed in this Media Engine database.", ""]),
+      "| Note | Status | Result |", "|---|---|---|", ...(rows.length ? rows : ["| None | | |"]), "",
+      line("Inbox notes not opted in (not read further, not listed)", String(input.notOptedIn)),
+      line("Imported notes withdrawn", String(input.withdrawn)),
     ].join("\n"),
   };
+}
+
+const STARTERS = ["## My notes\n\n- One thing to test in our own footage:", "## Why we decided this", "## What to change next"];
+/**
+ * True when a managed note holds anything the owner added: a property outside
+ * media_engine_*, text outside the managed block (other than the untouched
+ * starter heading) or a hand edit inside the block. Such notes are never removed.
+ */
+export function hasPersonalContent(raw: string) {
+  const text = raw.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const match = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text);
+  if (match && propertyBlocks(match[1]).some(b => b.key !== null && !b.key.startsWith(MANAGED_PREFIX))) return true;
+  if (match && propertyBlocks(match[1]).some(b => b.key === null && b.text.trim() !== "")) return true;
+  const body = match ? text.slice(match[0].length) : text;
+  const start = body.indexOf(BLOCK_START), end = body.indexOf(BLOCK_END);
+  if (start < 0 || end < start) return true;
+  const inner = body.slice(start + BLOCK_START.length, end).trim();
+  const recorded = parseNote(text).frontmatter[HASH_KEY];
+  if (typeof recorded !== "string" || recorded !== sha256(inner)) return true;
+  const outside = (body.slice(0, start) + body.slice(end + BLOCK_END.length)).trim();
+  return outside !== "" && !STARTERS.some(starter => outside === starter.trim());
 }

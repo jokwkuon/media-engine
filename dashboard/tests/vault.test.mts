@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BLOCK_END, BLOCK_START, classifyInboxNote, decisionNote, importReport, mergeManagedNote, obsidianLink, parseNote, researchNote, safeFileName } from "../src/lib/vault.ts";
+import { BLOCK_END, BLOCK_START, classifyInboxNote, decisionNote, hasPersonalContent, importReport, mergeManagedNote, obsidianLink, parseNote, researchNote, safeFileName } from "../src/lib/vault.ts";
 
 const brands = [{ id: "b1", name: "FitWithJim" }, { id: "b2", name: "DailyGym" }];
 const classify = (path: string, raw: string, defaultBrand?: string) => classifyInboxNote({ path, raw, brands, defaultBrand, vaultName: "Media Engine Brain" });
@@ -117,12 +117,32 @@ test("decision notes separate measurements from proposals", () => {
   assert.match(note.block, /\*\*Views:\*\* 1,200/);
 });
 
-test("import report is stable across repeated syncs", () => {
+test("import report is stable across repeated syncs and never names notes that did not opt in", () => {
   const base = classify("Inbox/a.md", "---\nmedia_engine: idea\nbrand: DailyGym\n---\none");
   assert.ok(!("skipped" in base));
-  const first = importReport([{ ...base, status: "created", contentItemId: "c" }]);
-  const second = importReport([{ ...base, status: "unchanged", contentItemId: "c" }]);
+  const state = { path: base.path, title: base.title, brandName: base.brandName, kind: base.kind, state: "active" as const };
+  const first = importReport({ notes: [state], notOptedIn: 3, withdrawn: 1, available: true });
+  const second = importReport({ notes: [{ ...state }], notOptedIn: 3, withdrawn: 1, available: true });
   assert.equal(first.block, second.block);
+  assert.match(first.block, /not opted in \(not read further, not listed\):\*\* 3/);
+  assert.match(first.block, /Imported notes withdrawn:\*\* 1/);
+  assert.match(importReport({ notes: [], notOptedIn: 0, withdrawn: 0, available: false }).block, /Import is unavailable/);
+});
+
+test("consent states: withdrawn, not opted in and unknown brand are distinguished", () => {
+  assert.equal((classify("Inbox/w.md", "---\nmedia_engine: withdrawn\nbrand: DailyGym\n---\nx") as { consent: string }).consent, "withdrawn");
+  assert.equal((classify("Inbox/n.md", "---\nbrand: DailyGym\n---\nx") as { consent: string }).consent, "none");
+  assert.equal((classify("Inbox/u.md", "---\nmedia_engine: idea\nbrand: Nobody\n---\nx") as { consent: string }).consent, "unknown");
+  const pinned = classify("Inbox/p.md", "---\nmedia_engine: idea\nbrand: DailyGym\nmedia_engine_note_id: dg-42\n---\nx");
+  assert.ok(!("skipped" in pinned) && pinned.explicitId === "dg-42");
+});
+
+test("personal content in managed notes is detected for safe rollback", () => {
+  const fresh = mergeManagedNote(null, researchNote(research, "FitWithJim")).text;
+  assert.equal(hasPersonalContent(fresh), false);
+  assert.equal(hasPersonalContent(fresh.replace("- One thing to test in our own footage:", "- One thing to test in our own footage: slow the cut")), true);
+  assert.equal(hasPersonalContent(fresh.replace("\n---\n", "\nrating: 5\n---\n")), true);
+  assert.equal(hasPersonalContent(fresh.replace("Fast cuts", "Fast cuts!")), true);
 });
 
 test("file names are safe on Windows", () => {

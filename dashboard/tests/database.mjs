@@ -257,34 +257,111 @@ assert.match(definition, /brand_id = account\.brand_id for share/);
 assert.doesNotMatch(definition, /platform = account\.platform/);
 assert.match(definition, /'platform', source_row\.platform/);
 console.log("Creative approval snapshot, duplicate retries, slot conflicts, invalidation, child revision and RLS checks passed");
-// Obsidian Inbox import: one draft per vault path, refreshed only while it is still an idea.
+// Obsidian Inbox import: durable identity, renames, idempotency, consent withdrawal and scoped sync tokens.
 await db.exec("reset role; set role authenticated");
 await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
 const hash = c => c.repeat(64);
-const importNote = (path, body, sha, kind="content_idea", brandId=brand, title="Bench idea") =>
-  db.query("select import_vault_note($1,$2,$3,$4,$5,$6,$7,'short_video') as r",[path,"obsidian://open?vault=V&file="+encodeURIComponent(path),kind,brandId,title,body,sha]).then(x=>x.rows[0].r);
-const created = await importNote("Inbox/Bench.md","Open on the bar.",hash("a"));
+const key = n => "note:00000000-0000-4000-8000-" + String(n).padStart(12,"0");
+const importNote = (noteKey, path, body, sha, kind="content_idea", brandId=brand, title="Bench idea", explicit=null) =>
+  db.query("select import_vault_note($1,$2,$3,$4,$5,$6,$7,$8,$9,'short_video') as r",[noteKey,explicit,path,"obsidian://open?vault=V&file="+encodeURIComponent(path),kind,brandId,title,body,sha]).then(x=>x.rows[0].r);
+const withdraw = (noteKey, reason) => db.query("select withdraw_vault_note($1,$2) as r",[noteKey,reason]).then(x=>x.rows[0].r);
+const noteRow = noteKey => db.query("select * from public.vault_notes where note_key=$1",[noteKey]).then(x=>x.rows[0]);
+const created = await importNote(key(1),"Inbox/Bench.md","Open on the bar.",hash("a"));
 assert.equal(created.status,"created");
-assert.deepEqual(await importNote("Inbox/Bench.md","Open on the bar.",hash("a")),{...created,status:"unchanged"});
-const updated = await importNote("Inbox/Bench.md","Open on the plates.",hash("b"));
+// Unchanged import: identical result and no write at all (updated_at and xmin unchanged).
+const before = (await db.query("select xmin::text as x, updated_at from public.vault_notes where note_key=$1",[key(1)])).rows[0];
+assert.deepEqual(await importNote(key(1),"Inbox/Bench.md","Open on the bar.",hash("a")),{...created,status:"unchanged"});
+assert.deepEqual((await db.query("select xmin::text as x, updated_at from public.vault_notes where note_key=$1",[key(1)])).rows[0],before);
+// Rename keeps the same record and draft.
+const renamed = await importNote(key(1),"Inbox/Ideas/Bench press.md","Open on the bar.",hash("a"));
+assert.equal(renamed.status,"renamed");
+assert.equal(renamed.contentItemId,created.contentItemId);
+assert.equal((await db.query("select count(*)::int as n from public.vault_notes where owner_id=$1",[owner])).rows[0].n,1);
+const updated = await importNote(key(1),"Inbox/Ideas/Bench press.md","Open on the plates.",hash("b"));
 assert.equal(updated.status,"updated");
 assert.equal(updated.contentItemId,created.contentItemId);
 const idea = (await db.query("select status,format,script from public.content_items where id=$1",[created.contentItemId])).rows[0];
 assert.equal(idea.status,"idea");
 assert.equal(idea.format,"short_video");
 assert.match(idea.script,/^Open on the plates\.\n\nSource note: obsidian:\/\/open/);
+// A different key cannot claim an active path; an explicit id cannot be reused by another note.
+await assert.rejects(importNote(key(2),"Inbox/Ideas/Bench press.md","x",hash("c")),{code:"23505"});
+await importNote(key(3),"Inbox/Explicit.md","x",hash("c"),"content_idea",brand,"Explicit","fwj-001");
+await assert.rejects(importNote(key(4),"Inbox/Other.md","y",hash("d"),"content_idea",brand,"Other","fwj-001"),{code:"23505"});
+// Progressed drafts are kept.
 await db.query("update public.content_items set status='script' where id=$1",[created.contentItemId]);
-assert.equal((await importNote("Inbox/Bench.md","Rewritten",hash("c"))).status,"kept");
+assert.equal((await importNote(key(1),"Inbox/Ideas/Bench press.md","Rewritten",hash("e"))).status,"kept");
 assert.equal((await db.query("select script from public.content_items where id=$1",[created.contentItemId])).rows[0].script,idea.script);
-assert.equal((await db.query("select count(*)::int as n from public.content_items where script like '%Inbox%2FBench%'")).rows[0].n,1);
-const context = await importNote("Inbox/Voice.md","No hype words.",hash("d"),"brand_context",brand,"Voice");
+// Brand context: withdrawal purges text, is idempotent, and re-opting in reactivates the same record.
+const context = await importNote(key(5),"Inbox/Voice.md","No hype words.",hash("f"),"brand_context",brand,"Voice");
 assert.equal(context.contentItemId,null);
-await assert.rejects(importNote("Media Engine/Research/x.md","x",hash("e")),{code:"22023"});
-await assert.rejects(importNote("Inbox/x.md","x","not-a-hash"),{code:"22023"});
-await assert.rejects(db.query("insert into public.vault_notes(brand_id,vault_path,note_link,kind,title,content_sha256) values ($1,'Inbox/d.md','l','brand_context','t',$2)",[brand,hash("f")]),{code:"42501"});
+assert.equal((await withdraw(key(5),"opt_out")).status,"withdrawn");
+const withdrawnRow = await noteRow(key(5));
+assert.equal(withdrawnRow.body,"");
+assert.equal(withdrawnRow.withdrawal_reason,"opt_out");
+assert.equal((await db.query("select count(*)::int as n from public.vault_notes where kind='brand_context' and withdrawn_at is null")).rows[0].n,0);
+const xminWithdrawn = (await db.query("select xmin::text as x from public.vault_notes where note_key=$1",[key(5)])).rows[0].x;
+assert.equal((await withdraw(key(5),"opt_out")).status,"unchanged");
+assert.equal((await db.query("select xmin::text as x from public.vault_notes where note_key=$1",[key(5)])).rows[0].x,xminWithdrawn);
+assert.equal((await importNote(key(5),"Inbox/Voice.md","No hype words.",hash("f"),"brand_context",brand,"Voice")).status,"reactivated");
+assert.equal((await noteRow(key(5))).body,"No hype words.");
+// Withdrawing an untouched idea archives its draft; a progressed or approved draft is preserved.
+const fresh = await importNote(key(6),"Inbox/Fresh.md","Fresh idea",hash("1"));
+assert.equal((await withdraw(key(6),"deleted")).archivedDraft,true);
+assert.equal((await db.query("select status from public.content_items where id=$1",[fresh.contentItemId])).rows[0].status,"archived");
+assert.equal((await importNote(key(6),"Inbox/Fresh.md","Fresh idea",hash("1"))).status,"reactivated");
+assert.equal((await db.query("select status from public.content_items where id=$1",[fresh.contentItemId])).rows[0].status,"idea");
+assert.equal((await withdraw(key(1),"deleted")).archivedDraft,false);
+assert.equal((await db.query("select status from public.content_items where id=$1",[created.contentItemId])).rows[0].status,"script");
+await assert.rejects(withdraw(key(1),"because"),{code:"22023"});
+// Path and input validation.
+await assert.rejects(importNote(key(7),"Media Engine/Research/x.md","x",hash("2")),{code:"22023"});
+await assert.rejects(importNote(key(7),"Inbox/../secrets.md","x",hash("2")),{code:"22023"});
+await assert.rejects(importNote(key(7),"Inbox/x.md","x","not-a-hash"),{code:"22023"});
+await assert.rejects(importNote("Inbox/x.md","Inbox/x.md","x",hash("2")),{code:"22023"});
+await assert.rejects(db.query("insert into public.vault_notes(brand_id,note_key,vault_path,note_link,kind,title,content_sha256) values ($1,$2,'Inbox/d.md','l','brand_context','t',$3)",[brand,key(8),hash("3")]),{code:"42501"});
+await assert.rejects(db.query("update public.vault_notes set withdrawn_at=null where note_key=$1",[key(1)]),{code:"42501"});
+// Sync tokens: shown once, stored hashed, owner-scoped, revocable, unreadable hash.
+const issued = (await db.query("select create_vault_sync_token('GitHub vault sync',30) as r")).rows[0].r;
+assert.match(issued.token,/^mevs_[0-9a-f]{64}$/);
+await assert.rejects(db.query("select token_sha256 from public.vault_sync_credentials"),{code:"42501"});
+assert.equal((await db.query("select count(*)::int as n from public.vault_sync_credentials")).rows[0].n,1);
+await db.exec("reset role; set role anon");
+await db.query("select set_config('request.jwt.claim.sub','',false)");
+const exported = (await db.query("select vault_sync_export($1) as r",[issued.token])).rows[0].r;
+assert.deepEqual(exported.brands.map(b=>b.name).sort(),["DailyGym","FitWithJim"]);
+assert.ok(exported.vault_notes.every(n=>!("body" in n)));
+assert.ok(exported.competitor_observations.every(c=>c.caption===""));
+assert.ok(!JSON.stringify(exported).includes("token"));
+const viaToken = (await db.query("select vault_sync_import($1,$2,null,'Inbox/Token.md','obsidian://open?vault=V&file=Inbox%2FToken.md','brand_context',$3,'Token note','Body',$4,'carousel') as r",[issued.token,key(9),brand,hash("4")])).rows[0].r;
+assert.equal(viaToken.status,"created");
+assert.equal((await db.query("select vault_sync_withdraw($1,$2,'explicit') as r",[issued.token,key(9)])).rows[0].r.status,"withdrawn");
+await assert.rejects(db.query("select vault_sync_export($1)",["mevs_"+"0".repeat(64)]),{code:"28000"});
+// Anonymous callers cannot reach tables, owner RPCs or the internal functions directly.
+await assert.rejects(db.query("select * from public.vault_notes"),{code:"42501"});
+await assert.rejects(db.query("select import_vault_note($1,null,'Inbox/a.md','l','brand_context',$2,'t','b',$3)",[key(10),brand,hash("5")]),{code:"42501"});
+await assert.rejects(db.query("select vault_import_note_as($1,$2,null,'Inbox/a.md','l','brand_context',$3,'t','b',$4,'carousel')",[owner,key(10),brand,hash("5")]),{code:"42501"});
+await assert.rejects(db.query("select vault_sync_actor($1)",[issued.token]),{code:"42501"});
+await db.exec("reset role; set role authenticated");
+await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
+assert.equal((await db.query("select revoke_vault_sync_token($1) as r",[issued.id])).rows[0].r,true);
+await db.exec("reset role; set role anon");
+await assert.rejects(db.query("select vault_sync_export($1)",[issued.token]),{code:"28000"});
+await db.exec("reset role; set role authenticated");
+// Another owner sees nothing, cannot import into this owner's brand, and cannot revoke this owner's token.
 await db.query("select set_config('request.jwt.claim.sub',$1,false)",[other]);
 assert.equal((await db.query("select id from public.vault_notes")).rows.length,0);
-await assert.rejects(importNote("Inbox/Bench.md","x",hash("a")),{code:"P0002"});
+assert.equal((await db.query("select id from public.vault_sync_credentials")).rows.length,0);
+await assert.rejects(importNote(key(11),"Inbox/Bench.md","x",hash("a")),{code:"P0002"});
+await assert.rejects(withdraw(key(5),"explicit"),{code:"P0002"});
+assert.equal((await db.query("select revoke_vault_sync_token($1) as r",[issued.id])).rows[0].r,false);
+const otherToken = (await db.query("select create_vault_sync_token('other',7) as r")).rows[0].r.token;
+await db.exec("reset role; set role anon");
+const otherExport = (await db.query("select vault_sync_export($1) as r",[otherToken])).rows[0].r;
+assert.ok(!otherExport.brands.some(b=>b.id===brand||b.id===otherBrand));
+assert.equal(otherExport.vault_notes.length,0);
+await assert.rejects(db.query("select vault_sync_import($1,$2,null,'Inbox/X.md','l','brand_context',$3,'X','B',$4,'carousel')",[otherToken,key(12),brand,hash("6")]),{code:"P0002"});
+await assert.rejects(db.query("select vault_sync_withdraw($1,$2,'explicit')",[otherToken,key(5)]),{code:"P0002"});
 await db.exec("reset role");
-console.log("Obsidian Inbox import idempotency, draft protection, path checks and RLS checks passed");
+console.log("Obsidian identity, rename, zero-write idempotency, withdrawal, reactivation, sync token and cross-owner checks passed");
 await db.close();

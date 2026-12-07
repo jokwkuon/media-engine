@@ -1,14 +1,23 @@
 name: Obsidian vault sync
-# Imports Inbox notes from the vault repository and writes Media Engine notes
-# back under "Media Engine/". Never writes inside Inbox.
+# Imports opted-in Inbox notes from the vault repository and writes Media Engine
+# notes back under "Media Engine/". Never writes inside Inbox.
+#
+# Least privilege:
+#   VAULT_DEPLOY_KEY         (secret) write deploy key on the vault repository only; revocable there.
+#   MEDIA_ENGINE_SYNC_TOKEN  (secret) owner-scoped, hashed, revocable sync token: export, import and withdraw only.
+#   No account password, service-role key or provider credential is used.
+#
+# Writes stay disabled until the owner sets the repository variable
+# OBSIDIAN_SYNC_WRITE_ENABLED to "true" after verifying the scoped token.
+# Until then every run is a dry run regardless of the input.
 on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Show changes without importing or pushing
+        description: Show planned changes without importing or pushing
         type: boolean
         default: true
-  # Manual only until the owner approves scheduled runs. To enable, add:
+  # Scheduling is disabled until the owner approves it. To enable, add:
   # schedule:
   #   - cron: "23 */3 * * *"
 permissions:
@@ -21,12 +30,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: obsidian-sync
     timeout-minutes: 10
+    env:
+      WRITE_ENABLED: ${{ vars.OBSIDIAN_SYNC_WRITE_ENABLED == 'true' && !inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           repository: ${{ vars.VAULT_REPOSITORY || 'jokwkuon/media-engine-brain' }}
-          token: ${{ secrets.VAULT_REPO_TOKEN }}
+          ssh-key: ${{ secrets.VAULT_DEPLOY_KEY }}
+          persist-credentials: ${{ vars.OBSIDIAN_SYNC_WRITE_ENABLED == 'true' && !inputs.dry_run }}
           path: vault
       - uses: actions/setup-node@v4
         with:
@@ -37,16 +49,16 @@ jobs:
         working-directory: dashboard
       - name: Sync
         working-directory: dashboard
-        run: node scripts/obsidian-sync.mts --vault "$GITHUB_WORKSPACE/vault" ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node --experimental-strip-types scripts/obsidian-sync.mts --vault "$GITHUB_WORKSPACE/vault" ${{ env.WRITE_ENABLED != 'true' && '--dry-run' || '' }}
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-          MEDIA_ENGINE_EMAIL: ${{ secrets.MEDIA_ENGINE_EMAIL }}
-          MEDIA_ENGINE_PASSWORD: ${{ secrets.MEDIA_ENGINE_PASSWORD }}
+          MEDIA_ENGINE_SYNC_TOKEN: ${{ secrets.MEDIA_ENGINE_SYNC_TOKEN }}
+          MEDIA_ENGINE_SYNC_WRITE_ENABLED: ${{ env.WRITE_ENABLED }}
           OBSIDIAN_VAULT_NAME: ${{ vars.OBSIDIAN_VAULT_NAME || 'Media Engine Brain' }}
           OBSIDIAN_DEFAULT_BRAND: ${{ vars.OBSIDIAN_DEFAULT_BRAND }}
       - name: Commit vault notes
-        if: ${{ !inputs.dry_run }}
+        if: ${{ env.WRITE_ENABLED == 'true' }}
         working-directory: vault
         run: |
           git add -- "Media Engine"
