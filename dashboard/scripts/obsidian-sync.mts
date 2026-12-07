@@ -126,5 +126,6 @@ try {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
 } finally {
-  if (!token) await supabase.auth.signOut();
+  // Local scope: ending this script must not revoke the owner's other sessions (browser, other devices).
+  if (!token) await supabase.auth.signOut({ scope: "local" });
 }

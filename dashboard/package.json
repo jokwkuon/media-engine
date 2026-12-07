@@ -15,6 +15,7 @@
     "test:browser": "node scripts/planner-integration.mjs --browser",
     "test:supabase-ollama": "node --env-file-if-exists=.env.local scripts/supabase-ollama-integration.mjs",
     "test:recovery": "node scripts/password-recovery-e2e.mjs",
+    "test:obsidian-planner": "node scripts/obsidian-planner-e2e.mjs",
     "sync:obsidian": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/obsidian-sync.mts"
   },
   "dependencies": {
