@@ -156,7 +156,7 @@ const layouts = {
       if (b.kind === "signoff") return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
           ${S.mark ? `<img class="mark" id="b${i}-mark" src="${S.mark}" style="left:104px;top:${b.y - 640}px;height:540px">` : ""}
           <div class="abs wordmark" id="b${i}-wm" style="left:130px;top:${b.y}px;font-size:56px">${T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>
-          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 96}px;font-size:96px;text-transform:none;letter-spacing:-0.03em">${b.line}</div>
+          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 96}px;font-size:${Math.min(96, Math.floor(1580 / b.line.length))}px;white-space:nowrap;text-transform:none;letter-spacing:-0.03em">${b.line}</div>
           <div class="abs ask" id="b${i}-ask" style="left:126px;top:${b.y + 250}px;font-size:66px">${T.ask}</div>
           <div class="abs url" id="b${i}-url" style="left:128px;top:${b.y + 336}px;font-size:56px;color:var(--ink)">${T.url}</div></div>`;
       const sc = scr[b.screen] || {};
@@ -167,7 +167,7 @@ const layouts = {
       const words = (b.words || []).map((w, k) => `<div id="b${i}-w${k}" class="word ${w.display === false ? "kicker" : "display"}"
           style="left:${w.x ?? 124}px;top:${w.y}px;font-size:${w.size}px;${w.color ? `color:${w.color};` : ""}${w.case ? `text-transform:${w.case};` : ""}">${w.text}</div>`).join("");
       return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
-          <div class="win" style="left:0;top:0;width:${W}px;height:${H}px"><div class="cam" id="b${i}-cam"
+          <div class="win" style="left:0;top:${b.win_top ?? 0}px;width:${W}px;height:${H - (b.win_top ?? 0)}px"><div class="cam" id="b${i}-cam"
             style="width:${ow}px;height:${oh}px;transform:translate(${cam.x}px,${cam.y}px) scale(${cam.s})">${media}</div></div>
           ${b.trail ? `<div id="b${i}-trail">${trail(b.trail)}</div>` : ""}
           ${words}
