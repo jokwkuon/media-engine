@@ -1,0 +1,122 @@
+{
+ "recipe": "fwj-v3-product-demo",
+ "version": "0.1.0-candidate",
+ "status": "candidate: NOT approved; do not freeze as an example until the owner accepts an exact artifact",
+ "renderer": {
+  "compose": "HyperFrames 0.9.104 (concepts/<id>/index.html)",
+  "run": "node production/creative/ads/fitwithjim/v3/render.mjs <id> [--variant NAME] [--repair-from PICTURE --frames A B] --version vN",
+  "prepare": "node production/creative/ads/fitwithjim/v3/prepare.mjs"
+ },
+ "dependencies": [
+  "HyperFrames CLI 0.9.104 + its Chrome libs",
+  "FFmpeg/ffprobe ≥ 8",
+  "Python numpy + soundfile (voice venv)",
+  "Inter 4.1 (OFL)"
+ ],
+ "inputs": {
+  "product_identity": {
+   "brand_file": ".agents/skills/media-engine-art-direction/brands/fitwithjim.json",
+   "mark": "inputs.lock.json#brand"
+  },
+  "verified_claims": [
+   "Siri Shortcut asks '5 reps at 220 pounds? Say yes, or what changed.'",
+   "Shows 'Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4. Rest 150 seconds.'",
+   "Rest timer restarts at 2:30; Up next moves to Set 3"
+  ],
+  "product_version": "capture bundle fitwithjim_capture_2026_12_07 (app_version per bundle manifest)",
+  "footage": "inputs.lock.json#footage (sha256-pinned; bundle approval read at render time)",
+  "persona": "demo_lb_nerd (synthetic)",
+  "audience": "lifters who log sets, 18–40, short-form feeds, muted-first",
+  "objective": "waitlist signups at fitwithjim.com"
+ },
+ "future_inputs_note": "Fields above map 1:1 to an eventual App Factory / Product Simulation handoff (identity, claims, version, guidelines, footage, persona, audience, objective). Nothing here depends on those systems.",
+ "scene_structure": [
+  {
+   "id": "S1",
+   "t": "0–2.35",
+   "role": "hook: set as grey numerals + real question",
+   "source": "MIX"
+  },
+  {
+   "id": "S2",
+   "t": "2.35–3.4",
+   "role": "the answer as type on a white iris",
+   "source": "AD"
+  },
+  {
+   "id": "S3",
+   "t": "3.4–3.95",
+   "role": "real timer restart in frame; numerals fill white",
+   "source": "MIX"
+  },
+  {
+   "id": "S4",
+   "t": "3.95–6.9",
+   "role": "pull to Siri's real Logged banner; 'Back to your rest.'",
+   "source": "MIX"
+  },
+  {
+   "id": "S5",
+   "t": "6.9–9.9",
+   "role": "J along its slant, wordmark, tag, ask, url",
+   "source": "AD"
+  }
+ ],
+ "editable_text": {
+  "kicker": "Bench press · set 2",
+  "numerals": "220×5",
+  "answer": "Yes. (variant one-answer: 'One answer.')",
+  "headline": "Back to your rest.",
+  "tag": "Log sets by voice.",
+  "ask": "Join the waitlist",
+  "url": "fitwithjim.com",
+  "label": "Demo account · real app recording, edited for time"
+ },
+ "narration": "none (muted-first; the recording's own Siri text carries the dialogue)",
+ "motion": {
+  "beat_table": "const T in index.html; audio/cues.<id>.json mirrors it",
+  "eases": "words power2.out 0.14–0.22 s; iris power3.in 0.26 s; camera power2.inOut 0.8 s; window open power3.out 0.3 s; J expo.out 0.62 s"
+ },
+ "audio": {
+  "generator": "audio/score.py (original)",
+  "stems": [
+   "music.wav",
+   "sfx.wav",
+   "mix.wav"
+  ],
+  "loudness": "-14 LUFS integrated, true peak <= -1.5 dBTP on the encoded MP4"
+ },
+ "output_profile": {
+  "video": "H.264 High yuv420p 1080x1920 30 fps bt709 tv-range, faststart",
+  "audio": "AAC-LC 48 kHz stereo 256 kb/s",
+  "captions": "captions/<id>.srt/.vtt sidecar (no speech; on-screen text)"
+ },
+ "review_requirements": [
+  "hyperframes check: 0 errors, no outside_safe_zone",
+  "hand check: words inside footage within the rail and y 288–1248",
+  "phone-scale sheets at 4 fps and 10 fps transition strips",
+  "hard-reject list",
+  "blind review in a separate context",
+  "human comprehension kit (owner-run)",
+  "owner approval of the exact sha256"
+ ],
+ "rights_requirements": "footage asset approved for the intended use (currently review_required → internal review only); fonts OFL; score original; no third-party reference material",
+ "known_limitations": [
+  "Siri's full logged sentence (21 words) is on screen ~3 s: only its first clause reads in time",
+  "'Yes.' voices an unrecorded reply; use variant one-answer if that is unacceptable",
+  "no human or gym context (no licensed footage)",
+  "3.15 s of real wait time removed (disclosed in the label)",
+  "audio never listened to by a human",
+  "the soft crop mask darkens the banner's lower-left glow in S1"
+ ],
+ "example_output": {
+  "artifact": "production-output/creative-overhaul-2026-12-07/04-candidate/b-say-the-set/v13/fwj-v3-b-say-the-set_v13_1080x1920_30fps.mp4",
+  "sha256": "0701869c3c0a2390c3a71281c949451a4cb276f09d5425dd26264cf195878b07",
+  "approved": false
+ },
+ "previous_rejection": "docs/01-forensic-review.md (Siri V2, faceless/recipes/v2/siri-demo.json, commit 0c3cce6)",
+ "targeted_change_demo": {
+  "text": "variants/b-say-the-set.one-answer.json: one exact-text patch; full re-render 43.9 s",
+  "range": "--repair-from … --frames 117 145: 10–13 s; --frames 0 80: 19 s; PSNR vs full re-render avg 57.2 dB / min 51.4 dB"
+ }
+}

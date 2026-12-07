@@ -1,0 +1,7 @@
+{
+  "base": "b-say-the-set",
+  "why": "The recording is silent, so the user's exact words are unknown. The logged values equal the prompt's, so a confirming answer is certain, but 'Yes.' puts words in the user's mouth. This variant states only what is proven. (Variant 'no-yes', a blank white card, was rejected: 1 s empty frame.)",
+  "replace": [
+    ["<div id=\"b-yes\" class=\"yes\">Yes.</div>", "<div id=\"b-yes\" class=\"yes\" style=\"font-size:168px;line-height:0.92;top:470px\">One<br>answer.</div>"]
+  ]
+}

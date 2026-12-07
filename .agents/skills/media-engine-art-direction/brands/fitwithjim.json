@@ -1,0 +1,46 @@
+{
+  "brand": "FitWithJim",
+  "status": "working tokens from official marks; no authoritative brand book exists yet. Typeface is a production choice, not owner-approved.",
+  "applies_to": "FitWithJim only. GymScience, DailyGym and other products have their own files or none; never borrow these.",
+  "identity": {
+    "mark": "official white italic J on black (source: owner's TikTok logo PNG, pinned by sha256 in v3/inputs.lock.json)",
+    "wordmark": "FITWITHJIM, uppercase, widely tracked (0.62 em); FITWITH light, JIM black",
+    "do_not_use": ["lime #c7ff61 and forest-green grounds (Siri V2, rejected)", "lowercase 'jim' mark", "banner imagery of unknown provenance"]
+  },
+  "palette": {
+    "ground": "#000000", "type": "#FFFFFF", "card": "#FFFFFF on black for single-word beats",
+    "secondary_type": "#8C8C8C", "tertiary_type": "#5A5A5A (unlogged / inactive state)", "light_grey": "#BDBDBD",
+    "product_ui": "shown unaltered; its blue timer ring is the app's own colour and is the only colour in the film"
+  },
+  "type": {
+    "family": "Inter 4.1 (OFL): Inter Display Black / Bold / SemiBold / Light; Inter Medium for labels",
+    "why": "geometric, echoes the wordmark; tabular numerals (tnum) for weights and reps; Black Italic matches the J's slant",
+    "roles": {"numerals": "Display Black 236 px, -0.035 em", "single word": "Display Black 360 px", "headline": "Display Black 76 px", "tag": "Display Bold 72 px", "kicker": "Display SemiBold 44 px #8C8C8C", "label": "Inter Medium 28 px #8C8C8C", "ask": "Display SemiBold 46 px", "url": "Inter Medium 40 px #BDBDBD"},
+    "minimum_size_px": 28
+  },
+  "grid": {"left_line_px": 124, "text_column": "124–780 below y 840; up to 960 above"},
+  "motion": {
+    "signature": "the J enters along its own slant (from x -58, y +150, blur 10 px), expo.out 0.62 s",
+    "entrances": "blur-in, opacity, no bounce; power2.out 0.14–0.22 s for words",
+    "transitions": "white iris from the point of interaction (power3.in 0.26 s); window/camera moves power2.inOut 0.8 s",
+    "fills": "a value turns from grey to white left-to-right when it is logged"
+  },
+  "sound": {
+    "palette": "dry, low: open fifth drone, resting-heart double pulse at 120 BPM, silence for the answer, one dry hit, a short low fifth on the confirmation (deliberately not a chime, to avoid sounding like Siri or iOS), resolved major bed, one low resolve under the J",
+    "loudness": "-14 LUFS integrated, true peak <= -1.5 dBTP, measured on the encoded file"
+  },
+  "proof_rules": [
+    "Footage: real screen recordings from the capture bundle only, pinned by sha256; demo account labelled 'Demo account · real app recording', placed on the footage, never above advertising type",
+    "Never paint over or recolour the UI; ad type sits beside it or on its own beat",
+    "The recordings are silent and never show invocation: do not show or caption what the user said or how Siri was started",
+    "Siri saying \"I can't log a set in fitwithjim.\" exists in siri_fail_then_success.mp4: never use it as success proof",
+    "ChatGPT integration (f21) and Watch (f29) are pending: never present them as available",
+    "No 'publicly available' or app-store claims; the goal is waitlist signups"
+  ],
+  "verified_claims": [
+    "Siri Shortcut 'fitwithjim' asks: \"5 reps at 220 pounds? Say yes, or what changed.\"",
+    "After the answer it shows: \"Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4. Rest 150 seconds.\"",
+    "The app's rest timer restarts at 2:30 and Up next moves to Set 3 · 220 lb × 5"
+  ],
+  "banned_for_this_brand": ["colour accents other than the app's own UI", "HUD chips over UI", "corner edit labels", "small grey tutorial captions", "phone frame in a void"]
+}

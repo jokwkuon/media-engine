@@ -1,0 +1,49 @@
+{
+  "purpose": "Frames and captions for the three v3 storyboard boards. Frames come from `hyperframes snapshot` of each concept; board.py lays them out.",
+  "source_kinds": {
+    "REAL": "Authentic FitWithJim screen recording (demo account), cropped and reframed only",
+    "AD": "Advertising typography / graphics, not app UI",
+    "MIX": "Authentic recording with advertising type beside it, never on it"
+  },
+  "concepts": {
+    "a-the-interruption": {
+      "title": "A · The interruption — problem first, kinetic type, then proof (12.9 s)",
+      "frames": [
+        ["frame-00-at-0s.png", "0.0", "AD", "Hook: the moment after the last rep"],
+        ["frame-01-at-1s.png", "1.0", "AD", "Friction 1/8: one step per beat"],
+        ["frame-02-at-2.2s.png", "2.2", "AD", "Friction, accelerating (0.48 → 0.30 s)"],
+        ["frame-03-at-3.4s.png", "3.4", "AD", "Friction 7/8: the typing steps"],
+        ["frame-04-at-4.3s.png", "4.3", "AD", "The turn: one question instead"],
+        ["frame-05-at-5.9s.png", "5.9", "REAL", "Siri's real question over the rest screen"],
+        ["frame-06-at-8.9s.png", "8.9", "MIX", "Real result; rest restarted at 2:30"],
+        ["frame-07-at-11.6s.png", "11.6", "AD", "Official J mark, wordmark, address"]
+      ]
+    },
+    "b-say-the-set": {
+      "title": "B · Say the set — the interaction is the ad (12.5 s)",
+      "frames": [
+        ["frame-00-at-0s.png", "0.0", "MIX", "Hook: the set, still grey; Siri asks"],
+        ["frame-01-at-1.5s.png", "1.5", "MIX", "Rest timer ticking = between sets"],
+        ["frame-02-at-3.5s.png", "3.5", "AD", "The answer (recording is silent)"],
+        ["frame-03-at-4.9s.png", "4.9", "MIX", "Real 'Logged' line; set fills white"],
+        ["frame-04-at-6.3s.png", "6.3", "REAL", "Window opens into the app"],
+        ["frame-05-at-7.9s.png", "7.9", "MIX", "Rest restarted 2:30: back to rest"],
+        ["frame-06-at-10s.png", "10.0", "AD", "J arrives along its own slant"],
+        ["frame-07-at-12.3s.png", "12.3", "AD", "Sign-off held 2 s+"]
+      ]
+    },
+    "c-more-training": {
+      "title": "C · More training. Less tracking. — athletic manifesto (11.6 s)",
+      "frames": [
+        ["frame-00-at-0s.png", "0.0", "AD", "Hook: white, italic on the J's angle"],
+        ["frame-01-at-1.4s.png", "1.4", "AD", "Inversion on the beat"],
+        ["frame-02-at-2.6s.png", "2.6", "MIX", "Proof in a window cut on the J's slant"],
+        ["frame-03-at-3.6s.png", "3.6", "MIX", "Siri's real question, read in full"],
+        ["frame-04-at-5.2s.png", "5.2", "MIX", "Real result, whole sentence"],
+        ["frame-05-at-6.9s.png", "6.9", "AD", "The window floods white"],
+        ["frame-06-at-7.8s.png", "7.8", "AD", "Back to training"],
+        ["frame-07-at-10.6s.png", "10.6", "AD", "J + the line (working copy)"]
+      ]
+    }
+  }
+}
