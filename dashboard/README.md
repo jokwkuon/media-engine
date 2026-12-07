@@ -10,10 +10,10 @@ Media Engine is a private, multi-brand workspace for research, analytics, conten
 2. From the repository root, run `cd dashboard && npm ci`.
 3. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for an authorized workspace. These variables reach the browser. Service-role keys and database passwords belong outside the dashboard environment.
 4. Start Ollama and install the model with `ollama pull qwen3:8b`. Confirm the model with `ollama list`. Set `OLLAMA_BASE_URL` if Ollama runs outside the Next.js host or WSL distro. Change `OLLAMA_MODEL` to select another installed chat model with structured output support.
-5. Review and replay the migrations against an isolated Supabase project before applying them to a shared environment. The approval endpoint and calendar-to-slideshow handoff require migration `20261129012159_stabilize_approvals_and_slide_sources.sql`.
+5. Replay the full migration sequence in an isolated Supabase project to enable approval and the calendar-to-slideshow handoff. Same-brand cross-platform approval requires `20261207000100_discover_cross_platform_evidence.sql`.
 6. Run `npm run dev` and open [localhost:3000](http://localhost:3000). Sign in with an existing Supabase Auth user.
 
-Docker Desktop with WSL integration is required for a full local Supabase stack. The embedded PostgreSQL regression suite does not require Docker. FFmpeg and ImageMagick are optional for future media processing and are unused by the current Canvas PNG editor.
+Docker Desktop with WSL integration is required for a full local Supabase stack. The embedded PostgreSQL regression suite does not require Docker. Local editorial rendering requires FFmpeg. The Canvas PNG editor renders in the browser.
 
 ## Verification
 
