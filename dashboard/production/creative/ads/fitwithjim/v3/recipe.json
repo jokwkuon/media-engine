@@ -110,13 +110,14 @@
   "the soft crop mask darkens the banner's lower-left glow in S1"
  ],
  "example_output": {
-  "artifact": "production-output/creative-overhaul-2026-12-07/04-candidate/b-say-the-set/v13/fwj-v3-b-say-the-set_v13_1080x1920_30fps.mp4",
-  "sha256": "0701869c3c0a2390c3a71281c949451a4cb276f09d5425dd26264cf195878b07",
-  "approved": false
+  "artifact": "production-output/creative-overhaul-2026-12-07/04-candidate/b-say-the-set/v14/fwj-v3-b-say-the-set_v14_1080x1920_30fps.mp4",
+  "sha256": "342fd9936861fe0b9f1bc2f45c3de4231a5f2495214cb3dcdc33302db4b5b920",
+  "approved": false,
+  "blind_review": "64/100 revise (v13); see docs/05-review.md"
  },
  "previous_rejection": "docs/01-forensic-review.md (Siri V2, faceless/recipes/v2/siri-demo.json, commit 0c3cce6)",
  "targeted_change_demo": {
   "text": "variants/b-say-the-set.one-answer.json: one exact-text patch; full re-render 43.9 s",
-  "range": "--repair-from … --frames 117 145: 10–13 s; --frames 0 80: 19 s; PSNR vs full re-render avg 57.2 dB / min 51.4 dB"
+  "range": "--repair-from … --frames A B: 28 frames 10–13 s, 50 frames 15.6 s, 80 frames 19 s; PSNR vs full re-render avg 57.2 dB / min 51.4 dB"
  }
 }

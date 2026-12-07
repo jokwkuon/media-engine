@@ -5,10 +5,10 @@ v3 replaces the rejected faceless Siri V2 look. It has three concepts and one he
 ```sh
 cd dashboard
 node production/creative/ads/fitwithjim/v3/prepare.mjs                       # verify pinned inputs, build footage/J/fonts links
-node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --version v14
-node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --variant one-answer --version v14
+node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --version v15
+node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --variant one-answer --version v15
 # targeted repair: re-render frames [A,B) only and splice into an earlier picture
-node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --version v14 --repair-from <…/v13/picture.mp4> --frames 70 104
+node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set --version v15 --repair-from <…/v14/picture.mp4> --frames 70 104
 python3 production/creative/ads/fitwithjim/v3/board.py production/creative/ads/fitwithjim/v3/storyboards.json RAW OUT FONT.ttf
 ```
 

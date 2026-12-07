@@ -120,14 +120,17 @@
   // S3: the rest ring (src centre 603, 876) at 0.75, centred under the numerals; window top at 700 hides the banner.
   // Ring spans x 210–730, y 730–1250. At T.jump the real timer restarts and the numerals fill white with it.
   gsap.set("#b-c3", { transformOrigin: "0 0", ...camera(0.75, 603, 876, 470, 990) });
-  gsap.set("#b-w3", { clipPath: box(700, 1080, 1290, 0) });
+  gsap.set("#b-w3", { clipPath: box(700, 1080, 1920, 0) });
+  gsap.set("#b-s3", { clipPath: "inset(0px 0px 630px 0px)" });   // bottom edge y 1290 (S3); moves to 1130 with the pull
   tl.fromTo("#b-nums-white", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power2.inOut" }, T.jump - 0.04);
 
   // S4: type leaves; the window opens upward (full width throughout, so no word is ever cut sideways) while the camera
   // rises to Siri's real banner: "Logged 5 reps at 220 pounds. Next is … Rest 150 seconds." at 0.75 (x 189–889, above y 840).
   tl.to("#b-type-in", { y: -80, opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, T.exit);
-  tl.to("#b-w3", { clipPath: box(330, 1080, 1290, 0), duration: 0.3, ease: "power3.out" }, T.pull);   // fast: no half-revealed sentence is readable
-  tl.to("#b-w3", { clipPath: box(330, 1080, 1130, 0), duration: 0.2, ease: "power2.out" }, T.pull + 0.7); // then clear the headline's space, after the ring has risen
+  tl.to("#b-w3", { clipPath: box(330, 1080, 1920, 0), duration: 0.3, ease: "power3.out" }, T.pull);   // top opens fast: no half-revealed sentence is readable
+  // the bottom edge rides with the camera (same ease and duration): the ring stays whole and the app's ±15s/Skip row,
+  // which rises from y 1308 to 1177, stays hidden below it the whole way (round-3 blind review: it flashed at y 1201–1289)
+  tl.fromTo("#b-s3", { clipPath: "inset(0px 0px 630px 0px)" }, { clipPath: "inset(0px 0px 790px 0px)", duration: 0.8, ease: "power2.inOut" }, T.pull);
   tl.to("#b-c3", { ...camera(0.75, 603, 205, 540, 356), duration: 0.8, ease: "power2.inOut" }, T.pull);
   tl.to("#b-label", { opacity: 0, duration: 0.1 }, T.pull).set("#b-label", { y: -370 }, T.pull + 0.1).to("#b-label", { opacity: 1, duration: 0.2 }, T.pull + 0.75);  // never crosses the real banner
   tl.fromTo("#b-head4", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.head);
