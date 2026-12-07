@@ -287,7 +287,7 @@ export async function renderScene(input, { registry, assetRoot, output, use = "p
   const loudness = await run(ffmpeg(), ["-nostdin", "-hide_banner", "-nostats", "-i", video,
     "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], { timeout: 120000, maxBuffer: 2 * 1024 * 1024 });
   await writeFile(join(revision, "loudness.log"), loudness.stderr);
-  const result = { video, revision, shots, technicalPass: true, creativeStatus: "pending", publishing: "disabled" };
+  const result = { video, revision, shots, use, technicalPass: true, creativeStatus: "pending", publishing: "disabled" };
   await writeJson(join(revision, "technical.json"), result);
   return result;
 }

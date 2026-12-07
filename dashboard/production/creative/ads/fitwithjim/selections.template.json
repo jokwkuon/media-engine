@@ -1,46 +1,65 @@
 {
-  "_how": "Copy to ASSET_ROOT/selections.json. For each clip asset set `file` to the best conformed take, `inFrame` per ads_handoff.json selection_rules, and `speechOnsetFrame` (absolute frame in the conformed clip where Jim starts speaking) for the three spoken clips. Frame = seconds x 30. Do not reuse the same take in two ads.",
+  "_how": "Copy to ASSET_ROOT/selections.json. For each clip asset set `file` to the best conformed take, `inFrame` per ads_handoff.json selection_rules, and `speechOnsetFrame` (absolute frame in the conformed clip where Jim starts speaking) for the three spoken clips. Frame = seconds x 30. Do not reuse the same take in two ads. Set `approval` to \"approved\" only after the owner has watched that take and cleared it for production; anything else (or a missing field) keeps the asset test-only and its manifests render only with `--use test`.",
   "fwj-noisy-oner": {
     "file": "conformed/fwj-raw-01-noisy-cam-t1.mp4",
     "inFrame": 0,
-    "speechOnsetFrame": null
+    "speechOnsetFrame": null,
+    "approval": "review_required"
   },
   "fwj-squint-ecu": {
     "file": "conformed/fwj-raw-04-squint-ecu-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-hesitate": {
     "file": "conformed/fwj-raw-02-hesitate-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-speak-a": {
     "file": "conformed/fwj-raw-03-speak-cam-t1.mp4",
     "inFrame": 0,
-    "speechOnsetFrame": null
+    "speechOnsetFrame": null,
+    "approval": "review_required"
   },
   "fwj-speak-b": {
     "file": "conformed/fwj-raw-03-speak-cam-t2.mp4",
     "inFrame": 0,
-    "speechOnsetFrame": null
+    "speechOnsetFrame": null,
+    "approval": "review_required"
   },
   "fwj-screen-speak-a": {
     "file": "conformed/fwj-raw-03-speak-screen-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-screen-speak-b": {
     "file": "conformed/fwj-raw-03-speak-screen-t2.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-screen-edit": {
     "file": "conformed/fwj-raw-05-screen-edit-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-screen-history": {
     "file": "conformed/fwj-raw-06-screen-history-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
   },
   "fwj-screen-finished-log": {
     "file": "conformed/fwj-raw-06-screen-finished-log-t1.mp4",
-    "inFrame": 0
+    "inFrame": 0,
+    "approval": "review_required"
+  },
+  "fwj-vo-ad1": {
+    "approval": "review_required"
+  },
+  "fwj-vo-ad2": {
+    "approval": "review_required"
+  },
+  "fwj-vo-ad3": {
+    "approval": "review_required"
   }
 }
