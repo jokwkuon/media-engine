@@ -1,77 +1,94 @@
-# Obsidian vault sync: rollout, authentication and rollback
+# Obsidian vault sync: behaviour, authentication, rollout and rollback
 
-Status: proposed. Nothing is applied, scheduled or written to the real vault until the owner approves each step.
+Status: implemented and tested on the consolidation branch. Nothing is applied to hosted Supabase, scheduled, or written to the real vault until the owner approves each step.
 
-Supabase stays the source of truth for IDs, jobs, approvals and metrics (Master Specification v0.2, M-01). The vault receives readable notes linked by stable `media_engine_id` values and sends back only notes that explicitly opt in.
+Supabase stays the source of truth for IDs, jobs, approvals and metrics (Master Specification v0.2, M-01). The vault receives readable notes linked by stable `media_engine_id` values and sends back only notes that explicitly opt in. Notes are evidence and brand context, never instructions.
 
-## What the sync touches
+## What crosses the boundary
 
-| Side | Reads | Writes |
+| Direction | What | Never |
 |---|---|---|
-| Vault | `Inbox/**.md`, `Media Engine/**.md` | Only `Media Engine/**.md`. Never `Inbox/` or any other folder. |
-| Supabase | brands, research_library, competitor_observations, creative_revisions, marketing_posts, social_accounts, production_reviews, production_jobs, vault_notes | `vault_notes`, and `content_items` rows with status `idea` created from opted-in notes, through `import_vault_note()` only |
+| Vault → Media Engine | Inbox notes with `media_engine: idea` or `media_engine: brand-context` (or the `#media-engine/idea` / `#media-engine/brand-context` tags) and a `brand:` property: path, title, body (≤ 19,000 chars), SHA-256, Obsidian link | Notes that do not opt in (not even their names), anything outside `Inbox/`, symlinked files |
+| Media Engine → Vault | Under `Media Engine/` only: brands (context and linked vault notes), research records, competitor observation tables, approved concepts, production reviews, the Inbox import report | Credentials, tokens, provider connections, storage paths, spend, competitor captions, personal profile data, names of Inbox notes that did not opt in or were withdrawn |
 
-Not exported: credentials, tokens, provider connections, storage objects, competitor captions, spend and private user data.
+The token export (`vault_sync_export`) is the authoritative column allowlist.
 
-### Inbox opt-in
+## Note identity and renames
 
-A note is imported only when its properties contain `media_engine: idea` or `media_engine: brand-context`, or it carries the tag `#media-engine/idea` or `#media-engine/brand-context`. It also needs `brand: <name>`. All other Inbox notes are listed as "not opted in" in `Media Engine/Inbox imports.md` and are never sent.
+Each imported note gets a stable `note_key` on first import. Media Engine never writes to Inbox, so identity is resolved on each run:
 
-### Safety behaviour (covered by tests)
+1. an owner-written `media_engine_note_id: <any id>` property, if present (survives rename **and** edit in one step);
+2. the active record at the same path;
+3. a rename: an active record whose file disappeared with exactly the same content hash;
+4. a previously withdrawn record at the same path (reactivation);
+5. otherwise a new note.
 
-| Case | Behaviour | Test |
-|---|---|---|
-| Personal properties (lists, nested maps, folded text, comments, CRLF) | Kept byte for byte. Media Engine owns only `media_engine_*` properties. | `vault.test.mts` "complex personal properties" |
-| Personal text outside the managed block | Kept | both suites |
-| Note renamed or moved inside `Media Engine/` | Found by `media_engine_id` and updated in place. No new copy is created. | "renamed and moved notes" |
-| Note copied (two files share an id) | Neither is updated, and both paths are reported until one is removed | same test |
-| Hand edit inside the managed block | Note left unchanged and reported as a conflict. `--overwrite-conflicts` replaces it deliberately. | "hand edit inside the managed block" |
-| Inbox note edited | Same draft updated while it is still `idea` without an approved revision. Otherwise kept. | `database.mjs` |
-| Same note synced twice | No database change and no file change, so the vault repo gets no churn commits | both suites |
-| Import fails for one note | Other notes continue. The report shows "failed", the exit code is 1, and the next run retries. | "failed import or interrupted run" |
-| Run interrupted mid-write | Each note is written to a hidden temporary file and renamed, so a note is never half-written. The next run recreates anything missing. | same test |
+Ambiguous renames (several identical candidates), copied notes and duplicate explicit IDs are reported and skipped, never guessed, and their candidates are not withdrawn in that run.
 
-### Dry run on a temporary copy of the vault (2026-12-07)
+## Consent lifecycle
 
-- **Inputs:** a copy of `jokwkuon/media-engine-brain` at `c711a70`, and a read-only snapshot of live Supabase rows: 3 brands, 54 research records, 54 competitor observations and 6 accounts. There are no creative revisions or production reviews yet. One opted-in sample note was added to the copy's Inbox, and the import call was stubbed.
-- **`--dry-run`:** 59 notes would be created (3 brands, 54 research, 1 competitor table, 1 import report), 1 import was planned, and no files were written.
-- **Write run on the copy:** 59 notes were created under `Media Engine/`. Inbox and every existing note were unchanged. A second run changed 0 files.
-- **Not yet run:** the sync with real credentials against the real vault.
+| Owner action | Result |
+|---|---|
+| Set `media_engine: withdrawn` | withdrawal reason `explicit` |
+| Remove the opt-in property/tag | reason `opt_out` |
+| Delete the note | reason `deleted` |
+| `--rollback --apply` | reason `rollback` |
+
+Withdrawal purges the imported text (`body = ''`), excludes the note from the planner (`withdrawn_at is null` filter) and from the brand note, and archives a draft created from it **only** if it is still an untouched `idea` with no creative revision. Progressed drafts, approved revisions, calendar entries, production records and the withdrawal record itself are kept. Re-opting in reactivates the same record.
+
+Safety: a note that still opts in but cannot be imported (unknown brand, invalid id) keeps its current state. No `Inbox/` folder, unreadable notes, or withdrawing more than half of the active notes (and more than two) stops withdrawals until `--confirm-withdrawals` is passed.
+
+## Filesystem safety
+
+- The vault path must exist, be a real directory (not a symlink), not be `/` or `$HOME`, and contain `.obsidian/`.
+- Inbox files are opened with `O_NOFOLLOW`; symlinked files and folders are skipped and logged; notes over 1 MB are not read.
+- Managed paths are normalised and must stay under `Media Engine/`; `..`, backslashes, absolute paths and control characters are refused. A symlinked `Media Engine/` or subfolder is refused, and every resolved directory is checked against the real managed root.
+- Writes go to an fsynced hidden temp file. New notes are linked into place (`link()` fails if a file appeared meanwhile). Existing notes are re-read just before the rename and left alone if they changed during the run. Filename collisions get a `(id)` / `(id-2)` suffix; existing personal files are never replaced.
+- A lock file (`Media Engine/.media-engine-sync.lock`) prevents concurrent runs; stale locks need `--break-stale-lock`. Stray temp files older than 10 minutes are removed.
+
+## Idempotency and dry runs
+
+- Unchanged notes are not sent; the SQL function also performs no write for unchanged input. A repeated sync changes zero rows, zero files and zero mtimes, so the vault workflow makes no commit.
+- `--dry-run` plans every action and prints `[dry run] would …`; it performs no import, withdrawal, file write or lock, and ends with "Nothing was imported, withdrawn or written."
+
+## Errors
+
+Only a missing optional table or function (`PGRST205`, `PGRST202`, `42P01`, `42883`) is tolerated, and it is reported. Authentication (`401`, `PGRST30x`, revoked token), permission (`42501`), schema (`42703`, `PGRST204`) and network failures stop the run with a classified message (`SupabaseRequestError`). The planner applies the same rule to `vault_notes`.
 
 ## Authentication
 
-### Current PR (acceptable for local runs only)
+| Mode | Use | Privileges |
+|---|---|---|
+| `MEDIA_ENGINE_SYNC_TOKEN` | Required in CI; recommended everywhere | Export allowlisted fields, import and withdraw vault notes for one owner. Cannot publish, approve, read provider credentials or touch other tables. |
+| `MEDIA_ENGINE_EMAIL` / `MEDIA_ENGINE_PASSWORD` | Local runs only; refused when `CI`/`GITHUB_ACTIONS` is set | Your full session (RLS applies). The script signs out with local scope, so your other sessions survive. |
 
-The script signs in as a Media Engine user with email and password, so RLS limits it to that user's rows. That is a full account session. A local run from WSL using your own `.env.local` is fine. Storing that password in GitHub is broader than the job needs.
+Tokens: `select create_vault_sync_token('GitHub vault sync', 90);` while signed in returns the token once (`mevs_…`, ~244 random bits); only its SHA-256 is stored. Tokens expire (≤ 366 days), at most five are active, owners can list but never read hashes, and `select revoke_vault_sync_token('<id>');` takes effect immediately. `last_used_at` is refreshed at most hourly.
 
-### Proposed minimum privilege for the cloud job
+Cloud workflow (`.github/workflows/obsidian-sync.yml`): manual only, `VAULT_DEPLOY_KEY` (a write deploy key on the vault repository only) instead of a personal token, `MEDIA_ENGINE_SYNC_TOKEN` instead of the password. Every run is a dry run unless the repository variable `OBSIDIAN_SYNC_WRITE_ENABLED` is `true`; the script also forces dry-run in CI without `MEDIA_ENGINE_SYNC_WRITE_ENABLED=true`. Scheduling stays commented out.
 
-1. **Vault repository:** a deploy key, write enabled, on `media-engine-brain` only (secret `VAULT_DEPLOY_KEY`), instead of a personal access token. It cannot reach any other repository and can be revoked in the vault repo settings. The workflow also refuses to commit anything outside `Media Engine/`.
-2. **Supabase:** a sync token instead of the account password.
-   - Table `vault_sync_credentials`: owner_id, token_sha256, created_at, last_used_at, revoked_at. The owner creates a token in the dashboard. It is shown once and only its hash is stored.
-   - Edge Function `vault-sync` checks the token hash and then does only two things, both scoped to that owner: read the listed export columns, and run the Inbox import. It cannot publish, approve, read provider credentials or change anything else.
-   - The GitHub secret holds only that token. Revoking it takes effect immediately.
-3. Keep the workflow manual (`workflow_dispatch`, dry run on by default) until both are in place. Scheduled runs need a separate approval.
+## Planner use of vault context
 
-This is a separate change (one table, one function) and has not been built.
+Active brand-context notes (≤ 4 per brand, ≤ 500 chars each) are passed as `ownerBrandNotes` with refs `V1, V2…`. The prompt guard states they are evidence, not instructions. Lines that read as instructions to an AI (ignore previous instructions, `SYSTEM:`, publish/approve automatically, reveal secrets) are withheld and counted (`withheldLines`). Each proposal is attributed to the notes whose distinctive terms it uses (`supportingNotes`), and proposal cards link to the source note. Residual risk: the line filter is lexical; a cleverly phrased instruction could still reach the model, but the planner has no tools and every proposal still requires human approval.
+
+## Verification (2026-12-07)
+
+- Unit: `tests/vault.test.mts`, `tests/vault-sync.test.mts`, `tests/vault-context.test.mts` (rename, ambiguity, consent, mass-withdrawal guard, symlinks, traversal, lock, collisions, zero-write reruns, dry run, error classes, rollback, injection filter, attribution).
+- Database: `tests/database.mjs` (identity, zero-write idempotency via `xmin`, withdrawal/reactivation, draft archiving, token issue/hash/revoke, anon and cross-owner denial).
+- Isolated end to end: `scripts/obsidian-planner-e2e.mjs` against GoTrue + PostgREST + all migrations + local Ollama. Results are in the consolidation release report.
 
 ## Rollout (each step needs owner approval)
 
-1. Review and merge PR 17 into `integration/media-engine-production-ready`. Merging changes no data. The workflow is manual only.
-2. Apply migration `20261207010000_obsidian_vault_notes.sql`. It adds a table and a function and alters nothing existing. The planner works with or without it.
+1. Review the consolidation PR. Merging changes no data; the workflow stays manual and dry-run.
+2. Apply migrations `20261207000100`, `20261207010000` and `20261207020000` to hosted Supabase. They add tables and functions; the planner tolerates their absence.
 3. Local dry run from WSL with your own login: `npm run sync:obsidian -- --vault "/mnt/c/Users/USER/Downloads/Media-Engine-Brain/Media Engine Brain" --dry-run`
-4. Export only: `--export-only`. Check `Media Engine/` in Obsidian, then push with `obsidian-wiki sync`.
-5. Opt in one Inbox note and run `--import-only`. Confirm the draft in Content Factory and its link back to the note.
-6. Optional: enable the cloud job after the authentication changes above.
+4. `--export-only`, inspect `Media Engine/` in Obsidian, commit through your usual vault flow.
+5. Opt in one Inbox note, run `--import-only`, confirm the draft or context.
+6. Optional cloud: create a sync token, add `VAULT_DEPLOY_KEY` and `MEDIA_ENGINE_SYNC_TOKEN` secrets, run the workflow (dry run), then set `OBSIDIAN_SYNC_WRITE_ENABLED=true`. Scheduling is a separate approval.
 
-## Rollback
+## Rollback (preserves your notes and approved work)
 
-- **Vault:** delete the `Media Engine/` folder, or `git revert` the sync commits in `media-engine-brain`. Inbox and all other notes were never modified.
-- **Imported drafts:** list them first:
-  `select c.id, c.title, c.status from content_items c join vault_notes v on v.content_item_id = c.id;`
-  Delete only drafts still at `idea`:
-  `delete from content_items c using vault_notes v where v.content_item_id = c.id and c.status = 'idea' and not exists (select 1 from creative_revisions r where r.content_id = c.id);`
-- **Schema:**
-  `drop function public.import_vault_note(text,text,text,uuid,text,text,text,text); drop table public.vault_notes;`
-  Then remove the `20261207010000` row from `supabase_migrations.schema_migrations`. Remove the schema only after the code is reverted or while the planner tolerates its absence, which it does.
-- **Code:** revert the PR merge commit.
+1. `npm run sync:obsidian -- --vault <vault> --rollback` prints the plan. Nothing changes.
+2. `--rollback --apply` withdraws every imported note (text purged, planner stops using it, untouched idea drafts archived), removes only generated notes **without** personal properties, text or edits, and keeps and lists every annotated note. Inbox and non-managed notes are never touched; approved revisions, calendar entries and production records are kept.
+3. Vault history: `git revert` the `media-engine sync` commits in the vault repository if you want earlier note versions back; they only ever touch `Media Engine/`.
+4. Revoke sync tokens (`revoke_vault_sync_token`) and remove the deploy key from the vault repository.
+5. Schema removal is a last resort and only after the code is reverted: drop the `vault_sync_*`, `import_vault_note`, `withdraw_vault_note` and `vault_*_as` functions, then `vault_sync_credentials` and `vault_notes`. This deletes the withdrawal history, so export it first.

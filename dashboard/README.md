@@ -56,12 +56,12 @@ For the signed-in check, set secrets `SMOKE_EMAIL` and `SMOKE_PASSWORD` for a de
 
 ## Obsidian vault sync
 
-Media Engine and the Obsidian vault exchange notes in both directions. Supabase stays the source of truth. The vault holds readable notes linked by stable `media_engine_id` values. See [docs/OBSIDIAN_SYNC.md](../docs/OBSIDIAN_SYNC.md) for safety behaviour, the authentication proposal, rollout and rollback.
+Media Engine and the Obsidian vault exchange notes in both directions. Supabase stays the source of truth. The vault holds readable notes linked by stable `media_engine_id` values. See [docs/OBSIDIAN_SYNC.md](../docs/OBSIDIAN_SYNC.md) for identity, consent withdrawal, safety behaviour, scoped sync tokens, rollout and rollback.
 
-- **Vault to Media Engine (opt-in only).** An Inbox note is imported only when its properties have `media_engine: idea` (draft content idea) or `media_engine: brand-context` (planner context), or it is tagged `#media-engine/idea` or `#media-engine/brand-context`. It also needs `brand: <name>`. Each draft keeps an `obsidian://` link to its note. Syncing again updates the same draft while it is still an idea. Inbox files are never edited.
+- **Vault to Media Engine (opt-in only).** An Inbox note is imported only when its properties have `media_engine: idea` (draft content idea) or `media_engine: brand-context` (planner context), or it is tagged `#media-engine/idea` or `#media-engine/brand-context`. It also needs `brand: <name>`. Each draft keeps an `obsidian://` link to its note. Syncing again updates the same draft while it is still an idea; renaming the note keeps the same draft. Setting `media_engine: withdrawn`, removing the opt-in or deleting the note withdraws it from planning. Inbox files are never edited.
 - **Media Engine to vault.** Notes are written only under `Media Engine/` (Brands, Research, Decisions, Production reviews, Inbox imports). Media Engine owns only `media_engine_*` properties and the block between `<!-- media-engine:start -->` and `<!-- media-engine:end -->`. Everything else in a note is kept byte for byte. A hand edit inside the block is reported as a conflict and left alone unless you pass `--overwrite-conflicts`.
 
-Run locally from WSL: `npm run sync:obsidian -- --vault "<vault path>" --dry-run`. Add `--export-only` or `--import-only` to limit the direction. The **Obsidian vault sync** workflow is manual only and defaults to a dry run.
+Run locally from WSL: `npm run sync:obsidian -- --vault "<vault path>" --dry-run`. Add `--export-only` or `--import-only` to limit the direction. The **Obsidian vault sync** workflow is manual only, uses a scoped sync token and a deploy key, and stays a dry run until `OBSIDIAN_SYNC_WRITE_ENABLED` is set. `--rollback` plans a rollback that keeps annotated notes.
 
 ## Account reconciliation
 
