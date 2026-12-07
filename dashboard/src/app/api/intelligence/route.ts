@@ -134,19 +134,29 @@ const graph=new StateGraph(State)
   "A documentary-style demonstration follows one concrete practice from setup to result.",
   "A timed challenge creates a recognizably different objective and visual sequence.",
  ];
+ const replacementDirections=[
+  "Follow a single tally mark on a paper card as a routine gets interrupted.",
+  "Put a countdown clock in the foreground and make the last second the reveal.",
+  "A partner poses one concrete question and a whiteboard drawing answers it.",
+  "Tell a before-and-after story by removing an item from a crowded counter.",
+  "Open on two sealed envelopes and reveal the visible consequence inside one.",
+  "Use a three-box checklist, with one skipped box causing a visible mistake.",
+  "Open on a magnified detail and pull back to reveal its unexpected context.",
+ ];
  for(let attempt=0;attempt<maxAttempts&&proposals.length<expected;attempt++){
   s.progress("Generating proposals · attempt "+(attempt+1));
   const batchStart=Date.now(), remaining=Math.min(retry?1:2,expected-proposals.length);
-  const directions=Array.from({length:remaining},(_,index)=>creativeDirections[(attempt*2+index)%creativeDirections.length]);
   const duplicateRetry=retry&&rejected.at(-1)?.startsWith("Duplicate title for this account: ");
+  const directionPool=duplicateRetry?replacementDirections:creativeDirections;
+  const directions=Array.from({length:remaining},(_,index)=>directionPool[(attempt*2+index)%directionPool.length]);
   const retryInstruction=duplicateRetry
-   ? "The last response reused a title. Start with this production direction as the core of the new concept: "+directions[0]+" Make one specific prop or action drive the opening and outcome. Name that prop or action in the title. Choose a different scene from every accepted concept. Use the original request for the brand and objective. "
+   ? "The last response reused a title. Start with this production direction as the core of the new concept: "+directions[0]+" Carry this opening prop or action through the hook and outline, and name it in the title. Use the original request for the brand and objective. "
    : "";
   const prompt=guard+retryInstruction+"Create original production-ready content. Copy short account IDs from evidence. Use a different supplied creative direction for each proposal. The title must describe its unique visual device. Change the central scenario, props and execution if retrying a duplicate. Use concrete visual openings and specify three production beats. Match CTA to metric. Repeated topics and KPIs are allowed. Respect account strategy, date bounds, and brand facts. Use research for inspiration only. Never publish or claim public availability of a waitlisted product.";
   let batch:unknown[];
   if(retry)retryCount++;
   try {
-   const raw=await ask(s,prompt,{question:s.question,objective:s.controls.objective,campaign:s.controls.campaign,startDate:s.controls.startDate,endDate:s.controls.endDate,today:new Date().toISOString().slice(0,10),evidence:compactEvidence,requestedCount:remaining,directions,acceptedConcepts:proposals.map(p=>({title:p.title,hook:brief(p.hook,85)})),excludedTitles:[...proposals.map(p=>p.title),...s.context.posts.filter(p=>p.status!=="cancelled").slice(0,12).map(p=>brief(p.title,80))],feedback:duplicateRetry?["The last concept duplicated a title. Use the new direction."]:rejected.slice(-3)},modelPlanSchema(Object.keys(aliases),remaining));
+   const raw=await ask(s,prompt,{question:s.question,objective:s.controls.objective,campaign:s.controls.campaign,startDate:s.controls.startDate,endDate:s.controls.endDate,today:new Date().toISOString().slice(0,10),evidence:compactEvidence,requestedCount:remaining,directions,acceptedConcepts:duplicateRetry?[]:proposals.map(p=>({title:p.title,hook:brief(p.hook,85)})),excludedTitles:duplicateRetry?[]:[...proposals.map(p=>p.title),...s.context.posts.filter(p=>p.status!=="cancelled").slice(0,12).map(p=>brief(p.title,80))],feedback:duplicateRetry?["The last concept duplicated a title. Use the new direction."]:rejected.slice(-3)},modelPlanSchema(Object.keys(aliases),remaining));
    batch=decodePlan(raw);
    modelFailure=undefined;
   } catch(error) {
