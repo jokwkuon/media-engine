@@ -196,15 +196,17 @@ if (window.gsap && S.duration) {
     fill($("v" + (C.verbs.length - 1)), 1.85);
     signoffIn(2.2);
   } else if (S.layout === "hero-number") {
+    const B = window.__beats = { count_start: .3, count_dur: .9, unit: 1.15, steps: C.steps.map((_, i) => 1.45 + .12 * i),
+      line: 2.15, signoff: 2.45 };   // the sound follows these times (animate.mjs reads window.__beats)
     wordIn($("kicker"), .1);
     phoneIn($("phone"), .2, { x: 160 });
     const n = $("num"), target = parseFloat(C.numeral), o = { v: 0 };
-    if (Number.isFinite(target)) tl.to(o, { v: target, duration: .9, ease: "power2.out", onUpdate: () => { n.textContent = Math.round(o.v); } }, .3);
-    tl.from(n, { opacity: 0, duration: .15 }, .3);
-    wordIn($("unit"), 1.15);
-    trailIn(1.45);
-    wordIn($("line"), 2.15);
-    signoffIn(2.45);
+    if (Number.isFinite(target)) tl.to(o, { v: target, duration: B.count_dur, ease: "power2.out", onUpdate: () => { n.textContent = Math.round(o.v); } }, B.count_start);
+    tl.from(n, { opacity: 0, duration: .15 }, B.count_start);
+    wordIn($("unit"), B.unit);
+    trailIn(B.steps[0]);
+    wordIn($("line"), B.line);
+    signoffIn(B.signoff);
   } else if (S.layout === "single-word") {
     phoneIn($("phone"), 0, { x: -180, rotation: -11 });
     wordIn($("kicker"), .6);

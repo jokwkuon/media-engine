@@ -2,7 +2,12 @@
 // Turns each job of a spec into a HyperFrames project and renders it with the pinned CLI.
 //
 //   node production/creative/templates/product-panel/animate.mjs <spec.json> --fonts DIR [--mark PNG] [--footage FILE]
-//        [--jobs a-panel,b-hero-number] [--duration 4.5] [--out DIR] [--check-only]
+//        [--screen PNG] [--jobs a-panel,b-hero-number] [--duration 5.5] [--out DIR] [--check-only] [--silent]
+//
+// Real screen, two ways: --footage <recording> (sha256 must match the spec's lock; frames are cut at the spec's
+// source times) or --screen <png> (a plain phone screenshot; recorded by sha256 in animate.json, review only).
+// Sound: jobs with a "sound" block get an original synthesized track (sound.py) on the timeline's own beat table
+// (window.__beats), normalized to -14 LUFS / -1.5 dBTP and measured again on the encoded file.
 //   (run from dashboard/)
 //
 // The project's index.html is this folder's template with the spec inlined, the root composition attributes written
@@ -30,7 +35,9 @@ const out = resolve(flag("out") || join(dashboard, "production-output/templates/
 const fonts = resolve(flag("fonts"));
 const mark = flag("mark") && resolve(flag("mark"));
 const only = flag("jobs") ? flag("jobs").split(",") : null;
-const duration = +(flag("duration") || 4.5);
+const duration = +(flag("duration") || 5.5);
+const screenPng = flag("screen") && resolve(flag("screen"));
+if (screenPng && !existsSync(screenPng)) throw new Error(`no such screenshot: ${screenPng}`);
 const sha = p => createHash("sha256").update(readFileSync(p)).digest("hex");
 
 const hfRoot = [join(dashboard, "production/hyperframes/node_modules/hyperframes"), process.env.HYPERFRAMES_PKG].filter(Boolean).find(existsSync);
@@ -59,6 +66,7 @@ for (const job of spec.jobs.filter(j => j.layout !== "carousel" && (!only || onl
   copyFileSync(gsap, join(dir, "assets/vendor/gsap.min.js"));
   if (mark) copyFileSync(mark, join(dir, "assets/brand/mark.png"));
   const screens = (job.screens || []).map((s, i) => {
+    if (screenPng) { copyFileSync(screenPng, join(dir, `assets/screens/${i}.png`)); return { src: `assets/screens/${i}.png`, note: s.note }; }
     if (!footage) return { src: null, note: s.note };
     const png = join(dir, `assets/screens/${i}.png`);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(s.at), "-i", footage.file, "-frames:v", "1",
@@ -76,13 +84,45 @@ for (const job of spec.jobs.filter(j => j.layout !== "carousel" && (!only || onl
   let check;
   try { check = JSON.parse(execFileSync("node", [hf, "check", dir, "--json"], { env, encoding: "utf8" })); }
   catch (e) { check = e.stdout ? JSON.parse(e.stdout) : { error: String(e.message).slice(0, 400) }; }
-  const mp4 = join(dir, `${job.name}${footage ? "" : "-placeholder"}.mp4`);
-  if (!args.includes("--check-only"))
-    execFileSync("node", [hf, "render", dir, "--fps", "30", "--crf", "16", "--no-browser-gpu", "--quiet", "-o", mp4], { env, stdio: "inherit" });
+  const real = footage || screenPng;
+  const mp4 = join(dir, `${job.name}${real ? "" : "-placeholder"}.mp4`);
+  let sound = null;
+  if (!args.includes("--check-only")) {
+    const picture = job.sound && !args.includes("--silent") ? join(dir, "picture.mp4") : mp4;
+    execFileSync("node", [hf, "render", dir, "--fps", "30", "--crf", "16", "--no-browser-gpu", "--quiet", "-o", picture], { env, stdio: "inherit" });
+    if (picture !== mp4) sound = await addSound(job, dir, picture, mp4);
+  }
   record.jobs.push({ job: job.name, layout: job.layout, duration, check,
     file: existsSync(mp4) ? mp4.replace(dashboard + "/", "") : null, sha256: existsSync(mp4) ? sha(mp4) : null,
+    screen: footage ? "pinned recording" : screenPng ? { screenshot_sha256: sha(screenPng) } : "placeholder", sound,
     use: footage && footage.approval === "approved" ? "eligible for review" : "review only" });
   console.log(job.name, existsSync(mp4) ? mp4 : "(check only)");
 }
+
+// Sound: beat times come from the page itself, so picture and sound can't drift apart.
+async function addSound(job, dir, picture, mp4) {
+  const { createRequire } = await import("node:module");
+  const req = createRequire(join(process.cwd(), "noop.js"));
+  let pw; try { pw = req("playwright"); } catch { pw = createRequire(import.meta.url)("playwright"); }
+  const browser = await pw.chromium.launch();
+  const page = await browser.newPage();
+  await page.goto("file://" + join(dir, "index.html"));
+  const beats = await page.evaluate(() => window.__beats);
+  await browser.close();
+  if (!beats) throw new Error(`${job.layout} has no beat table (window.__beats); render with --silent`);
+  const cues = join(dir, "cues.json"), wav = join(dir, "sound.wav");
+  writeFileSync(cues, JSON.stringify({ duration, beats, ...job.sound }, null, 2));
+  execFileSync("python3", ["-I", join(here, "sound.py"), cues, wav], { stdio: "inherit" });
+  const target = "I=-14:TP=-1.5:LRA=7";
+  const m = JSON.parse((execFileSync("sh", ["-c", `ffmpeg -hide_banner -i "${wav}" -af loudnorm=${target}:print_format=json -f null - 2>&1`], { encoding: "utf8" })).match(/\{[\s\S]*\}/)[0]);
+  const ln = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", picture, "-i", wav, "-filter_complex", `[1:a]${ln},aresample=48000[a]`, "-map", "0:v", "-map", "[a]",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4]);
+  const scan = execFileSync("sh", ["-c", `ffmpeg -hide_banner -nostats -i "${mp4}" -af ebur128=peak=true -f null - 2>&1`], { encoding: "utf8" });
+  const I = +scan.match(/Integrated loudness:\s+I:\s+(-?[\d.]+)/)[1], TP = +scan.match(/True peak:\s+Peak:\s+(-?[\d.]+)/)[1];
+  return { synth: "sound.py (original, code-synthesized)", cues: job.sound, beats, encoded_lufs: I, encoded_true_peak_dbtp: TP,
+    within_target: Math.abs(I + 14) <= 1 && TP <= -1.5 };
+}
+
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "animate.json"), JSON.stringify(record, null, 2) + "\n");

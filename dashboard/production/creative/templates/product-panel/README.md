@@ -66,3 +66,35 @@ What the three references share, and what this change adds for it:
 4. **Options before build.** → three stills per direction before motion (this folder), approval before animation.
 
 Not addressed here: illustration or figure assets (the LOST/WON reference depends on them), sound, and motion. Those are the next steps, not V0 blockers.
+
+## End card B: chosen direction, finished (candidate)
+
+The owner picked **B (hero number)** on 2026-12-07 and asked us to make the creative calls. The finish command:
+
+```sh
+cd dashboard
+(cd production/hyperframes && npm ci)
+# Placeholder screen (anywhere):
+node production/creative/templates/product-panel/animate.mjs production/creative/templates/product-panel/specs/fitwithjim-end-card.json \
+  --jobs b-hero-number --fonts <Inter 4.1 extras/ttf>
+# Real screen, easiest: a phone screenshot of the logged set (sha256 recorded, review only)
+  … --screen ~/Downloads/logged-set.png --mark <J png>
+# Real screen, pinned: a frame of the capture recording at the spec's source time (sha256 must match the lock)
+  … --footage <siri_bench_220.mp4> --mark <J png>
+```
+
+Decisions made, all reversible in the spec or the template:
+
+| Decision | Why |
+|---|---|
+| 5.5 s, sign-off on screen from 2.45 s | `hyperframes check` requires closing lines held ≥ 2 s; 3 s gives the ask time to read |
+| Count 0 → 220 over 0.9 s, power2.out, tabular figures | Lands fast without bounce (brand motion rule); tabular digits stop the width jittering |
+| Unit "lb × 5" after the number lands | One idea at a time: the number first, then what it is |
+| Four set dots, sets 1–2 done, 3 next, 4 to come | Matches "set 3 of 4 is next"; no per-set values drawn because only set 2 is verified |
+| Phone right of the type, inside x ≤ 960 | Product visible as proof; words stay inside the TikTok/Reels/Shorts safe area (`check` passes) |
+| Sound: original, code-synthesized (`sound.py`) | Brand palette: dry and low, one dry hit when the number lands, rising low plucks per dot, a low fifth on "Set 3 of 4 is next.", a low resolve under the sign-off. No chime, no samples, no licensing |
+| Count-up ticks slow down with the number | Ticks sit at each tenth of the eased count, so sound and picture decelerate together |
+| Beat times come from the page (`window.__beats`) | One beat table drives picture and sound; they can't drift apart |
+| −14 LUFS, true peak ≤ −1.5 dBTP, measured on the encoded MP4 | Platform loudness; last run measured −14.3 LUFS and −1.5 dBTP |
+
+**Not verified:** nobody has listened to the sound (the cloud has no playback); the waveform and spectrogram line up with the beats. **Placeholders until confirmed:** the screen, the J mark, and the claim itself: 220 lb × 5 and "set 3 of 4" come from the demo-account recording (`claims_status` in the spec). The owner confirms them against the real app before anything ships.
