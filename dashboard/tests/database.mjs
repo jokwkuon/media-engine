@@ -149,6 +149,7 @@ const approved = approvals[0];
 const revision = async id => (await db.query("select * from public.creative_revisions where id=$1",[id])).rows[0];
 const saved = await revision(approved.revisionId);
 assert.equal(saved.evidence.id, sourceId);
+assert.equal(saved.evidence.platform, "tiktok");
 assert.equal(saved.evidence.views, 801);
 assert.equal(saved.evidence.url, opportunity.url);
 assert.equal(saved.brief.rationale, opportunity.rationale);
@@ -192,6 +193,43 @@ assert.equal(project.creative_revision_id,child.revisionId);
 await db.query("update public.marketing_posts set campaign='Different campaign' where id=$1", [approved.id]);
 assert.equal((await calendar()).approved_at, null);
 
+const facebookAccount = "30000000-0000-4000-8000-000000000010";
+const crossSource = "60000000-0000-4000-8000-000000000010";
+const otherBrandSource = "60000000-0000-4000-8000-000000000011";
+await db.query("insert into public.social_accounts(id,owner_id,brand_id,platform,handle) values ($1,$2,$3,'facebook','fitwithjim.2026')", [facebookAccount, owner, brand]);
+await db.query(`insert into public.competitor_observations
+  (id,owner_id,brand_id,competitor,platform,post_url,caption,views,likes,saves,observed_at,source)
+  values ($1,$2,$3,'Cross creator','x','https://example.test/cross','Format shown as a short thread',900,70,4,'2026-12-02T00:00:00Z','Manual')`,
+[crossSource, owner, brand]);
+await db.query(`insert into public.competitor_observations
+  (id,owner_id,brand_id,competitor,platform,post_url,caption,views,likes,observed_at,source)
+  values ($1,$2,$3,'DailyGym creator','tiktok','https://example.test/other-brand','Other brand caption',11,2,'2026-12-02T00:00:00Z','Manual')`,
+[otherBrandSource, owner, otherBrand]);
+const crossOpportunity = {
+  id: crypto.randomUUID(), sourceId: crossSource, observedAt: "2026-12-02T00:00:00Z", url: "https://example.test/cross",
+  views: 900, likes: 70, caption: "Format shown as a short thread", source: "Manual", creator: "Cross creator",
+  rationale: "The thread format can move to Facebook", feasibility: "Adapt the X thread into a Facebook post",
+};
+const cross = await canonical(crossOpportunity, "Show the contrast", facebookAccount, "2026-12-20");
+const crossSaved = await revision(cross.revisionId);
+assert.equal(crossSaved.owner_id, owner);
+assert.equal(crossSaved.brand_id, brand);
+assert.equal(crossSaved.target_account_id, facebookAccount);
+assert.equal(crossSaved.evidence.id, crossSource);
+assert.equal(crossSaved.evidence.platform, "x");
+assert.equal(crossSaved.evidence.views, 900);
+assert.equal(crossSaved.evidence.creator, "Cross creator");
+const linked = (await db.query(`select account.platform as account_platform
+  from public.marketing_posts post join public.social_accounts account on account.id = post.account_id
+  where post.id = $1`, [cross.id])).rows[0];
+assert.equal(linked.account_platform, "facebook");
+assert.equal((await db.query("select platform from public.competitor_observations where id=$1", [crossSource])).rows[0].platform, "x");
+await assert.rejects(canonical({...crossOpportunity, id: crypto.randomUUID(), sourceId: otherBrandSource,
+  observedAt: "2026-12-02T00:00:00Z", url: "https://example.test/other-brand", views: 11, likes: 2,
+  caption: "Other brand caption", creator: "DailyGym creator"}, "Show the contrast", facebookAccount, "2026-12-21"), {code:"P0002"});
+await assert.rejects(canonical({...crossOpportunity, id: crypto.randomUUID()}, "Show the contrast", otherAccount, "2026-12-21"), {code:"P0002"});
+console.log("Cross-platform evidence stays on the source platform and rejects another brand");
+
 await db.exec("reset role");
 await assert.rejects(db.query(`insert into public.social_publications
   (post_id,owner_id,account_id,mode,status,fingerprint,caption,approval_settings)
@@ -204,10 +242,19 @@ const foreignSource = (await db.query("select id from public.competitor_observat
 await db.exec("set role authenticated");
 await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
 await assert.rejects(canonical({...opportunity,id:crypto.randomUUID(),sourceId:foreignSource}),{code:"P0002"});
+assert.equal((await db.query("select id from public.competitor_observations where id=$1",[foreignSource])).rows.length,0);
 await db.query("select set_config('request.jwt.claim.sub',$1,false)",[other]);
 assert.equal(await revision(saved.id),undefined);
+assert.equal(await revision(crossSaved.id),undefined);
+assert.deepEqual((await db.query("select id from public.competitor_observations")).rows.map(row => row.id), [foreignSource]);
 await assert.rejects(canonical(),{code:"P0002"});
 await db.exec("reset role; set role anon");
 await assert.rejects(canonical(),{code:"42501"});
+await db.exec("reset role");
+const definition = (await db.query("select pg_get_functiondef('media_engine_private.approve_creative_opportunity(uuid,text,text,date,text,text,text,text,text,jsonb)'::regprocedure) as def")).rows[0].def;
+assert.match(definition, /owner_id = actor/);
+assert.match(definition, /brand_id = account\.brand_id for share/);
+assert.doesNotMatch(definition, /platform = account\.platform/);
+assert.match(definition, /'platform', source_row\.platform/);
 console.log("Creative approval snapshot, duplicate retries, slot conflicts, invalidation, child revision and RLS checks passed");
 await db.close();

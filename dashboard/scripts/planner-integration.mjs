@@ -13,6 +13,7 @@ const brandId = "10000000-0000-4000-8000-000000000001";
 const tiktokId = "20000000-0000-4000-8000-000000000001";
 const networkTikTokId = "20000000-0000-4000-8000-000000000003";
 const instagramId = "20000000-0000-4000-8000-000000000002";
+const facebookId = "20000000-0000-4000-8000-000000000004";
 const researchId = "30000000-0000-4000-8000-000000000001";
 const dailyId = "10000000-0000-4000-8000-000000000002";
 const user = { id: "40000000-0000-4000-8000-000000000001", email: "fixture@example.test", aud: "authenticated" };
@@ -27,6 +28,8 @@ const research = { id: researchId, brand_id: brandId, title: "Training between s
 const posts = [], projects = [], creativeRevisions = [];
 const competitorObservations = [];
 const approvalRequests = [];
+const discoverPayloads = [];
+const discoverPrompts = [];
 const communitySources = [];
 let signouts = 0;
 const tracks = [];
@@ -41,6 +44,7 @@ const tiktokConnections = [
 ];
 const accounts = [
   { id: tiktokId, platform: "tiktok", handle: "getfitwithjim", brand_id: brandId, content_style: "Gym-floor micro sketches" },
+  { id: facebookId, platform: "facebook", handle: "fitwithjim.2026", brand_id: brandId },
   { id: instagramId, platform: "instagram", handle: "fixture", brand_id: dailyId },
 ];
 function send(res, status, value) {
@@ -70,7 +74,19 @@ const mock = createServer(async (req, res) => {
     tracks.push(url.searchParams.get("platform"));
     return send(res, 200, accounts.filter(a=>eq("platform",a.platform)&&eq("brand_id",a.brand_id)&&eq("id",a.id)));
   }
-  if (url.pathname === "/rest/v1/competitor_observations") return send(res,200,competitorObservations.filter(row=>eq("brand_id",row.brand_id)&&eq("platform",row.platform)));
+  if (url.pathname === "/rest/v1/competitor_observations") {
+    const platform = url.searchParams.get("platform");
+    const measured = url.searchParams.has("or");
+    const rows = competitorObservations.filter(row => {
+      if (!eq("brand_id", row.brand_id) || !eq("owner_id", row.owner_id)) return false;
+      if (measured && row.views == null && row.likes == null && row.saves == null) return false;
+      if (!platform) return true;
+      if (platform.startsWith("eq.")) return row.platform === platform.slice(3);
+      if (platform.startsWith("neq.")) return row.platform !== platform.slice(4);
+      return false;
+    }).sort((a, b) => b.observed_at.localeCompare(a.observed_at) || a.id.localeCompare(b.id));
+    return send(res, 200, rows.slice(0, Number(url.searchParams.get("limit") || rows.length)));
+  }
   if (url.pathname === "/rest/v1/research_library") {
     if(req.method==="POST"){
       const row={...await json(),id:crypto.randomUUID(),observed_at:new Date().toISOString()};
@@ -84,11 +100,21 @@ const mock = createServer(async (req, res) => {
   if (url.pathname === "/rest/v1/rpc/approve_creative_opportunity") {
     const p = await json();
     approvalRequests.push(p);
+    let evidence = p.opportunity ?? null;
+    if (p.opportunity) {
+      const account = accounts.find(row => row.id === p.target_account);
+      const source = competitorObservations.find(row => row.id === p.opportunity.sourceId);
+      if (!account || !source || source.brand_id !== account.brand_id || source.owner_id !== user.id) {
+        return send(res, 403, { code: "P0002", message: "Evidence not accessible" });
+      }
+      evidence = { id: source.id, platform: source.platform, creator: source.competitor, url: source.post_url,
+        caption: source.caption, observedAt: source.observed_at, views: source.views, likes: source.likes, source: source.source };
+    }
     const post = {id:crypto.randomUUID(), account_id:p.target_account,title:p.proposal_title,format:p.proposal_format,hook:p.proposal_hook,planned_date:p.proposal_date,status:"draft",campaign:p.proposal_campaign};
     const revision = { id: crypto.randomUUID(), content_id: crypto.randomUUID(), calendar_post_id: post.id,
       creative_epoch: 0, brief: { hook: p.proposal_hook, outline: p.proposal_outline,
         cta: p.proposal_cta, metric: p.proposal_metric, rationale: p.opportunity?.rationale, feasibility: p.opportunity?.feasibility },
-      evidence: p.opportunity ?? null };
+      evidence };
     creativeRevisions.push(revision);
     posts.push({ ...post, owner_id: user.id, creative_epoch: 0, approved_at: new Date().toISOString(),
       creative_revisions: [{ id: revision.id }] });
@@ -141,6 +167,10 @@ const mock = createServer(async (req, res) => {
     ]}));
   }
   if (body.format.properties?.ideas) {
+    const payload = body.messages?.map(message => message.content).find(content => typeof content === "string" && content.includes("\"sources\""));
+    if (typeof payload === "string") discoverPayloads.push(JSON.parse(payload));
+    const prompt = body.messages?.map(message => message.content).find(content => typeof content === "string" && content.includes("different platform"));
+    if (typeof prompt === "string") discoverPrompts.push(prompt);
     const idea = {title:"The Unwritten Cooldown",hook:"The trainer leaves the clock unplugged.",outline:"Use a locked camera to show an athlete choosing when the scene ends.",format:"short_video",
       cta:"Share your cooldown routine",metric:"Comments per post",rationale:"A single visual reveal opens a discussion about routines.",feasibility:"One performer, timer and locked camera."};
     return reply(JSON.stringify({ideas:[
@@ -350,8 +380,12 @@ async function verifyBrowser() {
     await page.getByLabel("Month",{exact:true}).fill(posts[0].planned_date.slice(0,7));
     await page.getByText(posts[0].title,{exact:true}).first().waitFor();
     await page.screenshot({path:folder+"/calendar.png"});
+    creativeRevisions[0].evidence = { id: researchId, platform: "x", creator: "Fixture creator",
+      url: "https://example.test/training-log", caption: "Observed", observedAt: "2026-11-27T00:00:00+00:00",
+      views: 15234, likes: null, source: "Fixture observation" };
     await page.getByText(posts[0].title,{exact:true}).first().click();
-    await page.getByText("Approved brief and evidence", { exact: true }).waitFor();
+    await page.getByText("Approved brief and evidence", { exact: true }).click();
+    await page.getByRole("link", { name: "Fixture creator on x" }).waitFor();
     await page.getByRole("button",{name:"Review TikTok delivery",exact:true}).click();
     await page.getByLabel("Delivery method").selectOption("direct");
     await page.getByLabel("Visibility").selectOption("SELF_ONLY");
@@ -472,16 +506,43 @@ try {
       body:JSON.stringify({brandId,accountId:tiktokId}),
     });
     assert.deepEqual((await (await discover()).json()).ideas,[]);
-    competitorObservations.push({id:researchId,brand_id:brandId,competitor:"Fixture creator",platform:"tiktok",
+    competitorObservations.push({id:researchId,owner_id:user.id,brand_id:brandId,competitor:"Fixture creator",platform:"tiktok",
       post_url:"https://example.test/training-log",caption:"A training session is shown through a series of journal entries.",
-      views:15234,likes:null,observed_at:"2026-11-27T00:00:00+00:00",source:"Fixture observation"});
+      views:15234,likes:null,saves:null,outlier_multiple:null,outlier_metric:null,observed_at:"2026-11-27T00:00:00+00:00",source:"Fixture observation"});
     const discovery=await discover();
     assert.equal(discovery.status,200);
     const found=await discovery.json();
     assert.equal(found.ideas.length,1);
     assert.equal(found.ideas[0].source.post_url,"https://example.test/training-log");
+    assert.equal(found.ideas[0].source.platform,"tiktok");
     assert.equal(found.ideas[0].source.views,15234);
     assert.equal(found.ideas[0].source.likes,null);
+    assert.equal(discoverPayloads.at(-1).account.platform,"tiktok");
+    assert.equal(discoverPayloads.at(-1).sources[0].platform,"tiktok");
+    assert.match(discoverPrompts.at(-1), /adapt the format to the target platform/);
+    const xId = "30000000-0000-4000-8000-000000000020";
+    const unmeasuredId = "30000000-0000-4000-8000-000000000021";
+    const otherBrandSourceId = "30000000-0000-4000-8000-000000000022";
+    const otherOwnerSourceId = "30000000-0000-4000-8000-000000000023";
+    competitorObservations.push(
+      {id:xId,owner_id:user.id,brand_id:brandId,competitor:"Newer creator",platform:"x",
+        post_url:"https://example.test/cross-platform",caption:"A newer thread shows the same training log format.",
+        views:900,likes:70,saves:4,outlier_multiple:null,outlier_metric:null,observed_at:"2026-12-01T00:00:00+00:00",source:"Fixture observation"},
+      {id:unmeasuredId,owner_id:user.id,brand_id:brandId,competitor:"Unmeasured creator",platform:"youtube",
+        post_url:"https://example.test/unmeasured",caption:"This row has no stored metrics.",
+        views:null,likes:null,saves:null,outlier_multiple:null,outlier_metric:null,observed_at:"2026-12-02T00:00:00+00:00",source:"Fixture observation"},
+      {id:otherBrandSourceId,owner_id:user.id,brand_id:dailyId,competitor:"Other brand",platform:"instagram",
+        post_url:"https://example.test/other-brand",caption:"Another brand recorded this.",
+        views:11,likes:2,saves:null,outlier_multiple:null,outlier_metric:null,observed_at:"2026-12-02T00:00:00+00:00",source:"Fixture observation"},
+      {id:otherOwnerSourceId,owner_id:"40000000-0000-4000-8000-000000000099",brand_id:brandId,competitor:"Other owner",platform:"youtube",
+        post_url:"https://example.test/other-owner",caption:"Another owner recorded this.",
+        views:12,likes:3,saves:null,outlier_multiple:null,outlier_metric:null,observed_at:"2026-12-02T00:00:00+00:00",source:"Fixture observation"},
+    );
+    const preferred = await (await discover()).json();
+    assert.equal(preferred.ideas.length,1);
+    assert.equal(preferred.ideas[0].source.platform,"tiktok");
+    assert.equal(preferred.ideas[0].source.id,researchId);
+    assert.deepEqual(discoverPayloads.at(-1).sources.map(source => source.platform), ["tiktok", "x"]);
     const idea = found.ideas[0];
     const source = idea.source;
     const opportunity = { id: idea.opportunityId, sourceId: source.id, observedAt: source.observed_at,
@@ -502,6 +563,47 @@ try {
     assert.equal(unrelated.status, 409);
     assert.match((await unrelated.json()).error, /approved production specification/);
     console.log("Discover filters ungrounded ideas and approval forwards the exact displayed observation and feasibility.");
+    const crossDiscovery = await fetch("http://127.0.0.1:"+port+"/api/discover",{
+      method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},
+      body:JSON.stringify({brandId,accountId:facebookId}),
+    });
+    assert.equal(crossDiscovery.status,200);
+    const crossFound = await crossDiscovery.json();
+    assert.equal(crossFound.ideas.length,1);
+    assert.equal(crossFound.ideas[0].source.platform,"x");
+    assert.equal(crossFound.ideas[0].source.id,xId);
+    assert.equal(crossFound.ideas[0].source.views,900);
+    assert.equal(discoverPayloads.at(-1).account.platform,"facebook");
+    assert.deepEqual(discoverPayloads.at(-1).sources.map(source => source.platform), ["x","tiktok"]);
+    const crossIdea = crossFound.ideas[0];
+    const crossSource = crossIdea.source;
+    const crossOpportunity = { id: crossIdea.opportunityId, sourceId: crossSource.id, observedAt: crossSource.observed_at,
+      url: crossSource.post_url, views: crossSource.views, likes: crossSource.likes, source: crossSource.source, creator: crossSource.competitor,
+      caption: crossSource.caption, rationale: crossIdea.rationale, feasibility: crossIdea.feasibility };
+    const crossApproval = await fetch("http://127.0.0.1:" + port + "/api/intelligence/approve", {
+      method: "POST", headers: { Authorization: "Bearer fixture", "Content-Type": "application/json" },
+      body: JSON.stringify({ accountId: facebookId, title: crossIdea.title + " for Facebook", format: crossIdea.format, plannedDate: "2026-12-18",
+        hook: crossIdea.hook, outline: crossIdea.outline, cta: crossIdea.cta, metric: crossIdea.metric, opportunity: crossOpportunity }),
+    });
+    assert.equal(crossApproval.status, 201);
+    const crossDraft = posts.at(-1);
+    const crossRevision = creativeRevisions.at(-1);
+    assert.equal(crossDraft.account_id, facebookId);
+    assert.equal(crossDraft.status, "draft");
+    assert.equal(crossRevision.calendar_post_id, crossDraft.id);
+    assert.equal(crossRevision.evidence.platform, "x");
+    assert.equal(crossRevision.evidence.id, xId);
+    assert.equal(crossRevision.evidence.views, 900);
+    const deny = (sourceId, creator, caption, url) => fetch("http://127.0.0.1:" + port + "/api/intelligence/approve", {
+      method: "POST", headers: { Authorization: "Bearer fixture", "Content-Type": "application/json" },
+      body: JSON.stringify({ accountId: facebookId, title: "Blocked evidence " + sourceId.slice(0, 8), format: "image", plannedDate: "2026-12-19",
+        hook: "A separate hook", outline: "A separate outline", cta: "Save this", metric: "Saves",
+        opportunity: { ...crossOpportunity, id: crypto.randomUUID(), sourceId, creator, caption, url } }),
+    });
+    assert.equal((await deny(otherBrandSourceId, "Other brand", "Another brand recorded this.", "https://example.test/other-brand")).status, 404);
+    assert.equal((await deny(otherOwnerSourceId, "Other owner", "Another owner recorded this.", "https://example.test/other-owner")).status, 404);
+    assert.equal(posts.at(-1).id, crossDraft.id);
+    console.log("Discover prefers same-platform evidence, reuses another platform for this brand, and approval rejects other-brand and other-owner evidence.");
     const community=body=>fetch("http://127.0.0.1:"+port+"/api/community?brand="+brandId,{
       method:"POST",headers:{Authorization:"Bearer fixture","Content-Type":"application/json"},body:JSON.stringify(body),
     });
