@@ -32,7 +32,7 @@ const workingDirections: Record<string, Partial<BrandContext>> = {
   fitwithjim: {
     ...fitWithJim,
     contentPillars: ["Logging without breaking your rest", "Progress you can see", "Workouts from a sentence"],
-    visualIdentity: "Black and white only, official italic J mark, Inter Display type; real app UI shown unaltered. Green and lime were rejected.",
+    visualIdentity: "Black and white only, official italic J mark, Inter Display type (working production typeface, not an owner-approved brand font); real app UI shown unaltered. Green and lime were rejected.",
     creativeDecisions: ["Show a real logging moment and its effect on the training session", "Show the product large; no HUD chips or edit labels over the UI"],
   },
   gymscience: {
