@@ -25,6 +25,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { authorizeRenderAsset, useFromArgs } from "../../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FFMPEG = process.env.MEDIA_FFMPEG || "ffmpeg";
@@ -34,7 +35,7 @@ const PLATE_VERSION = 2;
 // ---------- args ----------
 const argv = process.argv.slice(2);
 const recipePath = argv.find(a => !a.startsWith("--") && !isOptValue(a));
-function isOptValue(a) { const i = argv.indexOf(a); return i > 0 && ["--variant", "--set", "--bundle", "--sources", "--out"].includes(argv[i - 1]); }
+function isOptValue(a) { const i = argv.indexOf(a); return i > 0 && ["--variant", "--set", "--bundle", "--sources", "--out", "--use"].includes(argv[i - 1]); }
 const opt = name => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
 const opts = name => argv.flatMap((a, i) => (a === name ? [argv[i + 1]] : []));
 if (!recipePath) {
@@ -74,6 +75,7 @@ const outRoot = resolve(opt("--out") || join(dashboard, "production-output/fwj-f
 const sourcesFile = resolve(opt("--sources") || join(outRoot, "sources.local.json"));
 const localSources = existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, "utf8")) : {};
 const bundle = opt("--bundle") || process.env.FWJ_BUNDLE;
+const use = useFromArgs(argv);
 const manifest = bundle ? JSON.parse(readFileSync(join(bundle, "manifest.json"), "utf8")) : null;
 
 async function sha256(path) {
@@ -86,13 +88,14 @@ const resolved = {};
 for (const [key, src] of Object.entries(recipe.sources)) {
   let path;
   if (src.asset_id) {
-    if (!manifest) throw new Error(`Source ${key} is bundle asset ${src.asset_id}: pass --bundle DIR`);
-    const a = manifest.assets.find(x => x.id === src.asset_id);
-    if (!a) throw new Error(`Asset ${src.asset_id} not in bundle manifest`);
-    if (a.sha256 !== src.sha256) throw new Error(`Manifest sha256 for ${src.asset_id} differs from the recipe pin`);
-    path = join(bundle, a.path);
-    src.approval = a.approval; src.privacy = a.privacy; // reported, never changed
+    // Authorization at the execution boundary: the pinned version, from the private product vault, for this use.
+    const a = await authorizeRenderAsset({ assetId: src.asset_id, sha256: src.sha256, use, productId: "fitwithjim" });
+    if (manifest && manifest.assets.find(x => x.id === src.asset_id)?.sha256 !== src.sha256) throw new Error(`Bundle manifest sha256 for ${src.asset_id} differs from the recipe pin`);
+    path = a.path;
+    src.approval = a.approval; src.privacy = a.privacy; src.use = use; // reported, never changed
   } else {
+    // Unregistered local files are never authorized beyond a private test render.
+    if (use !== "test") throw new Error(`Source ${key} is not a registered product asset; it can only be used with --use test`);
     path = localSources[key];
     if (!path) throw new Error(`Source ${key} has no path: add "${key}": "/abs/path" to ${sourcesFile}`);
   }

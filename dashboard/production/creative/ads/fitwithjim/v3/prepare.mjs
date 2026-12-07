@@ -5,7 +5,7 @@
 //   node production/creative/ads/fitwithjim/v3/prepare.mjs            (from dashboard/)
 //
 // Env (defaults in brackets):
-//   FWJ_BUNDLE   capture bundle root      [~/fwj-inbox/fitwithjim_capture_2026_12_07]
+//   MEDIA_ENGINE_PRODUCT_VAULT, MEDIA_ENGINE_PRODUCT_OWNER  private product vault (footage resolves by asset ID + sha256)
 //   FWJ_LOGO     official J mark PNG      [required; sha256 pinned in inputs.lock.json]
 //   FWJ_FONTS    Inter 4.1 extras/ttf dir [production-output/creative-overhaul-2026-12-07/_work/fonts]
 //   FWJ_WORK     derived-file folder      [production-output/creative-overhaul-2026-12-07/_work]
@@ -15,12 +15,12 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import { authorizeRenderAsset } from "../../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../../..");
 const lock = JSON.parse(readFileSync(join(here, "inputs.lock.json"), "utf8"));
 const work = resolve(process.env.FWJ_WORK || join(dashboard, "production-output/creative-overhaul-2026-12-07/_work"));
-const bundle = resolve(process.env.FWJ_BUNDLE || join(homedir(), "fwj-inbox/fitwithjim_capture_2026_12_07"));
 if (!process.env.FWJ_LOGO) throw new Error("set FWJ_LOGO to the official FitWithJim J mark PNG (sha256 pinned in inputs.lock.json)");
 const logo = resolve(process.env.FWJ_LOGO);
 const fonts = resolve(process.env.FWJ_FONTS || join(work, "fonts"));
@@ -41,7 +41,9 @@ mkdirSync(join(work, "brand"), { recursive: true });
 
 // 1. Footage: the bundle's Siri recording, re-encoded all-intra (frame-accurate seeking) with the
 //    BT.601 -> BT.709 matrix conversion the source tag (bt470bg) calls for. Pixels are not otherwise changed.
-const src = pinned(join(bundle, lock.footage.siri_bench_220.bundle_path), lock.footage.siri_bench_220.sha256, "siri_bench_220");
+// Resolved from the private product vault (authorized for a private test render), never from a USB or inbox path.
+const src = (await authorizeRenderAsset({ assetId: lock.footage.siri_bench_220.asset_id, sha256: lock.footage.siri_bench_220.sha256,
+  use: "test", productId: "fitwithjim" })).path;
 const siri = join(work, "footage/siri_bench_220.allintra.mp4");
 if (!existsSync(siri)) ff(["-i", src, "-an", "-vf", "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p",
   "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-g", "1", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", siri]);

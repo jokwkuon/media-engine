@@ -65,7 +65,7 @@ Prototype identities are isolated in the catalog. They do not create dashboard o
 
 | Brand | Audience and voice | Typography and color | Template and character | Prohibited style and evidence policy | Objective |
 | --- | --- | --- | --- | --- | --- |
-| FitWithJim, primary product | Recreational lifters. Clear and encouraging. | DejaVu Sans Bold, forest, cream, lime | Workout chart with joint diagram | Body shaming and numerical promises. Review movement cues. | Exercise-library engagement |
+| FitWithJim, primary product | Recreational lifters. Clear and encouraging. | DejaVu Sans Bold, black and white (forest/cream/lime rejected 2026-12-07) | Workout chart with joint diagram | Body shaming and numerical promises. Review movement cues. | Exercise-library engagement |
 | DailyGym | New gym users. Brief and direct. | DejaVu Sans Bold, navy, gold | Field-guide workout chart with joint diagram | Intimidation and hustle slogans. Review movement cues. | Saves |
 | FormLab | Evidence-curious lifters. Precise and qualified. | DejaVu Sans Bold, dark teal, mint | Laboratory experiment without a presenter | Invented data visualizations. Match claims to primary studies and relevant cohorts. | Study engagement |
 | GymMindset | Lifters building a habit. Quiet and observant. | DejaVu Serif Bold, plum, copper | Visual parable with gym objects as protagonists | Transformation promises and shouting. Use original fictional scripts. | Completion and replays |

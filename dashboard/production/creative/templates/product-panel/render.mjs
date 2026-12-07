@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders stills of the brand-agnostic product-panel template from a job spec.
 //
-//   node production/creative/templates/product-panel/render.mjs <spec.json> [--fonts DIR] [--mark PNG] [--footage FILE] [--out DIR]
+//   node production/creative/templates/product-panel/render.mjs <spec.json> [--fonts DIR] [--mark PNG] [--use test|production] [--placeholder] [--out DIR]
 //   (run from dashboard/)
 //
 // The spec names a brand; the look comes from that brand's token file in the art-direction skill.
@@ -15,6 +15,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { resolveScreens, useOf } from "./screens.mjs";
+import { authorizeRenderAsset } from "../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../..");
@@ -37,22 +39,14 @@ if (fonts) for (const f of [...Object.values(brand.tokens.display_font.files), .
   if (!existsSync(join(fonts, f))) throw new Error(`font missing: ${join(fonts, f)}`);
 const mark = flag("mark") && resolve(flag("mark"));
 
-// Footage: verify against the pinned lock before any frame is used.
-let footage = null;
-if (flag("footage")) {
-  const lock = JSON.parse(readFileSync(resolve(dashboard, spec.footage.lock), "utf8"));
-  const entry = lock.footage[spec.footage.key];
-  const file = resolve(flag("footage"));
-  const got = sha(file);
-  if (got !== entry.sha256) throw new Error(`footage sha256 ${got} != pinned ${entry.sha256}`);
-  footage = { file, sha256: got, asset_id: entry.asset_id, approval: entry.bundle_approval };
-}
-function frame(at, name) {
-  const png = join(out, `_screen-${name}-${at}.png`);
-  if (!existsSync(png)) execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", footage.file, "-frames:v", "1",
-    "-vf", "scale=in_color_matrix=bt601:out_color_matrix=bt709", png]);
-  return png;
-}
+// Screens resolve by asset reference through the private product vault, authorized for one explicit use.
+// Without a configured vault (and no --use) the slots stay labelled placeholders, as before.
+const use = useOf(args);
+const placeholder = args.includes("--placeholder") || (!process.env.MEDIA_ENGINE_PRODUCT_VAULT && !args.includes("--use"));
+if (flag("footage")) throw new Error("--footage FILE is retired: screens resolve by asset_id through MEDIA_ENGINE_PRODUCT_VAULT (see screens.mjs)");
+const footage = placeholder ? null : true;
+const markAsset = !mark && spec.mark_asset && !placeholder ? (await authorizeRenderAsset({ assetId: spec.mark_asset.asset_id,
+  sha256: spec.mark_asset.sha256, use, productId: spec.product ?? spec.brand, brand: spec.brand })).path : null;
 
 const require = createRequire(join(process.cwd(), "noop.js"));
 let playwright;
@@ -60,16 +54,17 @@ try { playwright = require("playwright"); } catch { playwright = createRequire(i
 const browser = await playwright.chromium.launch();
 const manifest = { spec: specPath.replace(repo + "/", ""), brand: spec.brand, brand_sha256: sha(brandFile),
   template_sha256: sha(join(here, "index.html")), fonts: fonts ? "supplied" : "system fallback (not brand type)",
-  mark: mark ? sha(mark) : "omitted", footage: footage || "placeholder", stills: [] };
+  mark: mark ? sha(mark) : "omitted", use, screens: placeholder ? "placeholder" : [], stills: [] };
 
 for (const job of spec.jobs) {
-  const screens = (job.screens || []).map((s, i) => footage
-    ? { src: pathToFileURL(frame(s.at, `${job.name}-${i}`)).href, note: s.note }
-    : { src: null, note: s.note });
+  const resolved = await resolveScreens(spec, job, { use, dashboard, outDir: out, placeholder });
+  if (!placeholder) manifest.screens.push(...resolved.inputs.map(x => ({ job: job.name, ...x })));
+  const screens = resolved.screens.map(x => ({ src: x.file ? pathToFileURL(x.file).href : null, note: x.note }));
+  const approved = resolved.inputs.length > 0 && resolved.inputs.every(x => x.approval === "approved");
   const [W, H] = job.size;
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const SPEC = { ...job, tokens: brand.tokens, screens, fontsDir: fonts ? pathToFileURL(fonts).href : null,
-                 mark: mark ? pathToFileURL(mark).href : null };
+                 mark: (mark || markAsset) ? pathToFileURL(mark || markAsset).href : null };
   await page.addInitScript(s => { window.SPEC = s; }, SPEC);
   await page.goto(pathToFileURL(join(here, "index.html")).href);
   await page.evaluate(() => document.fonts.ready);
@@ -92,7 +87,7 @@ for (const job of spec.jobs) {
   }
   await page.close();
   for (const f of files) manifest.stills.push({ job: job.name, layout: job.layout, file: basename(f), sha256: sha(f),
-    screens: footage ? "real frames" : "placeholder", use: footage && footage.approval === "approved" ? "eligible for review" : "review only" });
+    screens: footage ? "real frames" : "placeholder", use, review: approved ? "eligible for review" : "review only" });
   console.log(files.map(f => f.replace(dashboard + "/", "")).join("\n"));
 }
 await browser.close();

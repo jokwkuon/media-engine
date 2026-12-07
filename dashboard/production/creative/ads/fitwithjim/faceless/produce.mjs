@@ -23,6 +23,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, readd
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import { assertBrandColours } from "../../../brand-guard.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../../..");
@@ -42,6 +43,7 @@ const opts = n => argv.flatMap((a, i) => (a === n ? [argv[i + 1]] : []));
 const recipePath = argv.find((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && argv[i - 1] !== "--force-plate"));
 if (!recipePath) { console.error("Usage: produce.mjs RECIPE.json [--variant NAME] [--set k=v]..."); process.exit(2); }
 const base = JSON.parse(readFileSync(recipePath, "utf8"));
+assertBrandColours(base.brand ?? "fitwithjim", base, recipePath, { historical: argv.includes("--historical") });
 const variant = opt("--variant") || "default";
 const R = structuredClone(base);
 function patchOverlay(id, patch) { const o = R.overlays.find(x => x.id === id); if (o) Object.assign(o, patch); else R.overlays.push({ id, ...patch }); }
@@ -74,6 +76,7 @@ const plateRecipe = join(work, "plate-recipe.json");
 writeFileSync(plateRecipe, JSON.stringify({ id: R.id, ...R.plate, styles: {}, overlays: [] }, null, 2));
 const plateArgs = [join(here, "render.mjs"), plateRecipe, "--plate-only", "--out", outRoot];
 if (opt("--bundle")) plateArgs.push("--bundle", opt("--bundle"));
+if (opt("--use")) plateArgs.push("--use", opt("--use"));
 plateArgs.push("--sources", opt("--sources") || join(dashboard, "production-output/fwj-faceless/sources.local.json"));
 const P = stage("plate", () => JSON.parse(run(process.execPath, plateArgs)));
 commands.plate = P.command;

@@ -8,7 +8,8 @@
 //
 //   node production/creative/ads/fitwithjim/v3/render.mjs b-say-the-set [--version v1] [--variant NAME] [--picture-only|--reuse-picture]
 //        [--repair-from PICTURE.mp4 --frames A B]   re-render only frames [A,B) and splice them into an earlier picture
-// Authorization: every footage asset in inputs.lock.json is looked up in the capture bundle manifest (FWJ_BUNDLE).
+// Authorization: every footage asset in inputs.lock.json resolves through the private product vault
+// (assets/product-library.mjs, MEDIA_ENGINE_PRODUCT_VAULT + MEDIA_ENGINE_PRODUCT_OWNER) for --use test (default) or production.
 // Missing, rejected or restricted assets stop the render. Output is always internal-review only: this script has no
 // publish path and never reads or writes an approval. Public distribution needs owner approval of the asset version
 // AND of the exact artifact (sha256), recorded outside this script.
@@ -20,6 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, chmod
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import { authorizeRenderAsset, useFromArgs } from "../../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../../..");
@@ -36,16 +38,13 @@ const LUFS = -14, TP = -1.5;
 
 // 0. authorization gate (same rule for every render path: full, variant, repair)
 const lock = JSON.parse(readFileSync(join(here, "inputs.lock.json"), "utf8"));
-const bundleRoot = resolve(process.env.FWJ_BUNDLE || join(homedir(), "fwj-inbox/fitwithjim_capture_2026_12_07"));
-const bundleAssets = JSON.parse(readFileSync(join(bundleRoot, "manifest.json"), "utf8")).assets || [];
-const authorization = Object.values(lock.footage).map(f => {
-  const a = bundleAssets.find(x => x.id === f.asset_id);
-  if (!a) throw new Error(`authorization: ${f.asset_id} is not in the bundle manifest`);
-  if (a.sha256 !== f.sha256) throw new Error(`authorization: ${f.asset_id} sha256 differs from the locked version`);
-  if (["rejected", "restricted", "revoked"].includes(a.approval) || a.privacy === "private")
-    throw new Error(`authorization: ${f.asset_id} is ${a.approval}/${a.privacy}; it may not be rendered`);
-  return { asset_id: a.id, sha256: a.sha256, approval: a.approval, privacy: a.privacy, use: "internal review only" };
-});
+// Every footage pin resolves through the private product vault for one explicit use (--use, default test).
+const use = useFromArgs(argv);
+const authorization = await Promise.all(Object.values(lock.footage).map(async f => {
+  const a = await authorizeRenderAsset({ assetId: f.asset_id, sha256: f.sha256, use, productId: "fitwithjim" });
+  return { asset_id: a.asset_id, sha256: a.sha256, approval: a.approval, privacy: a.privacy, use,
+    permitted_uses: a.permittedUses };
+}));
 // --variant NAME: variants/<id>.<NAME>.json lists exact text replacements on the base composition (targeted repair,
 // no copy of the concept in source). The patched copy is written under _work and rendered from there.
 const variant = opt("--variant");

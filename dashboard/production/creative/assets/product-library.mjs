@@ -110,9 +110,10 @@ export function assetUses(record, approvals = {}, { distribution = false } = {})
   const result = ownerAssetUses({ id: record.asset_id, sha256: record.sha256, selection, bundle,
     distribution: distribution && Boolean(decision?.uses?.includes("distribution")) && Boolean(selection) });
   if (record.privacy !== "reviewed" && result.permittedUses.includes("production")) {
-    return { permittedUses: ["test"], approval: "review_required", reasons: [...reasons, ...result.reasons, `${record.asset_id} privacy is ${record.privacy}`] };
+    return { permittedUses: ["test"], approval: "review_required", reasons: [...reasons, ...result.reasons.map(r => r.replace(/^selections\.json marks/, "owner decision marks")), `${record.asset_id} privacy is ${record.privacy}`] };
   }
-  return { ...result, reasons: [...reasons, ...result.reasons] };
+  const named = result.reasons.map(r => r.replace(/^selections\.json marks/, "owner decision marks"));
+  return { ...result, reasons: [...reasons, ...named] };
 }
 
 /**
@@ -201,4 +202,25 @@ export function checkProductReferences(refs, knowledge) {
     else if (refs.featureIds?.length && !refs.featureIds.includes(a.featureId)) problems.push(`Asset ${id} belongs to ${a.featureId}`);
   }
   return problems;
+}
+
+/**
+ * The renderer boundary. CLI renderers (faceless, v3, product-panel) call this for every footage or still they read.
+ * It resolves the pinned asset version from the private vault (never a USB or inbox path) for one explicit use.
+ * Owner scope comes from MEDIA_ENGINE_PRODUCT_OWNER (the operator running the local renderer).
+ */
+export async function authorizeRenderAsset({ assetId, sha256, use = "test", brand, productId, vault, owner }) {
+  const who = owner ?? process.env.MEDIA_ENGINE_PRODUCT_OWNER;
+  if (!who) throw new ProductAssetError("NO_OWNER", "Set MEDIA_ENGINE_PRODUCT_OWNER to the owner whose product vault this render uses.");
+  const resolved = await resolveProductAsset({ vault, productId, owner: who, brand: brand ?? productId, assetId, use, expectSha256: sha256 });
+  return { path: resolved.path, asset_id: assetId, sha256: resolved.sha256, approval: resolved.record.approval,
+    privacy: resolved.record.privacy, use, permittedUses: resolved.uses.permittedUses };
+}
+
+/** CLI helper: read --use from argv (default test); refuse anything else silently upgrading. */
+export function useFromArgs(argv, fallback = "test") {
+  const i = argv.indexOf("--use");
+  const use = i >= 0 ? argv[i + 1] : fallback;
+  if (!USES.includes(use)) throw new ProductAssetError("INVALID_USE", `--use must be one of ${USES.join(", ")}`);
+  return use;
 }

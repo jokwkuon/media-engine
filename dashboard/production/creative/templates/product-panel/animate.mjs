@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Turns each job of a spec into a HyperFrames project and renders it with the pinned CLI.
 //
-//   node production/creative/templates/product-panel/animate.mjs <spec.json> --fonts DIR [--mark PNG] [--footage FILE]
+//   node production/creative/templates/product-panel/animate.mjs <spec.json> --fonts DIR [--mark PNG] [--use test|production] [--placeholder]
 //        [--screen PNG] [--jobs a-panel,b-hero-number] [--duration 5.5] [--out DIR] [--check-only] [--silent]
 //
-// Real screen, two ways: --footage <recording> (sha256 must match the spec's lock; frames are cut at the spec's
+// Real screen, two ways: asset references resolved through the product vault (screens.mjs; frames are cut at the spec's
 // source times) or --screen <png> (a plain phone screenshot; recorded by sha256 in animate.json, review only).
 // Sound: jobs with a "sound" block get an original synthesized track (sound.py) on the timeline's own beat table
 // (window.__beats), normalized to -14 LUFS / -1.5 dBTP and measured again on the encoded file.
@@ -12,13 +12,15 @@
 //
 // The project's index.html is this folder's template with the spec inlined, the root composition attributes written
 // into the HTML and GSAP loaded from the pinned HyperFrames install. Screens come from render.mjs's rules: real
-// frames only with --footage (sha256 checked), otherwise labelled placeholders. Output: <out>/<job>/<job>.mp4 plus
+// frames only from authorized vault assets (sha256 checked), otherwise labelled placeholders. Output: <out>/<job>/<job>.mp4 plus
 // animate.json (hashes, approval state, check result). Nothing here publishes; unapproved assets stay review-only.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveScreens, useOf } from "./screens.mjs";
+import { authorizeRenderAsset } from "../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../..");
@@ -26,7 +28,7 @@ const repo = resolve(dashboard, "..");
 const args = process.argv.slice(2);
 const flag = n => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
 const specPath = resolve(args.find(a => a.endsWith(".json")) || "");
-if (!existsSync(specPath) || !flag("fonts")) throw new Error("usage: animate.mjs <spec.json> --fonts DIR [--mark PNG] [--footage FILE] [--jobs a,b] [--duration S]");
+if (!existsSync(specPath) || !flag("fonts")) throw new Error("usage: animate.mjs <spec.json> --fonts DIR [--mark PNG] [--use test|production] [--jobs a,b] [--duration S]");
 
 const spec = JSON.parse(readFileSync(specPath, "utf8"));
 const brandFile = join(repo, ".agents/skills/media-engine-art-direction/brands", `${spec.brand}.json`);
@@ -47,34 +49,37 @@ const gsap = join(hfRoot, "dist/vendor/npm/gsap@3.14.2/dist/gsap.min.js");
 const hfVersion = JSON.parse(readFileSync(join(hfRoot, "package.json"), "utf8")).version;
 const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" };
 
-let footage = null;
-if (flag("footage")) {
-  const entry = JSON.parse(readFileSync(resolve(dashboard, spec.footage.lock), "utf8")).footage[spec.footage.key];
-  const file = resolve(flag("footage"));
-  if (sha(file) !== entry.sha256) throw new Error(`footage sha256 does not match the pinned ${entry.sha256}`);
-  footage = { file, sha256: entry.sha256, asset_id: entry.asset_id, approval: entry.bundle_approval };
-}
+// Screens resolve by asset reference through the private product vault (screens.mjs), for one explicit use.
+const use = useOf(args);
+const placeholder = !screenPng && (args.includes("--placeholder") || (!process.env.MEDIA_ENGINE_PRODUCT_VAULT && !args.includes("--use")));
+if (flag("footage")) throw new Error("--footage FILE is retired: screens resolve by asset_id through MEDIA_ENGINE_PRODUCT_VAULT (see screens.mjs)");
+const footage = placeholder || screenPng ? null : true;
+if (screenPng && use !== "test") throw new Error("--screen PNG is an unregistered file: only a private --use test render may use it");
+const markFile = mark || (spec.mark_asset && !placeholder ? (await authorizeRenderAsset({ assetId: spec.mark_asset.asset_id,
+  sha256: spec.mark_asset.sha256, use, productId: spec.product ?? spec.brand, brand: spec.brand })).path : null);
 
 const template = readFileSync(join(here, "index.html"), "utf8");
 const record = { spec: specPath.replace(repo + "/", ""), brand: spec.brand, hyperframes: hfVersion,
-  template_sha256: sha(join(here, "index.html")), brand_sha256: sha(brandFile), footage: footage || "placeholder", jobs: [] };
+  template_sha256: sha(join(here, "index.html")), brand_sha256: sha(brandFile), use, screens: footage ? [] : (screenPng ? "screenshot" : "placeholder"),
+  mark: markFile ? { sha256: sha(markFile), asset: spec.mark_asset?.asset_id ?? null } : null, jobs: [] };
 
 for (const job of spec.jobs.filter(j => j.layout !== "carousel" && (!only || only.includes(j.name)))) {
   const dir = join(out, job.name);
   for (const d of ["assets/fonts", "assets/vendor", "assets/screens", "assets/brand"]) mkdirSync(join(dir, d), { recursive: true });
   for (const f of [...Object.values(tokens.display_font.files), ...Object.values(tokens.text_font.files)]) copyFileSync(join(fonts, f), join(dir, "assets/fonts", f));
   copyFileSync(gsap, join(dir, "assets/vendor/gsap.min.js"));
-  if (mark) copyFileSync(mark, join(dir, "assets/brand/mark.png"));
-  const screens = (job.screens || []).map((s, i) => {
-    if (screenPng) { copyFileSync(screenPng, join(dir, `assets/screens/${i}.png`)); return { src: `assets/screens/${i}.png`, note: s.note }; }
-    if (!footage) return { src: null, note: s.note };
-    const png = join(dir, `assets/screens/${i}.png`);
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(s.at), "-i", footage.file, "-frames:v", "1",
-      "-vf", "scale=in_color_matrix=bt601:out_color_matrix=bt709", png]);
-    return { src: `assets/screens/${i}.png`, note: s.note };
-  });
+  if (markFile) copyFileSync(markFile, join(dir, "assets/brand/mark.png"));
+  let screens;
+  let inputs = [];
+  if (screenPng) screens = (job.screens || []).map((s, i) => { copyFileSync(screenPng, join(dir, `assets/screens/${i}.png`)); return { src: `assets/screens/${i}.png`, note: s.note }; });
+  else {
+    const resolved = await resolveScreens(spec, job, { use, dashboard, outDir: join(dir, "assets/screens"), placeholder });
+    inputs = resolved.inputs;
+    screens = resolved.screens.map(x => ({ src: x.file ? "assets/screens/" + basename(x.file) : null, note: x.note }));
+    if (footage) record.screens.push(...inputs.map(x => ({ job: job.name, ...x })));
+  }
   const [W, H] = job.size;
-  const SPEC = { ...job, tokens, screens, duration, fontsDir: "assets/fonts", mark: mark ? "assets/brand/mark.png" : null };
+  const SPEC = { ...job, tokens, screens, duration, fontsDir: "assets/fonts", mark: markFile ? "assets/brand/mark.png" : null };
   const html = template
     .replace('<div id="root"></div>', `<div id="root" data-composition-id="root" data-width="${W}" data-height="${H}" data-start="0" data-duration="${duration}" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow></div>`)
     .replace("<script>\nconst S = window.SPEC;", `<script src="assets/vendor/gsap.min.js"></script>\n<script>window.SPEC = ${JSON.stringify(SPEC)};</script>\n<script>\nconst S = window.SPEC;`);
@@ -94,8 +99,8 @@ for (const job of spec.jobs.filter(j => j.layout !== "carousel" && (!only || onl
   }
   record.jobs.push({ job: job.name, layout: job.layout, duration, check,
     file: existsSync(mp4) ? mp4.replace(dashboard + "/", "") : null, sha256: existsSync(mp4) ? sha(mp4) : null,
-    screen: footage ? "pinned recording" : screenPng ? { screenshot_sha256: sha(screenPng) } : "placeholder", sound,
-    use: footage && footage.approval === "approved" ? "eligible for review" : "review only" });
+    screen: footage ? inputs : screenPng ? { screenshot_sha256: sha(screenPng) } : "placeholder", sound, use,
+    review: footage && inputs.length && inputs.every(x => x.approval === "approved") ? "eligible for review" : "review only" });
   console.log(job.name, existsSync(mp4) ? mp4 : "(check only)");
 }
 

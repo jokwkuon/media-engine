@@ -21,9 +21,10 @@ const palette = (bg, ink, accent, muted, font) => ({ bg, ink, accent, muted, fon
 
 export const brands = {
   FitWithJim: {
-    style: palette("#102218", "#f6efd9", "#c7ff61", "#345044", "Sans-Bold"),
+    // Black and white (brands/fitwithjim.json). The forest/cream/lime prototype palette was rejected on 2026-12-07.
+    style: palette("#000000", "#ffffff", "#bdbdbd", "#5a5a5a", "Sans-Bold"),
     audience: "Recreational lifters using the primary product", voice: "Clear and encouraging",
-    format: "chart", identity: "Forest, cream, lime and technical grids", characters: "Joint diagram",
+    format: "chart", identity: "Black and white with the official italic J; product UI unaltered", characters: "Joint diagram",
     prohibited: "Body shaming and numeric promises", research: "Review cue accuracy before publication",
     objective: "Exercise-library engagement"
   },
