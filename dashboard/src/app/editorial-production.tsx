@@ -35,23 +35,19 @@ function asset(name: string, run?: string, download = false) {
 
 function EditorialProject({ concept }: { concept: Concept }) {
   const key = "media-engine:editorial-v1:" + concept.id;
-  const [decision, setDecision] = useState<Decision>({});
+  // The parent mounts this project after checking local production availability in the browser.
+  const [decision, setDecision] = useState<Decision>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "{}") || {};
+    } catch {
+      return {};
+    }
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [source, setSource] = useState<"master" | "render">("master");
+  const [source, setSource] = useState<"master" | "render">(decision.run ? "render" : "master");
   const [slide, setSlide] = useState(1);
 
-  useEffect(() => {
-    const stored = localStorage.getItem(key);
-    if (!stored) return;
-    try {
-      const value = JSON.parse(stored) as Decision;
-      setDecision(value);
-      if (value.run) setSource("render");
-    } catch {
-      localStorage.removeItem(key);
-    }
-  }, [key]);
   function save(state: Decision) {
     localStorage.setItem(key, JSON.stringify(state));
     setDecision(state);
