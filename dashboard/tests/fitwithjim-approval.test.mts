@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -35,35 +35,34 @@ test("owner assets are test-only unless every approval source says approved", ()
   assert.ok(!isPermissionError(new Error("Clip range exceeds registry duration"), "production"));
 });
 
+// Synthetic stand-ins: build-registry only hashes files and asks ffprobe for a frame count, so the test
+// uses distinct placeholder bytes and a stub ffprobe (MEDIA_FFPROBE) instead of real media or an ffmpeg install.
 function assetRoot() {
   const root = mkdtempSync(join(tmpdir(), "fwj-approval-"));
-  for (const dir of ["conformed", "audio", "compositions"]) mkdirSync(join(root, dir));
-  const clip = join(root, "base.mp4");
-  execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=64x112:rate=30:duration=20",
-    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", clip]);
-  const tone = join(root, "base.wav");
-  execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "1", tone]);
+  for (const dir of ["conformed", "audio", "compositions", "bin"]) mkdirSync(join(root, dir));
+  const ffprobe = join(root, "bin", "ffprobe");
+  writeFileSync(ffprobe, "#!/bin/sh\necho 600\n");
+  chmodSync(ffprobe, 0o755);
   const sources = JSON.parse(readFileSync(join(hf, "assets.sources.json"), "utf8")).assets;
   const selections: Record<string, { file?: string; inFrame?: number; approval?: string }> = {};
-  for (const [index, asset] of sources.entries()) {
+  for (const asset of sources) {
     if (asset.kind === "licensed-footage") {
       const file = `conformed/${asset.id}.mp4`;
-      // Re-encode per asset with a distinct metadata tag so every clip has its own hash.
-      execFileSync("ffmpeg", ["-v", "error", "-i", clip, "-c", "copy", "-metadata", `comment=${index}`, join(root, file)]);
+      writeFileSync(join(root, file), `synthetic clip ${asset.id}\n`);
       selections[asset.id] = { file, inFrame: 0 };
     } else if (asset.kind === "hyperframes") {
       copyFileSync(join(hf, asset.location), join(root, asset.location));
     } else {
-      execFileSync("ffmpeg", ["-v", "error", "-i", tone, "-metadata", `comment=${index}`, join(root, asset.location)]);
+      writeFileSync(join(root, asset.location), `synthetic sound ${asset.id}\n`);
       if (asset.owner_recorded) selections[asset.id] = {};
     }
   }
-  return { root, selections, sources };
+  return { root, selections, sources, ffprobe };
 }
 
-function build(root: string, selections: object, extra: string[] = []) {
+function build(root: string, ffprobe: string, selections: object, extra: string[] = []) {
   writeFileSync(join(root, "selections.json"), JSON.stringify(selections));
-  const run = spawnSync(process.execPath, [join(hf, "scripts", "build-registry.mjs"), root, ...extra], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [join(hf, "scripts", "build-registry.mjs"), root, ...extra], { encoding: "utf8", env: { ...process.env, MEDIA_FFPROBE: ffprobe } });
   assert.equal(run.status, 0, run.stderr);
   const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
   const manifests = Object.fromEntries(readdirSync(join(root, "manifests"))
@@ -71,14 +70,14 @@ function build(root: string, selections: object, extra: string[] = []) {
   return { registry, manifests, log: run.stdout + run.stderr };
 }
 
-test("build-registry keeps unapproved owner footage out of production renders", { timeout: 120000 }, () => {
-  const { root, selections, sources } = assetRoot();
+test("build-registry keeps unapproved owner footage out of production renders", { timeout: 60000 }, () => {
+  const { root, selections, sources, ffprobe } = assetRoot();
   try {
     const owner = sources.filter((a: { kind: string; owner_recorded?: boolean }) => a.kind === "licensed-footage" || a.owner_recorded)
       .map((a: { id: string }) => a.id);
 
     // Nothing approved: owner assets are test-only, generated cards and sounds keep production.
-    const pending = build(root, selections);
+    const pending = build(root, ffprobe, selections);
     for (const id of owner) assert.deepEqual(pending.registry.assets[id].permittedUses, ["test"], id);
     assert.deepEqual(pending.registry.assets["fwj-card-ad1-end"].permittedUses, ["test", "production"]);
     assert.equal(Object.keys(pending.manifests).length, 5);
@@ -90,12 +89,12 @@ test("build-registry keeps unapproved owner footage out of production renders", 
     }
 
     // --distribution never upgrades unapproved footage.
-    const distributed = build(root, selections, ["--distribution"]);
+    const distributed = build(root, ffprobe, selections, ["--distribution"]);
     for (const id of owner) assert.deepEqual(distributed.registry.assets[id].permittedUses, ["test"], id);
 
     // Owner approves every take: production resolves.
     const approved = Object.fromEntries(Object.entries(selections).map(([id, entry]) => [id, { ...entry, approval: "approved" }]));
-    const cleared = build(root, approved);
+    const cleared = build(root, ffprobe, approved);
     for (const id of owner) assert.deepEqual(cleared.registry.assets[id].permittedUses, ["test", "production"], id);
     for (const manifest of Object.values(cleared.manifests)) assert.doesNotThrow(() => validateScene(manifest, cleared.registry, "production"));
     assert.doesNotMatch(cleared.log, /TEST ONLY/);
@@ -107,7 +106,7 @@ test("build-registry keeps unapproved owner footage out of production renders", 
       { id: "speak", sha256: sha(join(root, selections[held].file!)), approval: "review_required" },
       { id: "edit", sha256: sha(join(root, selections["fwj-screen-edit"].file!)), approval: "approved" }
     ] }));
-    const bundled = build(root, approved, ["--bundle", bundle]);
+    const bundled = build(root, ffprobe, approved, ["--bundle", bundle]);
     assert.deepEqual(bundled.registry.assets[held].permittedUses, ["test"]);
     assert.deepEqual(bundled.registry.assets["fwj-screen-edit"].permittedUses, ["test", "production"]);
     for (const [name, manifest] of Object.entries(bundled.manifests)) {
