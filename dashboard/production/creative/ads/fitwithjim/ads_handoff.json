@@ -510,14 +510,16 @@
       "what": "Select takes (watch footage; fill selections.json)",
       "cmds": [
         "cp $HF/selections.template.json $ROOT/selections.json",
-        "# edit file, inFrame, speechOnsetFrame per shot.selection_rule in ads_handoff.json; spot-check frames with: ffmpeg -ss S -i FILE -frames:v 1 f.png"
+        "# edit file, inFrame, speechOnsetFrame per shot.selection_rule in ads_handoff.json; spot-check frames with: ffmpeg -ss S -i FILE -frames:v 1 f.png",
+        "# approval stays review_required until Jim has watched the take; set it to approved only for takes he cleared for production"
       ]
     },
     {
       "n": 6,
       "what": "Build registry + patched manifests (validates with the repo's Zod schemas)",
       "cmds": [
-        "node $HF/scripts/build-registry.mjs $ROOT   # add --distribution only after Jim's written approval"
+        "node $HF/scripts/build-registry.mjs $ROOT   # owner footage is test-only unless selections.json marks it approved; add --bundle MANIFEST to also require capture-bundle approval; add --distribution only after Jim's written approval",
+        "# a manifest reported TEST ONLY renders only with: production/creative/run scene ... --use test"
       ]
     },
     {
@@ -1291,15 +1293,15 @@
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/INTAKE.md",
-      "bytes": 7165
+      "bytes": 6391
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/README.md",
-      "bytes": 3874
+      "bytes": 4075
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/ads_handoff.json",
-      "bytes": 59475
+      "bytes": 59850
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/assets.sources.json",
@@ -1347,11 +1349,11 @@
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/scripts/build-registry.mjs",
-      "bytes": 4726
+      "bytes": 6486
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/scripts/conform.sh",
-      "bytes": 2256
+      "bytes": 2360
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/scripts/finish.sh",
@@ -1371,7 +1373,7 @@
     },
     {
       "path": "dashboard/production/creative/ads/fitwithjim/selections.template.json",
-      "bytes": 1433
+      "bytes": 2169
     }
   ],
   "validation": {
