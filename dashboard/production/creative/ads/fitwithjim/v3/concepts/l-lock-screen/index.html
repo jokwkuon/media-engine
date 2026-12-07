@@ -1,0 +1,121 @@
+<!doctype html>
+<!--
+  FitWithJim v3 · Learning test L · "Lock Screen" (storyboard + motion study only; no sound, no full render)
+  Built on Direction B's grammar (concepts/b-say-the-set/index.html): window (clip-path) + camera (transform) in source
+  pixel space, one beat table, brand tokens from .agents/skills/media-engine-art-direction/brands/fitwithjim.json.
+  Footage: bundle asset f12_f13_lock_screen_leg_day_skipper_lock_screen_logging_video (synthetic persona leg_day_skipper),
+  sha256 862a25cd…be0, approval review_required → internal review only. One continuous take, src 16.6–23.5 s, no cuts.
+  Source pixel space is 1206x2622. Widget card: src x 42–1164, y 1765–2235. Never shown: status bar, clock/date, passcode
+  screen (src 0–4.6 s). What the take shows at src 17.5: reps 5 → 6; at src 19.93–20.2: after "Log 6 × 45 lb" the set
+  dots advance, a 2:30 rest timer appears and counts down, reps reset to 5. No finger or touch indicator is visible.
+  Known caveat: 45 lb is the empty-bar default caused by bundle finding fwj-015; it is shown, never promoted as ad type.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "FWJ Display"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 600; src: url("assets/fonts/InterDisplay-SemiBold.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 300; src: url("assets/fonts/InterDisplay-Light.ttf"); }
+  @font-face { font-family: "FWJ Text"; font-weight: 500; src: url("assets/fonts/Inter-Medium.ttf"); }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff;
+          font-family: "FWJ Display", sans-serif; font-feature-settings: "tnum" 1, "ss01" 1; }
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  /* TikTok rail: below y 840 every word (footage words too) stays inside x 124–780; above it, 124–960; all within y 288–1248 */
+  .win { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .cam { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform-origin: 0 0; }
+  .cam video { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; }
+  .kicker { position: absolute; left: 124px; top: 300px; font-weight: 600; font-size: 44px; letter-spacing: -0.005em; color: #8C8C8C; }
+  .head { position: absolute; left: 124px; width: 836px; font-weight: 900; font-size: 76px; line-height: 1.02; letter-spacing: -0.03em; }
+  .line { position: absolute; left: 124px; width: 650px; top: 776px; font-weight: 900; font-size: 76px; line-height: 1.02; letter-spacing: -0.03em; }
+  .label { position: absolute; left: 124px; top: 558px; font-family: "FWJ Text"; font-weight: 500; font-size: 28px; color: #8C8C8C; letter-spacing: 0.005em; }
+  .end-j { position: absolute; left: 124px; top: 392px; width: 416px; height: 520px; background: url("assets/brand/j-mark.png") center / contain no-repeat; }
+  .wordmark { position: absolute; left: 128px; width: 640px; top: 958px; text-align: left; font-size: 46px; letter-spacing: 0.62em; white-space: nowrap; }
+  .wordmark .l { font-weight: 300; } .wordmark .b { font-weight: 900; }
+  .tag { position: absolute; left: 124px; width: 650px; top: 1030px; text-align: left; font-weight: 700; font-size: 72px; letter-spacing: -0.025em; }
+  .cta { position: absolute; left: 126px; width: 650px; top: 1120px; text-align: left; font-weight: 700; font-size: 54px; letter-spacing: -0.01em; }
+  .url { position: absolute; left: 128px; width: 640px; top: 1188px; text-align: left; font-family: "FWJ Text"; font-weight: 500; font-size: 42px; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="9.9" data-fps="30">
+
+  <!-- L1–L3 0–6.9 · one continuous real take (src 16.6–23.5). Wide on the Lock Screen widget, then a push to its top row -->
+  <div id="l-s1" class="full">
+    <div id="l-w1" class="win"><div id="l-c1" class="cam">
+      <video id="l-v1" src="assets/footage/lock.mp4" data-start="0" data-duration="6.9" data-media-start="16.6" data-track-index="0" muted playsinline></video>
+    </div></div>
+  </div>
+
+  <!-- L1 0–2.9 · hook: advertising type above, the real widget below (beside, never on) -->
+  <div id="l-type1" class="clip full" data-start="0" data-duration="3.2" data-track-index="2">
+    <div id="l-type1-in">
+      <div class="kicker">On your Lock Screen</div>
+      <div class="head" style="top:352px">Log the set<br>right here.</div>
+    </div>
+  </div>
+
+  <!-- L2 4.1–5.2 / L3 5.2–6.9 · one line per beat, below the cropped strip -->
+  <div id="l-line2" class="clip line" data-start="4.1" data-duration="1.1" data-track-index="3">Logged.</div>
+  <div id="l-line3" class="clip line" data-start="5.2" data-duration="1.7" data-track-index="3">Rest starts itself.</div>
+
+  <div id="l-label" class="clip label" data-start="0" data-duration="6.9" data-track-index="4">Demo account · real app recording</div>
+
+  <!-- L4 6.9–9.9 · sign-off (Direction B's, tag changed): the official J, the wordmark, one line, the ask, the address -->
+  <div id="l-s4" class="clip full" data-start="6.9" data-duration="3" data-track-index="1">
+    <div id="l-j" class="end-j"></div>
+    <div id="l-wm" class="wordmark"><span class="l">FITWITH</span><span class="b">JIM</span></div>
+    <div id="l-tag" class="tag">Log, then rest.</div>
+    <div id="l-cta" class="cta">Join the waitlist</div>
+    <div id="l-url" class="url">fitwithjim.com</div>
+  </div>
+  <div id="l-dip" class="clip full" data-start="6.8" data-duration="0.1" data-track-index="5" style="background:#000;opacity:0.45"></div>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+  const camera = (s, sx, sy, fx, fy) => ({ scale: s, x: fx - sx * s, y: fy - sy * s });
+  const box = (t, r, b, l) => `inset(${t}px ${1080 - r}px ${1920 - b}px ${l}px)`;
+  const tl = gsap.timeline({ paused: true });
+  // Beat table (seconds, composition time; src = t + 16.6). reps 5→6 at 0.9 (src 17.5); log state change 3.33–3.6 (src 19.93–20.2).
+  const T = { headOut: 2.9, log: 3.33, push: 3.6, line2: 4.1, line3: 5.2, end: 6.9, j: 6.95, wm: 7.3, tag: 7.5, cta: 7.65, url: 7.75 };
+
+  // L1 wide: widget at 0.85, card top (src 603,1765) → (540,600). Card x 63–1017, y 600–1000. Words: name y 660,
+  // weight/reps row y 804 (x 262–818, above 840), "Log 6 × 45 lb" y 922 (x 406–678), "Do Not Disturb" y 1127 (x 384–699).
+  // Window y 548–1236, soft fade from 1100 so the Lock Screen's flashlight/camera row reads, then dissolves before 1248.
+  gsap.set("#l-c1", { transformOrigin: "0 0", ...camera(0.85, 603, 1765, 540, 600) });
+  gsap.set("#l-w1", { clipPath: box(548, 1080, 1236, 0),
+    webkitMaskImage: "linear-gradient(180deg,#000 0,#000 1100px,transparent 1236px)", maskImage: "linear-gradient(180deg,#000 0,#000 1100px,transparent 1236px)" });
+  tl.fromTo("#l-c1", camera(0.85, 603, 1765, 540, 600), { ...camera(0.87, 603, 1765, 540, 600), duration: T.push, ease: "none" }, 0); // slow push keeps frame 0 alive
+  tl.to("#l-type1-in", { y: -60, opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, T.headOut);
+
+  // L2 push (riskiest moment): the cause (the Log button, wide) is seen first; once the state has changed the camera pushes
+  // to the widget's top row at 1.3 so the advancing dots and the real 2:30 timer fill the beat. Window closes fast (0.3 s)
+  // from below so "Log 5 × 45 lb" leaves whole, never as half-words; it ends in the gap between the dots row and the buttons.
+  // Target: (603,1880) → (540,640). Card top 490; name y 581 (x 231–848); dots/timer y 660 (timer x 371–468); buttons from 724.
+  tl.to("#l-c1", { ...camera(1.3, 603, 1880, 540, 640), duration: 0.6, ease: "power2.inOut" }, T.push);
+  // v2 (after motion study v1): the 0.3 s close outran the 0.6 s camera and sliced the real timer row mid-move.
+  // Now the lower edge snaps to the gap under the dots/timer row (src y 1930 → frame 744 at scale 0.87: a clean crop, the
+  // button rows leave whole) and then rides that gap on the camera's own ease, ending at 706 (src 1930 at scale 1.3).
+  tl.set("#l-w1", { clipPath: box(548, 1080, 744, 0) }, T.push);
+  tl.to("#l-w1", { clipPath: box(440, 1080, 706, 0), duration: 0.6, ease: "power2.inOut" }, T.push);
+  // label: off during the move, then on the wallpaper strip above the card (y 446–480), never over UI
+  tl.to("#l-label", { opacity: 0, duration: 0.08 }, T.push).set("#l-label", { y: -110 }, T.push + 0.1).to("#l-label", { opacity: 1, duration: 0.2 }, T.push + 0.6);
+
+  tl.fromTo("#l-line2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.line2);
+  tl.fromTo("#l-line3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.line3);
+  tl.to("#l-line3", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, T.end - 0.15);
+
+  // L4: the J along its own slant, then the words in order
+  tl.fromTo("#l-j", { opacity: 0, x: -58, y: 150, filter: "blur(10px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.62, ease: "expo.out" }, T.j);
+  tl.fromTo("#l-wm span", { opacity: 0 }, { opacity: 1, duration: 0.22, stagger: 0.12, ease: "power2.out" }, T.wm);
+  tl.fromTo("#l-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.tag);
+  tl.fromTo("#l-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.cta);
+  tl.fromTo("#l-url", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T.url);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>
