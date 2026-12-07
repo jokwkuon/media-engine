@@ -1,0 +1,114 @@
+{
+  "id": "fwj-faceless-chatgpt-match-cut",
+  "title": "Recorded example: ChatGPT reply title match-cut to the FitWithJim suggestion card",
+  "recipe": "match-cut",
+  "status": "private review draft",
+  "approval": "owner recording, outside the bundle: no approval record exists; review only",
+  "claims_supported": [
+    "In one recorded run on Dec 7, 2026, after a Pull day was finished, a ChatGPT request asked FitWithJim to build today's workout from recent training and send it for review.",
+    "ChatGPT replied that 'Dec 7 · Lower Body' was in FitWithJim pending review.",
+    "FitWithJim then showed 'Review suggested workout · Dec 7 · Lower Body' on Today and a suggestion card labelled 'Suggested by your AI assistant' with Start workout, Save as plan and Decline."
+  ],
+  "claims_not_supported": [
+    "That the ChatGPT integration is available now: f21_chatgpt_proposal is pending in the bundle. This is a historical recording.",
+    "That the workout was started, saved or declined: the recording leaves the card without a choice on screen.",
+    "Adaptive targets, Watch, exercise replacement, cross-unit PRs."
+  ],
+  "identity_note": "The brief named 'ScreenRecording_12-07-2026 4.MP4'. That file is not on the USB, in C:\\Users\\USER or in WSL. This recipe uses the USB file whose content and timing match the brief (Pull day result, the ChatGPT request, Dec 7 · Lower Body under Review suggested workout at 1:45-1:49). Owner to confirm it is the same recording.",
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "sources": {
+    "chatgpt_recording": {
+      "sha256": "b8969d7ca18403fcb23a3b6584b0bf6025b17254bec8a922bb3630915c36abe5",
+      "label": "Recorded example",
+      "notes": "Owner iPhone screen recording, 1206x2622, variable frame rate (~60 fps), 328.74 s, no audio stream. Path lives in production-output/fwj-faceless/sources.local.json (git-ignored)."
+    }
+  },
+  "segments": [
+    { "source": "chatgpt_recording", "in": 22.0, "out": 24.37, "note": "Workout Results: Workout complete · Pull day · 1 min · 6 sets · 32 reps; Pull-Up 4 sets, Bicep Curl 2 sets." },
+    { "source": "chatgpt_recording", "in": 68.6, "out": 71.17, "note": "Sent request bubble + 'Working'. Cut 24.37-68.6 (results, app switch, Ask ChatGPT, a Discord notification at ~63-68.3, typing)." },
+    { "source": "chatgpt_recording", "in": 97.2, "out": 100.3, "note": "Reply streams in: 'Dec 7 · Lower Body is in FitWithJim, pending your review...' plus table. Cut 71.17-97.2: 'Listing Recent Workouts' wait. Ends before the auto-scroll at 100.33." },
+    { "source": "chatgpt_recording", "in": 105.4, "out": 106.67, "note": "FitWithJim Today: 'Review suggested workout · Dec 7 · Lower Body'. Cut 100.3-105.4: rest of the reply and the app switch." },
+    { "source": "chatgpt_recording", "in": 107.1, "out": 108.9, "hold": 2.6, "note": "Workout Suggestions card: Start workout / Save as plan / Decline. Cut 106.67-107.1: tap and push transition. Last frame held 2.6 s for reading (marked on screen)." }
+  ],
+  "masks": [
+    { "source": "chatgpt_recording", "from": 0, "to": 400, "x": 0, "y": 0, "w": 1206, "h": 160, "note": "status bar: clock, recording indicator, back-to-app link, signal, battery" }
+  ],
+  "layout": {
+    "window": { "x": 90, "y": 280, "w": 900, "h": 1400, "radius": 44 },
+    "source_pad": { "w": 1800, "h": 2800, "x": 297, "y": 89 },
+    "background": { "top": "#0B1712", "bottom": "#122A1E" },
+    "border": [70, 110, 88],
+    "border_alpha": 0.9
+  },
+  "camera": [
+    { "t": 0, "s": 0.76, "cx": 603, "cy": 1000, "note": "Pull day result, slow drift in" },
+    { "t": "seg1", "s": 0.79, "cx": 603, "cy": 1000 },
+    { "t": "seg1+0.001", "s": 1.0, "cx": 720, "cy": 850, "note": "request bubble" },
+    { "t": "seg2", "s": 1.0, "cx": 720, "cy": 850 },
+    { "t": "seg2+0.001", "s": 0.746, "cx": 603, "cy": 1150, "note": "full reply" },
+    { "t": "seg2+1.3", "s": 0.746, "cx": 603, "cy": 1150 },
+    { "t": "seg2+2.7", "s": 1.0, "cx": 412, "cy": 1143, "note": "push in: reply title lands at window (100, 560), 450 px wide" },
+    { "t": "seg3", "s": 1.0, "cx": 412, "cy": 1143 },
+    { "t": "seg3+0.001", "s": 1.3006, "cx": 486.1, "cy": 690.6, "note": "MATCH 1: Today subtitle 'Dec 7 · Lower Body' at the same window position and width" },
+    { "t": "seg4", "s": 1.3006, "cx": 486.1, "cy": 690.6 },
+    { "t": "seg4+0.001", "s": 0.8654, "cx": 514.4, "cy": 724.8, "note": "MATCH 2: suggestion card title at the same window position and width" },
+    { "t": "seg4+0.6", "s": 0.8654, "cx": 514.4, "cy": 724.8 },
+    { "t": "seg4+1.4", "s": 0.8, "cx": 603, "cy": 1070, "note": "pull back to the whole card: Start workout, Save as plan, Decline" },
+    { "t": "end", "s": 0.8, "cx": 603, "cy": 1070 }
+  ],
+  "styles": {
+    "margin": 90,
+    "headline": { "font": "Lato Black", "size": 80, "color": "#FFFFFF" },
+    "caption": { "font": "Lato", "size": 46, "bold": true, "color": "#FFFFFF" },
+    "kicker": { "font": "Lato Black", "size": 28, "color": "#FFFFFF", "spacing": 3 },
+    "pill": { "font": "Lato Black", "size": 30, "color": "#FFFFFF", "spacing": 2, "pad_x": 20, "pad_y": 12 },
+    "marker": { "font": "Lato", "size": 26, "bold": true, "color": "#B9C8BF" },
+    "panel": { "radius": 22, "pad": 22, "border_w": 0, "margin_l": 114, "margin_r": 114 },
+    "panel_text": { "font": "Lato", "size": 36, "bold": true, "color": "#1C1A12" },
+    "highlight": { "color": "#9BE3B8", "radius": 14, "border_w": 4 },
+    "tones": {
+      "neutral": { "fill": "#2A3D33", "text": "#E6F0EA" },
+      "muted": { "fill": "#A9C2B4", "text": "#0B1712" },
+      "recorded": { "fill": "#9BE3B8", "text": "#0B1712" },
+      "demo": { "fill": "#F4E3B2", "text": "#1C1A12" },
+      "chatgpt": { "fill": "#D7D2FF", "text": "#0B1712" }
+    }
+  },
+  "overlays": [
+    { "id": "label", "type": "pill", "tone": "recorded", "text": "Recorded example", "x": 90, "y": 64, "start": 0, "end": "end", "fade_in": 0 },
+    { "id": "provenance", "type": "marker", "text": "Dec 7, 2026 run · integration pending", "size": 28, "x": 990, "y": 74, "start": 0, "end": "end", "fade_in": 0 },
+    { "id": "hook", "type": "headline", "text": "Pull day: done.", "x": 90, "y": 136, "start": 0, "end": "seg1", "fade_in": 0 },
+    { "id": "ask", "type": "headline", "text": "Then, in ChatGPT:", "x": 90, "y": 136, "start": "seg1", "end": "seg2" },
+    { "id": "reply", "type": "headline", "text": "The reply.", "x": 90, "y": 136, "start": "seg2", "end": "seg3" },
+    { "id": "landed", "type": "headline", "text": "Waiting in FitWithJim.", "x": 90, "y": 136, "start": "seg3", "end": "seg4+1.0" },
+    { "id": "choice", "type": "headline", "text": "Start, save, or decline.", "x": 90, "y": 136, "start": "seg4+1.0", "end": "end" },
+    { "id": "cap1", "type": "caption", "kicker": "On screen", "text": "Workout complete · Pull day · 6 sets · 32 reps", "x": 90, "y": 1712, "start": 0.2, "end": "seg1" },
+    { "id": "prompt", "type": "caption", "kicker": "Recorded prompt", "kicker_tone": "recorded", "text": "“Use fitwithjim to make me today's workout based on my recent training and send it to fitwithjim for review.”", "size": 40, "x": 90, "y": 1700, "start": "seg1+0.1", "end": "seg2" },
+    { "id": "cap3", "type": "caption", "kicker": "ChatGPT", "kicker_tone": "chatgpt", "text": "“Dec 7 · Lower Body is in FitWithJim, pending your review.”", "x": 90, "y": 1712, "start": "seg2+0.3", "end": "seg3" },
+    { "id": "cap4", "type": "caption", "kicker": "FitWithJim · Today", "text": "Review suggested workout · Dec 7 · Lower Body", "x": 90, "y": 1712, "start": "seg3", "end": "seg4" },
+    { "id": "cap5", "type": "caption", "kicker": "FitWithJim · Suggested by your AI assistant", "text": "Start workout  ·  Save as plan  ·  Decline", "x": 90, "y": 1712, "start": "seg4", "end": "end" },
+    { "id": "match", "type": "highlight", "x": 176, "y": 798, "w": 478, "h": 84, "start": "seg2+2.5", "end": "seg4+0.55" },
+    { "id": "cut1", "type": "marker", "text": "44 s cut", "x": 990, "y": 244, "start": "seg1", "end": "seg1+0.9", "fade_in": 0 },
+    { "id": "cut2", "type": "marker", "text": "26 s wait cut", "x": 990, "y": 244, "start": "seg2", "end": "seg2+0.9", "fade_in": 0 },
+    { "id": "cut3", "type": "marker", "text": "5 s cut", "x": 990, "y": 244, "start": "seg3", "end": "seg3+0.9", "fade_in": 0 },
+    { "id": "cut4", "type": "marker", "text": "tap cut", "x": 990, "y": 244, "start": "seg4", "end": "seg4+0.9", "fade_in": 0 },
+    { "id": "hold", "type": "marker", "text": "held frame", "x": 990, "y": 244, "start": "seg4+1.8", "end": "end" },
+    { "id": "demo_prompt", "type": "panel", "enabled": false, "tone": "demo", "kicker": "Demo prompt · rewritten", "text": "", "x": 90, "y": 124, "w": 900, "h": 156, "start": 0, "end": "seg1" }
+  ],
+  "variants": {
+    "alt-prompt-1": {
+      "description": "Rewritten prompt shown first in a cream Demo prompt panel, then the recorded run (labelled Recorded example / Recorded prompt). Same plate.",
+      "overlays": {
+        "hook": { "enabled": false },
+        "demo_prompt": { "enabled": true, "text": "Plan today's workout from what I trained this week, then send it to FitWithJim." }
+      }
+    },
+    "alt-prompt-2": {
+      "description": "Second rewritten prompt, same treatment. Same plate.",
+      "overlays": {
+        "hook": { "enabled": false },
+        "demo_prompt": { "enabled": true, "text": "I just did pull-ups and curls. What should I train now? Put it in FitWithJim." }
+      }
+    }
+  }
+}

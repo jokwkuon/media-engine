@@ -1,0 +1,15 @@
+{
+  "duration": 9.9,
+  "bpm": 120,
+  "seed": 11,
+  "pull_dur": 0.8,
+  "beats": {
+    "iris": 2.35,
+    "yes": 2.56,
+    "logged": 3.65,
+    "pull": 3.95,
+    "dip": 6.8,
+    "j": 6.95
+  },
+  "note": "Beat times are the composition's own timeline times (concepts/b-say-the-set/index.html, const T). 'logged' = the real timer restart in frame (T.jump). Change both together."
+}

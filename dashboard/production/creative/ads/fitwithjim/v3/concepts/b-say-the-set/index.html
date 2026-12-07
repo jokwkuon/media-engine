@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  FitWithJim v3 · Direction B · "Say the set" (minimal product demonstration)
+  SPEC: ../../docs/03-art-direction-and-concepts.md. Brand tokens: .agents/skills/media-engine-art-direction/brands/fitwithjim.json
+  Footage: the bundle's real Siri recording (demo account), cropped and reframed, never retouched or recoloured.
+  Source pixel space is 1206x2622; camera() maps a source point to a frame point at a scale.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "FWJ Display"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 600; src: url("assets/fonts/InterDisplay-SemiBold.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 300; src: url("assets/fonts/InterDisplay-Light.ttf"); }
+  @font-face { font-family: "FWJ Text"; font-weight: 500; src: url("assets/fonts/Inter-Medium.ttf"); }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff;
+          font-family: "FWJ Display", sans-serif; font-feature-settings: "tnum" 1, "ss01" 1; }
+  .clip { }
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  /* Layout rule (TikTok rail): below y 840 every word stays inside x 120–780; above it, 120–960. This applies to
+     words inside the real footage too (HyperFrames check only sees HTML text, so footage crops are checked by hand). */
+  /* footage: an untimed window (clip-path) holding an untimed camera (transform) holding the timed video */
+  .win { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .cam { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform-origin: 0 0; }
+  .cam video { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; }
+  .kicker { position: absolute; left: 124px; top: 352px; font-weight: 600; font-size: 44px; letter-spacing: -0.005em; color: #8C8C8C; }
+  .nums { position: absolute; left: 126px; top: 400px; font-weight: 900; font-size: 236px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .nums .x { font-weight: 300; padding: 0 0.06em; }
+  /* the demo label sits directly on top of the footage it describes, never above the advertising numerals */
+  .label { position: absolute; left: 124px; top: 664px; font-family: "FWJ Text"; font-weight: 500; font-size: 28px; color: #8C8C8C; letter-spacing: 0.005em; }
+  .head { position: absolute; left: 124px; width: 650px; font-weight: 900; font-size: 76px; line-height: 1.02; letter-spacing: -0.03em; }
+  .yes { position: absolute; left: 192px; width: 696px; top: 380px; text-align: center; font-weight: 900; font-size: 360px; line-height: 1; letter-spacing: -0.05em; color: #000; }
+  .end-j { position: absolute; left: 124px; top: 392px; width: 416px; height: 520px; background: url("assets/brand/j-mark.png") center / contain no-repeat; }
+  .wordmark { position: absolute; left: 128px; width: 640px; top: 958px; text-align: left; font-size: 46px; letter-spacing: 0.62em; white-space: nowrap; }
+  .wordmark .l { font-weight: 300; } .wordmark .b { font-weight: 900; }
+  .tag { position: absolute; left: 124px; width: 650px; top: 1030px; text-align: left; font-weight: 700; font-size: 72px; letter-spacing: -0.025em; }
+  .cta { position: absolute; left: 126px; width: 650px; top: 1120px; text-align: left; font-weight: 700; font-size: 54px; letter-spacing: -0.01em; }
+  .url { position: absolute; left: 128px; width: 640px; top: 1188px; text-align: left; font-family: "FWJ Text"; font-weight: 500; font-size: 42px; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="9.9" data-fps="30">
+
+  <!-- S1 0–2.35 · the question: real Siri prompt over the real rest screen; the set, still grey -->
+  <div id="b-s1" class="full">
+    <div id="b-w1" class="win"><div id="b-c1" class="cam">
+      <video id="b-v1" class="clip" src="assets/footage/siri.mp4" data-start="0" data-duration="2.7" data-media-start="12.0" data-track-index="0" muted playsinline></video>
+    </div></div>
+  </div>
+
+  <!-- crop mask (not paint): the screen's own "Rest" label sits under the banner's lower-left corner and would show as a
+       cut fragment; a soft black edge hides it whole until the iris covers the frame (the slow push moves it) -->
+  <div id="b-restmask" data-layout-allow-overlap class="clip" data-start="0" data-duration="2.62" data-track-index="6"
+       style="position:absolute;left:0px;top:880px;width:236px;height:96px;background:linear-gradient(90deg,#000 0,#000 82%,rgba(0,0,0,0) 100%)"></div>
+  <div id="b-type" class="clip full" data-start="0" data-duration="4.4" data-track-index="2">
+    <div id="b-type-in">
+      <div class="kicker">Bench press · set 2</div>
+      <div id="b-nums-grey" class="nums" style="color:#5A5A5A">220<span class="x">×</span>5</div>
+      <div id="b-nums-white" class="nums" style="color:#FFFFFF">220<span class="x">×</span>5</div>
+    </div>
+  </div>
+
+  <!-- S2 2.35–3.4 (T.iris–T.proof) · the answer, as advertising type on a white flood (the recording itself is silent) -->
+  <div id="b-s2" data-layout-allow-overlap class="clip full" data-start="2.35" data-duration="1.05" data-track-index="3">
+    <div id="b-flood" class="full" style="background:#fff"></div>
+    <div id="b-yes" class="yes">Yes.</div>
+  </div>
+
+  <!-- S3 3.4–3.95 · the proof, real and in frame: the rest timer jumps 1:12 → 2:30 (src 18.1) as the set turns solid.
+       S4 3.95–6.9 · as it lands, the window opens upward onto Siri's real "Logged …" banner: back to your rest. -->
+  <div id="b-s3" class="full">
+    <div id="b-w3" class="win"><div id="b-c3" class="cam">
+      <video id="b-v3" class="clip" src="assets/footage/siri.mp4" data-start="3.4" data-duration="3.5" data-media-start="17.85" data-track-index="0" muted playsinline></video>
+    </div></div>
+  </div>
+  <div id="b-head4" class="clip head" data-start="4.7" data-duration="2.2" data-track-index="2" style="top:1150px">Back to your rest.</div>
+
+  <div id="b-label" class="clip label" data-start="0" data-duration="6.9" data-track-index="4">Demo account · real app recording, edited for time</div>
+
+  <!-- S5 6.9–9.9 (T.end–T.dur) · sign-off: the official J, the wordmark, one line, the ask, the address -->
+  <div id="b-s5" class="clip full" data-start="6.9" data-duration="3" data-track-index="1">
+    <div id="b-j" class="end-j"></div>
+    <div id="b-wm" class="wordmark"><span class="l">FITWITH</span><span class="b">JIM</span></div>
+    <div id="b-tag" class="tag">Log sets by voice.</div>
+    <div id="b-cta" class="cta">Join the waitlist</div>
+    <div id="b-url" class="url">fitwithjim.com</div>
+  </div>
+  <div id="b-dip" class="clip full" data-start="6.8" data-duration="0.1" data-track-index="5" style="background:#000;opacity:0.45"></div>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+  // camera(scale, srcX, srcY, frameX, frameY): place source point (srcX, srcY) at frame point (frameX, frameY)
+  const camera = (s, sx, sy, fx, fy) => ({ scale: s, x: fx - sx * s, y: fy - sy * s });
+  const box = (t, r, b, l) => `inset(${t}px ${1080 - r}px ${1920 - b}px ${l}px)`;
+  const tl = gsap.timeline({ paused: true });
+  // Beat table (seconds). The HTML data-start values and audio/cues.b-say-the-set.json follow it: change all three together.
+  // v10 (after blind review 2): S1 screen ends above y 1248, "est" fragment removed, edit disclosed in the label, stronger ask.
+  // v5 (2026-12-07, after blind review 1): footage words kept out of the TikTok rail, label moved onto the footage,
+  // the real timer restart shown in frame (T.jump), no horizontal crop on the pull, waitlist ask on the end card.
+  // The pull starts as Siri's banner lands (src 18.3): the banner is revealed whole, never sliced by the window edge.
+  const T = { iris: 2.35, yes: 2.56, proof: 3.4, jump: 3.65, pull: 3.95, exit: 4.0, head: 4.8, headOut: 6.75, end: 6.9,
+              j: 6.95, wm: 7.3, tag: 7.5, cta: 7.65, url: 7.75 };
+
+  // S1: Siri's prompt (src x 150–1012, y 160–285) at 0.87 on the 128 px grid line, ending at y 821 (above the rail);
+  // the real rest screen continues below and fades out before the caption zone. A slow push keeps frame 0 alive.
+  gsap.set("#b-c1", { transformOrigin: "0 0", ...camera(0.87, 150, 160, 128, 712) });
+  // the screen below fades out before y 1248 (platform caption band): only the top of the ring shows, no digits under the UI
+  gsap.set("#b-w1", { webkitMaskImage: "linear-gradient(180deg,#000 0,#000 1040px,transparent 1236px)", maskImage: "linear-gradient(180deg,#000 0,#000 1040px,transparent 1236px)" });
+  gsap.set("#b-w1", { clipPath: box(688, 1050, 1240, 20) });   // the banner card shows its own rounded left edge
+  tl.fromTo("#b-c1", camera(0.87, 150, 160, 128, 712), { ...camera(0.9, 150, 160, 128, 712), duration: T.iris, ease: "none" }, 0);
+  gsap.set("#b-nums-white", { clipPath: "inset(0% 100% 0% 0%)" });
+
+  // S2: white iris from "Say yes", then the word
+  tl.fromTo("#b-flood", { clipPath: "circle(0px at 693px 760px)" }, { clipPath: "circle(2300px at 693px 760px)", duration: 0.26, ease: "power3.in" }, T.iris);
+  tl.fromTo("#b-yes", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, T.yes);
+
+  // S3: the rest ring (src centre 603, 876) at 0.75, centred under the numerals; window top at 700 hides the banner.
+  // Ring spans x 210–730, y 730–1250. At T.jump the real timer restarts and the numerals fill white with it.
+  gsap.set("#b-c3", { transformOrigin: "0 0", ...camera(0.75, 603, 876, 470, 990) });
+  gsap.set("#b-w3", { clipPath: box(700, 1080, 1920, 0) });
+  gsap.set("#b-s3", { clipPath: "inset(0px 0px 630px 0px)" });   // bottom edge y 1290 (S3); moves to 1130 with the pull
+  tl.fromTo("#b-nums-white", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power2.inOut" }, T.jump - 0.04);
+
+  // S4: type leaves; the window opens upward (full width throughout, so no word is ever cut sideways) while the camera
+  // rises to Siri's real banner: "Logged 5 reps at 220 pounds. Next is … Rest 150 seconds." at 0.75 (x 189–889, above y 840).
+  tl.to("#b-type-in", { y: -80, opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, T.exit);
+  tl.to("#b-w3", { clipPath: box(330, 1080, 1920, 0), duration: 0.3, ease: "power3.out" }, T.pull);   // top opens fast: no half-revealed sentence is readable
+  // the bottom edge rides with the camera (same ease and duration): the ring stays whole and the app's ±15s/Skip row,
+  // which rises from y 1308 to 1177, stays hidden below it the whole way (round-3 blind review: it flashed at y 1201–1289)
+  tl.fromTo("#b-s3", { clipPath: "inset(0px 0px 630px 0px)" }, { clipPath: "inset(0px 0px 790px 0px)", duration: 0.8, ease: "power2.inOut" }, T.pull);
+  tl.to("#b-c3", { ...camera(0.75, 603, 205, 540, 356), duration: 0.8, ease: "power2.inOut" }, T.pull);
+  tl.to("#b-label", { opacity: 0, duration: 0.1 }, T.pull).set("#b-label", { y: -370 }, T.pull + 0.1).to("#b-label", { opacity: 1, duration: 0.2 }, T.pull + 0.75);  // never crosses the real banner
+  tl.fromTo("#b-head4", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.head);
+  tl.to("#b-head4", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, T.headOut);
+
+  // S5: the J arrives along its own slant, then the words in order; the ask is white, the address light grey
+  tl.fromTo("#b-j", { opacity: 0, x: -58, y: 150, filter: "blur(10px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.62, ease: "expo.out" }, T.j);
+  tl.fromTo("#b-wm span", { opacity: 0 }, { opacity: 1, duration: 0.22, stagger: 0.12, ease: "power2.out" }, T.wm);
+  tl.fromTo("#b-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.tag);
+  tl.fromTo("#b-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.cta);
+  tl.fromTo("#b-url", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T.url);
+
+  // the demo label belongs to footage only: off while the white "Yes." card is up
+  tl.to("#b-label", { opacity: 0, duration: 0.01 }, T.iris + 0.17).to("#b-label", { opacity: 1, duration: 0.01 }, T.proof);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>

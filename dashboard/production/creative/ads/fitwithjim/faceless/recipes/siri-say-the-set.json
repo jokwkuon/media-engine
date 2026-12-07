@@ -1,0 +1,88 @@
+{
+  "id": "fwj-faceless-siri-say-the-set",
+  "title": "Say the Set: Siri logs 5 reps at 220 lb",
+  "recipe": "say-the-set",
+  "status": "private review draft",
+  "approval": "review_required (unchanged; this file never grants approval)",
+  "claims_supported": [
+    "On this build, a Siri Shortcut named fitwithjim confirmed a planned set (\"5 reps at 220 pounds? Say yes, or what changed.\") and then reported it logged.",
+    "After logging, the rest timer restarted at 2:30 and Up next advanced from Set 2 to Set 3 (220 lb x 5).",
+    "Footage is synthetic persona data (demo_lb_nerd), labelled Demo data."
+  ],
+  "claims_not_supported": [
+    "What the user said: the clip has no audio and no on-screen transcript of the reply.",
+    "Hands-free or no-touch invocation: the clip does not show how Siri was invoked.",
+    "Watch, adaptive targets, exercise replacement, cross-unit PRs."
+  ],
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "sources": {
+    "siri": {
+      "asset_id": "f10_f11_siri_logging_demo_lb_nerd_siri_bench_220_video",
+      "sha256": "f3f4b0ea6e7ed323fff0a0c897d3292fb16f96688f2f1b8dc832ee65e0b53576",
+      "label": "Demo data",
+      "notes": "1206x2622, 30 fps, 28.0 s, no audio stream. Bundle fitwithjim_capture_2026_12_07."
+    }
+  },
+  "segments": [
+    { "source": "siri", "in": 7.4, "out": 14.6, "note": "Rest 1:22, Up next Set 2 220 lb x 5. Siri orb opens 7.867. Confirmation fully legible 12.100." },
+    { "source": "siri", "in": 18.267, "out": 26.267, "note": "Cut 14.600-18.267: rest of the confirmation hold (to 17.600) and Siri processing (17.633-18.233, status bar flickers back). 'Logged 5 reps at 220 pounds...' fully legible 18.400; timer restarts at 2:30; Up next Set 3." }
+  ],
+  "masks": [
+    { "source": "siri", "from": 7.4, "to": 11.5, "x": 0, "y": 15, "w": 345, "h": 140, "note": "status bar clock and focus icon" },
+    { "source": "siri", "from": 7.4, "to": 11.5, "x": 855, "y": 15, "w": 351, "h": 140, "note": "status bar icons (airplane, wifi, battery)" },
+    { "source": "siri", "from": 11.5, "to": 12.1, "x": 0, "y": 20, "w": 215, "h": 130, "note": "compact status bar while Siri collapses into the island" },
+    { "source": "siri", "from": 11.5, "to": 12.1, "x": 1000, "y": 20, "w": 206, "h": 130, "note": "compact status bar icons" }
+  ],
+  "layout": {
+    "window": { "x": 90, "y": 280, "w": 900, "h": 1400, "radius": 44 },
+    "source_pad": { "w": 1800, "h": 2800, "x": 297, "y": 89 },
+    "background": { "top": "#0B1712", "bottom": "#122A1E" },
+    "border": [70, 110, 88],
+    "border_alpha": 0.9
+  },
+  "camera": [
+    { "t": 0, "s": 0.746, "cx": 603, "cy": 938, "note": "full width, top of screen: orb, timer, Up next Set 2" },
+    { "t": "seg0+4.3", "s": 0.746, "cx": 603, "cy": 938 },
+    { "t": "seg0+5.0", "s": 0.86, "cx": 603, "cy": 946, "note": "punch-in on the Siri banner as the confirmation appears" },
+    { "t": "seg1+3.4", "s": 0.86, "cx": 603, "cy": 946, "note": "hold on 'Logged 5 reps at 220 pounds' for reading" },
+    { "t": "seg1+4.4", "s": 0.619, "cx": 603, "cy": 1130, "note": "pull back to the full next state: timer 2:30, Up next Set 3" },
+    { "t": "end", "s": 0.619, "cx": 603, "cy": 1130 }
+  ],
+  "styles": {
+    "margin": 90,
+    "headline": { "font": "Lato Black", "size": 86, "color": "#FFFFFF", "spacing": 0 },
+    "caption": { "font": "Lato", "size": 48, "bold": true, "color": "#FFFFFF" },
+    "kicker": { "font": "Lato Black", "size": 28, "color": "#FFFFFF", "spacing": 3 },
+    "pill": { "font": "Lato Black", "size": 30, "color": "#FFFFFF", "spacing": 2, "pad_x": 20, "pad_y": 12 },
+    "marker": { "font": "Lato", "size": 26, "bold": true, "color": "#B9C8BF" },
+    "panel": { "radius": 22, "pad": 28, "border_w": 0, "margin_l": 118, "margin_r": 118 },
+    "panel_text": { "font": "Lato", "size": 40, "bold": true, "color": "#1C1A12" },
+    "highlight": { "color": "#9BE3B8", "radius": 14, "border_w": 4 },
+    "tones": {
+      "neutral": { "fill": "#2A3D33", "text": "#E6F0EA" },
+      "muted": { "fill": "#A9C2B4", "text": "#0B1712" },
+      "demo_data": { "fill": "#F2C14E", "text": "#1C1A12" },
+      "recorded": { "fill": "#9BE3B8", "text": "#0B1712" },
+      "demo": { "fill": "#F4E3B2", "text": "#1C1A12" },
+      "siri": { "fill": "#9FC6FF", "text": "#0B1712" }
+    }
+  },
+  "overlays": [
+    { "id": "label", "type": "pill", "tone": "demo_data", "text": "Demo data", "x": 90, "y": 64, "start": 0, "end": "end", "fade_in": 0 },
+    { "id": "hook", "type": "headline", "text": "Just say the set.", "x": 90, "y": 136, "start": 0, "end": "seg0+4.5", "fade_in": 0 },
+    { "id": "beat2", "type": "headline", "text": "Siri checks it back.", "x": 90, "y": 136, "start": "seg0+4.5", "end": "seg1" },
+    { "id": "payoff", "type": "headline", "text": "Logged.", "x": 90, "y": 136, "start": "seg1", "end": "seg1+3.6" },
+    { "id": "next", "type": "headline", "text": "Next set's ready.", "x": 90, "y": 136, "start": "seg1+3.65", "end": "end" },
+    { "id": "cap1", "type": "caption", "kicker": "On screen", "text": "Up next: Barbell Bench Press · Set 2 · 220 lb × 5", "x": 90, "y": 1712, "start": 0.4, "end": "seg0+4.5" },
+    { "id": "cap2", "type": "caption", "kicker": "Siri", "kicker_tone": "siri", "text": "“5 reps at 220 pounds? Say yes, or what changed.”", "x": 90, "y": 1712, "start": "seg0+4.7", "end": "seg1" },
+    { "id": "cap3", "type": "caption", "kicker": "Siri", "kicker_tone": "siri", "text": "“Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4.”", "x": 90, "y": 1712, "start": "seg1+0.05", "end": "seg1+3.6" },
+    { "id": "cap4", "type": "caption", "kicker": "Up next", "text": "Set 3 · 220 lb × 5 · rest timer back to 2:30", "x": 90, "y": 1712, "start": "seg1+3.65", "end": "end" },
+    { "id": "cut", "type": "marker", "text": "3.7 s cut", "x": 990, "y": 244, "start": "seg1", "end": "seg1+0.9", "fade_in": 0 }
+  ],
+  "variants": {
+    "hook-b": {
+      "description": "Alternate hook text only; same plate.",
+      "overlays": { "hook": { "text": "Mid-rest? Say it." } }
+    }
+  }
+}
