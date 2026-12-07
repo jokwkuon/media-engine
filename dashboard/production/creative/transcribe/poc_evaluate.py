@@ -38,11 +38,14 @@ class Stub:
 def main():
     p = argparse.ArgumentParser(); p.add_argument("dir"); p.add_argument("--engine", default="faster-whisper")
     p.add_argument("--model", default="small.en"); p.add_argument("--model-dir"); p.add_argument("--out", required=True)
+    p.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"])
+    p.add_argument("--compute-type", default=None, help="default int8 on cpu, float16 on cuda")
     a = p.parse_args(); d = Path(a.dir); truth = json.loads((d / "truth.json").read_text())
     if a.engine == "stub":
         stub = Stub(truth); onset.transcribe = lambda _m, path, language="en": stub.words(path); model = None
     else:
-        t0 = time.time(); model = onset.load_model(a.model, a.model_dir); load_s = time.time() - t0
+        t0 = time.time(); model = onset.load_model(a.model, a.model_dir, a.device,
+                                                   a.compute_type or ("float16" if a.device == "cuda" else "int8")); load_s = time.time() - t0
     rows = []
     for t in truth:
         t0 = time.time(); r = onset.analyse(model, d / t["file"], t["line"]); secs = time.time() - t0
@@ -66,7 +69,7 @@ def main():
                 "suggestedMaxAbsErrFrames": max(errs) if errs else None,
                 "whisperOnlyWithin2Frames": round(sum(e <= 2 for e in werrs) / len(rs), 3),
                 "whisperOnlyMedianAbsErrFrames": statistics.median(werrs) if werrs else None}
-    report = {"engine": a.engine, "model": None if a.engine == "stub" else a.model,
+    report = {"engine": a.engine, "model": None if a.engine == "stub" else a.model, "device": a.device,
               "modelLoadSeconds": None if a.engine == "stub" else round(load_s, 1),
               "overall": summ(lambda x: True),
               "bySnr": {str(s): summ(lambda x, s=s: x["snr_db"] == s) for s in sorted({x["snr_db"] for x in rows}, key=lambda v: -1 if v is None else v)},

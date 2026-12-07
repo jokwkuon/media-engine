@@ -83,7 +83,7 @@ def analyse(model, path, expect=None):
     return out
 
 
-def load_model(name, model_dir=None, device="auto", compute_type="int8"):
+def load_model(name, model_dir=None, device="cpu", compute_type="int8"):
     from faster_whisper import WhisperModel
     return WhisperModel(model_dir or name, device=device, compute_type=compute_type)
 
@@ -94,7 +94,8 @@ def main():
     p.add_argument("--expect", help="the line the take should contain")
     p.add_argument("--model", default="small.en")
     p.add_argument("--model-dir", help="local CTranslate2 model folder (offline)")
-    p.add_argument("--device", default="auto")
+    p.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"],
+                   help="cpu (default) works everywhere; cuda needs CUDA 12 cuBLAS + cuDNN 9 (see README)")
     p.add_argument("--compute-type", default="int8")
     p.add_argument("--out", required=True)
     a = p.parse_args()
