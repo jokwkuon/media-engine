@@ -7,9 +7,10 @@ on:
       dry_run:
         description: Show changes without importing or pushing
         type: boolean
-        default: false
-  schedule:
-    - cron: "23 */3 * * *"
+        default: true
+  # Manual only until the owner approves scheduled runs. To enable, add:
+  # schedule:
+  #   - cron: "23 */3 * * *"
 permissions:
   contents: read
 concurrency:

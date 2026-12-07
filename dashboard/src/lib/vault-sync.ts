@@ -1,6 +1,6 @@
 // Sync engine shared by scripts/obsidian-sync.mts and tests. Node only.
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { dirname, join, relative, sep } from "node:path";
+import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { basename, dirname, join, relative, sep } from "node:path";
 import { resolveBrandContext } from "./brand-context.ts";
 import {
   MANAGED_ROOT, INBOX_ROOT, brandNote, classifyInboxNote, competitorNote, decisionNote, importReport, mergeManagedNote,
@@ -13,7 +13,7 @@ export type SyncSource = {
   rows<T>(table: string, columns: string, optional?: boolean): Promise<T[]>;
   importNote(args: Record<string, string>): Promise<{ status: string; contentItemId: string | null }>;
 };
-export type SyncOptions = { vaultDir: string; vaultName: string; defaultBrand?: string; dryRun?: boolean; importOnly?: boolean; exportOnly?: boolean; log?: (line: string) => void };
+export type SyncOptions = { vaultDir: string; vaultName: string; defaultBrand?: string; dryRun?: boolean; importOnly?: boolean; exportOnly?: boolean; overwriteConflicts?: boolean; log?: (line: string) => void };
 
 export async function runVaultSync(db: SyncSource, options: SyncOptions) {
   const { vaultDir, vaultName, defaultBrand, dryRun = false } = options;
@@ -64,13 +64,19 @@ export async function runVaultSync(db: SyncSource, options: SyncOptions) {
     const vaultContext = await db.rows<{ brand_id: string; vault_path: string; title: string; kind: string }>("vault_notes", "brand_id,vault_path,title,kind", true);
 
     // Existing managed notes, found by id so renamed or moved notes keep their place.
+    // A copied note shares an id. Neither copy is updated until one is removed, so nothing is overwritten by guesswork.
     const existing = new Map<string, { path: string; raw: string }>();
+    const ambiguous = new Map<string, string[]>();
     const taken = new Set<string>();
-    for (const file of await walk(join(vaultDir, MANAGED_ROOT))) {
+    for (const file of (await walk(join(vaultDir, MANAGED_ROOT))).sort()) {
       const raw = await readFile(file, "utf8"), id = parseNote(raw).frontmatter.media_engine_id;
       taken.add(vaultPath(file).toLowerCase());
-      if (typeof id === "string" && id) existing.set(id, { path: vaultPath(file), raw });
+      if (typeof id !== "string" || !id) continue;
+      if (existing.has(id)) ambiguous.set(id, [...(ambiguous.get(id) ?? [existing.get(id)!.path]), vaultPath(file)]);
+      else existing.set(id, { path: vaultPath(file), raw });
     }
+    const duplicates = [...ambiguous.values()].flat();
+    for (const paths of ambiguous.values()) log("duplicate media_engine_id in " + paths.join(", ") + "; left unchanged until one copy is removed");
     const paths = new Map<string, string>();
     const place = (note: ManagedNote) => {
       const found = existing.get(note.key)?.path;
@@ -101,21 +107,28 @@ export async function runVaultSync(db: SyncSource, options: SyncOptions) {
     if (results.length) { const report = importReport(results); place(report); notes.push(report); }
 
     let written = 0;
+    const conflicts: string[] = [];
     for (const note of notes) {
       const path = paths.get(note.key)!;
+      if (!path.startsWith(MANAGED_ROOT + "/")) throw new Error("Refusing to write outside " + MANAGED_ROOT + ": " + path);
+      if (ambiguous.has(note.key)) continue;
       const before = existing.get(note.key)?.raw ?? null;
-      const after = mergeManagedNote(before, note);
-      if (after === before) continue;
+      const merged = mergeManagedNote(before, note, { overwriteConflicts: options.overwriteConflicts });
+      if (merged.conflict) { conflicts.push(path); log("conflict " + path + ": the Media Engine block was edited by hand; left unchanged"); continue; }
+      if (merged.text === before) continue;
       written++;
       log((before === null ? "create " : "update ") + path);
-      if (path.startsWith(INBOX_ROOT + "/")) throw new Error("Refusing to write inside Inbox: " + path);
       if (!dryRun) {
+        // Write a hidden temporary file, then rename, so an interrupted run never leaves a half-written note.
         const full = join(vaultDir, ...path.split("/"));
+        const temp = join(dirname(full), ".media-engine-" + process.pid + "-" + basename(full));
         await mkdir(dirname(full), { recursive: true });
-        await writeFile(full, after, "utf8");
+        await writeFile(temp, merged.text, "utf8");
+        await rename(temp, full);
       }
     }
-    log((dryRun ? "Dry run: " : "") + written + " of " + notes.length + " managed notes changed.");
+    log((dryRun ? "Dry run: " : "") + written + " of " + notes.length + " managed notes changed" + (conflicts.length ? ", " + conflicts.length + " conflicts" : "") + (duplicates.length ? ", " + duplicates.length + " duplicates ignored" : "") + ".");
+    return { results, conflicts, duplicates, written, failed: results.some(r => "error" in r) };
   }
-  return { results, failed: results.some(r => "error" in r) };
+  return { results, conflicts: [] as string[], duplicates: [] as string[], written: 0, failed: results.some(r => "error" in r) };
 }

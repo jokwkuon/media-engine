@@ -3,7 +3,7 @@
 //   Supabase     -> "Media Engine/" notes: research, decisions, production reviews, brands
 // Runs as a signed-in Media Engine user, so row level security applies.
 //
-//   node --experimental-strip-types scripts/obsidian-sync.mts --vault <dir> [--dry-run] [--default-brand <name>]
+//   node --experimental-strip-types scripts/obsidian-sync.mts --vault <dir> [--dry-run] [--default-brand <name>] [--import-only|--export-only] [--overwrite-conflicts]
 import { createClient } from "@supabase/supabase-js";
 import { parseArgs } from "node:util";
 import { runVaultSync } from "../src/lib/vault-sync.ts";
@@ -11,6 +11,7 @@ import { runVaultSync } from "../src/lib/vault-sync.ts";
 const { values: args } = parseArgs({ options: {
   vault: { type: "string" }, "vault-name": { type: "string" }, "default-brand": { type: "string" },
   "dry-run": { type: "boolean", default: false }, "export-only": { type: "boolean", default: false }, "import-only": { type: "boolean", default: false },
+  "overwrite-conflicts": { type: "boolean", default: false },
 } });
 const env = process.env;
 const vaultDir = args.vault ?? env.OBSIDIAN_VAULT_DIR;
@@ -44,6 +45,6 @@ const sync = await runVaultSync({
     if (error) throw new Error(error.message);
     return data;
   },
-}, { vaultDir: vaultDir!, vaultName, defaultBrand, dryRun, importOnly: args["import-only"], exportOnly: args["export-only"] });
+}, { vaultDir: vaultDir!, vaultName, defaultBrand, dryRun, importOnly: args["import-only"], exportOnly: args["export-only"], overwriteConflicts: args["overwrite-conflicts"] });
 await supabase.auth.signOut();
 if (sync.failed) process.exitCode = 1;

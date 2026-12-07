@@ -81,11 +81,12 @@ export function classifyInboxNote(input: { path: string; raw: string; brands: Br
   if (!path.startsWith(INBOX_ROOT + "/") || !path.endsWith(".md")) return { path, skipped: "Outside Inbox" };
   if (IGNORED_INBOX.has(path)) return { path, skipped: "Inbox instructions" };
   const { frontmatter, body } = parseNote(raw);
+  // Explicit opt-in: media_engine: idea | brand-context, or tag media-engine/idea | media-engine/brand-context.
   const control = nameKey(asText(frontmatter.media_engine));
-  if (control === "ignore" || control === "skip") return { path, skipped: "Marked media_engine: ignore" };
-  const tags = [...asList(frontmatter.tags), ...asList(frontmatter.tag), ...Array.from(body.matchAll(/(?:^|\s)#([\w/-]+)/g), m => m[1])].map(nameKey);
-  const type = nameKey(asText(frontmatter.type) || asText(frontmatter.media_engine));
-  const kind = type === "brandcontext" || type === "context" || type === "brand" || tags.includes("brandcontext") ? "brand_context" : "content_idea";
+  const tags = [...asList(frontmatter.tags), ...asList(frontmatter.tag), ...Array.from(body.matchAll(/(?:^|\s)#([\w/-]+)/g), m => m[1])].map(t => t.toLowerCase());
+  const kind = control === "idea" || control === "contentidea" || tags.includes("media-engine/idea") ? "content_idea"
+    : control === "brandcontext" || tags.includes("media-engine/brand-context") ? "brand_context" : null;
+  if (kind === null) return { path, skipped: control ? "Unrecognized media_engine value" : "Not opted in" };
   const brandText = asText(frontmatter.brand) || input.defaultBrand || "";
   const brand = brandText ? brands.find(b => nameKey(b.name) === nameKey(wikiTarget(brandText))) : undefined;
   if (!brand) return { path, skipped: brandText ? "Unknown brand: " + wikiTarget(brandText) : "No brand: add brand: <name> to the note's properties" };
@@ -103,28 +104,62 @@ export function classifyInboxNote(input: { path: string; raw: string; brands: Br
 /** Windows-safe file name for a note title. */
 export function safeFileName(title: string) {
   const cleaned = title.normalize("NFKC").replace(/[\\/:*?"<>|#^[\]\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().replace(/[. ]+$/, "");
-  return (cleaned || "Untitled").slice(0, 120);
+  if (/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(cleaned)) return cleaned + " note";
+  if (cleaned.length <= 80) return cleaned || "Untitled";
+  const cut = cleaned.slice(0, 80), space = cut.lastIndexOf(" ");
+  return (space > 40 ? cut.slice(0, space) : cut).replace(/[. ]+$/, "");
 }
 
 export type ManagedNote = { key: string; folder: string; title: string; frontmatter: Frontmatter; block: string; starter?: string };
 
-/**
- * Rewrites only Media Engine's own properties and the block between the markers.
- * Other properties and anything written outside the block are preserved.
- */
-export function mergeManagedNote(existing: string | null, note: ManagedNote) {
-  const managed: Frontmatter = { media_engine_id: note.key, ...note.frontmatter };
-  const block = BLOCK_START + "\n" + note.block.trim() + "\n" + BLOCK_END;
-  if (existing === null) {
-    return serializeFrontmatter(managed) + "\n" + block + "\n" + (note.starter ? "\n" + note.starter.trim() + "\n" : "");
+const MANAGED_PREFIX = "media_engine_";
+const HASH_KEY = MANAGED_PREFIX + "block_sha256";
+
+/** Splits raw frontmatter into top-level property blocks, keeping each block's text exactly. */
+function propertyBlocks(raw: string) {
+  const blocks: { key: string | null; text: string }[] = [];
+  for (const lineText of raw.split("\n")) {
+    const top = /^([^\s#:-][^:]*):(?:\s|$)/.exec(lineText);
+    if (top || !blocks.length) blocks.push({ key: top ? top[1].trim() : null, text: lineText });
+    else blocks[blocks.length - 1].text += "\n" + lineText;
   }
-  const { frontmatter, body } = parseNote(existing);
-  const kept = Object.fromEntries(Object.entries(frontmatter).filter(([key]) => key !== "media_engine_id" && !(key in note.frontmatter)));
+  return blocks;
+}
+
+export type MergeResult = { text: string; conflict: boolean };
+
+/**
+ * Rewrites only Media Engine's own properties (prefixed media_engine_) and the
+ * block between the markers. Other properties are kept byte for byte, as is
+ * anything written outside the block. If the block was edited by hand since the
+ * last sync, the note is left unchanged and reported as a conflict.
+ */
+export function mergeManagedNote(existing: string | null, note: ManagedNote, options: { overwriteConflicts?: boolean } = {}): MergeResult {
+  const inner = note.block.trim();
+  const managed: Frontmatter = { [MANAGED_PREFIX + "id"]: note.key };
+  for (const [key, value] of Object.entries(note.frontmatter)) managed[key.startsWith(MANAGED_PREFIX) ? key : MANAGED_PREFIX + key] = value;
+  managed[HASH_KEY] = sha256(inner);
+  const block = BLOCK_START + "\n" + inner + "\n" + BLOCK_END;
+  const managedText = serializeFrontmatter(managed).slice(4, -5);
+  if (existing === null) {
+    return { conflict: false, text: "---\n" + managedText + "\n---\n\n" + block + "\n" + (note.starter ? "\n" + note.starter.trim() + "\n" : "") };
+  }
+  const text = existing.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const match = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text);
+  const rawProps = match ? match[1] : "";
+  const body = match ? text.slice(match[0].length) : text;
   const start = body.indexOf(BLOCK_START), end = body.indexOf(BLOCK_END);
+  if (start >= 0 && end > start && !options.overwriteConflicts) {
+    const current = body.slice(start + BLOCK_START.length, end).trim();
+    const recorded = parseNote(text).frontmatter[HASH_KEY];
+    if (typeof recorded === "string" && recorded !== sha256(current) && current !== inner) return { conflict: true, text: existing };
+  }
+  const kept = propertyBlocks(rawProps).filter(b => !(b.key && b.key.startsWith(MANAGED_PREFIX))).map(b => b.text).join("\n").replace(/^\n+|\n+$/g, "");
   const nextBody = start >= 0 && end > start
     ? body.slice(0, start) + block + body.slice(end + BLOCK_END.length)
     : "\n" + block + "\n" + (body.trim() ? "\n" + body.replace(/^\n+/, "") : "");
-  return serializeFrontmatter({ ...managed, ...kept }) + nextBody;
+  const merged = "---\n" + managedText + (kept ? "\n" + kept : "") + "\n---\n" + nextBody;
+  return { conflict: false, text: merged === text ? existing : merged };
 }
 
 // ---------- Rendering ----------
@@ -233,7 +268,7 @@ export function brandNote(brand: BrandRow, context: Record<string, unknown>, imp
     key: "brand:" + brand.id, folder: MANAGED_ROOT + "/Brands", title: brand.name,
     frontmatter: { media_engine_type: "brand", status: brand.status },
     block: [
-      "# " + fence(brand.name), "", line("Niche", brand.niche), line("Audience", brand.audience), line("Tone", typeof context.tone === "string" ? context.tone : null),
+      "# " + fence(brand.name), "", line("Context source", typeof context.directionStatus === "string" ? context.directionStatus + (typeof context.directionVersion === "string" ? " (" + context.directionVersion + ")" : "") : null), line("Niche", brand.niche), line("Audience", brand.audience), line("Tone", typeof context.tone === "string" ? context.tone : null),
       ...section("Product facts", list("productFacts")), ...section("Campaign goals", list("campaignGoals")), ...section("Content pillars", list("contentPillars")),
       ...section("Claims to avoid", list("prohibitedClaims")), ...section("Creative decisions", list("creativeDecisions")),
       ...section("Brand context from the vault", imported.map(n => "[[" + n.path.replace(/\.md$/, "") + "|" + n.title + "]]")),
@@ -255,7 +290,7 @@ export function importReport(results: ImportResult[]): ManagedNote {
     frontmatter: { media_engine_type: "import-report" },
     block: [
       "# Inbox imports", "",
-      "Notes in Inbox become draft content ideas, or brand context when tagged `#brand-context` or given `type: brand-context`. Set `brand:` in the note's properties. Add `media_engine: ignore` to skip a note. Media Engine never edits Inbox.", "",
+      "Only Inbox notes that opt in are imported: set `media_engine: idea` (draft content idea) or `media_engine: brand-context` in the note's properties, or tag it `#media-engine/idea` or `#media-engine/brand-context`. Set `brand:` too. Other notes are listed as not opted in. Media Engine never edits Inbox.", "",
       "| Note | Status | Result |", "|---|---|---|", ...(rows.length ? rows : ["| None | | |"]),
     ].join("\n"),
   };

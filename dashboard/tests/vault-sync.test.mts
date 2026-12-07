@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -17,11 +17,12 @@ const tables: Record<string, unknown[]> = {
   production_jobs: [{ id: "j1", brand_id: "b1", kind: "video", revision_id: "d1" }],
 };
 
-function source() {
+function source(failOn?: string) {
   const imported = new Map<string, { sha: string; status: string }>();
   const db: SyncSource = {
     async rows<T>(table: string) { return (tables[table] ?? []) as T[]; },
     async importNote(args) {
+      if (args.note_path === failOn) throw new Error("network down");
       const prior = imported.get(args.note_path);
       const status = !prior ? "created" : prior.sha === args.note_sha256 ? "unchanged" : "updated";
       imported.set(args.note_path, { sha: args.note_sha256, status });
@@ -40,20 +41,29 @@ async function files(dir: string, base = dir): Promise<string[]> {
   return out.sort();
 }
 
-test("syncs both ways without touching Inbox and settles on a second run", async () => {
+const inbox = {
+  "Inbox/Capture here.md": "# Capture here\n",
+  "Inbox/Bench idea.md": "---\nmedia_engine: idea\nbrand: FitWithJim\n---\n# Bench idea\nOpen on the bar.",
+  "Inbox/Voice.md": "---\nmedia_engine: brand-context\nbrand: FitWithJim\n---\nNo hype.",
+  "Inbox/Raw research.md": "---\nbrand: FitWithJim\n---\nA capture that did not opt in.",
+};
+async function freshVault() {
   const vault = await mkdtemp(join(tmpdir(), "vault-"));
+  await mkdir(join(vault, "Inbox"), { recursive: true });
+  for (const [p, raw] of Object.entries(inbox)) await writeFile(join(vault, p), raw);
+  return vault;
+}
+const quiet = { vaultName: "Test", log: () => {} };
+
+test("syncs both ways without touching Inbox and settles on a second run", async () => {
+  const vault = await freshVault();
   try {
-    await mkdir(join(vault, "Inbox"), { recursive: true });
-    const inbox = { "Inbox/Capture here.md": "# Capture here\n", "Inbox/Bench idea.md": "---\nbrand: FitWithJim\n---\n# Bench idea\nOpen on the bar.", "Inbox/Voice.md": "---\nbrand: FitWithJim\ntype: brand-context\n---\nNo hype." };
-    for (const [p, raw] of Object.entries(inbox)) await writeFile(join(vault, p), raw);
     const { db, imported } = source();
-    const lines: string[] = [];
-    const first = await runVaultSync(db, { vaultDir: vault, vaultName: "Test", log: l => lines.push(l) });
+    const first = await runVaultSync(db, { vaultDir: vault, ...quiet });
     assert.equal(first.failed, false);
     assert.deepEqual([...imported.keys()].sort(), ["Inbox/Bench idea.md", "Inbox/Voice.md"]);
-    const written = await files(vault);
-    assert.deepEqual(written, [
-      "Inbox/Bench idea.md", "Inbox/Capture here.md", "Inbox/Voice.md",
+    assert.deepEqual(await files(vault), [
+      "Inbox/Bench idea.md", "Inbox/Capture here.md", "Inbox/Raw research.md", "Inbox/Voice.md",
       "Media Engine/Brands/FitWithJim.md",
       "Media Engine/Decisions/2026-12-03 Rack pull.md",
       "Media Engine/Inbox imports.md",
@@ -62,23 +72,85 @@ test("syncs both ways without touching Inbox and settles on a second run", async
       "Media Engine/Research/Squat 3 cues.md",
     ]);
     for (const [p, raw] of Object.entries(inbox)) assert.equal(await readFile(join(vault, p), "utf8"), raw);
+    const report = await readFile(join(vault, "Media Engine/Inbox imports.md"), "utf8");
+    assert.match(report, /\[\[Inbox\/Raw research\]\] \| skipped \| Not opted in/);
     const review = await readFile(join(vault, "Media Engine/Production reviews/2026-12-04 Rack pull - Revision requested.md"), "utf8");
     assert.match(review, /\[\[Media Engine\/Decisions\/2026-12-03 Rack pull\|Rack pull\]\]/);
-    assert.match(review, /Opening is unclear/);
 
-    // Personal notes and renames survive; a second run with no changes writes nothing.
     const researchPath = join(vault, "Media Engine/Research/Squat 3 cues.md");
-    await writeFile(researchPath, (await readFile(researchPath, "utf8")) + "\nTry this on Thursday.\n");
-    const again: string[] = [];
-    await runVaultSync(db, { vaultDir: vault, vaultName: "Test", log: l => again.push(l) });
-    assert.ok(again.includes("0 of 6 managed notes changed."), again.join("\n"));
+    await writeFile(researchPath, (await readFile(researchPath, "utf8")).replace("\n---\n", "\naliases:\n  - Squat cues\nnested:\n  rating: 4\n---\n") + "\nTry this on Thursday.\n");
+    const personal = await readFile(researchPath, "utf8");
+    const again = await runVaultSync(db, { vaultDir: vault, ...quiet });
+    assert.equal(again.written, 0);
     assert.equal(imported.get("Inbox/Bench idea.md")?.status, "unchanged");
-    assert.match(await readFile(researchPath, "utf8"), /Try this on Thursday\./);
+    assert.equal(await readFile(researchPath, "utf8"), personal);
 
-    // Editing the Inbox note updates the same import.
     await writeFile(join(vault, "Inbox/Bench idea.md"), inbox["Inbox/Bench idea.md"] + "\nNew angle.");
-    await runVaultSync(db, { vaultDir: vault, vaultName: "Test", log: () => {} });
+    await runVaultSync(db, { vaultDir: vault, ...quiet });
     assert.equal(imported.get("Inbox/Bench idea.md")?.status, "updated");
+  } finally {
+    await rm(vault, { recursive: true, force: true });
+  }
+});
+
+test("renamed and moved notes keep their identity and copies are not duplicated", async () => {
+  const vault = await freshVault();
+  try {
+    const { db } = source();
+    await runVaultSync(db, { vaultDir: vault, ...quiet });
+    await mkdir(join(vault, "Media Engine/Archive"), { recursive: true });
+    await rename(join(vault, "Media Engine/Research/Squat 3 cues.md"), join(vault, "Media Engine/Archive/My squat note.md"));
+    await cp(join(vault, "Media Engine/Brands/FitWithJim.md"), join(vault, "Media Engine/Brands/FitWithJim copy.md"));
+    tables.research_library = [{ ...(tables.research_library[0] as object), hook: "Updated hook" }];
+    const result = await runVaultSync(db, { vaultDir: vault, ...quiet });
+    tables.research_library = [{ ...(tables.research_library[0] as object), hook: "Stop" }];
+    assert.equal(result.written, 1);
+    assert.deepEqual(result.duplicates, ["Media Engine/Brands/FitWithJim copy.md", "Media Engine/Brands/FitWithJim.md"]);
+    assert.match(await readFile(join(vault, "Media Engine/Archive/My squat note.md"), "utf8"), /Updated hook/);
+    const all = await files(vault);
+    assert.ok(!all.includes("Media Engine/Research/Squat 3 cues.md"));
+    assert.equal(all.filter(f => f.startsWith("Media Engine/Brands/")).length, 2);
+  } finally {
+    await rm(vault, { recursive: true, force: true });
+  }
+});
+
+test("a hand edit inside the managed block is kept and reported", async () => {
+  const vault = await freshVault();
+  try {
+    const { db } = source();
+    await runVaultSync(db, { vaultDir: vault, ...quiet });
+    const path = join(vault, "Media Engine/Research/Squat 3 cues.md");
+    const edited = (await readFile(path, "utf8")).replace("Fast cuts", "Fast cuts (I counted 14)");
+    await writeFile(path, edited);
+    tables.research_library = [{ ...(tables.research_library[0] as object), hook: "Updated hook" }];
+    const result = await runVaultSync(db, { vaultDir: vault, ...quiet });
+    assert.deepEqual(result.conflicts, ["Media Engine/Research/Squat 3 cues.md"]);
+    assert.equal(await readFile(path, "utf8"), edited);
+    await runVaultSync(db, { vaultDir: vault, ...quiet, overwriteConflicts: true });
+    tables.research_library = [{ ...(tables.research_library[0] as object), hook: "Stop" }];
+    assert.match(await readFile(path, "utf8"), /Updated hook/);
+  } finally {
+    await rm(vault, { recursive: true, force: true });
+  }
+});
+
+test("a failed import or interrupted run recovers on the next sync", async () => {
+  const vault = await freshVault();
+  try {
+    const failing = source("Inbox/Voice.md");
+    const first = await runVaultSync(failing.db, { vaultDir: vault, ...quiet });
+    assert.equal(first.failed, true);
+    assert.match(await readFile(join(vault, "Media Engine/Inbox imports.md"), "utf8"), /Voice\]\] \| failed \| network down/);
+    // Simulate a crash mid-write: a stray temporary file and a note that was never written.
+    await writeFile(join(vault, "Media Engine/Research/.media-engine-999-Squat 3 cues.md"), "partial");
+    await rm(join(vault, "Media Engine/Decisions/2026-12-03 Rack pull.md"));
+    const second = await runVaultSync(source().db, { vaultDir: vault, ...quiet });
+    assert.equal(second.failed, false);
+    assert.match(await readFile(join(vault, "Media Engine/Inbox imports.md"), "utf8"), /Voice\]\] \| imported/);
+    assert.ok((await files(vault)).includes("Media Engine/Decisions/2026-12-03 Rack pull.md"));
+    const settled = await runVaultSync(source().db, { vaultDir: vault, ...quiet });
+    assert.equal(settled.written, 0);
   } finally {
     await rm(vault, { recursive: true, force: true });
   }
