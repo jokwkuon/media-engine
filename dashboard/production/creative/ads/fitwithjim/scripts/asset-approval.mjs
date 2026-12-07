@@ -34,6 +34,10 @@ export function bundleApprovals(bundle) {
 }
 
 // Returns { permittedUses, approval, reasons } for one owner-recorded asset.
+/**
+ * @param {{ id: string, sha256: string, selection?: { approval?: string } | null,
+ *   bundle?: Map<string, string>, distribution?: boolean }} input
+ */
 export function ownerAssetUses({ id, sha256, selection, bundle, distribution = false }) {
   checkApproval(selection?.approval, `selections.json ${id}`);
   const reasons = [];
