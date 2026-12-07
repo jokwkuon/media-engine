@@ -1,0 +1,1987 @@
+{
+  "version": 2,
+  "purpose": "One list of every animation framework, agent skill, asset library, character/motion-capture resource, video/image/audio tool and reusable creative example Media Engine has used, installed or considered. Agents read it to pick resources; nothing here is installed by being listed.",
+  "rules": [
+    "horizon 'v0' = needed for the frozen V0.2 release (one factual FitWithJim ad). Everything else is 'long-term' or 'rejected' and needs owner approval before install, download or spend.",
+    "Every individual asset used in a render keeps creator, source URL and license in that production's own sources file (e.g. creative/ads/fitwithjim/assets.sources.json). A library entry here is not clearance for its files.",
+    "verification values: verified-run (rendered/ran here, evidence linked), verified-in-repo (code present and used), installed, harness-verified, reviewed (terms/docs read), agent-reported (claimed by an earlier session, not rechecked), reported (third-party claim), unverified-candidate.",
+    "Never fake app screens. Product UI comes only from real device recordings.",
+    "No paid tier, cloud render, upload or share command without owner approval."
+  ],
+  "categories": [
+    "animation-frameworks",
+    "agent-skills",
+    "asset-libraries",
+    "character-animation",
+    "motion-capture",
+    "video-editing",
+    "image-generation",
+    "audio-processing",
+    "creative-examples"
+  ],
+  "fields": {
+    "id": "stable key",
+    "category": "one of categories",
+    "horizon": "v0 | long-term | rejected",
+    "source": "URL or repo path",
+    "version": "exact release or 'unrecorded'",
+    "license": "license or terms summary",
+    "installation": "where and whether it is installed",
+    "styles": "video styles it supports",
+    "hardware": "what it needs to run",
+    "cost": "expected cost",
+    "verification": "see rules",
+    "use": "what it is for here"
+  },
+  "excluded": [
+    {
+      "id": "fit3d",
+      "reason": "Standard research-only/noncommercial terms reported; do not use in commercial production without explicit permission."
+    }
+  ],
+  "resources": [
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "category": "animation-frameworks",
+      "horizon": "v0",
+      "source": "https://github.com/heygen-com/hyperframes",
+      "version": "0.9.104 (pinned in production/hyperframes/package.json; npm latest 0.10.17 on 2026-12-07)",
+      "license": "Apache-2.0",
+      "installation": "installed",
+      "styles": [
+        "motion-graphics",
+        "kinetic-type",
+        "captions",
+        "end-cards",
+        "product-demo",
+        "2d-explainer"
+      ],
+      "hardware": "CPU + Chrome; FFmpeg",
+      "cost": "free locally. Never use cloud/lambda/cloudrun/tts --engine heygen/share/templates: those bill or upload",
+      "verification": "verified-run",
+      "evidence": "Ad 1 end card rendered 2026-12-07, 75 frames 1080x1920 30 fps, `check` passed (production/creative/evidence/hyperframes-skills/README.md)",
+      "use": "Renders every FitWithJim card through production/creative/scene/render.mjs"
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "category": "animation-frameworks",
+      "horizon": "long-term",
+      "source": "https://gsap.com/standard-license/",
+      "version": "3.15.1 (npm); a vendored gsap.min.js is used by creative/films/editor.mjs",
+      "license": "GSAP Standard 'no charge' license; check redistribution terms before shipping in product UI",
+      "installation": "present-in-repo (films editor)",
+      "styles": [
+        "kinetic-type",
+        "motion-graphics",
+        "2d-explainer",
+        "arcade-pixel"
+      ],
+      "hardware": "CPU + browser",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Seekable timelines inside HyperFrames compositions when CSS is not enough"
+    },
+    {
+      "id": "manim",
+      "name": "Manim Community",
+      "category": "animation-frameworks",
+      "horizon": "long-term",
+      "source": "https://github.com/ManimCommunity/manim",
+      "version": "0.22.1 (PyPI, 2026-12-07)",
+      "license": "MIT",
+      "installation": "not-installed",
+      "styles": [
+        "data-diagram",
+        "2d-explainer"
+      ],
+      "hardware": "CPU; Cairo/Pango, LaTeX optional",
+      "cost": "free",
+      "verification": "reported",
+      "use": "Pre-rendered graphs/diagrams for GymScience, imported into HyperFrames as a clip. No V0 ad needs it"
+    },
+    {
+      "id": "blender",
+      "name": "Blender + Cycles",
+      "category": "animation-frameworks",
+      "horizon": "long-term",
+      "source": "https://www.blender.org/",
+      "version": "4.5.3 LTS (creative/README.md)",
+      "license": "GPL-2.0-or-later (renders are yours)",
+      "installation": "installed on owner render PC (agent-reported)",
+      "styles": [
+        "3d-character",
+        "3d-environment"
+      ],
+      "hardware": "NVIDIA GPU (CUDA validated on RTX 3060, agent-reported)",
+      "cost": "free",
+      "verification": "agent-reported",
+      "use": "Scripted 3D staging for showcase plates (DailyGym, FormLab, GymMindset, Walk It Off)"
+    },
+    {
+      "id": "skill-hyperframes",
+      "name": "/hyperframes skill",
+      "category": "agent-skills",
+      "horizon": "v0",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/hyperframes",
+      "version": "v0.9.104 (folder hash e2e394af7a71b58fff625de8137c75ff45395bb8)",
+      "license": "Apache-2.0",
+      "installation": "vendored: .agents/skills/hyperframes (Claude Code via .claude/skills symlink)",
+      "styles": [
+        "motion-graphics",
+        "kinetic-type",
+        "captions",
+        "end-cards",
+        "product-demo"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-run",
+      "use": "Composition contract, vertical safe zones, fonts, render loop"
+    },
+    {
+      "id": "skill-hyperframes-cli",
+      "name": "/hyperframes-cli skill",
+      "category": "agent-skills",
+      "horizon": "v0",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/hyperframes-cli",
+      "version": "v0.9.104 (folder hash 6100aad9f1fc9914e9a6099927b08a14ec32706b)",
+      "license": "Apache-2.0",
+      "installation": "vendored: .agents/skills/hyperframes-cli (Claude Code via .claude/skills symlink)",
+      "styles": [
+        "motion-graphics",
+        "kinetic-type",
+        "captions",
+        "end-cards",
+        "product-demo"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "installed",
+      "use": "lint/check/render/snapshot commands and JSON recovery"
+    },
+    {
+      "id": "skill-hyperframes-registry",
+      "name": "/hyperframes-registry skill",
+      "category": "agent-skills",
+      "horizon": "v0",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/hyperframes-registry",
+      "version": "v0.9.104 (folder hash 36c5ff182a62d97203b7af84ace031a5b9ea02d6)",
+      "license": "Apache-2.0",
+      "installation": "vendored: .agents/skills/hyperframes-registry (Claude Code via .claude/skills symlink)",
+      "styles": [
+        "motion-graphics",
+        "kinetic-type",
+        "captions",
+        "end-cards",
+        "product-demo"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "installed",
+      "use": "~450 editable blocks (captions, titles, overlays, charts)"
+    },
+    {
+      "id": "skill-media-use",
+      "name": "/media-use skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/media-use",
+      "version": "v0.9.104",
+      "license": "Apache-2.0 (skill text); features may bill a HeyGen plan",
+      "installation": "not-installed (deliberately)",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "paid features possible",
+      "verification": "reviewed",
+      "use": "Mostly HeyGen-billed generation (music, voice, avatar, video). Local parts overlap FFmpeg and faster-whisper"
+    },
+    {
+      "id": "skill-reverse-any-video",
+      "name": "/reverse-any-video skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/reverse-any-video",
+      "version": "v0.9.104",
+      "license": "Apache-2.0 (skill text); features may bill a HeyGen plan",
+      "installation": "not-installed (deliberately)",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "paid features possible",
+      "verification": "reviewed",
+      "use": "Remakes a source video; uses HeyGen notes. Copy risk for competitor ads"
+    },
+    {
+      "id": "skill-style-sampling",
+      "name": "/style-sampling skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": "https://github.com/heygen-com/hyperframes/tree/v0.9.104/skills/style-sampling",
+      "version": "v0.9.104",
+      "license": "Apache-2.0 (skill text); features may bill a HeyGen plan",
+      "installation": "not-installed (deliberately)",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "paid features possible",
+      "verification": "reviewed",
+      "use": "Series styles tied to HyperFrames Pro templates"
+    },
+    {
+      "id": "skill-gsap",
+      "name": "GSAP agent skills",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": "https://github.com/greensock/gsap-skills",
+      "version": "unrecorded",
+      "license": "see repo (not verified today)",
+      "installation": "not-installed",
+      "styles": [
+        "kinetic-type",
+        "motion-graphics"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "reported",
+      "use": "Only if a composition needs GSAP choreography beyond the HyperFrames skill"
+    },
+    {
+      "id": "skill-media-engine-animation",
+      "name": "media-engine-animation skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-animation",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Blender motion review"
+    },
+    {
+      "id": "skill-media-engine-character-design",
+      "name": "media-engine-character-design skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-character-design",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Blender character prep"
+    },
+    {
+      "id": "skill-media-engine-cinematography",
+      "name": "media-engine-cinematography skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-cinematography",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Portrait camera and framing review"
+    },
+    {
+      "id": "skill-media-engine-creative-direction",
+      "name": "media-engine-creative-direction skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-creative-direction",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Compare art directions"
+    },
+    {
+      "id": "skill-media-engine-creative-repair",
+      "name": "media-engine-creative-repair skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-creative-repair",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Typed shot repairs with regression checks"
+    },
+    {
+      "id": "skill-media-engine-fitness-visualization",
+      "name": "media-engine-fitness-visualization skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-fitness-visualization",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Turn verified studies into visual comparisons"
+    },
+    {
+      "id": "skill-media-engine-motion-graphics",
+      "name": "media-engine-motion-graphics skill",
+      "category": "agent-skills",
+      "horizon": "v0",
+      "source": ".agents/skills/media-engine-motion-graphics",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Typography over moving subjects; pairs with /hyperframes for mechanics"
+    },
+    {
+      "id": "skill-media-engine-sound-design",
+      "name": "media-engine-sound-design skill",
+      "category": "agent-skills",
+      "horizon": "long-term",
+      "source": ".agents/skills/media-engine-sound-design",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Room tone and Foley timing/licensing"
+    },
+    {
+      "id": "skill-media-engine-visual-criticism",
+      "name": "media-engine-visual-criticism skill",
+      "category": "agent-skills",
+      "horizon": "v0",
+      "source": ".agents/skills/media-engine-visual-criticism",
+      "version": "V2.4 (recovered in PR #18, 6654fa0)",
+      "license": "project material",
+      "installation": "vendored",
+      "styles": [
+        "any"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Critic evaluation against labeled controls"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "video-editing",
+      "horizon": "v0",
+      "source": "https://ffmpeg.org/",
+      "version": "6.1.1 in cloud sandbox; render PC unrecorded",
+      "license": "LGPL/GPL depending on build",
+      "installation": "installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "verified-run",
+      "use": "Conform, captions burn-in (ASS), loudness, final gate"
+    },
+    {
+      "id": "pyscenedetect",
+      "name": "PySceneDetect",
+      "category": "video-editing",
+      "horizon": "long-term",
+      "source": "https://github.com/Breakthrough/PySceneDetect",
+      "version": "0.7.3 pinned (creative/requirements.txt); 0.7.4 on PyPI",
+      "license": "BSD-3-Clause",
+      "installation": "installed (creative/analyze.py)",
+      "styles": [
+        "reference-analysis"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Cut detection on authorized reference videos"
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "video-editing",
+      "horizon": "long-term",
+      "source": "https://opencv.org/",
+      "version": "5.1.0.95 pinned",
+      "license": "Apache-2.0",
+      "installation": "installed",
+      "styles": [
+        "reference-analysis"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Luma, optical flow in reference analysis"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "video-editing",
+      "horizon": "long-term",
+      "source": "https://playwright.dev/",
+      "version": "1.65.1 (dashboard)",
+      "license": "Apache-2.0",
+      "installation": "installed",
+      "styles": [
+        "web-ui-capture"
+      ],
+      "hardware": "CPU + Chromium",
+      "cost": "free",
+      "verification": "verified-in-repo",
+      "use": "Dashboard tests. NOT for FitWithJim app screens: Jim is iPhone-only, so browser captures would be fake app UI"
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI (agent)",
+      "category": "video-editing",
+      "horizon": "rejected",
+      "source": "https://github.com/microsoft/playwright-cli",
+      "version": "@playwright/cli 0.1.25",
+      "license": "Apache-2.0",
+      "installation": "not-installed",
+      "styles": [
+        "web-ui-capture"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "reviewed",
+      "use": "Rejected for V0: no web UI to capture. Revisit under the Product Simulation & Capture backlog item"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI + FLUX.2 Klein 4B (FP8)",
+      "category": "image-generation",
+      "horizon": "long-term",
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "version": "unrecorded (local install)",
+      "license": "ComfyUI GPL-3.0; check each checkpoint license (FLUX.2 model terms)",
+      "installation": "installed on owner render PC (agent-reported)",
+      "styles": [
+        "textures",
+        "style-frames"
+      ],
+      "hardware": "NVIDIA GPU; 8,885 MiB peak on RTX 3060 (agent-reported)",
+      "cost": "free locally",
+      "verification": "agent-reported",
+      "use": "Backdrop textures (creative/texture.mjs). Never for exercise movement or app screens"
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "category": "audio-processing",
+      "horizon": "v0",
+      "source": "https://github.com/SYSTRAN/faster-whisper",
+      "version": "1.2.1 (PyPI); ctranslate2 4.9.2",
+      "license": "MIT (code); Whisper weights MIT",
+      "installation": "optional: creative/transcribe/requirements.txt",
+      "styles": [
+        "captions"
+      ],
+      "hardware": "CPU int8 works; GPU optional",
+      "cost": "free",
+      "verification": "harness-verified; model accuracy NOT measured (huggingface.co blocked in cloud sandbox 2026-12-07)",
+      "use": "Suggest speechOnsetFrame and check the spoken line per take (creative/transcribe/onset.py). Human confirms"
+    },
+    {
+      "id": "hyperframes-transcribe",
+      "name": "hyperframes transcribe (whisper.cpp / Parakeet)",
+      "category": "audio-processing",
+      "horizon": "long-term",
+      "source": "https://github.com/heygen-com/hyperframes",
+      "version": "0.9.104",
+      "license": "Apache-2.0 CLI; model terms per engine",
+      "installation": "available via CLI; whisper.cpp not built",
+      "styles": [
+        "captions"
+      ],
+      "hardware": "CPU",
+      "cost": "free locally; --engine heygen bills",
+      "verification": "reviewed",
+      "use": "Alternative word-timing source; compare against faster-whisper once models can be downloaded"
+    },
+    {
+      "id": "espeak-ng",
+      "name": "eSpeak NG",
+      "category": "audio-processing",
+      "horizon": "v0",
+      "source": "https://github.com/espeak-ng/espeak-ng",
+      "version": "1.51 (Ubuntu noble)",
+      "license": "GPL-3.0 (program); output audio unrestricted",
+      "installation": "cloud sandbox only",
+      "styles": [
+        "test-audio"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "verified-run",
+      "use": "Synthetic test voices for the caption-timing PoC. Never in an ad"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro 82M TTS",
+      "category": "audio-processing",
+      "horizon": "long-term",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "version": "unrecorded",
+      "license": "Apache-2.0 (reported)",
+      "installation": "not-installed",
+      "styles": [
+        "voiceover"
+      ],
+      "hardware": "CPU",
+      "cost": "free",
+      "verification": "reported",
+      "use": "Local voice fallback. FitWithJim ads use Jim's own recorded VO"
+    },
+    {
+      "id": "pexels-weight-plates-6389853",
+      "name": "Pexels: weight plates close-up",
+      "category": "asset-libraries",
+      "horizon": "long-term",
+      "source": "https://www.pexels.com/photo/weight-plates-in-close-up-shot-6389853/",
+      "version": "5912x3941 original (reported)",
+      "license": "Pexels License (no endorsement implied, no unaltered resale)",
+      "installation": "not-downloaded",
+      "styles": [
+        "thumbnail",
+        "b-roll"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "reported; creator not recorded",
+      "creator": "unrecorded: record before use",
+      "use": "Hook background or thumbnail; never product proof"
+    },
+    {
+      "id": "pexels-chalk-hands-4367512",
+      "name": "Pexels: gymnast rubbing chalk on hands",
+      "category": "asset-libraries",
+      "horizon": "long-term",
+      "source": "https://www.pexels.com/video/a-gymnast-rubbing-gym-chalk-in-hands-4367512/",
+      "version": "11 s landscape (reported)",
+      "license": "Pexels License",
+      "installation": "not-downloaded",
+      "styles": [
+        "live-action",
+        "b-roll"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "reported; creator not recorded; 9:16 crop unchecked",
+      "creator": "unrecorded: record before use",
+      "use": "Live-action opener"
+    },
+    {
+      "id": "kenney-pixel-ui",
+      "name": "Kenney Pixel UI Pack",
+      "category": "asset-libraries",
+      "horizon": "long-term",
+      "source": "https://kenney.nl/assets/pixel-ui-pack",
+      "version": "750 files (reported)",
+      "license": "CC0",
+      "installation": "not-downloaded",
+      "styles": [
+        "arcade-pixel"
+      ],
+      "hardware": "none",
+      "cost": "free",
+      "verification": "reported",
+      "creator": "Kenney",
+      "use": "Arcade/XP series overlays if that series is approved"
+    },
+    {
+      "id": "ambientcg-rubber002",
+      "name": "ambientCG Rubber002 (gym floor)",
+      "category": "asset-libraries",
+      "horizon": "long-term",
+      "source": "https://ambientcg.com/view?id=Rubber002",
+      "version": "unrecorded",
+      "license": "CC0",
+      "installation": "not-downloaded",
+      "styles": [
+        "3d-environment"
+      ],
+      "hardware": "Blender",
+      "cost": "free",
+      "verification": "reported",
+      "creator": "ambientCG (Lennart Demes)",
+      "use": "Floor material for the existing Blender gym scene"
+    },
+    {
+      "id": "example-fwj-ad-pipeline",
+      "name": "FitWithJim 15 s ad handoff",
+      "category": "creative-examples",
+      "horizon": "v0",
+      "source": "dashboard/production/creative/ads/fitwithjim/",
+      "version": "PR #15 content, on PR #18 line",
+      "license": "project material; raw footage owned by Jim",
+      "installation": "in repo",
+      "styles": [
+        "product-demo",
+        "live-action",
+        "end-cards"
+      ],
+      "hardware": "CPU; FFmpeg; HyperFrames",
+      "cost": "free",
+      "verification": "pipeline validated without footage (validate-handoff.mjs); no approved render yet",
+      "use": "Becomes reusable example #1 once one ad is approved: manifests + compositions + assets.sources.json + render commands + final MP4"
+    },
+    {
+      "id": "example-showcase-dailygym",
+      "name": "Showcase: dailygym",
+      "category": "creative-examples",
+      "horizon": "long-term",
+      "source": "dashboard/production/creative/showcase/dailygym/",
+      "version": "V2.x",
+      "license": "project material (see showcase/README.md)",
+      "installation": "in repo",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender GPU for re-render",
+      "cost": "free",
+      "verification": "verified-in-repo (not approved as professional quality)",
+      "use": "Reference renders with manifest, quality.json and previews"
+    },
+    {
+      "id": "example-showcase-formlab",
+      "name": "Showcase: formlab",
+      "category": "creative-examples",
+      "horizon": "long-term",
+      "source": "dashboard/production/creative/showcase/formlab/",
+      "version": "V2.x",
+      "license": "project material (see showcase/README.md)",
+      "installation": "in repo",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender GPU for re-render",
+      "cost": "free",
+      "verification": "verified-in-repo (not approved as professional quality)",
+      "use": "Reference renders with manifest, quality.json and previews"
+    },
+    {
+      "id": "example-showcase-gymmindset",
+      "name": "Showcase: gymmindset",
+      "category": "creative-examples",
+      "horizon": "long-term",
+      "source": "dashboard/production/creative/showcase/gymmindset/",
+      "version": "V2.x",
+      "license": "project material (see showcase/README.md)",
+      "installation": "in repo",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender GPU for re-render",
+      "cost": "free",
+      "verification": "verified-in-repo (not approved as professional quality)",
+      "use": "Reference renders with manifest, quality.json and previews"
+    },
+    {
+      "id": "example-showcase-walk-it-off",
+      "name": "Showcase: walk-it-off",
+      "category": "creative-examples",
+      "horizon": "long-term",
+      "source": "dashboard/production/creative/showcase/walk-it-off/",
+      "version": "V2.x",
+      "license": "project material (see showcase/README.md)",
+      "installation": "in repo",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender GPU for re-render",
+      "cost": "free",
+      "verification": "verified-in-repo (not approved as professional quality)",
+      "use": "Reference renders with manifest, quality.json and previews"
+    },
+    {
+      "id": "example-showcase-original-job",
+      "name": "Showcase: original-job",
+      "category": "creative-examples",
+      "horizon": "long-term",
+      "source": "dashboard/production/creative/showcase/original-job/",
+      "version": "V2.x",
+      "license": "project material (see showcase/README.md)",
+      "installation": "in repo",
+      "styles": [
+        "2d-explainer"
+      ],
+      "hardware": "Blender GPU for re-render",
+      "cost": "free",
+      "verification": "verified-in-repo (not approved as professional quality)",
+      "use": "Reference renders with manifest, quality.json and previews"
+    },
+    {
+      "id": "fitness-mocap",
+      "name": "fitness-mocap",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "version": "unrecorded",
+      "license": "Free commercial use reported; no standalone redistribution; confirm checkout terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Recorded fitness FBX, bench press first; 60 FPS reported",
+      "acquisition": "operator-download"
+    },
+    {
+      "id": "opengym3d",
+      "name": "opengym3d",
+      "category": "character-animation",
+      "kind": "exercise-pipeline",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://github.com/AssiamahS/opengym3d",
+      "version": "unrecorded",
+      "license": "MIT code reported; verify each motion and mesh separately",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Motion factory, retargeting and validation; evaluate bench and curl assets",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "gym-studio",
+      "name": "gym-studio",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://3dassets.dev/packs/gym-and-fitness-studio",
+      "version": "unrecorded",
+      "license": "CC0 claimed by publisher; verify exact files and manifest",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Gym pack, barbell, bench/rack and environment; verify AI-assisted geometry",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "rocketbox",
+      "name": "rocketbox",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "version": "unrecorded",
+      "license": "MIT reported; verify notices and third-party files",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Rigged clothed humans and facial controls; compare two suitable athletes",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blender-mcp",
+      "name": "blender-mcp",
+      "category": "agent-skills",
+      "kind": "agent-tool",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://github.com/ahujasid/mcp-for-blender",
+      "version": "unrecorded",
+      "license": "Verify source license, dependencies and permissions; loopback only",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Local interactive scene inspection and asset authoring",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "blender-retargeter",
+      "name": "blender-retargeter",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://github.com/webaverse/blender-retargeter",
+      "version": "unrecorded",
+      "license": "Verify code, dependencies and sample asset licenses",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Batch bone mapping and retargeting",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "rokoko",
+      "name": "rokoko",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://github.com/Rokoko/rokoko-studio-live-blender",
+      "version": "unrecorded",
+      "license": "Verify add-on license and any service dependencies",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Alternative retargeting workflow",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "poly-haven",
+      "name": "poly-haven",
+      "category": "asset-libraries",
+      "kind": "environment",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://polyhaven.com/",
+      "version": "unrecorded",
+      "license": "CC0 assets reported; separate API terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "HDRIs and PBR materials",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientcg",
+      "category": "asset-libraries",
+      "kind": "environment",
+      "horizon": "long-term",
+      "priority": "P0",
+      "source": "https://ambientcg.com/",
+      "version": "unrecorded",
+      "license": "CC0 reported; confirm selected assets",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Gym rubber, metal, fabric and concrete materials",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "vinish-gym",
+      "name": "vinish-gym",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://vinish.dev/free-3d-models/gym-equipment",
+      "version": "unrecorded",
+      "license": "CC BY 4.0 reported; attribution required",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Alternative gym equipment models",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "oxygen3d-gym",
+      "name": "oxygen3d-gym",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://sketchfab.com/3d-models/game-ready-gym-environment-asset-pack-8aef4a478bbe49d483280968aff59064",
+      "version": "unrecorded",
+      "license": "CC BY reported; confirm download terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Alternate gym environment",
+      "acquisition": "operator-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "grab3d-gym",
+      "name": "grab3d-gym",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://grab3d.com/models/sports/home-gym/",
+      "version": "unrecorded",
+      "license": "CC0 claimed; confirm individual files",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Home gym scene",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blendkit",
+      "name": "blendkit",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://www.blendkit.com/",
+      "version": "unrecorded",
+      "license": "Mixed CC0/royalty-free; raw redistribution often restricted",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Alternative equipment, clothing and materials",
+      "acquisition": "operator-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blender-base-meshes",
+      "name": "blender-base-meshes",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://www.blender.org/download/demo-files/",
+      "version": "unrecorded",
+      "license": "CC0 reported for Human Base Meshes; confirm exact archive",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Official base meshes for athletic body design",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "quaternius-characters",
+      "name": "quaternius-characters",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "version": "unrecorded",
+      "license": "CC0 reported",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Stylized rigged humans for GymMindset",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "mesh2motion",
+      "name": "mesh2motion",
+      "category": "character-animation",
+      "kind": "character-motion",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/Mesh2Motion/mesh2motion-assets",
+      "version": "unrecorded",
+      "license": "CC0 reported for assets; verify individual provenance",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Reusable character rigs and actions",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "3d-gen",
+      "name": "3d-gen",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/olatunde85/3d-gen",
+      "version": "unrecorded",
+      "license": "Verify repo, textures, meshes, morph and animation licenses",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Parametric human generation and clothing",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "avatar-studio",
+      "name": "avatar-studio",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/memoriesrohit/avatar-studio",
+      "version": "unrecorded",
+      "license": "Verify repository and inherited asset terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Rocketbox editor and animated GLB exports",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "charactercreator",
+      "name": "charactercreator",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/kblood/CharacterCreator",
+      "version": "unrecorded",
+      "license": "Verify licensing and Blender 5.2 compatibility; do not upgrade blindly",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "MPFB-based character and clothing pipeline",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "mpfb",
+      "name": "mpfb",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/makehumancommunity/mpfb2",
+      "version": "2.0.18, core assets d9648f3 (creative/README.md)",
+      "license": "Verify add-on and individual asset pack licenses",
+      "installation": "installed on owner render PC (agent-reported)",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "agent-reported",
+      "use": "Existing Blender-native human generator; improve actual garments and facial assets",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blender-rain",
+      "name": "blender-rain",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://studio.blender.org/characters/rain/",
+      "version": "unrecorded",
+      "license": "CC BY reported; verify version and required attribution",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Professional rig reference, GymMindset candidate",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blender-snow",
+      "name": "blender-snow",
+      "category": "asset-libraries",
+      "kind": "character",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://studio.blender.org/characters/snow/",
+      "version": "unrecorded",
+      "license": "CC BY reported; verify version and required attribution",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Professional rig reference, GymMindset candidate",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "forge-motion",
+      "name": "forge-motion",
+      "category": "character-animation",
+      "kind": "exercise-pipeline",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/Dante3750/forge-motion",
+      "version": "unrecorded",
+      "license": "Rendered images CC0 reported; source license unresolved; no code reuse until cleared",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Exercise animation and camera examples",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "exercise-animations",
+      "name": "exercise-animations",
+      "category": "character-animation",
+      "kind": "exercise-pipeline",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/blwsk/exercise-animations",
+      "version": "unrecorded",
+      "license": "Code and asset rights unresolved; inspect only until cleared",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Equipment collision and anatomy reference",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "desk-break",
+      "name": "desk-break",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/shlomorsh/desk-break",
+      "version": "unrecorded",
+      "license": "MIT reported; verify library assets and Blender compatibility",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Mobility animations for Walk It Off",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "movement-lab",
+      "name": "movement-lab",
+      "category": "character-animation",
+      "kind": "exercise-pipeline",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/alex-chan/movement-lab",
+      "version": "unrecorded",
+      "license": "Mixed licensing including possible NC; reference only until cleared",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Interactive anatomical exercise visualization",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "z-anatomy",
+      "name": "z-anatomy",
+      "category": "asset-libraries",
+      "kind": "anatomy",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+      "version": "unrecorded",
+      "license": "CC BY-SA reported; review derivative and redistribution duties",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character",
+        "data-diagram"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Anatomical muscle overlays",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "muskemo",
+      "name": "muskemo",
+      "category": "asset-libraries",
+      "kind": "anatomy",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/PashavanBijlert/MuSkeMo",
+      "version": "unrecorded",
+      "license": "Verify code, imported anatomy and model licenses",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character",
+        "data-diagram"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Musculoskeletal models and geometry validation research",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "kimodo",
+      "name": "kimodo",
+      "category": "character-animation",
+      "kind": "motion-model",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/nv-tlabs/kimodo",
+      "version": "unrecorded",
+      "license": "Verify exact checkpoint, SOMA model, dependency and output terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Constrained generated skeletal motion for fictional storytelling; CPU text encoder candidate",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "ardy",
+      "name": "ardy",
+      "category": "character-animation",
+      "kind": "motion-model",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/nv-tlabs/ardy",
+      "version": "unrecorded",
+      "license": "Verify repo availability, checkpoint rights and hardware",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Alternative controllable skeletal motion model",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "mixamo",
+      "name": "mixamo",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://www.mixamo.com/",
+      "version": "unrecorded",
+      "license": "Adobe terms: royalty-free in commercial renders; raw FBX may not be redistributed, never commit",
+      "installation": "not-installed (evaluated; no Mixamo files in repo)",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free with Adobe ID (reported)",
+      "verification": "terms checked in creative/README.md (Adobe FAQ); no file tested",
+      "use": "Acting/walk/reaction clips retargeted onto existing Blender rigs",
+      "acquisition": "operator-download"
+    },
+    {
+      "id": "quaternius-animation",
+      "name": "quaternius-animation",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "version": "unrecorded",
+      "license": "CC0 reported; inspect exact pack",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "General acting and locomotion",
+      "acquisition": "provider-download"
+    },
+    {
+      "id": "cmu-mocap",
+      "name": "cmu-mocap",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://mocap.cs.cmu.edu/",
+      "version": "unrecorded",
+      "license": "Broad use reported; check exact terms and source formats",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Recorded movement library",
+      "acquisition": "provider-download"
+    },
+    {
+      "id": "moveset",
+      "name": "moveset",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://extensions.blender.org/add-ons/moveset/",
+      "version": "unrecorded",
+      "license": "Check add-on and bundled animation rights",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Configurable acting and locomotion",
+      "acquisition": "provider-download"
+    },
+    {
+      "id": "kinemiq",
+      "name": "kinemiq",
+      "category": "character-animation",
+      "kind": "motion",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Kinemiq/free-game-animations",
+      "version": "unrecorded",
+      "license": "CC0 reported; check exact repo and data",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Reusable humanoid game actions",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "action-library",
+      "name": "action-library",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/CGstuff/Action-Library",
+      "version": "unrecorded",
+      "license": "Verify project and license",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Action library management",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "riggermortis",
+      "name": "riggermortis",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/xenoaitham/riggermortis",
+      "version": "unrecorded",
+      "license": "Verify source, security and dependencies",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Local pose, retarget and agent tools",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "freeclipmocap",
+      "name": "freeclipmocap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/rnsfh/FreeClipMoCap",
+      "version": "unrecorded",
+      "license": "GPL-3.0 reported; verify assets, models and output rights",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Own-phone-footage mocap alternative",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "freemocap",
+      "name": "freemocap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/freemocap/freemocap",
+      "version": "unrecorded",
+      "license": "AGPL-3.0 reported; verify dependencies and output terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Controlled multi-camera capture",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "blendcap",
+      "name": "blendcap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Arcomade/BlendCap",
+      "version": "unrecorded",
+      "license": "Verify source and model rights",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Body and facial performance capture",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "blendar-mocap",
+      "name": "blendar-mocap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/cgtinker/BlendArMocap",
+      "version": "unrecorded",
+      "license": "Verify code and model licenses",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "MediaPipe motion capture",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "rigger",
+      "name": "rigger",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/asu37/Rigger",
+      "version": "unrecorded",
+      "license": "Verify availability, code and dependencies",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Rigging and bone mapping",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "autorig-workbench",
+      "name": "autorig-workbench",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/sambena/autorig-workbench",
+      "version": "unrecorded",
+      "license": "Verify availability and license",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Batch rigging and skeleton audit",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "video-into-blender",
+      "name": "video-into-blender",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/s0ck3t/VideoIntoBlenderModel",
+      "version": "unrecorded",
+      "license": "Verify source, data and checkpoint rights",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Video to character motion",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "open-mocap",
+      "name": "open-mocap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Larenju-Rai/open-mocap-blender",
+      "version": "unrecorded",
+      "license": "Verify source and model terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Offline body and hand tracking",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "posecap",
+      "name": "posecap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/CorridorTech/PoseCap",
+      "version": "unrecorded",
+      "license": "Verify source and model terms",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Video/webcam motion capture",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "rgbmocap",
+      "name": "rgbmocap",
+      "category": "motion-capture",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/zwukong/RGBMocap",
+      "version": "unrecorded",
+      "license": "Verify Windows dependencies and licenses",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Motion capture, contact correction and exports",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "justrigit",
+      "name": "justrigit",
+      "category": "character-animation",
+      "kind": "retargeting",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/SuddleMercury/justrigit",
+      "version": "unrecorded",
+      "license": "Verify availability and license",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Rigging and cleanup",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "blender-forge",
+      "name": "blender-forge",
+      "category": "agent-skills",
+      "kind": "agent-tool",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/robgallardof/blender-forge",
+      "version": "unrecorded",
+      "license": "Audit code before running; isolate from credentials",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Agent-controlled modeling and lighting",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "animstudio",
+      "name": "animstudio",
+      "category": "agent-skills",
+      "kind": "agent-tool",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Sheggyb/AnimStudio",
+      "version": "unrecorded",
+      "license": "Verify source and MCP permissions",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Animation editor and agent integration",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "character-pipeline",
+      "name": "character-pipeline",
+      "category": "agent-skills",
+      "kind": "agent-tool",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/ChilyerStudiosLLC/blender-character-pipeline",
+      "version": "unrecorded",
+      "license": "Verify license and scripts; reference until audited",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Character production workflow examples",
+      "acquisition": "git-review"
+    },
+    {
+      "id": "free-exercise-db",
+      "name": "free-exercise-db",
+      "category": "asset-libraries",
+      "kind": "metadata",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://github.com/yuhonas/free-exercise-db",
+      "version": "unrecorded",
+      "license": "Verify exact dataset and media licensing",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Exercise names, categories and metadata",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "pexels",
+      "name": "pexels",
+      "category": "asset-libraries",
+      "kind": "footage",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://www.pexels.com/api/",
+      "version": "unrecorded",
+      "license": "Per-clip and subject restrictions plus API terms",
+      "installation": "not-installed",
+      "styles": [
+        "live-action",
+        "b-roll"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Licensed real movement and wellness footage",
+      "acquisition": "operator-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "sfxmint",
+      "name": "sfxmint",
+      "category": "asset-libraries",
+      "kind": "audio",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://sfxmint.com/sounds/gym-weights",
+      "version": "unrecorded",
+      "license": "CC0 reported; verify exact sound files",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Gym weights and Foley",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "pixabay",
+      "name": "pixabay",
+      "category": "asset-libraries",
+      "kind": "audio",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://pixabay.com/sound-effects/search/gym/",
+      "version": "unrecorded",
+      "license": "Check content license and selected recording restrictions",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Ambience and equipment sounds",
+      "acquisition": "provider-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "freesound",
+      "name": "freesound",
+      "category": "asset-libraries",
+      "kind": "audio",
+      "horizon": "long-term",
+      "priority": "P1",
+      "source": "https://freesound.org/",
+      "version": "unrecorded",
+      "license": "Mixed licenses; prefer CC0 or suitable CC BY, reject NC",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "free (reported)",
+      "verification": "unverified-candidate",
+      "use": "Foley and ambience",
+      "acquisition": "operator-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "blendswap",
+      "name": "blendswap",
+      "category": "asset-libraries",
+      "kind": "equipment",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://blendswap.com/3d/gym",
+      "version": "unrecorded",
+      "license": "Per-asset licenses; no blind import",
+      "installation": "not-installed",
+      "styles": [
+        "3d-character"
+      ],
+      "hardware": "Blender 4.5 render PC",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Editable equipment models",
+      "acquisition": "operator-download",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "awesome-animation-datasets",
+      "name": "awesome-animation-datasets",
+      "category": "asset-libraries",
+      "kind": "discovery",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/Shimingyi/awesome-animation-datasets",
+      "version": "unrecorded",
+      "license": "Index only; many datasets restrict commercial use",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Motion datasets index",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "free-game-dev-assets",
+      "name": "free-game-dev-assets",
+      "category": "asset-libraries",
+      "kind": "discovery",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/TMHSDigital/Free-Game-Dev-Assets",
+      "version": "unrecorded",
+      "license": "Verify every linked asset separately",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Asset index",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    },
+    {
+      "id": "awesome-blender-addons",
+      "name": "awesome-blender-addons",
+      "category": "asset-libraries",
+      "kind": "discovery",
+      "horizon": "long-term",
+      "priority": "P2",
+      "source": "https://github.com/naranyala/awesome-3d-blender-addons",
+      "version": "unrecorded",
+      "license": "Verify code and asset terms separately",
+      "installation": "not-installed",
+      "styles": [
+        "any"
+      ],
+      "hardware": "unrecorded",
+      "cost": "unrecorded",
+      "verification": "unverified-candidate",
+      "use": "Add-on discovery index",
+      "acquisition": "git-review",
+      "creator": "record per item before use"
+    }
+  ]
+}

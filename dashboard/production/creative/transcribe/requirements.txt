@@ -1,0 +1,3 @@
+# Optional: local caption timing (faster-whisper). Not needed for rendering.
+# Models download from huggingface.co on first use (or pass --model-dir to a local copy).
+faster-whisper==1.2.1
