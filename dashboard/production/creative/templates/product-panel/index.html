@@ -46,6 +46,13 @@
   .unit { font: 700 72px/1 var(--display), sans-serif; letter-spacing: -0.02em; }
   .mark { position: absolute; display: block; }
   .card .mark { filter: invert(1); }
+  /* story: one window per beat onto the real screen; the camera (cam) is the full-resolution screen, moved and scaled */
+  .win { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .cam video, .cam img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .flabel { position: absolute; font: 500 28px/1.2 var(--text), sans-serif; color: #fff; background: rgba(0,0,0,.62);
+            padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .word { position: absolute; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -140,6 +147,35 @@ const layouts = {
       <div id="line" class="abs label" style="left:136px;top:1205px">${C.line}</div>
       ${S.duration ? `<div id="c-end">${signoff(136, 640)}</div>` : ""}</div>`,
 
+  // story: a sequence of beats (S.beats). Screen beats show a real recording or screenshot through a window with a
+  // camera move; words are advertising type beside or above the screen, never painted on it. The last beat signs off.
+  story: () => {
+    const [ow, oh] = T.screen_aspect;
+    const parts = S.beats.map((b, i) => {
+      const at = `data-start="${b.start}" data-duration="${b.dur}"`;
+      if (b.kind === "signoff") return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
+          ${S.mark ? `<img class="mark" id="b${i}-mark" src="${S.mark}" style="left:96px;top:${b.y - 560}px;height:460px">` : ""}
+          <div class="abs wordmark" id="b${i}-wm" style="left:128px;top:${b.y}px;font-size:46px">${T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>
+          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 80}px;font-size:76px;text-transform:none;letter-spacing:-0.025em">${b.line}</div>
+          <div class="abs ask" id="b${i}-ask" style="left:126px;top:${b.y + 200}px;font-size:60px">${T.ask}</div>
+          <div class="abs url" id="b${i}-url" style="left:128px;top:${b.y + 278}px;font-size:52px;color:var(--ink)">${T.url}</div></div>`;
+      const sc = scr[b.screen] || {};
+      const cam = b.cam[0];
+      const media = sc.src && /\.mp4$/i.test(sc.src)
+        ? `<video id="b${i}-v" class="clip" src="${sc.src}" ${at} data-media-start="${b.media_start ?? 0}" data-track-index="${i}" muted playsinline></video>`
+        : sc.src ? `<img src="${sc.src}" alt="">` : `<div class="placeholder"><b>REAL SCREEN</b>${sc.note || ""}</div>`;
+      const words = (b.words || []).map((w, k) => `<div id="b${i}-w${k}" class="word ${w.display === false ? "kicker" : "display"}"
+          style="left:${w.x ?? 124}px;top:${w.y}px;font-size:${w.size}px;${w.color ? `color:${w.color};` : ""}${w.case ? `text-transform:${w.case};` : ""}">${w.text}</div>`).join("");
+      return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
+          <div class="win" style="left:0;top:0;width:${W}px;height:${H}px"><div class="cam" id="b${i}-cam"
+            style="width:${ow}px;height:${oh}px;transform:translate(${cam.x}px,${cam.y}px) scale(${cam.s})">${media}</div></div>
+          ${b.trail ? `<div id="b${i}-trail">${trail(b.trail)}</div>` : ""}
+          ${words}
+          ${b.label ? `<div class="flabel" id="b${i}-label" style="left:${b.label.x ?? 124}px;top:${b.label.y}px">${b.label.text}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="frame" style="width:${W}px;height:${H}px">${parts}</div>`;
+  },
+
   // N panels of S.panel_w on one canvas. Big verb at the bottom of each panel, tilted screen above,
   // the thread crosses every panel boundary so the swipe reads as one object.
   carousel: () => {
@@ -217,6 +253,27 @@ if (window.gsap && S.duration) {
     // last beat: the product steps back and the sign-off takes its place (motion only; the still has no sign-off)
     tl.to([$("phone"), $("kicker"), $("trail")], { opacity: 0, y: -40, duration: .3, ease: "power2.in" }, 3.0);
     signoffIn(3.25);
+  } else if (S.layout === "story") {
+    const beats = window.__beats = { hits: S.beats.flatMap(b => (b.hits || []).map(h => b.start + h)), voice: S.beats.filter(b => b.voice).map(b => ({ screen: b.screen, at: b.start, dur: b.dur })) };
+    S.beats.forEach((b, i) => {
+      if (b.kind === "signoff") {
+        const m = $(`b${i}-mark`);
+        if (m) tl.from(m, { x: -58, y: 150, opacity: 0, filter: "blur(10px)", duration: .62, ease: "expo.out" }, b.start + .05);
+        ["wm", "line", "ask", "url"].forEach((k, n) => wordIn($(`b${i}-${k}`), b.start + .35 + .14 * n, .26));
+        return;
+      }
+      const cam = $(`b${i}-cam`), [c0, ...moves] = b.cam;
+      for (const c of moves) tl.to(cam, { x: c.x, y: c.y, scale: c.s, duration: c.dur ?? .8, ease: c.ease ?? "power2.inOut" }, b.start + c.at);
+      if (b.enter === "rise") tl.from(cam, { y: c0.y + 220, opacity: 0, duration: .5, ease: "power3.out" }, b.start);
+      (b.words || []).forEach((w, k) => {
+        const el = $(`b${i}-w${k}`);
+        wordIn(el, b.start + w.at, .22);
+        if (w.fill) { el.classList.add("dim"); fill(el, b.start + w.fill, .32); }
+        if (w.out !== undefined) tl.to(el, { opacity: 0, filter: "blur(8px)", duration: .18, ease: "power2.in" }, b.start + w.out);
+      });
+      if (b.trail) trailIn(b.start + (b.trail.at ?? .3));
+      const lab = $(`b${i}-label`); if (lab) tl.from(lab, { opacity: 0, duration: .2 }, b.start + .1);
+    });
   }
   tl.to({}, { duration: Math.max(0, S.duration - tl.duration()) });   // hold the end state to the end
   window.__timelines = window.__timelines || {};

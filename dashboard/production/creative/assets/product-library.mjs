@@ -63,7 +63,10 @@ export async function fileSha256(path) {
   return digest;
 }
 
-/** Load one product's library, enforcing owner and brand scope before anything is returned. */
+/**
+ * Load one product's library, enforcing owner and brand scope before anything is returned.
+ * @param {{ vault?: string, productId: string, owner: string, brand: string }} input
+ */
 export async function loadProductLibrary({ vault, productId, owner, brand }) {
   if (!ID.test(productId ?? "")) throw new ProductAssetError("INVALID_PRODUCT", "Invalid product ID.");
   const root = vaultRoot(vault);
@@ -79,7 +82,10 @@ export async function loadProductLibrary({ vault, productId, owner, brand }) {
   return { root, library, approvals };
 }
 
-/** Find the product library a brand owns, if any. Returns null when the brand has none (not an error). */
+/**
+ * Find the product library a brand owns, if any. Returns null when the brand has none (not an error).
+ * @param {{ vault?: string, owner: string, brand: string }} input
+ */
 export async function findBrandProduct({ vault, owner, brand }) {
   let root;
   try { root = vaultRoot(vault); } catch { return null; }
@@ -118,6 +124,8 @@ export function assetUses(record, approvals = {}, { distribution = false } = {})
 
 /**
  * Resolve one asset for one use. Throws ProductAssetError with a specific code on any failure.
+ * @param {{ vault?: string, productId: string, owner: string, brand: string, assetId: string, use: string,
+ *   expectSha256?: string, distribution?: boolean }} input
  * @returns {Promise<{ path: string, record: object, sha256: string, uses: object }>}
  */
 export async function resolveProductAsset({ vault, productId, owner, brand, assetId, use, expectSha256, distribution = false }) {
@@ -147,7 +155,10 @@ export async function resolveProductAsset({ vault, productId, owner, brand, asse
   return { path, record, sha256, uses };
 }
 
-/** Compact product knowledge for the planner: verified features, evidence, limits and candidate assets. */
+/**
+ * Compact product knowledge for the planner: verified features, evidence, limits and candidate assets.
+ * @param {{ vault?: string, owner: string, brand: string, query?: string, limit?: number }} input
+ */
 export async function productKnowledge({ vault, owner, brand, query = "", limit = 8 }) {
   const found = await findBrandProduct({ vault, owner, brand });
   if (!found) return null;
@@ -166,8 +177,11 @@ export async function productKnowledge({ vault, owner, brand, query = "", limit 
       relevance: score([f.name, ...claims.map(c => c.text), ...ix.map(i => `${i.user_action} ${i.app_response}`)].join(" ")),
     };
   }).sort((a, b) => b.relevance - a.relevance || a.featureId.localeCompare(b.featureId));
-  const relevant = new Set(features.filter(f => f.relevance > 0).slice(0, 4).map(f => f.featureId));
+  const relevant = new Set(features.filter(f => f.relevance > 0 && f.status === "verified").slice(0, 4).map(f => f.featureId));
+  const verified = new Set(features.filter(f => f.status === "verified").map(f => f.featureId));
+  const notProof = new Set((profile?.assets_not_for_proof ?? []).map(a => a.asset_id));
   const assets = Object.values(library.assets)
+    .filter(a => verified.has(a.feature_id) && !notProof.has(a.asset_id))
     .filter(a => relevant.size === 0 || relevant.has(a.feature_id))
     .filter(a => ["video", "screenshot", "image"].includes(a.kind))
     .map(a => ({ assetId: a.asset_id, featureId: a.feature_id, kind: a.kind, class: a.class, origin: a.origin,
@@ -179,13 +193,37 @@ export async function productKnowledge({ vault, owner, brand, query = "", limit 
   return {
     productId: library.product_id, brand: library.brand,
     appVersions: [...new Set(Object.values(library.captures).map(c => c.app_version))],
-    features, assets, neverClaim: interactions.never_claim ?? [], profile: profile ? {
+    features, assets, neverClaim: interactions.never_claim ?? [], recordedText: recordedText(interactions),
+    profile: profile ? {
       purpose: profile.purpose, audience: profile.audience_hypotheses, campaign: profile.campaign,
       feedback: profile.previous_feedback, brandIdentity: profile.brand_identity } : null,
   };
 }
 
-/** Check a model's product references against retrieved knowledge. Returns a list of problems (empty = valid). */
+// Exact product text the recordings show or speak (quoted in the interaction records). The only text an ad may quote.
+export function recordedText(interactions) {
+  const quotes = new Set();
+  for (const i of interactions?.interactions ?? []) {
+    for (const field of [i.app_response, i.initial_state, i.final_state]) {
+      for (const m of String(field ?? "").matchAll(/'([^']{6,200})'/g)) quotes.add(m[1].trim());
+    }
+  }
+  return [...quotes];
+}
+
+const norm = text => String(text).toLowerCase().normalize("NFKC").replace(/[^a-z0-9]+/g, " ").trim();
+/** Quoted passages (6+ chars) in proposal text that the recordings do not contain. */
+export function unrecordedQuotes(text, recorded) {
+  const known = recorded.map(norm);
+  const quoted = [...String(text).matchAll(/["'\u201c\u2018]([^"'\u201d\u2019]{6,200})["'\u201d\u2019]/g)].map(m => m[1]);
+  return quoted.filter(q => { const n = norm(q); return n.length >= 6 && !known.some(k => k.includes(n)); });
+}
+
+/**
+ * Check a model's product references against retrieved knowledge. Returns a list of problems (empty = valid).
+ * @param {{ featureIds?: string[], assetIds?: string[] } | undefined} refs
+ * @param {{ features: Array<{ featureId: string, status: string }>, assets: Array<{ assetId: string, featureId: string }> } | null} knowledge
+ */
 export function checkProductReferences(refs, knowledge) {
   const problems = [];
   if (!knowledge) return refs && (refs.featureIds?.length || refs.assetIds?.length) ? ["No product knowledge is available for this brand."] : [];
@@ -209,6 +247,7 @@ export function checkProductReferences(refs, knowledge) {
  * It resolves the pinned asset version from the private vault (never a USB or inbox path) for one explicit use.
  * Owner scope comes from MEDIA_ENGINE_PRODUCT_OWNER (the operator running the local renderer).
  */
+/** @param {{ assetId: string, sha256?: string, use?: string, brand?: string, productId: string, vault?: string, owner?: string }} input */
 export async function authorizeRenderAsset({ assetId, sha256, use = "test", brand, productId, vault, owner }) {
   const who = owner ?? process.env.MEDIA_ENGINE_PRODUCT_OWNER;
   if (!who) throw new ProductAssetError("NO_OWNER", "Set MEDIA_ENGINE_PRODUCT_OWNER to the owner whose product vault this render uses.");

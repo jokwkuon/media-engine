@@ -7,27 +7,33 @@ export const brandContextSchema = z.object({
   contentPillars: shortList.default([]),
   prohibitedClaims: shortList.default([]),
   creativeDecisions: shortList.default([]),
+  // Owner positioning that has not been checked against product evidence. Never an advertising claim.
+  unverifiedPositioning: shortList.default([]),
   visualIdentity: z.string().trim().max(400).default(""),
   tone: z.string().trim().max(240).default(""),
 });
 type BrandContext = z.infer<typeof brandContextSchema>;
 
+// Product facts for FitWithJim come from the product library (verified features with evidence IDs), not from here.
+// These lines are the owner's positioning: planning context only, never claims.
 const fitWithJim = {
-  productFacts: [
+  productFacts: [],
+  unverifiedPositioning: [
     "Hands-free voice logging of workout reps and sets",
     "Progressive overload tracking",
     "Personalized workouts",
     "Reduced phone interaction during training",
   ],
   campaignGoals: ["Waitlist signups at fitwithjim.com"],
-  prohibitedClaims: ["The app is publicly available", "Features outside the approved product facts"],
+  prohibitedClaims: ["The app is publicly available", "Features without verified product evidence",
+    "Apple Watch logging", "ChatGPT integration is available", "Automatic rep counting"],
 };
 const workingDirections: Record<string, Partial<BrandContext>> = {
   fitwithjim: {
     ...fitWithJim,
-    contentPillars: ["Voice logging", "Progressive overload", "Personalized workouts"],
-    visualIdentity: "Clean gym photography and genuine product capture. Keep the existing logo.",
-    creativeDecisions: ["Show a real logging moment and its effect on the training session"],
+    contentPillars: ["Logging without breaking your rest", "Progress you can see", "Workouts from a sentence"],
+    visualIdentity: "Black and white only, official italic J mark, Inter Display type; real app UI shown unaltered. Green and lime were rejected.",
+    creativeDecisions: ["Show a real logging moment and its effect on the training session", "Show the product large; no HUD chips or edit labels over the UI"],
   },
   gymscience: {
     visualIdentity: "Deep navy, slate, white and cyan. Use anatomical illustrations and evidence-led editorial layouts.",

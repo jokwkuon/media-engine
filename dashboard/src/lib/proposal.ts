@@ -9,7 +9,12 @@ export const proposalFields = {
   cta: z.string().trim().min(1).max(400),
   metric: z.string().trim().min(1).max(400),
 };
-export const proposalSchema = z.object({ accountId: z.uuid(), ...proposalFields });
+// Product references a proposal relies on. IDs are checked against retrieved product knowledge before acceptance.
+export const productEvidenceSchema = z.strictObject({
+  featureIds: z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]*$/).max(80)).max(4),
+  assetIds: z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]*$/).max(120)).max(6),
+});
+export const proposalSchema = z.object({ accountId: z.uuid(), ...proposalFields, productEvidence: productEvidenceSchema.optional() });
 export const discoveryApprovalSchema = z.object({
   id: z.uuid(),
   sourceId: z.uuid(),
@@ -29,10 +34,11 @@ export function normalizeTitle(title: string) {
   return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-export function modelPlanSchema(accounts: string[], count: number) {
-  return z.toJSONSchema(z.strictObject({
-    proposals: z.array(z.strictObject({ accountId: z.enum(accounts), ...proposalFields })).length(count),
-  }));
+export function modelPlanSchema(accounts: string[], count: number, withProduct = false) {
+  const item = withProduct
+    ? z.strictObject({ accountId: z.enum(accounts), ...proposalFields, productEvidence: productEvidenceSchema })
+    : z.strictObject({ accountId: z.enum(accounts), ...proposalFields });
+  return z.toJSONSchema(z.strictObject({ proposals: z.array(item).length(count) }));
 }
 
 export function decodePlan(text: string): unknown[] {

@@ -40,11 +40,28 @@ export async function resolveScreens(spec, job, { use, dashboard, outDir, placeh
   const screens = [], inputs = [];
   for (const [i, s] of (job.screens || []).entries()) {
     const ref = s.asset_id ? { asset_id: s.asset_id, sha256: s.sha256 } : fallback;
+    if (s.clip && !s.asset_id) throw new Error(`screen ${i}: a clip needs its own asset_id`);
     if (!ref || placeholder) { screens.push({ file: null, note: s.note }); continue; }
     const a = await authorizeRenderAsset({ assetId: ref.asset_id, sha256: ref.sha256, use, productId: spec.product ?? spec.brand, brand: spec.brand });
     if (!a.sha256 || (ref.sha256 && a.sha256 !== ref.sha256)) throw new Error(`screen ${i}: ${ref.asset_id} version mismatch`);
     const png = join(outDir, `screen-${job.name}-${i}.png`);
     const isVideo = /\.(mp4|mov|m4v)$/i.test(a.path);
+    if (isVideo && s.clip) {
+      // A derived clip: [in, out] seconds of the authorized source, all-intra for frame-accurate seeking, BT.709,
+      // audio kept only when the source has it. Provenance records the source asset, version and range.
+      const [from, to] = s.clip;
+      if (!(to > from)) throw new Error(`screen ${i}: clip range must increase`);
+      const mp4 = join(outDir, `clip-${job.name}-${i}.mp4`);
+      const hasAudio = execFileSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", a.path], { encoding: "utf8" }).trim() !== "";
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(from), "-t", String(to - from), "-i", a.path,
+        "-vf", `${frameFilter(a.path).replace("out_range=pc", "out_range=tv")},fps=30,format=yuv420p`, "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-g", "1",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        ...(hasAudio ? ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"] : ["-an"]), mp4]);
+      screens.push({ file: mp4, kind: "video", audio: hasAudio, note: s.note });
+      inputs.push({ screen: i, asset_id: ref.asset_id, sha256: a.sha256, clip: [from, to], derived: "clip", approval: a.approval,
+        privacy: a.privacy, use, permitted_uses: a.permittedUses });
+      continue;
+    }
     if (isVideo) {
       if (typeof s.at !== "number") throw new Error(`screen ${i}: ${ref.asset_id} is a video; give "at" seconds`);
       execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(s.at), "-i", a.path, "-frames:v", "1", "-vf", frameFilter(a.path), png]);
