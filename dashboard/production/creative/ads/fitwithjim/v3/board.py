@@ -56,8 +56,9 @@ for cid, c in spec["concepts"].items():
     print(board)
 
 side = os.path.join(out, "directions-side-by-side.jpg")
+stack = ("".join(f"[{i}]" for i in range(len(rows))) + f"vstack=inputs={len(rows)},") if len(rows) > 1 else "[0]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", r] for r in rows), []), "-filter_complex",
-                "".join(f"[{i}]" for i in range(len(rows))) + f"vstack=inputs={len(rows)},scale=iw/1.5:-2", "-q:v", "3", side], check=True)
+                stack + "scale=iw/1.5:-2", "-q:v", "3", side], check=True)   # one concept: no vstack
 for f in os.listdir(out):
     if f.startswith(".tile-") or f.startswith(".row-"):
         os.remove(os.path.join(out, f))
