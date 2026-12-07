@@ -1,18 +1,23 @@
 1
-00:00:00,000 --> 00:00:02,350
-[Siri, on screen] 5 reps at 220 pounds?
-Say yes, or what changed.
+00:00:00,000 --> 00:00:01,500
+Log sets by voice.
+[Siri, on screen] 5 reps at 220 pounds? Say yes, or what changed.
 
 2
-00:00:02,560 --> 00:00:03,400
-Yes.
+00:00:01,500 --> 00:00:02,033
+[Rest timer: 1:12]
 
 3
-00:00:03,400 --> 00:00:06,900
+00:00:02,033 --> 00:00:03,000
 [Rest timer restarts at 2:30]
-[Siri, on screen] Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4. Rest 150 seconds.
+220 lb × 5 logged.
 
 4
-00:00:06,950 --> 00:00:09,900
+00:00:03,000 --> 00:00:05,600
+[Siri, on screen] Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4. Rest 150 seconds.
+
+5
+00:00:05,650 --> 00:00:09,400
 FITWITHJIM. Log sets by voice.
 Join the waitlist: fitwithjim.com
+

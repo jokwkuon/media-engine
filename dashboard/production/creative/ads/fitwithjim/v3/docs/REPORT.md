@@ -1,5 +1,7 @@
 # Final report: Creative Quality Overhaul and Production Benchmark (2026-12-07)
 
+> **Superseding candidate: v15** (same day). The white card is removed, "Log sets by voice." is on frame 0, and the real timer reset runs in real time at 2.033 s with no waiting removed. See `08-v15-revision.md`. This report describes the v14 pass and is kept as it was for comparison.
+
 ## A. What was wrong
 
 Siri V2 passed every technical gate and still looked amateur. Its problems:

@@ -2,7 +2,9 @@
 
   ~/.local/share/media-engine-voice/bin/python -I score.py CUES.json OUT_DIR
 
-CUES.json gives the film length and the beat times the sound follows (see cues.b.json). Writes 48 kHz stereo
+CUES.json gives the film length and the beat times the sound follows (see cues.b-say-the-set.json). Optional beats:
+"yes" (v14's white-card hit), "pull" (v14's camera-move air) and "tension_end" (default: "iris"); optional
+"tension_gain" and "rest_gain" (default 1.0) scale the opening and resolved beds, "logged_hit" (gain) adds the dry hit to the "logged" cue, making the real timer reset the one accented cue (v15). Writes 48 kHz stereo
 24-bit stems: music.wav (pulse and drone), sfx.wav (cues), plus sound.json with the rights statement.
 Design: tension under the question (unresolved fifth, resting-heart pulse), silence on the answer, one dry hit,
 a short low confirmation on "Logged" (deliberately not a chime, so it can't be mistaken for Siri or iOS),
@@ -92,33 +94,40 @@ sfx = np.zeros(N)
 c = cues["beats"]
 
 # tension: A1 + E2 open fifth (no third: unresolved) with a resting-heart double pulse every beat
-music += drone([33, 40], 0.0, c["iris"], fade_in=0.06, fade_out=0.06, level=0.32)
+tension_end = c.get("tension_end", c.get("iris"))
+tg = cues.get("tension_gain", 1.0)  # v15: a quieter question so the reset is the loudest moment before the J
+music += drone([33, 40], 0.0, tension_end, fade_in=0.06, fade_out=0.06, level=0.32 * tg)
 beat = 60 / cues["bpm"]
 k = 0
-while k * beat < c["iris"] - 0.05:
-    place(music, thump(96, 44, 0.28), k * beat, 0.55)
-    place(music, thump(80, 42, 0.22), k * beat + 0.17, 0.30)
+while k * beat < tension_end - 0.05:
+    place(music, thump(96, 44, 0.28), k * beat, 0.55 * tg)
+    place(music, thump(80, 42, 0.22), k * beat + 0.17, 0.30 * tg)
     k += 1
 
 # the answer: silence from the iris, then one dry hit on "Yes."
-place(sfx, thump(150, 46, 0.42) + 0.5 * np.pad(click(0.04), (0, int(0.38 * SR))), c["yes"], 0.95)
+if "yes" in c:
+    place(sfx, thump(150, 46, 0.42) + 0.5 * np.pad(click(0.04), (0, int(0.38 * SR))), c["yes"], 0.95)
 
 # logged: a woody click and a low perfect fifth (A2 -> E3), short; not a chime
 place(sfx, click(0.03), c["logged"], 0.7)
 place(sfx, tone(45, 0.5, d=0.12), c["logged"] + 0.01, 0.30)
 place(sfx, tone(52, 0.6, d=0.16), c["logged"] + 0.09, 0.26)
+if cues.get("logged_hit"):  # v15: the dry low hit moves from the deleted white card onto the real reset
+    place(sfx, thump(150, 46, 0.42), c["logged"], cues["logged_hit"])
 
 # back to rest: the drone resolves to A major (A1 E2 C#3 A3), pulse at half time, softer
-music += drone([33, 40, 49, 57], c["logged"] + 0.15, c["dip"], fade_in=0.6, fade_out=0.12, level=0.26)
+rg = cues.get("rest_gain", 1.0)  # v15: the resolved bed sits under the reset hit, not above it
+music += drone([33, 40, 49, 57], c["logged"] + 0.15, c["dip"], fade_in=0.6, fade_out=0.12, level=0.26 * rg)
 k = 0
 while c["logged"] + 0.5 + k * 2 * beat < c["dip"] - 0.1:
-    place(music, thump(84, 42, 0.30), c["logged"] + 0.5 + k * 2 * beat, 0.32)
+    place(music, thump(84, 42, 0.30), c["logged"] + 0.5 + k * 2 * beat, 0.32 * rg)
     k += 1
 
 # the pull-back: a quiet band-swept air move across the camera move
-n = int(cues["pull_dur"] * SR)
-air = bandpass(rng.standard_normal(n), 300, 3500) * np.sin(np.linspace(0, np.pi, n)) ** 2
-place(sfx, air, c["pull"], 0.10)
+if "pull" in c:
+    n = int(cues["pull_dur"] * SR)
+    air = bandpass(rng.standard_normal(n), 300, 3500) * np.sin(np.linspace(0, np.pi, n)) ** 2
+    place(sfx, air, c["pull"], 0.10)
 
 # sign-off: a short pre-swell into one low resolve under the J, ringing out
 n = int(0.35 * SR)

@@ -1,5 +1,7 @@
 # 06 · Human comprehension test kit (owner-run)
 
+> **v15 (2026-12-07):** test the exact v15 file with one question first, "What did the app just do?". The ready-to-run sheet is `production-output/creative-overhaul-2026-12-07/10-comprehension-test-v15/RUN-THIS-TEST.md` (sha256 `70771082…c270b`). **Status: pending, nobody tested.** The v13/v14 protocol below is kept for reference.
+
 No participants have been tested. **No answers below are filled in, and none may be invented.**
 
 **Who:** at least 3 people who lift and log sets (18–40), recruited by the owner. Don't use team members, and don't use anyone who has seen FitWithJim.
