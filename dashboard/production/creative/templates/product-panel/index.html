@@ -267,7 +267,7 @@ if (window.gsap && S.duration) {
       if (b.enter === "rise") tl.from(cam, { y: c0.y + 220, opacity: 0, duration: .5, ease: "power3.out" }, b.start);
       (b.words || []).forEach((w, k) => {
         const el = $(`b${i}-w${k}`);
-        wordIn(el, b.start + w.at, .22);
+        if (b.start + w.at > 0) wordIn(el, b.start + w.at, .22);   // words at 0 s are on frame 0 (the hook is never faded in)
         if (w.fill) { el.classList.add("dim"); fill(el, b.start + w.fill, .32); }
         if (w.out !== undefined) tl.to(el, { opacity: 0, filter: "blur(8px)", duration: .18, ease: "power2.in" }, b.start + w.out);
       });

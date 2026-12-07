@@ -378,7 +378,7 @@ function ExactArtifactReview({ token, artifact, reviewable, read }: {
     {error && <p role="alert">{error}</p>}
     {preview && <>
       {preview.type === "video/mp4"
-        ? <video controls preload="metadata" src={preview.url} />
+        ? <video controls preload="metadata" src={preview.url} style={{ display: "block", maxWidth: "100%", maxHeight: "72vh", background: "#000" }} />
         : <a href={preview.url} target="_blank" rel="noreferrer">View export image</a>}
       <details><summary>Artifact identity</summary><p>{artifact}</p><p>SHA-256 {preview.sha256}</p></details>
       {reviewable && <form onSubmit={submit}>
