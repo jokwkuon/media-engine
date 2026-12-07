@@ -45,11 +45,15 @@ async function fail(job, worker, code) {
 async function runJob(job, worker) {
   const lease = { job: job.id, worker, fence: job.generation };
   const abort = new AbortController();
-  let lost = false;
+  let lost = false, renewed = Date.now();
+  // The lease lasts 90 s. A heartbeat that errors (database slow under render load) is retried on the next beat;
+  // the render stops only when the queue says the fence is gone, or when no renewal has succeeded for 75 s.
   const beat = setInterval(async () => {
-    const { data, error } = await db.rpc("heartbeat_production_job", lease);
-    if (error || data !== true) { lost = true; abort.abort(new Error("LEASE_LOST")); }
-  }, 30000);
+    const { data, error } = await db.rpc("heartbeat_production_job", lease).then(r => r, e => ({ data: null, error: e }));
+    if (data === true) { renewed = Date.now(); return; }
+    log({ event: "heartbeat_failed", job: job.id, generation: job.generation, definite: data === false, error: error?.message?.slice(0, 120) });
+    if (data === false || Date.now() - renewed > 75000) { lost = true; abort.abort(new Error("LEASE_LOST")); }
+  }, 20000);
   const dir = join(root, job.owner_id, job.id, "g" + job.generation);
   await mkdir(dir, { recursive: true, mode: 0o700 });
   const started = performance.now();
@@ -100,8 +104,7 @@ while (!stop) {
   const { data: job, error } = await db.rpc("claim_production_job", { worker, resource });
   if (error) { log({ event: "claim_error", code: error.code, message: error.message }); }
   if (job?.id) await runJob(job, worker);
-  else if (args.includes("--once")) break;
+  else if (args.includes("--once")) break;   // --once drains the queue, then exits
   else await new Promise(r => setTimeout(r, 3000));
-  if (args.includes("--once") && job?.id && args.includes("--single")) break;
 }
 log({ event: "worker_stopped", worker });
