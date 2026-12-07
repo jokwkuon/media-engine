@@ -13,7 +13,8 @@
     "test:ollama": "node --env-file-if-exists=.env.local scripts/planner-integration.mjs --ollama",
     "test:db": "node tests/database.mjs",
     "test:browser": "node scripts/planner-integration.mjs --browser",
-    "test:supabase-ollama": "node --env-file-if-exists=.env.local scripts/supabase-ollama-integration.mjs"
+    "test:supabase-ollama": "node --env-file-if-exists=.env.local scripts/supabase-ollama-integration.mjs",
+    "test:recovery": "node scripts/password-recovery-e2e.mjs"
   },
   "dependencies": {
     "@langchain/core": "1.5.1",

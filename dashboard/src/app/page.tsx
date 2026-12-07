@@ -2,6 +2,7 @@
 import {useState,useEffect,useRef,type FormEvent} from "react";
 import type { Session } from "@supabase/supabase-js";
 import { readPlannerResponse } from "../lib/planner-stream";
+import { MIN_PASSWORD_LENGTH, readAuthRedirectError, requestPasswordReset, stripAuthParameters, submitNewPassword } from "../lib/password-recovery";
 import { api, readWorkspace, supabase, type Brand, type Account, type Snapshot, type Item } from "../lib/workspace-client";
 import HomeWorkspace from "./home-workspace";
 import { NavIcon } from "./nav-icon";
@@ -52,15 +53,85 @@ const navNames:Record<string,string>={"Overview":"Home","Competitor Intelligence
 const descriptions:Record<string,string>={"Research Library":"Discover original approaches from sourced creative research.","Slide Editor":"Create, edit and export brand slideshows.","Overview":"Your brands, content and performance in one workspace.","Analytics":"Measure published content across your media network.","Social Accounts":"Your registered accounts and public profile observations.","Competitor Intelligence":"Discover patterns in competitor content and source evidence.","AI Intelligence":"Run research-informed local LangGraph workflows.","Content Planning":"Develop original content, review it and approve calendar drafts.","Content Calendar":"Organize publication dates and campaign drafts.","Content Factory":"Develop ideas into scripts and approved production briefs.","Media Library":"Organize private reusable brand assets for creative work.","Post Tracker":"Record and compare the performance of individual posts.","Historical Import":"Add verified historical posts from account exports.","Account Strategy":"Set the creative direction and objective of each channel.","Brand Studio":"Manage independent brands in your network.","Integrations":"Manage connections and understand service availability."};
 export default function Home(){
  const [session,setSession]=useState<Session|null|undefined>(undefined);
+ const [recovering,setRecovering]=useState(false);
+ const [recoveryBusy,setRecoveryBusy]=useState(false);
+ const [recoveryError,setRecoveryError]=useState("");
+ const [notice,setNotice]=useState("");
  useEffect(()=>{
   if(!supabase)return;
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>setSession(next));
+  // An invalid or expired recovery link arrives as error parameters; show them once, then clean the address bar.
+  const redirectError=readAuthRedirectError(window.location.href);
+  if(redirectError){
+   window.history.replaceState(null,"",stripAuthParameters(window.location.href));
+   queueMicrotask(()=>setNotice(redirectError));
+  }
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,next)=>{
+   if(event==="PASSWORD_RECOVERY"){setRecovering(true);window.history.replaceState(null,"",stripAuthParameters(window.location.href));}
+   if(event==="SIGNED_OUT")setRecovering(false);
+   setSession(next);
+  });
   return ()=>subscription.unsubscribe();
  },[]);
+ async function resetPassword(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  if(!supabase||recoveryBusy)return;
+  const d=new FormData(event.currentTarget);
+  setRecoveryBusy(true);
+  setRecoveryError("");
+  try{
+   const result=await submitNewPassword(supabase.auth,String(d.get("password")??""),String(d.get("confirm")??""));
+   if(!result.ok){setRecoveryError(result.message);return;}
+   setRecovering(false);
+   setNotice("Your password was updated. You are signed in.");
+  }catch(error){
+   setRecoveryError(error instanceof Error?error.message:"Could not update your password.");
+  }finally{
+   setRecoveryBusy(false);
+  }
+ }
+ async function cancelRecovery(){
+  if(!supabase)return;
+  setRecoveryBusy(true);
+  try{await supabase.auth.signOut({scope:"local"});}finally{setRecoveryBusy(false);setRecovering(false);}
+ }
  if(supabase&&session===undefined)return <main className="workspace" aria-busy="true">Restoring your session…</main>;
- return <Workspace key={session?.user.id??"signed-out"} token={session?.access_token??""} email={session?.user.email??""}/>;
+ if(recovering&&session)return <main className="workspace"><section className="panel login">
+  <h1>Choose a new password</h1>
+  <p>Signed in from a password reset link{session.user.email?" for "+session.user.email:""}. Use at least {MIN_PASSWORD_LENGTH} characters.</p>
+  <form onSubmit={resetPassword}>
+   <label>New password<input name="password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} required/></label>
+   <label>Confirm new password<input name="confirm" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} required/></label>
+   <button className="primary" disabled={recoveryBusy}>Save password</button>
+  </form>
+  <button type="button" disabled={recoveryBusy} onClick={()=>void cancelRecovery()}>Cancel and sign out</button>
+  {recoveryError&&<p role="alert">{recoveryError}</p>}
+ </section></main>;
+ return <Workspace key={session?.user.id??"signed-out"} token={session?.access_token??""} email={session?.user.email??""} notice={notice}/>;
 }
-function Workspace({token,email}:{token:string;email:string}){
+function PasswordResetRequest(){
+ const [open,setOpen]=useState(false);
+ const [busy,setBusy]=useState(false);
+ const [result,setResult]=useState<{ok:boolean;message:string}|null>(null);
+ if(!supabase)return null;
+ if(!open)return <button type="button" onClick={()=>setOpen(true)}>Forgot your password?</button>;
+ async function submit(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  if(!supabase||busy)return;
+  const email=String(new FormData(event.currentTarget).get("email")??"");
+  setBusy(true);setResult(null);
+  try{setResult(await requestPasswordReset(supabase.auth,email,window.location.origin+window.location.pathname));}
+  catch(error){setResult({ok:false,message:error instanceof Error?error.message:"Could not send a reset link."});}
+  finally{setBusy(false);}
+ }
+ return <form onSubmit={submit} aria-label="Reset password">
+  <h3>Reset your password</h3>
+  <label>Account email<input name="email" type="email" autoComplete="email" required/></label>
+  <button disabled={busy}>Send reset link</button>
+  <button type="button" disabled={busy} onClick={()=>{setOpen(false);setResult(null);}}>Back to sign in</button>
+  {result&&<p role={result.ok?"status":"alert"}>{result.message}</p>}
+ </form>;
+}
+function Workspace({token,email,notice=""}:{token:string;email:string;notice?:string}){
  const [editorDirty,setEditorDirty]=useState(false);
  const [theme,setTheme]=useState<"light"|"dark">("light");
 
@@ -166,7 +237,7 @@ function Workspace({token,email}:{token:string;email:string}){
   if(t==="Content Calendar"){setCalendarPost(postId??"");setCalendarVisit(v=>v+1);}
   setEditorDirty(false);setTab(t);setMessage("");return true;
  }
- return <main className="shell" data-theme={theme}><aside><div className="logo"><span className="logo-mark" aria-hidden="true">M<span>.</span></span><span>media engine</span></div><nav aria-label="Workspace navigation">{sections.filter(g=>g.label!=="Settings").map(g=><button key={g.label} className={g.tabs.includes(tab)?"active":""} aria-current={g.tabs.includes(tab)?"page":undefined} disabled={busy||approvalBusy||!token} onClick={()=>navigate(g.tabs[0])}><NavIcon tab={g.tabs[0]}/><span>{g.label}</span></button>)}</nav><div className="sidebar-footer"><button className={"settings-link"+(sections.find(g=>g.label==="Settings")?.tabs.includes(tab)?" active":"")} disabled={busy||approvalBusy||!token} onClick={()=>navigate("Social Accounts")}><NavIcon tab="Integrations"/>Settings</button><div className="sidebar-status"><span className="status-dot"/>{token?"Private workspace":"Sign in to continue"}</div><button className="theme-button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>{theme==="light"?"Dark appearance":"Light appearance"}<span aria-hidden="true">{theme==="light"?"☾":"☀"}</span></button></div></aside><section className="workspace"><header><div><h1>{sections.find(g=>g.tabs.includes(tab))?.label||navNames[tab]||tab}</h1><p className="muted">{descriptions[tab]}</p></div>{token&&<div className="toolbar-actions"><label className="workspace-scope"><span className="sr-only">Working brand</span><select aria-label="Working brand" value={filter} disabled={busy||approvalBusy} onChange={e=>changeScope(e.target.value)}><option value="all">All brands</option>{mainBrands.length>0&&<optgroup label="FitWithJim">{mainBrands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}{networkBrands.length>0&&<optgroup label="Media Network">{networkBrands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}</select></label><button disabled={busy||approvalBusy} onClick={signOut}>Sign out</button></div>}</header>{token&&sections.some(g=>g.tabs.includes(tab)&&g.tabs.length>1)&&<div className="page-tabs" aria-label="Page sections">{(sections.find(g=>g.tabs.includes(tab))?.tabs??[]).map(t=><button key={t} className={t===tab?"selected":""} aria-current={t===tab?"page":undefined} disabled={busy||approvalBusy} onClick={()=>navigate(t)}>{tabLabels[t]||navNames[t]||t}</button>)}</div>}{message&&<p role="status" className="notice">{message}</p>}{token&&workspaceStatus==="loading"&&<p role="status" className="notice">Loading your workspace…</p>}{token&&workspaceStatus==="ready"&&!brands.length&&<section className="panel workspace-empty"><h2>No brands available for this login</h2><p>Signed in as {email||"this account"}. If you expected existing brands, check that this is the original workspace login. Your records are not deleted.</p><div className="toolbar-actions"><button disabled={busy} onClick={()=>void run(()=>load(token))}>Reload workspace</button><button onClick={()=>navigate("Brand Studio")}>Manage brands</button></div></section>}{token&&workspaceStatus==="error"&&<button disabled={busy} onClick={()=>void run(()=>load(token))}>Retry workspace load</button>}{!token?<section className="panel login"><h2>Sign in to your workspace</h2><p>Use an account created in Supabase Authentication.</p><form onSubmit={login}><label>Email<input name="email" type="email" required/></label><label>Password<input name="password" type="password" required/></label><button className="primary" disabled={busy}>Sign in</button></form>{!supabase&&<p className="notice">Supabase environment configuration missing.</p>}<EditorialProduction/></section>:<>{tab==="Overview"&&<HomeWorkspace key={filter} brandId={filter} token={token} accounts={visibleAccounts} items={items.filter(i=>filter==="all"||i.brand_id===filter)} brandName={brands.find(b=>b.id===filter)?.name} navigate={navigate}/>}
+ return <main className="shell" data-theme={theme}><aside><div className="logo"><span className="logo-mark" aria-hidden="true">M<span>.</span></span><span>media engine</span></div><nav aria-label="Workspace navigation">{sections.filter(g=>g.label!=="Settings").map(g=><button key={g.label} className={g.tabs.includes(tab)?"active":""} aria-current={g.tabs.includes(tab)?"page":undefined} disabled={busy||approvalBusy||!token} onClick={()=>navigate(g.tabs[0])}><NavIcon tab={g.tabs[0]}/><span>{g.label}</span></button>)}</nav><div className="sidebar-footer"><button className={"settings-link"+(sections.find(g=>g.label==="Settings")?.tabs.includes(tab)?" active":"")} disabled={busy||approvalBusy||!token} onClick={()=>navigate("Social Accounts")}><NavIcon tab="Integrations"/>Settings</button><div className="sidebar-status"><span className="status-dot"/>{token?"Private workspace":"Sign in to continue"}</div><button className="theme-button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>{theme==="light"?"Dark appearance":"Light appearance"}<span aria-hidden="true">{theme==="light"?"☾":"☀"}</span></button></div></aside><section className="workspace"><header><div><h1>{sections.find(g=>g.tabs.includes(tab))?.label||navNames[tab]||tab}</h1><p className="muted">{descriptions[tab]}</p></div>{token&&<div className="toolbar-actions"><label className="workspace-scope"><span className="sr-only">Working brand</span><select aria-label="Working brand" value={filter} disabled={busy||approvalBusy} onChange={e=>changeScope(e.target.value)}><option value="all">All brands</option>{mainBrands.length>0&&<optgroup label="FitWithJim">{mainBrands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}{networkBrands.length>0&&<optgroup label="Media Network">{networkBrands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}</select></label><button disabled={busy||approvalBusy} onClick={signOut}>Sign out</button></div>}</header>{token&&sections.some(g=>g.tabs.includes(tab)&&g.tabs.length>1)&&<div className="page-tabs" aria-label="Page sections">{(sections.find(g=>g.tabs.includes(tab))?.tabs??[]).map(t=><button key={t} className={t===tab?"selected":""} aria-current={t===tab?"page":undefined} disabled={busy||approvalBusy} onClick={()=>navigate(t)}>{tabLabels[t]||navNames[t]||t}</button>)}</div>}{notice&&<p role="status" className="notice">{notice}</p>}{message&&<p role="status" className="notice">{message}</p>}{token&&workspaceStatus==="loading"&&<p role="status" className="notice">Loading your workspace…</p>}{token&&workspaceStatus==="ready"&&!brands.length&&<section className="panel workspace-empty"><h2>No brands available for this login</h2><p>Signed in as {email||"this account"}. If you expected existing brands, check that this is the original workspace login. Your records are not deleted.</p><div className="toolbar-actions"><button disabled={busy} onClick={()=>void run(()=>load(token))}>Reload workspace</button><button onClick={()=>navigate("Brand Studio")}>Manage brands</button></div></section>}{token&&workspaceStatus==="error"&&<button disabled={busy} onClick={()=>void run(()=>load(token))}>Retry workspace load</button>}{!token?<section className="panel login"><h2>Sign in to your workspace</h2><p>Use an account created in Supabase Authentication.</p><form onSubmit={login}><label>Email<input name="email" type="email" required/></label><label>Password<input name="password" type="password" required/></label><button className="primary" disabled={busy}>Sign in</button></form><PasswordResetRequest/>{!supabase&&<p className="notice">Supabase environment configuration missing.</p>}<EditorialProduction/></section>:<>{tab==="Overview"&&<HomeWorkspace key={filter} brandId={filter} token={token} accounts={visibleAccounts} items={items.filter(i=>filter==="all"||i.brand_id===filter)} brandName={brands.find(b=>b.id===filter)?.name} navigate={navigate}/>}
 {tab==="Discover"&&<Discover key={filter+":"+brands.length} token={token} brands={[...networkBrands,...mainBrands].filter(b=>filter==="all"||b.id===filter)} accounts={visibleAccounts} openDraft={id=>navigate("Content Calendar",id)}/>}
 {tab==="Community"&&<Community key={filter+":"+brands.length} token={token} brands={[...mainBrands,...networkBrands].filter(b=>filter==="all"||b.id===filter)}/>}
 {tab==="Analytics"&&<Performance key={filter} token={token} accounts={accounts} brandId={filter}/>}
