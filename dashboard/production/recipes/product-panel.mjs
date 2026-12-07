@@ -65,7 +65,7 @@ export async function productPanelVideo({ spec, owner, brandSlug, dir, signal, o
   await writeFile(specPath, JSON.stringify(templateSpec(spec, brandSlug, job, inputs), null, 2));
   await onProgress?.("rendering", 20);
   const out = join(dir, "render");
-  const run = await exec("node", [join(template, "animate.mjs"), specPath, "--fonts", fonts, "--use", spec.use,
+  const run = await exec("nice", ["-n", "10", "node", join(template, "animate.mjs"), specPath, "--fonts", fonts, "--use", spec.use,
     "--duration", String(inputs.duration), "--out", out, "--jobs", "main", ...(inputs.sound || inputs.voice ? [] : ["--silent"])],
     { cwd: dashboard, env: env(owner), signal, maxBuffer: 64 << 20, timeout: 20 * 60000 });
   const record = JSON.parse(await readFile(join(out, "animate.json"), "utf8"));
@@ -97,7 +97,7 @@ export async function productPanelCarousel({ spec, owner, brandSlug, dir, signal
   await onProgress?.("rendering", 20);
   const out = join(dir, "render");
   await mkdir(out, { recursive: true });
-  await exec("node", [join(template, "render.mjs"), specPath, "--fonts", fonts, "--use", spec.use, "--out", out],
+  await exec("nice", ["-n", "10", "node", join(template, "render.mjs"), specPath, "--fonts", fonts, "--use", spec.use, "--out", out],
     { cwd: dashboard, env: env(owner), signal, maxBuffer: 64 << 20, timeout: 10 * 60000 });
   const stills = JSON.parse(await readFile(join(out, "stills.json"), "utf8"));
   const files = (await readdir(out)).filter(f => /^carousel-(\d+|strip)\.png$/.test(f)).sort();
