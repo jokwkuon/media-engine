@@ -42,3 +42,9 @@ italic running words (both OFL, fetched from github.com/google/fonts; other font
 sandbox). `scripts/piano.py` synthesises a soft Am–F–C–G piano bed (no samples). Script: `unseen.script.json`.
 
 `quiet.html` (2026-12-08): gym-audience episode "QUIET" (the gym as the one place your mind goes quiet). Adds gym, bench, doorway and mirror scenes to the silhouette-poster set.
+
+`hud.html` (2026-12-08): "life as a game HUD" episode (DISCIPLINE). Glowing pawn figures on black, stat panels that count
+(MOTIVATION drops, a HIDDEN STAT unlocks as DISCIPLINE), crowd that cheers then leaves, day grid that fills, karaoke
+captions (whole line faint, spoken words solid, keywords underlined, active keyword boxed). Something changes on screen
+about every second; no cuts. Modelled on the grammar of owner-shared references (technique only, nothing copied).
+`timing.json` lines need a `key` flag per word (added from the script `keys`).

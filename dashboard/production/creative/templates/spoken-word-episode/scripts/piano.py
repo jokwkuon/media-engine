@@ -3,6 +3,7 @@ sr=48000; t=json.load(open('timing.json')); tot=t['total']
 n=int(sr*tot); out=np.zeros(n)
 def note(f,start,dur,vel):
     i=int(start*sr); L=int(dur*sr); tt=np.arange(L)/sr
+    if i>=n: return
     w=sum((0.6**k)*np.sin(2*np.pi*f*(k+1)*tt)*np.exp(-tt*(1.2+k*0.8)) for k in range(5))
     w*=np.minimum(1,tt/0.008)*vel
     e=min(n,i+L); out[i:e]+=w[:e-i]
