@@ -1,5 +1,19 @@
 # Spoken-word episode template
 
+## Make a new episode without Claude (quick start)
+
+1. **Setup once** (Linux/WSL): `ffmpeg`, Node 18+ with `npm i -g playwright && npx playwright install chromium`,
+   the voice venv: `python3 -m venv ~/.local/share/media-engine-voice && ~/.local/share/media-engine-voice/bin/pip install kokoro-onnx soundfile numpy`,
+   then download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx GitHub release `model-files-v1.0`
+   into `~/.local/share/media-engine-voice/models/`. Fonts: Inter, plus Anton and Playfair Display (google/fonts on GitHub) in `~/.fonts`.
+2. **Write a script** by copying `discipline-hud.script.json` (HUD look) or `quiet.script.json` (poster look):
+   one line per narrated sentence, `slam` = the big word, `keys` = words to underline.
+   Keep the open loop: ask in line 1, answer in the last line.
+3. **Run** `./make-episode.sh hud my.script.json out.mp4` (or `quiet` / `unseen` instead of `hud`). About 3–5 minutes on a laptop.
+
+Limits: `hud.html` and `quiet.html` animate specific beats by line number (e.g. the stat unlocks on line 8). A script with
+a different story keeps the look but the beats need editing in the html: search for `st(` / `at(` (line start / word time).
+
 **Status:** test renders only, nothing owner-approved (2026-12-08). Fully automated: script → local voice → word timing
 → code-drawn frames → MP4. No footage, no paid calls, no third-party assets.
 
