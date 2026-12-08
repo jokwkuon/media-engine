@@ -24,4 +24,5 @@
   which caps memory so WSL doesn't freeze.
 
 ## Reference (read only when needed)
+- `docs/HANDOFF.md` (cold-start state, next tasks, rules)
 - `docs/IMPLEMENTATION_STATUS.md`
