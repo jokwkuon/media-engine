@@ -27,6 +27,15 @@
       "seen": "One hatched line-drawn figure alternating slumped and upright; the word LOST or WON flashes on the beat; the background washes red for LOST and green for WON, pulsing about twice a second; then engraving-style illustrations (statues, a boulder pusher), short serif lines on paper texture with highlighter bars, torn-label type 'It's you vs you', blur and flash cuts.",
       "techniques": ["state-flip"],
       "rights": "Third-party. Technique only; the figure, illustrations and copy are not reused."
+    },
+    {
+      "id": "ref-2026-12-08-spoken-word-shorts",
+      "source": "Owner uploads 2026-12-08: two TikTok downloads from an illustrated philosophy account (78.1M and 3.3M views per the owner's profile screenshot), 576x1024, ~50 s each",
+      "observed": "2026-12-08",
+      "evidence_state": "source-observed (1 fps sheets, 4 fps strips of the first 3 s, scene-cut and loudness measurement; audio not heard, narration inferred from word timing and energy envelope)",
+      "seen": "Both open 'Isn't it strange/ironic how…' in second person, first word at 0.25 s; one word at a time at ~3 words/s; one full-width condensed capital keyword per sentence, often behind the character; 12-13 cuts in ~47 s (shots 3-4 s); a rounded square card centred on black; no CTA; covers are the topic word plus one illustration.",
+      "techniques": ["spoken-word", "slam-word", "series-frame"],
+      "rights": "Third-party, and the source itself reuses other studios' footage. Technique only; no pictures, copy, type or marks reused."
     }
   ]
 }
