@@ -14,7 +14,7 @@ This is for Codex, the owner or any agent picking this repo up without the earli
 - **Publishing.** The TikTok API integration is sandbox-only. Public Direct Post needs TikTok's app audit and a deployed HTTPS callback, which is out of scope for V0. The V0 path is a manual post by the owner. Record the URL and metrics in the existing post tracker (Marketing → Edit post: `post_url` and views; metrics source "Manual dashboard entry").
 - **Creative.** Latest episodes, in the project files `viral-episodes/`: DISCIPLINE v1 (37.6 s) and QUIET v1 (32.1 s), both 1080×1920 at about −14 LUFS. **Neither is owner-approved.** At phone scale, DISCIPLINE's figure is about 5% of frame height and the HUD text is small. The owner said the "animation needs work". Templates: `dashboard/production/creative/templates/spoken-word-episode/`.
 - **Parked.** The faster-whisper/ASR PoC was removed in #26. Captions and voice timing come from TTS (Kokoro `am_michael`) of the known script.
-- **New key (2026-12-08).** The owner added a key named `industry`. Its service and location were not confirmed in this session (likely OpenRouter; see `docs/` and the vault page OpenRouter setup and spend rules). Never commit it.
+- **New key (2026-12-08).** The OpenRouter API key is the GitHub Actions secret `industry` in `jokwkuon/app-studio` (not in this repo). The owner approved a $10 budget: at most $0.60 per call, $10 total, $2 kept in reserve. Never commit it or print it in logs.
 
 ## Next tasks, in priority order
 1. Get the owner's decision on merging #26. Then base all new work on `main`.
