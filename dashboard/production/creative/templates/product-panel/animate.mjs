@@ -19,7 +19,7 @@ import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveScreens, useOf } from "./screens.mjs";
+import { resolveScreens, usageOf } from "./screens.mjs";
 
 // Vault blobs are read-only (0440); a working copy must be replaceable on the next render.
 function copyPrivate(from, to) { rmSync(to, { force: true }); copyFileSync(from, to); chmodSync(to, 0o600); }
@@ -54,7 +54,7 @@ const hfVersion = JSON.parse(readFileSync(join(hfRoot, "package.json"), "utf8"))
 const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" };
 
 // Screens resolve by asset reference through the private product vault (screens.mjs), for one explicit use.
-const use = useOf(args);
+const use = usageOf(args);
 const placeholder = !screenPng && (args.includes("--placeholder") || (!process.env.MEDIA_ENGINE_PRODUCT_VAULT && !args.includes("--use")));
 if (flag("footage")) throw new Error("--footage FILE is retired: screens resolve by asset_id through MEDIA_ENGINE_PRODUCT_VAULT (see screens.mjs)");
 const footage = placeholder || screenPng ? null : true;

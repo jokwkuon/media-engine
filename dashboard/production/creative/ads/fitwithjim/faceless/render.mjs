@@ -25,7 +25,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { authorizeRenderAsset, useFromArgs } from "../../../assets/product-library.mjs";
+import { authorizeRenderAsset, usageFromArgs } from "../../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FFMPEG = process.env.MEDIA_FFMPEG || "ffmpeg";
@@ -75,7 +75,7 @@ const outRoot = resolve(opt("--out") || join(dashboard, "production-output/fwj-f
 const sourcesFile = resolve(opt("--sources") || join(outRoot, "sources.local.json"));
 const localSources = existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, "utf8")) : {};
 const bundle = opt("--bundle") || process.env.FWJ_BUNDLE;
-const use = useFromArgs(argv);
+const use = usageFromArgs(argv);
 const manifest = bundle ? JSON.parse(readFileSync(join(bundle, "manifest.json"), "utf8")) : null;
 
 async function sha256(path) {

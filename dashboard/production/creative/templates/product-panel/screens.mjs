@@ -78,7 +78,7 @@ export async function resolveScreens(spec, job, { use, dashboard, outDir, placeh
   return { screens, inputs };
 }
 
-export function useOf(args) {
+export function usageOf(args) {
   const i = args.indexOf("--use");
   const use = i >= 0 ? args[i + 1] : "test";
   if (!["test", "production", "distribution"].includes(use)) throw new Error("--use must be test, production or distribution");

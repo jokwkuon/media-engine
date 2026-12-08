@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, chmod
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
-import { authorizeRenderAsset, useFromArgs } from "../../../assets/product-library.mjs";
+import { authorizeRenderAsset, usageFromArgs } from "../../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dashboard = resolve(here, "../../../../..");
@@ -39,7 +39,7 @@ const LUFS = -14, TP = -1.5;
 // 0. authorization gate (same rule for every render path: full, variant, repair)
 const lock = JSON.parse(readFileSync(join(here, "inputs.lock.json"), "utf8"));
 // Every footage pin resolves through the private product vault for one explicit use (--use, default test).
-const use = useFromArgs(argv);
+const use = usageFromArgs(argv);
 const authorization = await Promise.all(Object.values(lock.footage).map(async f => {
   const a = await authorizeRenderAsset({ assetId: f.asset_id, sha256: f.sha256, use, productId: "fitwithjim" });
   return { asset_id: a.asset_id, sha256: a.sha256, approval: a.approval, privacy: a.privacy, use,

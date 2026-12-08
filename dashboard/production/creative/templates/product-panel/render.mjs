@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
-import { resolveScreens, useOf } from "./screens.mjs";
+import { resolveScreens, usageOf } from "./screens.mjs";
 import { authorizeRenderAsset } from "../../assets/product-library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -41,7 +41,7 @@ const mark = flag("mark") && resolve(flag("mark"));
 
 // Screens resolve by asset reference through the private product vault, authorized for one explicit use.
 // Without a configured vault (and no --use) the slots stay labelled placeholders, as before.
-const use = useOf(args);
+const use = usageOf(args);
 const placeholder = args.includes("--placeholder") || (!process.env.MEDIA_ENGINE_PRODUCT_VAULT && !args.includes("--use"));
 if (flag("footage")) throw new Error("--footage FILE is retired: screens resolve by asset_id through MEDIA_ENGINE_PRODUCT_VAULT (see screens.mjs)");
 const footage = placeholder ? null : true;

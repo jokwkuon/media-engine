@@ -261,7 +261,7 @@ export async function authorizeRenderAsset({ assetId, sha256, use = "test", bran
 }
 
 /** CLI helper: read --use from argv (default test); refuse anything else silently upgrading. */
-export function useFromArgs(argv, fallback = "test") {
+export function usageFromArgs(argv, fallback = "test") {
   const i = argv.indexOf("--use");
   const use = i >= 0 ? argv[i + 1] : fallback;
   if (!USES.includes(use)) throw new ProductAssetError("INVALID_USE", `--use must be one of ${USES.join(", ")}`);
