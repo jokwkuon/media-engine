@@ -36,7 +36,7 @@ type Controls = z.infer<typeof requestSchema>;
 const State=Annotation.Root({question:Annotation<string>(), controls:Annotation<Controls>(), signal:Annotation<AbortSignal>(),progress:Annotation<(name:string)=>void>(),plannerEvidence:Annotation<string>(), evidenceSelection:Annotation<unknown>(), mode:Annotation<Mode>(),context:Annotation<Context>(),evidence:Annotation<string>(),answer:Annotation<string>(),review:Annotation<string>(),revisionAttempted:Annotation<boolean>(),revisionStatus:Annotation<string>(),planningStatus:Annotation<string>(),proposals:Annotation<Proposal[]>(),steps:Annotation<Step[]>(), rejections:Annotation<string[]>(), retryCount:Annotation<number>()});
 function brief(value:string|null|undefined,max=120){return (value??"").slice(0,max)}
 function ask(s:typeof State.State, system:string, payload:unknown, schema?:object){
-  return askModel(system + (schema ? " Return JSON only. Keep titles under 90 characters, hooks under 150, outlines under 400, CTAs under 120, and metrics under 80." : ""), payload, s.signal, schema);
+  return askModel(system + (schema ? " Return JSON only. Keep titles under 90 characters, hooks under 150, outlines under 400, CTAs under 120, and metrics under 80." : ""), payload, s.signal, schema, { task: "intelligence" });
 }
 class DatabaseError extends Error {}
 class AuthError extends Error {}

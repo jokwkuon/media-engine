@@ -17,6 +17,7 @@ import { join, resolve } from "node:path";
 import { brandKey } from "./creative/assets/product-library.mjs";
 import { storeProductionArtifact } from "./durable-artifacts.mjs";
 import { resolveRecipe } from "./recipes/registry.mjs";
+import { jobCost } from "./openrouter.mjs";
 
 const args = process.argv.slice(2);
 const resource = args.includes("--resource") ? args[args.indexOf("--resource") + 1] : "cpu";
@@ -68,7 +69,7 @@ async function runJob(job, worker) {
     const provenance = {
       recipe: { ...spec.recipe, implementation: recipe.implementation() }, specificationSha256: sha(spec),
       briefId: spec.brief.briefId, claims: spec.brief.claims, product: spec.product, assets: spec.assets, use: spec.use,
-      worker, generation: job.generation, renderSeconds: +((performance.now() - started) / 1000).toFixed(2), paidUsd: 0,
+      worker, generation: job.generation, renderSeconds: +((performance.now() - started) / 1000).toFixed(2), paidUsd: jobCost(job.id),
       technical: output.report.technical, renderer: output.report.renderer, resolvedInputs: output.report.inputs ?? null,
       approval: "none: a creative review of this exact artifact is required; it does not approve any source asset",
     };

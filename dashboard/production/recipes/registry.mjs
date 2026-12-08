@@ -11,7 +11,7 @@
 //     assets:  [{ asset_id, sha256 }]          every product asset the inputs reference, pinned by version
 //     use:     "test" | "production"           distribution is never executed by the worker
 //     export:  { width, height, fps }
-//     budget:  { paidUsd: 0 } }
+//     budget:  { paidUsd }                     0 <= paidUsd <= the recipe's capUsd (OpenRouter spend rules) }
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -34,16 +34,16 @@ export const specificationSchema = z.object({
   assets: z.array(assetRef).min(1).max(12),
   use: z.enum(["test", "production"]),
   export: z.object({ width: z.number().int(), height: z.number().int(), fps: z.number().int().optional() }),
-  budget: z.object({ paidUsd: z.literal(0) }),
+  budget: z.object({ paidUsd: z.number().min(0).max(6) }),
 });
 
 export const recipes = {
   "product-panel": {
-    version: "1", kind: "video", resource: "cpu", run: productPanelVideo,
+    version: "1", kind: "video", resource: "cpu", capUsd: 0, run: productPanelVideo,
     implementation: () => digest(["index.html", "animate.mjs", "screens.mjs", "sound.py", "../../audio/voice.py"]),
   },
   "product-panel-carousel": {
-    version: "1", kind: "carousel", resource: "cpu", run: productPanelCarousel,
+    version: "1", kind: "carousel", resource: "cpu", capUsd: 0, run: productPanelCarousel,
     implementation: () => digest(["index.html", "render.mjs", "screens.mjs"]),
   },
 };
@@ -55,6 +55,9 @@ export function resolveRecipe(specification) {
   if (!recipe) throw Object.assign(new Error(`Unknown recipe ${spec.recipe.id}`), { code: "UNKNOWN_RECIPE" });
   if (recipe.version !== spec.recipe.version) {
     throw Object.assign(new Error(`Recipe ${spec.recipe.id} is version ${recipe.version}, not ${spec.recipe.version}`), { code: "RECIPE_VERSION" });
+  }
+  if (spec.budget.paidUsd > recipe.capUsd) {
+    throw Object.assign(new Error(`Budget $${spec.budget.paidUsd} exceeds recipe ${spec.recipe.id} cap $${recipe.capUsd}`), { code: "BUDGET_EXCEEDED" });
   }
   const claimed = new Set(spec.assets.map(a => a.asset_id));
   for (const claim of spec.brief.claims) for (const id of claim.evidenceAssetIds) {

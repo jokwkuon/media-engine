@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { brands, jobs } from "./catalog.mjs";
+import { jobCost } from "./openrouter.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const python = process.env.MEDIA_PYTHON || "python3";
@@ -128,7 +129,7 @@ const graph = new StateGraph(State)
     await invoke("join", dir, clip);
     const review = JSON.parse(await invoke("inspect", clip, 270));
     const report = { technicalPass: review.findings.length === 0, editorialReview: "required", publishing: "disabled",
-      mediaBytes: (await readFile(clip)).byteLength, paidCostUsd: 0, review, scenes };
+      mediaBytes: (await readFile(clip)).byteLength, paidCostUsd: jobCost(job.id), review, scenes };
     await json(join(dir, "quality.json"), report);
     if (!report.technicalPass) throw new Error("Assembled video failed quality review");
     await invoke("sheet", clip, join(dir, "contact.jpg"));
