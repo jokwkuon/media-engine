@@ -511,18 +511,18 @@
       "id": "faster-whisper",
       "name": "faster-whisper",
       "category": "audio-processing",
-      "horizon": "v0",
+      "horizon": "parked",
       "source": "https://github.com/SYSTRAN/faster-whisper",
       "version": "1.2.1 (PyPI); ctranslate2 4.9.2",
       "license": "MIT (code); Whisper weights MIT",
-      "installation": "optional: creative/transcribe/requirements.txt",
+      "installation": "not installed: the creative/transcribe PoC was removed 2026-12-08 (ASR work parked by owner)",
       "styles": [
         "captions"
       ],
       "hardware": "CPU int8 works; GPU optional",
       "cost": "free",
       "verification": "harness-verified; model accuracy NOT measured (huggingface.co blocked in cloud sandbox 2026-12-07)",
-      "use": "Suggest speechOnsetFrame and check the spoken line per take (creative/transcribe/onset.py). Human confirms"
+      "use": "Parked. Captions and voiceover timing come from TTS of the known script. templates/motivation/align.py still uses it as an optional local step."
     },
     {
       "id": "hyperframes-transcribe",

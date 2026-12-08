@@ -1,6 +1,0 @@
-# Optional: local caption timing (faster-whisper). Not needed for rendering.
-# Models download from huggingface.co on first use (or pass --model-dir to a local copy).
-faster-whisper==1.2.1
-# faster-whisper 1.2.1 calls av.open(..., metadata_errors=...), which PyAV 19 removed.
-# 18.1.1 ships an abi3 wheel (CPython 3.11+, incl. 3.14). Checked: decode_audio works on 16.1.0, 17.0.1, 18.1.1; fails on 19.0.2.
-av==18.1.1
