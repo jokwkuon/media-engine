@@ -40,3 +40,5 @@ is the current direction: "cinematic silhouette posters", all drawn in code: gra
 starfields, layered ridges, one human silhouette per scene, grain and vignette; Anton slam words and Playfair Display
 italic running words (both OFL, fetched from github.com/google/fonts; other font/image hosts are blocked in the cloud
 sandbox). `scripts/piano.py` synthesises a soft Am–F–C–G piano bed (no samples). Script: `unseen.script.json`.
+
+`quiet.html` (2026-12-08): gym-audience episode "QUIET" (the gym as the one place your mind goes quiet). Adds gym, bench, doorway and mirror scenes to the silhouette-poster set.
