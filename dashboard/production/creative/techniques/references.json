@@ -36,6 +36,24 @@
       "seen": "Both open 'Isn't it strange/ironic how…' in second person, first word at 0.25 s; one word at a time at ~3 words/s; one full-width condensed capital keyword per sentence, often behind the character; 12-13 cuts in ~47 s (shots 3-4 s); a rounded square card centred on black; no CTA; covers are the topic word plus one illustration.",
       "techniques": ["spoken-word", "slam-word", "series-frame"],
       "rights": "Third-party, and the source itself reuses other studios' footage. Technique only; no pictures, copy, type or marks reused."
+    },
+    {
+      "id": "ref-2026-12-08-open-loop-carousel",
+      "source": "Owner uploads 2026-12-08: 8-slide carousel from a content-education account (stills), and its 40 s companion video (decodes only to about 25 s; truncated download). A third file from the same post does not decode.",
+      "observed": "2026-12-08",
+      "evidence_state": "source-observed (all 8 slides read; video 1 fps sheet and 1.5 fps tail strip; audio not heard)",
+      "seen": "Slides: '0 to 70M+ views in under 2 months'; 'The open loop': 1 open a loop, 2 make them wait, 3 give the answer, told with a cartoon character and message bubbles; a retention sketch where a late answer keeps the curve flat; last slide 'A loop keeps them watching. But it won't save a bad video.' The video opens on another creator's viral clip, says it 'got 80 million views', promises 'one reason', and demonstrates the loop with bubbles that end on typing dots.",
+      "techniques": ["open-loop", "chat-story"],
+      "rights": "Third-party. Technique only; character, copy and layouts are not reused. Retention claim is the source's, not measured by us."
+    },
+    {
+      "id": "ref-2026-12-08-niche-explainer",
+      "source": "Owner upload 2026-12-08: 116 s explainer from the same account ('make your content not s*ck', part two of a series)",
+      "observed": "2026-12-08",
+      "evidence_state": "source-observed (0.5 fps sheet, 2 fps strip of the first 8 s, 18 scene cuts; audio not heard)",
+      "seen": "Opens on a presenter in a chair, '200k followers in less than 2 months', an analytics card as proof; white ground with one deep purple; words one at a time in small sans with serif italic emphasis words; flat diagrams (Venn circles, steps with 'top 10 %', grey dot crowds, search and trend cards) that change on the word; ends teasing 'part three'.",
+      "techniques": ["diagram-explainer", "series-frame", "open-loop"],
+      "rights": "Third-party. Technique only."
     }
   ]
 }

@@ -30,3 +30,6 @@ A card becomes "proven" only after an owner-approved artifact uses it **and** a 
 | [spoken-word](spoken-word.md) | candidate, not rendered | needs TTS word timestamps; uses `single-word` layout |
 | [slam-word](slam-word.md) | candidate | template layout `single-word` (depth layering not built) |
 | [series-frame](series-frame.md) | process, candidate | brand tokens + job spec `series_id`; grid mock in review |
+| [open-loop](open-loop.md) | candidate, test-rendered | script structure; answer time marked at review |
+| [chat-story](chat-story.md) | candidate, not rendered | needs an owned brand character |
+| [diagram-explainer](diagram-explainer.md) | candidate | drawn in code; `data-trail` / registry chart pieces |

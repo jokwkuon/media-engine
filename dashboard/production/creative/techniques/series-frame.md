@@ -13,6 +13,8 @@ recognises the next episode in the feed before reading it.
 
 **Slots:** `series_id`, `cover_word`, `accent` (from brand tokens).
 
+**Part numbering:** a series may end on "part N+1" only when that part exists (observed in `ref-2026-12-08-niche-explainer`).
+
 **Fails when:** covers show UI that is unreadable at grid size; episodes drift in type or frame.
 
 **Where it lives:** the brand file `tokens` (frame shape) and the job spec (`series_id`); the review checks a 3×3 grid
