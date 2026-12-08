@@ -1,0 +1,12 @@
+{"voice":"am_michael","speed":0.92,"lang":"en-us","lines":[
+{"id":"l1","text":"There's one stat nobody shows you on day one.","slam":"stat","keys":["stat","nobody"]},
+{"id":"l2","text":"Day one. Motivation, one hundred percent.","slam":"motivation","keys":["motivation","hundred"]},
+{"id":"l3","text":"Everyone's watching. Everyone's cheering you on.","slam":"watching","keys":["watching","cheering"]},
+{"id":"l4","text":"Week two. You're sore. You're tired. Motivation drops.","slam":"drops","keys":["sore","tired","drops"]},
+{"id":"l5","text":"Week three. Nobody's watching anymore.","slam":"nobody's","keys":["nobody's"]},
+{"id":"l6","text":"This is where most people quit.","slam":"quit","keys":["quit"]},
+{"id":"l7","text":"But you show up anyway. Tired. Alone. Every single day.","slam":"anyway","keys":["anyway","alone","every"]},
+{"id":"l8","text":"And a different stat starts to climb.","slam":"climb","keys":["different","climb"]},
+{"id":"l9","text":"Discipline.","slam":"discipline","keys":["discipline"]},
+{"id":"l10","text":"Motivation gets you in the door. Discipline is why you never leave.","slam":"never","keys":["door","discipline","never"]}
+]}
