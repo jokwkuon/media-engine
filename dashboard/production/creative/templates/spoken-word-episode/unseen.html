@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#card{position:absolute;left:44px;top:330px;width:992px;height:1260px;border-radius:52px;overflow:hidden;background:#000}
+#art{position:absolute;inset:0;transform-origin:50% 55%}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#slam{position:absolute;top:44%;transform:translateY(-50%);font-family:'Anton';text-transform:uppercase;line-height:.86;letter-spacing:.005em}
+#word{top:44%;transform:translateY(-50%);font-family:'Playfair Display';font-weight:700;font-style:italic;font-size:96px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.8)}
+#fx{position:absolute;inset:0;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="card"><div id="art"><svg id="back" viewBox="0 0 992 1260"></svg><div id="slam" class="t"></div><svg id="front" viewBox="0 0 992 1260"></svg></div>
+<svg id="fx" viewBox="0 0 992 1260"><defs>
+ <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0"/></filter>
+ <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
+ <rect width="992" height="1260" fill="url(#vig)"/><rect id="grain" width="992" height="1260" filter="url(#n)" opacity=".16" style="mix-blend-mode:overlay"/></svg>
+<div id="word" class="t"></div></div>
+<div id="fade"></div>
+<script>
+const T=window.TIMING; const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=x=>1-Math.pow(1-clamp(x),3);
+const W=992,H=1260;
+let seed=1; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+// standing figure, feet at (0,0), height ~180
+const FIG='M-7 -147 L7 -147 L26 -137 L31 -92 L26 -58 L20 -58 L22 -94 L17 -112 L15 -60 L13 0 L3 0 L1 -56 L-1 -56 L-3 0 L-13 0 L-15 -60 L-17 -112 L-22 -94 L-20 -58 L-26 -58 L-31 -92 L-26 -137 Z';
+const fig=(x,y,s,c='#000')=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-163" r="15" fill="${c}"/><path d="${FIG}" fill="${c}"/></g>`;
+const sit=(x,y,s,c='#000')=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-118" r="15" fill="${c}"/><path d="M-12 -102 L12 -102 L22 -60 L20 -30 L60 -28 L66 -6 L58 30 L48 30 L52 0 L8 0 L-24 -2 L-26 -60 Z" fill="${c}"/></g>`;
+const lifter=(x,y,s,c='#000')=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-163" r="15" fill="${c}"/><path d="M-7 -147 L7 -147 L26 -137 L40 -175 L48 -232 L38 -234 L28 -182 L17 -128 L15 -60 L22 0 L10 0 L1 -56 L-1 -56 L-10 0 L-22 0 L-15 -60 L-17 -128 L-28 -182 L-38 -234 L-48 -232 L-40 -175 L-26 -137 Z" fill="${c}"/><rect x="-190" y="-243" width="380" height="9" rx="4" fill="${c}"/>${[-1,1].map(d=>`<rect x="${d*150-12}" y="-300" width="24" height="122" rx="6" fill="${c}"/><rect x="${d*175-10}" y="-285" width="20" height="92" rx="6" fill="${c}"/>`).join('')}</g>`;
+function sky(stops){return `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`}
+function glow(cx,cy,r,c,o=1){return `<defs><radialGradient id="g${cx|0}${cy|0}"><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g${cx|0}${cy|0})"/>`}
+function ridge(y,amp,c,sd,rough=6){seed=sd;let d=`M0 ${H} L0 ${y}`;for(let x=0;x<=W;x+=W/rough){d+=` L${x} ${y-rnd()*amp}`}return `<path d="${d} L${W} ${H} Z" fill="${c}"/>`}
+function hill(y,c){return `<path d="M-50 ${H} L-50 ${y+60} Q ${W*.5} ${y-90} ${W+50} ${y+80} L${W+50} ${H} Z" fill="${c}"/>`}
+const S={
+ sunrise(t,lt){let b=sky([[0,'#1b1f4b'],[.45,'#7a2f6b'],[.72,'#f0644d'],[1,'#ffb35c']]);const sy=860-lt*16;
+   b+=glow(496,sy,520,'#ffd28a',.9)+`<circle cx="496" cy="${sy}" r="150" fill="#fff1d0"/>`;
+   b+=ridge(900,140,'#b2456b',3,7)+ridge(990,110,'#6d2a5e',5,6); let f=hill(1060,'#1a0f2a')+fig(600,1040,1.35,'#1a0f2a'); return [b,f]},
+ city(t,lt){let b=sky([[0,'#050816'],[.7,'#141a3a'],[1,'#26305e']]);b+=glow(780,200,160,'#cfd8ff',.35)+`<circle cx="780" cy="200" r="46" fill="#e8ecff"/>`;
+   seed=11;let f='';let x=-10;while(x<W){const w=60+rnd()*90,h=320+rnd()*520;f+=`<rect x="${x}" y="${H-h}" width="${w}" height="${h}" fill="#070a18"/>`;
+   for(let wy=H-h+30;wy<H-20;wy+=38)for(let wx=x+12;wx<x+w-14;wx+=26){const on=rnd()<0.06;f+=`<rect x="${wx}" y="${wy}" width="12" height="18" fill="${on?'#ffcf6b':'#11162e'}" opacity="${on?.9:1}"/>`}x+=w+6}
+   f+=glow(612,830,90,'#ffd27a',.9)+`<rect x="602" y="818" width="20" height="26" fill="#fff0c4"/>`; return [b,f]},
+ room(t,lt){let b=sky([[0,'#0b1430'],[1,'#141f45']]);b+=`<rect x="560" y="160" width="300" height="420" fill="#1e3a78"/><path d="M710 160 V580 M560 370 H860" stroke="#0b1430" stroke-width="14"/>`+glow(710,370,260,'#7aa2ff',.25);
+   b+=`<polygon points="560,580 860,580 700,1260 120,1260" fill="#3a5cab" opacity=".18"/>`;
+   let f=`<rect x="0" y="930" width="${W}" height="330" fill="#060b1c"/><path d="M60 900 h560 a30 30 0 0 1 30 30 v80 h-620 v-80 a30 30 0 0 1 30 -30z" fill="#0a1128"/><rect x="60" y="860" width="180" height="70" rx="30" fill="#101a3a"/>`;
+   const pulse=0.6+0.4*Math.abs(Math.sin(t*4)); f+=`<rect x="700" y="890" width="150" height="120" fill="#0a1128"/>`+glow(770,880,140*pulse,'#9fd0ff',.8)+`<rect x="735" y="864" width="72" height="30" rx="6" fill="#dff1ff"/><text x="771" y="887" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#0a1128">5:00</text>`; return [b,f]},
+ rays(t,lt){let b=sky([[0,'#120608'],[1,'#2a0c0c']]);const cx=496,cy=520;
+   for(let i=0;i<14;i++){const a=i/14*Math.PI*2+t*.05,a2=a+.09;b+=`<polygon points="${cx},${cy} ${cx+Math.cos(a)*1600},${cy+Math.sin(a)*1600} ${cx+Math.cos(a2)*1600},${cy+Math.sin(a2)*1600}" fill="#ff7a3c" opacity=".12"/>`}
+   b+=glow(cx,cy,520,'#ff9a4a',.85)+glow(cx,cy,160,'#fff0d8',1);
+   seed=5;for(let i=0;i<60;i++){const x=rnd()*W,y=(rnd()*H - t*20*(.5+rnd()))%H; b+=`<circle cx="${x}" cy="${(y+H)%H}" r="${1+rnd()*2.5}" fill="#ffd9b0" opacity="${.3+rnd()*.5}"/>`}
+   const shake=Math.sin(t*38)*2.5; let f=`<rect x="0" y="1080" width="${W}" height="180" fill="#090304"/>`+lifter(496+shake,1090,1.45,'#090304'); return [b,f]},
+ rain(t,lt){let b=sky([[0,'#0a1220'],[1,'#1b2a3c']]);let f='';
+   for(const [x,s] of [[170,1],[520,.8],[830,.62]]){b+=glow(x,330+ (1-s)*120,240*s,'#ffcf86',.55)+`<polygon points="${x-14},${350+(1-s)*120} ${x+14},${350+(1-s)*120} ${x+150*s},1120 ${x-150*s},1120" fill="#ffd79a" opacity=".12"/>`;
+     f+=`<rect x="${x-6*s}" y="${340+(1-s)*120}" width="${12*s}" height="${800-(1-s)*120}" fill="#05080f"/><rect x="${x-24*s}" y="${322+(1-s)*120}" width="${48*s}" height="${22*s}" rx="6" fill="#05080f"/>`}
+   f+=`<rect x="0" y="1110" width="${W}" height="150" fill="#070b14"/><rect x="0" y="1110" width="${W}" height="6" fill="#ffcf86" opacity=".25"/>`+fig(380+lt*22,1112,.95,'#05080f');
+   seed=9;let r='';for(let i=0;i<140;i++){const x=rnd()*W,y=((rnd()*H+t*1400*(.8+rnd()*.4))%H);r+=`<line x1="${x}" y1="${y}" x2="${x-6}" y2="${y+34}" stroke="#bcd4ff" stroke-opacity=".35" stroke-width="2"/>`}
+   return [b,f+r]},
+ stadium(t,lt){let b=sky([[0,'#04060c'],[1,'#0d1424']]);for(const x of [160,830]){b+=glow(x,180,260,'#e8f1ff',.55)+`<rect x="${x-60}" y="150" width="120" height="50" rx="8" fill="#f4f8ff"/>`}
+   let f='';for(let r=0;r<9;r++){const y=420+r*58;f+=`<path d="M-40 ${y+40} Q ${W/2} ${y-50} ${W+40} ${y+40}" stroke="#0a1020" stroke-width="34" fill="none"/>`;seed=r+3;for(let i=0;i<34;i++){const x=i*30+(r%2)*15,yy=y+40-Math.sin(clamp(x/W)*Math.PI)*82;f+=`<rect x="${x}" y="${yy-14}" width="18" height="14" rx="3" fill="#18223b"/>`}}
+   f+=`<path d="M-40 980 Q ${W/2} 900 ${W+40} 980 L${W+40} ${H} L-40 ${H} Z" fill="#163a24"/>`+glow(496,1060,320,'#e8f1ff',.25)+fig(496,1150,1.3,'#04060c'); return [b,f]},
+ mountain(t,lt){let b=sky([[0,'#1d3557'],[.55,'#e9a07a'],[1,'#ffd7a8']]);b+=glow(780,520,300,'#fff1c9',.7);
+   b+=`<path d="M-50 1260 L240 760 L360 840 L560 330 L720 640 L820 560 L1060 1260 Z" fill="#41506e"/><path d="M560 330 L620 440 L590 430 L560 470 L530 430 L505 460 Z" fill="#f3f0ff"/>`;
+   b+=`<rect y="900" width="${W}" height="140" fill="#ffd7a8" opacity=".35"/>`; let f=ridge(1050,90,'#1c2236',13,5);
+   const p=clamp(lt/3.5); f+=fig(300+p*50,1090-p*30,1.1,'#0c0f1a'); return [b,f]},
+ stars(t,lt){let b=sky([[0,'#02030a'],[.7,'#0b1030'],[1,'#1a1340']]);seed=21;
+   b+=`<path d="M-100 900 Q 400 500 1100 120" stroke="#8a7dff" stroke-opacity=".12" stroke-width="240" fill="none"/>`;
+   for(let i=0;i<320;i++){const x=rnd()*W,y=rnd()*1000,r=rnd()*2.2,tw=.4+.6*Math.abs(Math.sin(t*2+i));b+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${tw*(.3+rnd()*.7)}"/>`}
+   const sp=clamp((t-T.lines[7].start-1.0)/0.7); if(sp>0&&sp<1) b+=`<line x1="${200+sp*500}" y1="${150+sp*200}" x2="${130+sp*500}" y2="${125+sp*200}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="${1-sp}"/>`;
+   b+=glow(760,260,200,'#dcd6ff',.35)+`<circle cx="760" cy="260" r="58" fill="#efeaff"/>`; let f=`<path d="M-40 1260 L-40 990 L560 960 L640 1010 L640 1260 Z" fill="#05040c"/>`+sit(430,962,1.9,'#05040c'); return [b,f]},
+};
+const SLAMCOL={sunrise:'#fff4e0',city:'#ffffff',room:'#dfe9ff',rays:'#fff0dc',rain:'#ffe2b0',stadium:'#ffffff',mountain:'#ffffff',stars:'#ffffff'};
+function lineAt(t){for(let i=T.lines.length-1;i>=0;i--) if(t>=T.lines[i].start-0.15) return i; return 0;}
+window.render=function(t){
+  const li=lineAt(t),L=T.lines[li],next=(T.lines[li+1]||{start:T.progress}).start,lt=t-L.start,dur=next-L.start;
+  const sc=t>=T.progress?'stars':['sunrise','city','room','rays','rain','stadium','mountain','stars'][li];
+  const [b,f]=S[sc](t,t>=T.progress?t-T.lines[7].start:lt); $('back').innerHTML=b; $('front').innerHTML=f;
+  $('art').style.transform=`scale(${1.02+0.06*clamp(lt/dur)})`;
+  let cur=null,slam=null; if(t<T.progress) for(const w of L.words){if(t>=w.t-0.02)cur=w; if(w.slam&&t>=w.t-0.02)slam=w;}
+  if(cur&&t>L.end+0.35)cur=null; if(slam&&t>next-0.12)slam=null;
+  const sl=$('slam'); sl.style.zIndex = (sc==='city'||sc==='stadium')?3:0; $('front').style.zIndex=1; $('front').style.position='absolute'; let sw=null,st=0; if(t>=T.progress){sw='UNSEEN';st=T.progress} else if(slam){sw=slam.w.replace(/[^\w']/g,'');st=slam.t}
+  if(sw){const k=ease((t-st)/0.18); sl.textContent=sw; sl.style.fontSize=Math.min(420,1500/Math.max(3,sw.length))+'px'; sl.style.color=SLAMCOL[sc]; sl.style.opacity=k*.96; sl.style.filter=`blur(${(1-k)*10}px)`; sl.style.textShadow='0 10px 40px rgba(0,0,0,.35)';} else sl.textContent='';
+  const wd=$('word'); if(cur&&!cur.slam){const k=ease((t-cur.t)/.12); wd.textContent=cur.w.replace(/[.,]$/,''); wd.style.opacity=k; wd.style.filter=`blur(${(1-k)*6}px)`; wd.style.top=sw?'27%':'44%';} else wd.textContent='';
+  $('fade').style.opacity=clamp((t-(T.total-1.0))/0.9);
+};
+</script></body></html>

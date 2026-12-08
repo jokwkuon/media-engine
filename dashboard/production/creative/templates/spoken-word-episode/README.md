@@ -1,4 +1,4 @@
-# Spoken-word episode template (with the Kettle mascot)
+# Spoken-word episode template
 
 **Status:** test renders only, nothing owner-approved (2026-12-08). Fully automated: script → local voice → word timing
 → code-drawn frames → MP4. No footage, no paid calls, no third-party assets.
@@ -32,3 +32,11 @@ grid-stopping colour, riso's pink-on-cream slam words read weaker at phone size.
 
 **Known gaps:** placeholder chart data (labelled on screen); word timing is estimated, not aligned; integrated
 loudness lands at −15 to −16 LUFS (target −14); one mascot size per shot, no walk cycles yet.
+
+## Update 2026-12-08 (owner): pure viral content, no app, no mascot
+
+The owner rejected Kettle ("Kettle sucks") and set the goal as videos that go viral, not app promotion. `unseen.html`
+is the current direction: "cinematic silhouette posters", all drawn in code: gradient skies, glow, god rays, rain,
+starfields, layered ridges, one human silhouette per scene, grain and vignette; Anton slam words and Playfair Display
+italic running words (both OFL, fetched from github.com/google/fonts; other font/image hosts are blocked in the cloud
+sandbox). `scripts/piano.py` synthesises a soft Am–F–C–G piano bed (no samples). Script: `unseen.script.json`.
