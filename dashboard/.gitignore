@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local production outputs and tool caches
+/production-output/
+__pycache__/
+/.venv/
+/production/hyperframes/node_modules/
