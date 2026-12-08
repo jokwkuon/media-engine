@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Motivation template: black/white motion graphics, one giant faded word + one pictogram per VO line, word-by-word
+     captions from forced alignment, then real History screens filling month by month. Deterministic: render(t) only.
+     window.__DATA = { spec, vo, W, H, screens: {month: url}, mark: url } is injected by render.mjs. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden;color:#fff;font-family:'Inter';-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden;background:#000}
+.abs{position:absolute}
+.big{position:absolute;font-family:'Inter Display';font-weight:900;letter-spacing:-.04em;white-space:nowrap;color:rgba(255,255,255,.07);line-height:1}
+.cap{position:absolute;left:0;right:0;text-align:center;font-family:'Inter Display';font-weight:700;letter-spacing:-.02em;line-height:1.18}
+.cap span{display:inline-block;margin:0 .14em}
+.cap .past{color:#7d7d82}.cap .now{color:#fff}.cap .future{color:transparent}
+.cap .ul{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em}
+.phone{position:absolute;border-radius:9%/4.2%;background:#121214;box-shadow:0 0 0 2px #2c2c2e,0 60px 140px rgba(0,0,0,.9)}
+.phone img{position:absolute;left:3.4%;top:1.6%;width:93.2%;height:96.8%;border-radius:7.6%/3.6%;object-fit:cover}
+.num{font-family:'Inter Display';font-weight:800;letter-spacing:-.03em;line-height:1}
+.lab{color:#8d8d92;font-weight:500}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const D = window.__DATA, W = D.W, H = D.H, tall = H > W, S = Math.min(W, H) / 1080;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = p => 1 - Math.pow(1 - p, 3), easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const OFFSET = D.spec.lead ?? 0.6;                    // VO starts this many seconds in
+const lines = D.vo.lines.map((l, i) => ({ ...l, ...D.spec.lines[i], start: l.start + OFFSET, end: l.end + OFFSET,
+  words: l.words.map(w => ({ ...w, start: w.start + OFFSET, end: w.end + OFFSET })) }));
+const FIN = lines[lines.length - 1].end + 0.35;       // finale start (hard cut)
+const DUR = FIN + D.spec.finale.seconds;
+window.__duration = DUR;
+
+// ---------- pictograms (circle head + rounded body), all in a 600x600 box ----------
+const fig = (x, y, s = 1, c = '#fff', o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><circle cx="0" cy="-118" r="34" fill="${c}"/><rect x="-42" y="-74" width="84" height="150" rx="40" fill="${c}"/><rect x="-36" y="80" width="30" height="96" rx="15" fill="${c}"/><rect x="6" y="80" width="30" height="96" rx="15" fill="${c}"/></g>`;
+const FIG = {
+  hourglass: u => { const sand = clamp(u / 1.1); return `${fig(220, 360)}<g transform="translate(410 330)" stroke="#fff" stroke-width="8" fill="none"><path d="M-60 -120 H60 M-60 120 H60 M-50 -120 C-50 -30 50 -30 0 0 C-50 30 -50 120 -50 120 M50 -120 C50 -30 -50 -30 0 0 C50 30 50 120 50 120"/></g>
+    <path d="M${410 - 40 * (1 - sand)} ${230 + 80 * sand} L${410 + 40 * (1 - sand)} ${230 + 80 * sand} L410 325 Z" fill="#fff"/><path d="M370 450 L450 450 L${410 + 40 * sand} ${450 - 70 * sand} L${410 - 40 * sand} ${450 - 70 * sand} Z" fill="#fff"/><rect x="408" y="330" width="4" height="${110 * (sand < 1)}" fill="#fff"/>`; },
+  spotlight: u => `<defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M270 0 L330 0 L470 540 L130 540 Z" fill="url(#sp)" opacity="${seg(u, 0, .4)}"/><ellipse cx="300" cy="540" rx="170" ry="26" fill="#fff" opacity="${.18 * seg(u, 0, .4)}"/>${fig(300, 360)}`,
+  crosshair: u => { const r = lerp(260, 150, ease(seg(u, 0, 1.2))); return `${fig(300, 340, 1, '#fff')}<g stroke="#fff" stroke-width="6" fill="none" opacity=".9"><circle cx="300" cy="300" r="${r}"/><path d="M300 ${300 - r - 40} V${300 - r + 30} M300 ${300 + r - 30} V${300 + r + 40} M${300 - r - 40} 300 H${300 - r + 30} M${300 + r - 30} 300 H${300 + r + 40}"/></g>`; },
+  calendar: u => { let g = ''; for (let i = 0; i < 28; i++) { const on = (i * 7) % 5 !== 0 && i / 28 < seg(u, 0, 1.6); g += `<rect x="${330 + (i % 7) * 36}" y="${180 + Math.floor(i / 7) * 36}" width="28" height="28" rx="7" fill="${on ? '#fff' : 'none'}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`; } return fig(190, 360) + g; },
+  progress: u => { let g = ''; for (let i = 0; i < 6; i++) g += `<rect x="${60 + i * 82}" y="565" width="70" height="22" rx="11" fill="#fff" opacity="${seg(u, i * .28, i * .28 + .12) * .95 + .12}"/>`; return fig(300, 330) + g; },
+  crowd: u => { let g = ''; for (let i = 0; i < 6; i++) { const x = ((i * 190 + u * 260) % 1100) - 250; g += fig(x, 380 + (i % 2) * 20, .85, '#5c5c60'); } return g + fig(300, 360); },
+  darkness: u => { const p = easeIO(seg(u, 0, 1.6)); return `<defs><linearGradient id="dk" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="1"/></linearGradient></defs>${fig(lerp(220, 520, p), 360, 1, '#fff', 1 - .7 * p)}<rect x="330" y="0" width="400" height="600" fill="url(#dk)"/>`; },
+  return: u => { const p = ease(seg(u, 0, 1.2)); return `<ellipse cx="300" cy="540" rx="${200 * p}" ry="26" fill="#fff" opacity=".14"/>${fig(300, 360, lerp(.8, 1.12, p), '#fff', p)}`; },
+};
+
+function caption(t, l) {
+  const fs = (tall ? 70 : 58) * S;
+  const html = l.words.map(w => {
+    const cls = t >= w.end ? 'past' : t >= w.start - .04 ? 'now' : 'future';
+    const ul = (l.underline || []).some(u => w.w.replace(/[^\w']/g, '').toLowerCase() === u.toLowerCase());
+    return `<span class="${cls}${ul && cls !== 'future' ? ' ul' : ''}">${w.w}</span>`;
+  }).join('');
+  return `<div class="cap" style="top:${tall ? H * .7 : H * .76}px;font-size:${fs}px;padding:0 ${70 * S}px">${html}</div>`;
+}
+
+function line(t, l, i) {
+  const u = t - l.start, push = lerp(1, 1.045, seg(t, l.start, (lines[i + 1]?.start ?? FIN)));
+  const drift = lerp(40, -40, seg(t, l.start, (lines[i + 1]?.start ?? FIN))) * S;
+  const bs = Math.min((tall ? 330 : 300) * S, W * 1.04 / (l.word.length * .66));  // fit ~frame width (Inter Display Black ~.66em/char)
+  const box = (tall ? 760 : 620) * S;
+  return `<div class="abs" style="inset:0;transform:scale(${push});transform-origin:50% 45%">
+    <div class="big" style="left:50%;top:${tall ? H * .2 : H * .1}px;font-size:${bs}px;transform:translateX(calc(-50% + ${drift}px))">${l.word}</div>
+    <svg class="abs" viewBox="0 0 600 600" style="left:${(W - box) / 2}px;top:${tall ? H * .24 : H * .08}px;width:${box}px;height:${box}px">${(FIG[l.figure] || FIG.spotlight)(u)}</svg></div>
+    ${caption(t, l)}`;
+}
+
+function finale(t) {
+  const f = D.spec.finale, u = t - FIN, months = f.months, per = 4.4 / months.length;
+  const k = Math.min(months.length - 1, Math.floor(u / per)), endU = u - 5.2;
+  const counts = f.month_counts, legs = f.month_legs;
+  const done = (arr, j, p) => arr.slice(0, j).reduce((a, b) => a + b, 0) + Math.round(arr[j] * p);
+  const pk = clamp((u - k * per) / (per * .8));
+  const wk = done(counts, k, pk), lg = done(legs, k, pk);
+  const ph = tall ? H * .6 : H * .8, pw = ph * 402 / 874;
+  const px = tall ? (W - pw) / 2 : W * .62 - pw / 2, py = tall ? H * .33 : (H - ph) / 2 + 10 * S;
+  const fs = (tall ? 150 : 130) * S;
+  const stat = (n, label, x, y, blue) => `<div class="abs" style="left:${x}px;top:${y}px"><div class="num" style="font-size:${fs}px;color:${blue ? '#4a8fe0' : '#fff'}">${n}</div><div class="lab" style="font-size:${34 * S}px;margin-top:${8 * S}px">${label}</div></div>`;
+  const slide = lerp(80, 0, ease(seg(u, 0, .45))) * S;
+  let out = `<div class="abs" style="inset:0;opacity:${1 - .72 * seg(endU, 0, .35)};filter:blur(${6 * seg(endU, 0, .35)}px)">
+    <div class="phone" style="left:${px}px;top:${py + slide}px;width:${pw}px;height:${ph}px"><img src="${D.screens[months[k]]}"></div>
+    ${tall ? stat(wk, 'workouts', 90 * S, H * .1, true) + stat(lg, 'leg days', W * .56, H * .1, false)
+           : stat(wk, 'workouts', W * .08, H * .26, true) + stat(lg, 'leg days', W * .08, H * .56, false)}
+    <div class="abs lab" style="left:${tall ? 90 * S : W * .08}px;top:${tall ? H * .1 + fs + 60 * S : H * .86}px;font-size:${26 * S}px">${f.label} · Jun–Dec 2026</div></div>`;
+  if (endU > 0) {
+    const p = ease(seg(endU, 0, .6));
+    out += `<div class="abs" style="inset:0;background:rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${44 * S}px;opacity:${seg(endU, 0, .3)}">
+      <img src="${D.mark}" style="height:${260 * S}px;transform:translateY(${lerp(120, 0, p) * S}px);filter:blur(${(1 - p) * 10}px);opacity:${p}">
+      <div style="font-family:'Inter Display';font-size:${44 * S}px;letter-spacing:.62em;margin-right:-.62em;opacity:${seg(endU, .5, .9)}"><span style="font-weight:300">FITWITH</span><span style="font-weight:900">JIM</span></div></div>`;
+  }
+  return out;
+}
+
+window.render = t => {
+  const st = document.getElementById('stage');
+  st.style.width = W + 'px'; st.style.height = H + 'px';
+  if (t >= FIN) { st.innerHTML = finale(t); return; }
+  let i = lines.findIndex((l, j) => t < (lines[j + 1]?.start ?? FIN)); if (i < 0) i = lines.length - 1;
+  st.innerHTML = line(t, lines[i], i);  // frame 0 already shows beat 1 (thumbnail), captions wait for the VO
+};
+</script></body></html>

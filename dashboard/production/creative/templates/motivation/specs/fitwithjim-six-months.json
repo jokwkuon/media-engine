@@ -1,0 +1,122 @@
+{
+ "id": "fitwithjim-six-months",
+ "brand": "fitwithjim",
+ "voice": {
+  "voice": "am_onyx",
+  "speed": 0.9,
+  "pitch_semitones": -1.5,
+  "gap": 0.55
+ },
+ "lines": [
+  {
+   "text": "The next six months are going to pass anyway.",
+   "word": "ANYWAY",
+   "figure": "hourglass"
+  },
+  {
+   "text": "You can spend them waiting to feel ready\u2026 or you can spend them showing up.",
+   "word": "WAITING",
+   "figure": "spotlight",
+   "underline": [
+    "showing",
+    "up"
+   ]
+  },
+  {
+   "text": "You don't need a new program. You don't need a perfect plan.",
+   "word": "PLAN",
+   "figure": "crosshair"
+  },
+  {
+   "text": "You need a calendar that stops lying to you.",
+   "word": "LYING",
+   "figure": "calendar",
+   "underline": [
+    "calendar"
+   ]
+  },
+  {
+   "text": "Every set. Every rep. Logged.",
+   "word": "LOGGED",
+   "figure": "progress",
+   "underline": [
+    "Logged"
+   ]
+  },
+  {
+   "text": "Rest when it's a rest day. Show up when it's not.",
+   "word": "REST",
+   "figure": "spotlight"
+  },
+  {
+   "text": "Six months from now, nobody asks how you felt.",
+   "word": "SIX MONTHS",
+   "figure": "crowd"
+  },
+  {
+   "text": "They ask what changed.",
+   "word": "CHANGED",
+   "figure": "crowd",
+   "underline": [
+    "changed"
+   ]
+  },
+  {
+   "text": "So disappear. Train. Log it.",
+   "word": "DISAPPEAR",
+   "figure": "darkness"
+  },
+  {
+   "text": "And come back different.",
+   "word": "DIFFERENT",
+   "figure": "return",
+   "underline": [
+    "different"
+   ]
+  }
+ ],
+ "finale": {
+  "seconds": 8,
+  "months": [
+   "06_june_2026",
+   "05_july_2026",
+   "04_august_2026",
+   "03_september_2026",
+   "02_october_2026",
+   "01_november_2026",
+   "00_december_2026"
+  ],
+  "month_counts": [
+   16,
+   20,
+   22,
+   21,
+   21,
+   21,
+   5
+  ],
+  "month_legs": [
+   6,
+   8,
+   9,
+   9,
+   7,
+   9,
+   2
+  ],
+  "evidence": "Header counts and LOW cells read from the demo_lb_nerd History calendar screens (OCR + visual check of Aug 30, 2026-12-08); totals 126 workouts, 50 leg days",
+  "screen_prefix": "f26_workout_history_demo_lb_nerd_calendar_",
+  "label": "Demo data"
+ },
+ "formats": [
+  [
+   1080,
+   1920
+  ],
+  [
+   1920,
+   1080
+  ]
+ ],
+ "lead": 0.6
+}

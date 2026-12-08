@@ -1,0 +1,135 @@
+{
+ "id": "muscle-map-quiz",
+ "theme": "dark",
+ "label": "Demo data \u00b7 Muscle balance, 7 days",
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Which muscle map *are you?*",
+   "sub": "Pick a number. Be honest.",
+   "lines": 2,
+   "size": 124,
+   "screen": "f23_muscle_balance_leg_day_skipper_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "swipe": true
+  },
+  {
+   "layout": "screen",
+   "title": "The leg day skipper",
+   "screen": "f23_muscle_balance_leg_day_skipper_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Arms 18 sets",
+    "Back 9",
+    "Chest 9",
+    "Shoulders 9"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "The leg day enthusiast",
+   "screen": "f23_muscle_balance_leg_day_enthusiast_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Legs 24 sets",
+    "Back 9",
+    "Arms 6",
+    "Chest 3"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "The progressive overload nerd",
+   "screen": "f23_muscle_balance_progressive_overload_nerd_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Legs 28 sets",
+    "Back 13",
+    "Shoulders 9",
+    "Chest 7"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "The plateaued lifter",
+   "screen": "f23_muscle_balance_plateaued_lifter_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Back 15 sets",
+    "Legs 15",
+    "Arms 9",
+    "Shoulders 6"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "The inconsistent lifter",
+   "screen": "f23_muscle_balance_inconsistent_lifter_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Arms 6 sets",
+    "Back 6",
+    "Chest 3",
+    "Shoulders 3"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "The complete beginner",
+   "screen": "f23_muscle_balance_complete_beginner_f23_muscle_balance__front_7d",
+   "focus": [
+    60,
+    410,
+    1086,
+    910
+   ],
+   "top": 330,
+   "stats": [
+    "Legs 6 sets",
+    "Back 4",
+    "Chest 2",
+    "Core 2"
+   ]
+  },
+  {
+   "layout": "end",
+   "title": "See what you *actually* train."
+  }
+ ],
+ "evidence": "Set counts read from each persona's 7-day Muscle balance screen (OCR, 2026-12-07)."
+}

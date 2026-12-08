@@ -1,0 +1,75 @@
+{
+ "id": "then-vs-now",
+ "theme": "dark",
+ "label": "Demo data \u00b7 History",
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Then _vs_ now.",
+   "sub": "Same lifter. Same app. Seven months.",
+   "lines": 1,
+   "size": 150,
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_10_june_first_session",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "swipe": true
+  },
+  {
+   "layout": "stages",
+   "title": "It adds up _quietly._",
+   "stages": [
+    {
+     "label": "Jun \u00b7 first month",
+     "value": "16"
+    },
+    {
+     "label": "Aug \u00b7 busiest",
+     "value": "22"
+    },
+    {
+     "label": "Nov",
+     "value": "21"
+    },
+    {
+     "label": "Jun\u2013Dec total",
+     "value": "126"
+    }
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "Then: *June 9.* First session.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_10_june_first_session",
+   "focus": [
+    60,
+    714,
+    1086,
+    1500
+   ],
+   "top": 330
+  },
+  {
+   "layout": "stat",
+   "kicker": "Now",
+   "stats": [
+    {
+     "value": "126",
+     "label": "workouts since June"
+    },
+    {
+     "value": "50",
+     "label": "leg days"
+    }
+   ],
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_00_december_2026"
+  },
+  {
+   "layout": "end",
+   "title": "Start your *then.*"
+  }
+ ]
+}

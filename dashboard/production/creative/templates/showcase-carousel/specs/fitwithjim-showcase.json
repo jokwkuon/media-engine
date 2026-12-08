@@ -1,0 +1,18 @@
+{
+ "id": "fitwithjim-showcase",
+ "evidence": "Every screen is a cleaned real capture (screen library). Hero hands are AI-generated plates (local FLUX) with the real screen composited in.",
+ "slides": [
+  { "layout": "twoUp", "title": "Every workout. *One calendar.*", "sub": "History and today's plan, side by side.",
+    "screens": ["f26_workout_history_demo_lb_nerd_calendar_01_november_2026", "f30_csv_import_demo_lb_nerd_alias_pull_day"], "label": "Demo data" },
+  { "layout": "hero", "title": "Say the set. *It's logged.*", "sub": "“Hey Siri, log my set in FitWithJim.”",
+    "plate": "plate-hand1-medium-4x5-11.png", "screen": "intake_frame_siri_bench_220_t27_5_logged_rest", "pos": 55, "label": "Demo data" },
+  { "layout": "hero", "title": "Log from the *Lock Screen.*", "sub": "Weight, reps, one tap. Phone stays locked.",
+    "plate": "plate-hand2-light-4x5-29.png", "screen": "f12_f13_lock_screen_leg_day_skipper_lock_screen_live_activity", "pos": 55, "label": "Demo data" },
+  { "layout": "angled", "title": "Seven months, *no gaps.*", "sub": "126 workouts since June.",
+    "screens": ["f26_workout_history_demo_lb_nerd_calendar_02_october_2026"], "label": "Demo data" },
+  { "layout": "angled", "title": "Every best set, *one line.*", "sub": "Bench estimated max: 286 lb.",
+    "screens": ["f24_strength_analytics_demo_lb_nerd_calendar_12_bench_trend"], "rz": 14, "ry": -10, "x": 300, "label": "Demo data" },
+  { "layout": "twoUp", "title": "See what you *actually* train.", "sub": "Muscle balance and strength, from your own sets.",
+    "screens": ["f23_muscle_balance_leg_day_skipper_f23_muscle_balance__front_7d", "f24_strength_analytics_demo_lb_nerd_calendar_12_bench_trend"], "label": "Demo data" }
+ ]
+}

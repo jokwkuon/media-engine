@@ -18,10 +18,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { productPanelCarousel, productPanelVideo } from "./product-panel.mjs";
+import { dataCarousel, motivationalMotion, showcaseCarousel } from "./fwj-content.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const template = join(here, "../creative/templates/product-panel");
 const digest = files => createHash("sha256").update(files.map(f => readFileSync(join(template, f))).join("\0")).digest("hex");
+const digestOf = (dir, files) => createHash("sha256").update(files.map(f => readFileSync(join(here, "../creative/templates", dir, f))).join("\0")).digest("hex");
 
 const assetRef = z.strictObject({ asset_id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/), sha256: z.string().regex(/^[0-9a-f]{64}$/) });
 export const specificationSchema = z.object({
@@ -45,6 +47,20 @@ export const recipes = {
   "product-panel-carousel": {
     version: "1", kind: "carousel", resource: "cpu", capUsd: 0, run: productPanelCarousel,
     implementation: () => digest(["index.html", "render.mjs", "screens.mjs"]),
+  },
+  // Real-screen FitWithJim formats (templates/showcase-carousel, data-carousel, motivation). Showcase may buy hand plates
+  // (OpenRouter images); motivation may buy script variants (text). Data carousels never spend.
+  "showcase-carousel": {
+    version: "1", kind: "carousel", resource: "cpu", capUsd: 1, run: showcaseCarousel,
+    implementation: () => digestOf("showcase-carousel", ["index.html", "render.mjs", "plates.py"]),
+  },
+  "data-carousel": {
+    version: "1", kind: "carousel", resource: "cpu", capUsd: 0, run: dataCarousel,
+    implementation: () => digestOf("data-carousel", ["index.html", "render.mjs"]),
+  },
+  "motivational-motion": {
+    version: "1", kind: "video", resource: "cpu", capUsd: 0.1, run: motivationalMotion,
+    implementation: () => digestOf("motivation", ["index.html", "render.mjs", "vo.py", "align.py", "score.py"]),
   },
 };
 

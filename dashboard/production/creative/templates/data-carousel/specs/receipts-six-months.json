@@ -1,0 +1,147 @@
+{
+ "id": "receipts-six-months",
+ "theme": "dark",
+ "label": "Demo data \u00b7 History",
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "It was never about _motivation._",
+   "sub": "Seven months of receipts. Swipe.",
+   "lines": 2,
+   "size": 118,
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_01_november_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "swipe": true
+  },
+  {
+   "layout": "screen",
+   "title": "June. *16* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_06_june_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "16 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "July. *20* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_05_july_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "36 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "August. *22* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_04_august_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    1113
+   ],
+   "top": 330,
+   "stats": [
+    "58 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "September. *21* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_03_september_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "79 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "October. *21* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_02_october_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "100 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "November. *21* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_01_november_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "121 total so far"
+   ]
+  },
+  {
+   "layout": "screen",
+   "title": "December. *5* workouts.",
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_00_december_2026",
+   "focus": [
+    60,
+    714,
+    1086,
+    975
+   ],
+   "top": 330,
+   "stats": [
+    "126 total so far"
+   ]
+  },
+  {
+   "layout": "stat",
+   "kicker": "Jun\u2013Dec 2026",
+   "stats": [
+    {
+     "value": "126",
+     "label": "workouts"
+    },
+    {
+     "value": "50",
+     "label": "leg days"
+    }
+   ],
+   "screen": "f26_workout_history_demo_lb_nerd_calendar_00_december_2026"
+  },
+  {
+   "layout": "end",
+   "title": "Show up. _It's logged._"
+  }
+ ],
+ "evidence": "Monthly header counts from the History calendar; leg days = LOW cells (OCR + visual check)."
+}
