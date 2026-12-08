@@ -1,6 +1,7 @@
 "use client";
 import { PlatformIcon } from "./platform-icon";
-import { DurableProductionHistory, ProductionReview } from "./production-review";
+import { ProductionReview } from "./production-review";
+import { DurableProductionHistory } from "./production-history";
 import { TikTokPublish } from "./tiktok";
 import { FacebookPublish } from "./facebook";
 import {calendarPosts} from "../lib/calendar-query";
