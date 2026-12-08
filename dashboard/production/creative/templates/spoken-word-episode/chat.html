@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#card{position:absolute;left:48px;top:420px;width:984px;height:1080px;border-radius:56px;overflow:hidden;background:#FF6B4A}
+svg{position:absolute;inset:0}
+.b{position:absolute;max-width:600px;padding:26px 34px;border-radius:40px;font-family:'Inter Display';font-weight:700;font-size:50px;line-height:1.12;letter-spacing:-.01em}
+.l{left:56px;background:#fff;color:#111;border-bottom-left-radius:10px}
+.r{right:56px;background:#111;color:#fff;border-bottom-right-radius:10px}
+#slam{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font-family:'Inter Display';font-weight:900;font-size:330px;color:#fff;letter-spacing:-.05em;text-shadow:0 6px 22px rgba(0,0,0,.35)}
+#test{position:absolute;left:0;right:0;top:1520px;text-align:center;font-family:'Inter';font-weight:500;font-size:26px;color:#5a5a5a}
+#end{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#J{font-family:'Inter Display';font-weight:900;font-style:italic;font-size:300px;color:#fff;line-height:1}
+#wm{margin-top:40px;font-family:'Inter Display';font-size:44px;color:#fff;letter-spacing:.62em;text-transform:uppercase;padding-left:.62em}
+</style></head><body>
+<div id="card"><svg id="back" viewBox="0 0 984 1080"></svg><div id="bubbles"></div><div id="slam"></div><svg id="front" viewBox="0 0 984 1080"></svg></div>
+<div id="test"></div>
+<div id="end"><div id="J">J</div><div id="wm"><span style="font-weight:300">FitWith</span><span style="font-weight:900">Jim</span></div></div>
+<script src="kettle.js"></script><script>
+const B=[[0.1,'l','bro did you change something?'],[2.1,'r','no?? same as always'],[3.9,'l','you look… stronger'],[5.6,'r','i feel exactly the same'],[7.4,'l','…'],[9.0,'l','check your numbers']];
+const ANS=10.6, OH=13.4, END=15.0; window.TOTAL=17.6;
+const $=id=>document.getElementById(id); const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=x=>1-Math.pow(1-clamp(x),3);
+window.render=function(t){
+  let back=`<rect x="0" y="900" width="984" height="180" fill="rgba(255,255,255,.22)"/>`, front='';
+  const pose = t>=OH ? 'cheer' : t>=ANS ? 'look' : 'text';
+  // bubbles: stack upward from y=640, last 4 visible
+  let html='', shown=B.filter(b=>t>=b[0]);
+  if(t<ANS){
+    let y=640; const vis=shown.filter(b=>!(b[2]==='…' && t>=B[5][0])).slice(-3).reverse();
+    for(const [bt,side,txt] of vis){const k=ease((t-bt)/0.18); const typing = txt==='…' && t<B[5][0];
+      if(txt==='…' && !typing) continue;
+      const content = typing ? `<span style="letter-spacing:.2em">${'•'.repeat(1+Math.floor((t*3)%3))}</span>` : txt;
+      html=`<div class="b ${side}" style="top:${y-110}px;transform:scale(${0.85+0.15*k});transform-origin:${side=='l'?'left':'right'} bottom;opacity:${k}">${content}</div>`+html; y-=150;}
+  } else {
+    const p=clamp((t-ANS-0.2)/1.6);
+    html=`<div style="position:absolute;left:56px;right:56px;top:90px;padding:40px 48px;border-radius:44px;background:#fff;opacity:${ease((t-ANS)/0.2)}">
+      <div style="font-family:Inter;font-weight:600;font-size:30px;color:#777">ESTIMATED MAX · BENCH</div>
+      <div style="font-family:'Inter Display';font-weight:900;font-size:150px;color:#111;letter-spacing:-5px;line-height:1.05">${Math.round(245+41*p)}<span style="font-size:60px"> lb</span></div>
+      <div style="font-family:Inter;font-weight:600;font-size:32px;color:#111">+${Math.round(41*p)} lb in 28 sessions</div></div>`;
+  }
+  $('bubbles').innerHTML=html;
+  front+=kettle(492,860,200,pose,t,{});
+  $('back').innerHTML=back; $('front').innerHTML=front;
+  const s=$('slam'); if(t>=OH&&t<END){const k=ease((t-OH)/0.16); s.textContent='OH.'; s.style.opacity=k; s.style.filter=`blur(${(1-k)*10}px)`; $('bubbles').style.opacity=1-k;} else {s.textContent=''; $('bubbles').style.opacity=1;}
+  $('test').textContent = t>=ANS && t<END ? 'Test render · placeholder data, not a real account':'';
+  const e=clamp((t-END)/0.4); $('end').style.opacity=e; const j=1-ease((t-END)/0.62);
+  $('J').style.transform=`translate(${j*-58}px,${j*150}px)`; $('J').style.filter=`blur(${j*10}px)`;
+};
+</script></body></html>

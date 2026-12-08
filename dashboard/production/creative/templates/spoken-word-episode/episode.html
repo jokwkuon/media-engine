@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#card{position:absolute;left:48px;top:420px;width:984px;height:1080px;border-radius:56px;overflow:hidden}
+#art{position:absolute;inset:0;transform-origin:50% 60%}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#slam{top:43%;transform:translateY(-50%);font-family:'Inter Display';font-weight:900;text-transform:uppercase;letter-spacing:-0.05em;line-height:.8}
+#word{top:43%;transform:translateY(-50%);font-family:'Inter Display';font-weight:800;font-style:italic;font-size:92px;letter-spacing:-0.01em}
+#grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0}
+#test{position:absolute;left:0;right:0;top:1520px;text-align:center;font-family:'Inter';font-weight:500;font-size:26px;color:#5a5a5a}
+#end{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#J{font-family:'Inter Display';font-weight:900;font-style:italic;font-size:300px;color:#fff;line-height:1}
+#wm{margin-top:40px;font-family:'Inter Display';font-size:44px;color:#fff;letter-spacing:.62em;text-transform:uppercase;padding-left:.62em}
+</style></head><body>
+<div id="card"><div id="art"><svg id="back" viewBox="0 0 984 1080"></svg><div id="slam" class="t"></div><svg id="front" viewBox="0 0 984 1080"></svg></div>
+<div id="word" class="t"></div><svg id="grain" viewBox="0 0 984 1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .55 0"/></filter><rect width="984" height="1080" filter="url(#n)"/></svg></div>
+<div id="test"></div>
+<div id="end"><div id="J">J</div><div id="wm"><span style="font-weight:300">FitWith</span><span style="font-weight:900">Jim</span></div></div>
+<script src="kettle.js"></script>
+<script>
+const T = window.TIMING, STYLE = window.STYLE || 'colour';
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=x=>1-Math.pow(1-clamp(x),3);
+// ---- art directions ----
+const STYLES={
+ colour:{grounds:['#3D5AFE','#FF6B4A','#F2B33D','#14B8A6','#7C3AED','#FF6B4A','#3D5AFE','#F2B33D','#14B8A6'], ink:'#111', eye:'#fff', band:'#fff', slam:'#fff', word:'#fff', prop:'#111', light:'rgba(255,255,255,.22)', shadow:'0 6px 22px rgba(0,0,0,.45)', grain:0.0},
+ mono:{grounds:['#111','#161616','#111','#141414','#111','#161616','#111','#141414','#111'], ink:'#f2f2f2', eye:'#111', band:'#111', slam:'#fff', word:'#fff', prop:'#f2f2f2', light:'rgba(255,255,255,.08)', shadow:'0 6px 22px rgba(0,0,0,.9)', grain:0},
+ riso:{grounds:['#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8','#F1E8D8'], ink:'#2346C8', eye:'#F1E8D8', band:'#FF5C8A', slam:'#FF5C8A', word:'#2346C8', prop:'#2346C8', light:'rgba(255,92,138,.35)', shadow:'none', grain:0.5},
+};
+const S=STYLES[STYLE];
+const data=[];{let v=245;for(let i=0;i<28;i++){v+=(i%5==3?-2.5:1.9)+((i*7)%3)*.35;data.push(v)}for(let i=0;i<28;i++)data[i]=245+(data[i]-245)*41/(data[27]-245)}
+const W=984,H=1080, FLOOR=900;
+function floor(){return `<rect x="0" y="${FLOOR}" width="${W}" height="${H-FLOOR}" fill="${S.light}"/>`}
+function blob(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${S.light}"/>`}
+function scene(id, t, lt, L){
+  let b='', f='';
+  b+=`<rect width="${W}" height="${H}" fill="${S.grounds[+id.slice(1)%9]}"/>`;
+  if(id=='l1'||id=='l2'){ // giant blurred number floating, Kettle looks up (or away)
+    b+=blob(492,330,250)+floor();
+    b+=`<defs><filter id="bl"><feGaussianBlur stdDeviation="${id=='l2'?30:24}"/></filter></defs><text x="492" y="440" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="300" fill="${S.slam}" fill-opacity=".8" filter="url(#bl)">286</text>`;
+    f+=kettle(492,760,230,id=='l1'?'look':'away',t,{ink:S.ink,eye:S.eye,band:S.band,line:S.ink});
+  } else if(id=='l3'){ // mirror: Kettle and identical reflection
+    b+=floor()+`<rect x="560" y="200" width="330" height="700" rx="165" fill="${S.light}" stroke="${S.prop}" stroke-width="12"/>`;
+    f+=kettle(300,760,210,'idle',t,{ink:S.ink,eye:S.eye,band:S.band});
+    f+=`<g opacity=".75">${kettle(725,700,170,'idle',t,{ink:S.ink,eye:S.eye,band:S.band})}</g>`;
+  } else if(id=='l4'){ // heavy bar on Kettle
+    b+=floor(); const sag=10+30*ease(lt/1.2), y=560;
+    f+=kettle(492,760,230,'strain',t,{ink:S.ink,eye:S.eye,band:S.band});
+    f+=`<path d="M60 ${y} Q492 ${y+sag} 924 ${y}" stroke="${S.prop}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+    for(const sd of[-1,1])for(let i=0;i<3;i++){const x=492+sd*(330+i*36),h=300-i*45;f+=`<rect x="${x-15}" y="${y+sag*.5-h/2}" width="30" height="${h}" rx="9" fill="${S.prop}"/>`}
+  } else if(id=='l5'){ // slumped Kettle, grey day dots
+    b+=floor(); let k=0; for(let r=0;r<3;r++)for(let c=0;c<7;c++,k++) b+=`<circle cx="${190+c*101}" cy="${170+r*100}" r="30" fill="${S.light}"/>`;
+    f+=kettle(492,800,230,'sad',t,{ink:S.ink,eye:S.eye,band:S.band});
+  } else if(id=='l6'){ // dots fill as Kettle lifts
+    b+=floor(); const fill=clamp((t-L.words[3].t)/(L.end-L.words[3].t))*21; let k=0;
+    for(let r=0;r<3;r++)for(let c=0;c<7;c++,k++){const a=clamp(fill-k); b+=`<circle cx="${190+c*101}" cy="${170+r*100}" r="${30+6*a}" fill="${a>0?S.slam:S.light}" fill-opacity="${a>0?0.35+0.65*a:1}"/>`}
+    f+=kettle(470,780,230,'lift',t,{ink:S.ink,eye:S.eye,band:S.band});
+  } else { // chart reveal: Kettle climbs the line
+    const p=id=='l7'?clamp(lt/2.4):1; b+=floor();
+    const pts=data.map((v,i)=>[90+i*804/27, 860-(v-240)/(290-240)*500]);
+    const n=Math.max(1,Math.floor(p*27)), f2=p*27-n; const vis=pts.slice(0,n+1);
+    if(p<1){const a=pts[n],c=pts[Math.min(27,n+1)];vis.push([a[0]+(c[0]-a[0])*f2,a[1]+(c[1]-a[1])*f2]);}
+    b+=`<polyline points="${vis.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${S.prop}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=vis[vis.length-1];
+    f+=kettle(Math.min(e[0]-30,840),e[1]-115,150,id=='l8'||t>=T.progress?'cheer':'look',t,{ink:S.ink,eye:S.eye,band:S.band});
+    f+=`<text x="70" y="130" font-family="Inter" font-weight="600" font-size="30" fill="${S.word}" opacity=".85">ESTIMATED MAX · BENCH</text><text x="64" y="270" font-family="Inter Display" font-weight="900" font-size="150" fill="${S.word}" letter-spacing="-5">${Math.round(245+41*p)}<tspan font-size="60" font-weight="700"> lb</tspan></text>`;
+  }
+  return [b,f];
+}
+function lineAt(t){for(let i=T.lines.length-1;i>=0;i--) if(t>=T.lines[i].start-0.15) return i; return 0;}
+function slamSize(w){return Math.min(330, 860/(w.length*0.68));}
+window.render=function(t){
+  const li=lineAt(t), L=T.lines[li], nextStart=(T.lines[li+1]||{start:T.progress}).start, lt=t-L.start, dur=nextStart-L.start;
+  const id = t>=T.progress ? 'l8' : L.id;
+  const [b,f]=scene(id,t,lt,L); $('back').innerHTML=b; $('front').innerHTML=f;
+  $('art').style.transform=`scale(${1+0.05*clamp(lt/dur)})`;
+  $('grain').style.opacity=S.grain;
+  let cur=null, slam=null;
+  if(t<T.progress) for(const w of L.words){ if(t>=w.t-0.02) cur=w; if(w.slam && t>=w.t-0.02) slam=w; }
+  if(cur && t>L.end+0.35) cur=null; if(slam && t>nextStart-0.12) slam=null;
+  const sl=$('slam'); sl.style.color=S.slam; sl.style.textShadow=S.shadow;
+  let sw=null, st=0;
+  if(t>=T.progress && t<T.end){sw='PROGRESS'; st=T.progress;} else if(slam){sw=slam.w.replace(/[^\w']/g,''); st=slam.t;}
+  if(sw){const k=ease((t-st)/0.16); sl.textContent=sw; sl.style.fontSize=slamSize(sw)+'px'; sl.style.opacity=k; sl.style.filter=`blur(${(1-k)*10}px)`;} else sl.textContent='';
+  const wd=$('word'); wd.style.color=S.word; wd.style.textShadow=S.shadow;
+  if(cur && !cur.slam){const k=ease((t-cur.t)/0.12); wd.textContent=cur.w.replace(/[.,]$/,''); wd.style.opacity=k; wd.style.filter=`blur(${(1-k)*6}px)`; wd.style.top = sw ? '22%' : '43%';} else wd.textContent='';
+  $('test').textContent = (id=='l7'||id=='l8') && t<T.end ? 'Test render · placeholder data, not a real account' : '';
+  const e=clamp((t-T.end)/0.4); $('end').style.opacity=e; const j=1-ease((t-T.end)/0.62);
+  $('J').style.transform=`translate(${j*-58}px,${j*150}px)`; $('J').style.filter=`blur(${j*10}px)`;
+};
+</script></body></html>

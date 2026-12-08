@@ -27,9 +27,9 @@ A card becomes "proven" only after an owner-approved artifact uses it **and** a 
 | [data-trail](data-trail.md) | candidate | template `trail()`; motion via registry `mk-line-graph` / `chart-story` |
 | [state-flip](state-flip.md) | candidate, not rendered | needs a figure or product asset per brand |
 | [options-before-build](options-before-build.md) | process, candidate | approval gate (Research Batch 004 A-list) |
-| [spoken-word](spoken-word.md) | candidate, not rendered | needs TTS word timestamps; uses `single-word` layout |
+| [spoken-word](spoken-word.md) | candidate, test-rendered | `templates/spoken-word-episode/episode.html` |
 | [slam-word](slam-word.md) | candidate | template layout `single-word` (depth layering not built) |
 | [series-frame](series-frame.md) | process, candidate | brand tokens + job spec `series_id`; grid mock in review |
 | [open-loop](open-loop.md) | candidate, test-rendered | script structure; answer time marked at review |
-| [chat-story](chat-story.md) | candidate, not rendered | needs an owned brand character |
+| [chat-story](chat-story.md) | candidate, test-rendered | `templates/spoken-word-episode/chat.html` + Kettle |
 | [diagram-explainer](diagram-explainer.md) | candidate | drawn in code; `data-trail` / registry chart pieces |

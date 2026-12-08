@@ -1,6 +1,6 @@
 # Chat story
 
-**Status:** candidate, not rendered · **Observed in:** `ref-2026-12-08-open-loop-carousel`
+**Status:** candidate, test-rendered (`templates/spoken-word-episode/chat.html`) · **Observed in:** `ref-2026-12-08-open-loop-carousel`
 
 A recurring character plus message bubbles that tell a tiny story; each slide or beat adds one bubble. Works as an
 8-slide carousel or a 15–25 s video.
@@ -17,4 +17,4 @@ A recurring character plus message bubbles that tell a tiny story; each slide or
 **Fails when:** the character isn't owned by the brand; bubbles imitate a real app's chrome closely (e.g. iMessage);
 the story needs reading speed above 3 words/s.
 
-**Needs:** a brand character (FitWithJim has none; making one is an owner decision). Without it, bubbles alone work.
+**FitWithJim character:** Kettle (draft), `templates/spoken-word-episode/kettle.js`.
