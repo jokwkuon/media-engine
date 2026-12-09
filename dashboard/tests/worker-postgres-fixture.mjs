@@ -19,7 +19,10 @@ const n=x=>{assert.ok(Number.isSafeInteger(x)&&x>=0);return String(x)};
 const json=async text=>JSON.parse(await sql(text));
 const worker="40000000-0000-4000-8000-000000000001",jobId="50000000-0000-4000-8000-000000000004",prior="50000000-0000-4000-8000-000000000003";
 assert.equal(await sql("select count(*) from production_jobs where id="+uid(prior)+" and status='succeeded'"),"1");
-await sql("insert into production_jobs(id,owner_id,brand_id,content_id,revision_id,kind,submission_id,specification,resource_class) select "+uid(jobId)+",owner_id,brand_id,content_id,revision_id,'video',gen_random_uuid(),'{\"fixture\":true}',resource_class from production_jobs where id="+uid(prior));
+const owner="10000000-0000-4000-8000-000000000001",account="30000000-0000-4000-8000-000000000001";
+// Prior fixture deliberately invalidated its revision. Create a fresh approved synthetic concept.
+const approval=await json("set role authenticated; set \"request.jwt.claim.sub\" = "+quote(owner)+"; select public.approve_creative_opportunity("+uid(account)+",'Worker render fixture','carousel','2026-12-23','','Hook','Outline','CTA','Saves',null)");
+await sql("insert into production_jobs(id,owner_id,brand_id,content_id,revision_id,kind,submission_id,specification,resource_class) select "+uid(jobId)+",owner_id,brand_id,content_id,id,'video',gen_random_uuid(),'{\"fixture\":true}','cpu' from creative_revisions where id="+uid(approval.revisionId));
 const job=await json("set role service_role; select to_jsonb(public.claim_production_job("+uid(worker)+",'cpu'))");
 assert.equal(job.id,jobId);
 const root=await mkdtemp(join(tmpdir(),"worker-postgres-")),objects=new Map(),logs=[];
