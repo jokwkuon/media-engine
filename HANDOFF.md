@@ -2,6 +2,7 @@
 
 Updated 2026-12-09. Anyone can start here cold, whether Claude, Codex, Aider, Gemini CLI, a local model or the owner.
 
+- **Full cold-start note** (state, next tasks in order, how to test, how to make an episode): `docs/HANDOFF.md`.
 - **Rules:** read `CLAUDE.md` and `dashboard/AGENTS.md` first. Do nothing below without the owner's written OK: merges, hosted migrations, publishing, spend, or destructive operations. Never fabricate results, and never commit secrets.
 - **Code line:** PR #26 (`claude/project-thread-ywpdg2` → `main`) is the one consolidated line, and its CI is green. The merge is waiting on the owner.
 - **Publishing:** posting is done by hand from the FWJ TikTok account, @getfitwithjim. The candidate videos are DISCIPLINE and QUIET. The vault note is media-engine-brain PR 7.
