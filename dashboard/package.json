@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts && node tests/creative-scene.mjs && node tests/creative-readiness.mjs",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mts && node tests/creative-scene.mjs && node tests/creative-readiness.mjs && node --test tests/reference-benchmark.test.mjs tests/reference-intake.test.mjs tests/durable-worker-core.test.mjs tests/studio-bridge.test.mjs tests/competitive-audit.test.mjs tests/gemini-video.test.mjs tests/pilot-plan.test.mjs",
     "test:planner": "node scripts/planner-integration.mjs",
     "test:ollama": "node --env-file-if-exists=.env.local scripts/planner-integration.mjs --ollama",
     "test:db": "node tests/database.mjs",

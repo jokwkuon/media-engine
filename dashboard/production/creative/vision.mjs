@@ -71,7 +71,7 @@ Describe the design of an individual video frame, the lighting and typography, t
   const spec = await structured(visionModel, specification,
     `Write a transferable creative specification from these observed scenes and measurements. Describe measured silence and energy onsets without assigning sound sources. Flow values are displacements between sampled frames. State which pacing, framing and storytelling choices transfer to a new production. Mark unknown events, music and dialogue. Do not copy the referenced design or script. Data: ${JSON.stringify({ scenes, measurement })}`);
   await writeJson(join(directory, "creative-specification.json"), {
-    status: "produced", model: visionModel, source: measurement.source, scenes, specification: spec,
+    status: "produced", model: visionModel, source: measurement.source, sha256: measurement.sha256, scenes, specification: spec,
     assessmentBasis: "Ordered native-resolution frame samples and measured silence. Human verification required."
   });
 }

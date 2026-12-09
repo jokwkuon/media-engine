@@ -93,6 +93,9 @@ test("the key is never logged, stored or put in an error", async () => {
     const err = await or.chat({ category: "text", model, system: "s", user: "u", maxTokens: 10 }).catch(e => e);
     assert.equal(err.code, "CALL_FAILED");
     seen.push(String(err.message), String(err.stack));
+    await assert.rejects(or.chat({ category: "text", model, system: "s", user: "u", maxTokens: 10 }), { code: "UNKNOWN_COST" });
+    // New isolated test ledger; an operator must reconcile the old one before real use.
+    process.env.OPENROUTER_LEDGER = join(dir, "second.jsonl");
     // also with the key file instead of the environment
     delete process.env.OPENROUTER_API_KEY;
     process.env.OPENROUTER_ENV_FILE = join(dir, "openrouter.env");
@@ -103,4 +106,17 @@ test("the key is never logged, stored or put in an error", async () => {
   } finally { Object.assign(console, orig); delete process.env.OPENROUTER_ENV_FILE; }
   const ledger = readFileSync(process.env.OPENROUTER_LEDGER!, "utf8");
   for (const text of [...seen, ledger]) assert.ok(!text.includes(KEY), "key leaked");
+});
+
+test("unlimited provider key refused before paid call",async()=>{
+ sandbox();const calls=stubFetch(()=>Response.json({data:{limit:null,limit_remaining:null}}));
+ await assert.rejects(or.chat({category:"text",model,system:"s",user:"u",maxTokens:10}),{code:"KEY_LIMIT_UNSET"});assert.equal(calls.length,1);
+});
+test("concurrent calls share exclusive ledger lock; unknown cost blocks subsequent calls",async()=>{
+ sandbox();let release:()=>void=()=>{};const hold=new Promise<void>(r=>{release=r});
+ globalThis.fetch=(async(input:string|URL)=>String(input).endsWith("/key")?keyResponse(): (await hold,Response.json({choices:[{message:{content:"x"}}],usage:{}}))) as typeof fetch;
+ const first=or.chat({category:"text",model,system:"s",user:"u",maxTokens:10});
+ await assert.rejects(or.chat({category:"text",model,system:"s",user:"u",maxTokens:10}),{code:"LEDGER_BUSY"});
+ release();await assert.rejects(first,{code:"UNKNOWN_COST"});
+ await assert.rejects(or.chat({category:"text",model,system:"s",user:"u",maxTokens:10}),{code:"UNKNOWN_COST"});
 });
