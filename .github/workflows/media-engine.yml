@@ -25,6 +25,10 @@ jobs:
       - run: npm test
       - name: Offline Antigravity adapter preflight tests (no SDK)
         run: python3 tests/antigravity-observer.test.py
+      - name: Install runner-only media test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
       - name: Actual offline FFmpeg render and Gemini mocked transport
         run: |
           command -v ffmpeg
