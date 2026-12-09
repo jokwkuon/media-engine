@@ -66,3 +66,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash dashboard/tests/production-queue-postgres.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Runner-only FFmpeg for worker integration
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Worker with real Postgres RPCs and real video (local storage fixture)
+        env:
+          MEDIA_QUEUE_FIXTURE: '1'
+        run: node dashboard/tests/worker-postgres-fixture.mjs
