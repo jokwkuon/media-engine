@@ -66,6 +66,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash dashboard/tests/production-queue-postgres.sh
+      - name: Queue security catalog regression
+        run: |
+          violations="$(psql -X -v ON_ERROR_STOP=1 -Atq -f dashboard/tests/queue-security-audit.sql)"
+          if [ -n "$violations" ]; then printf "%s\n" "$violations"; exit 1; fi
+          echo "Queue grants, RLS, worker RPC restrictions and private bucket passed."
       - uses: actions/setup-node@v4
         with:
           node-version: 24
