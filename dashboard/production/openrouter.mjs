@@ -191,7 +191,7 @@ export async function generateVideo({ model, prompt, firstFrame, duration, resol
   let sub; try { sub = await authFetch(API + "/videos", { method:"POST",body:JSON.stringify(body),signal:AbortSignal.timeout(60000) }); } catch { record({category:"video",model:model.id,job,cost:null,estimate,status:"submit-unknown"}); throw new SpendError("VIDEO_TRANSPORT"); }
   const job0 = await sub.json().catch(() => ({}));
   if (sub.status !== 202 && !sub.ok) {
-    record({ category: "video", model: model.id, job, cost: null, estimate, status: sub.status, ...tag });
+    record({ ...tag, category: "video", model: model.id, job, cost: null, estimate, status: sub.status });
     throw new SpendError("VIDEO_SUBMIT", "HTTP " + sub.status);
   }
   const poll = job0.polling_url || `${API}/videos/${job0.id}`;
@@ -203,7 +203,7 @@ export async function generateVideo({ model, prompt, firstFrame, duration, resol
     }
   } catch { record({category:"video",model:model.id,job,cost:null,estimate,status:"poll-unknown",video_id:job0.id}); throw new SpendError("VIDEO_POLL"); }
   const cost = ["completed","failed","cancelled","expired"].includes(st.status)?costOf(st.usage?.cost):null;
-  record({ category: "video", model: model.id, job, cost, estimate, status: st.status, video_id: job0.id, ...tag });
+  record({ ...tag, category: "video", model: model.id, job, cost, estimate, status: st.status, video_id: job0.id });
   if (cost === null) throw new SpendError("UNKNOWN_COST");
   if (st.status !== "completed") throw new SpendError("VIDEO_" + String(st.status || "timeout").toUpperCase());
   const url = st.unsigned_urls?.[0];

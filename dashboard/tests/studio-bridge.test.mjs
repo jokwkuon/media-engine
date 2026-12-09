@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp,writeFile,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {freezeBundle,fileHash} from "../production/creative/reference-intake.mjs";
+import {exportCapabilityTrial} from "../production/creative/studio-bridge.mjs";
+test("bridge pins actual bytes and returns App Studio trial shape without auto-adoption",async t=>{
+ const root=await mkdtemp(join(tmpdir(),"bridge-"));t.after(()=>rm(root,{recursive:true,force:true}));
+ const files=["script","brand","product-evidence","reference"].map(role=>({role,path:role+".txt"}));for(const f of files)await writeFile(join(root,f.path),f.role);
+ const plan=await freezeBundle(root,{id:"fixture",files,methods:["old","new"],baseline:"old",scenes:["s1"]});
+ const runs=[];for(const method of plan.methods){const artifact=method+".mp4";await writeFile(join(root,artifact),"synthetic "+method);const artifactHash=await fileHash(join(root,artifact));runs.push({method,blindId:method,artifactHash,artifact,executor:"worker",planId:plan.id,inputHash:plan.inputHash,seconds:20,costUsd:0,humanMinutes:1,durationSeconds:15,technicalPass:true,rightsCleared:true,scenes:[{id:"s1",pass:true,evidence:"fixture"}],reviews:["r1","r2"].map(reviewer=>({reviewer,blind:true,human:true,blindId:method,artifactHash,criticalDefect:false,notes:"synthetic declaration",scores:{visual:90,motion:90,accuracy:90,reference:90,narrative:90,audio:90}}))})}
+ const x={plan,runs,learningPlan:{baseline:"old",candidate:"new",frozenPlanRef:"fixture"},jobId:"synthetic-test",coordinator:"coord",realJob:true,evidenceRef:"synthetic fixture only"};
+ const trial=await exportCapabilityTrial(root,x);assert.equal(trial.candidate.artifact,"sha256:"+runs[1].artifactHash);assert.equal(trial.candidate.quality,90);
+ await assert.rejects(()=>exportCapabilityTrial(root,{...x,realJob:false}));
+ await writeFile(join(root,"new.mp4"),"changed");await assert.rejects(()=>exportCapabilityTrial(root,x));
+});
