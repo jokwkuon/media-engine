@@ -32,18 +32,20 @@ export function evaluateCreative(plan,runs){
     if(!num(r.seconds)||r.seconds<=0||!num(r.costUsd)||r.costUsd<0||!num(r.humanMinutes)||r.humanMinutes<0||!num(r.durationSeconds)||Math.abs(r.durationSeconds-plan.durationSeconds)>.25)errors.push("missing cost/time or incorrect duration");
     if(r.technicalPass!==true||r.rightsCleared!==true)errors.push("technical or rights gate failed");
     if(!Array.isArray(r.scenes)||r.scenes.length!==plan.scenes.length||!plan.scenes.every(id=>r.scenes.some(s=>s?.id===id&&s.pass===true&&str(s.evidence))))errors.push("scene review incomplete");
-    const reviewers=new Set(),scores=[];
+    const reviewers=new Set(),scores=[];let critical=false;
     for(const review of Array.isArray(r.reviews)?r.reviews:[]){
-      if(!review||!str(review.reviewer)||review.reviewer===r.executor||reviewers.has(review.reviewer)||review.blind!==true||review.human!==true||review.blindId!==r.blindId||review.artifactHash!==r.artifactHash||review.criticalDefect!==false||!str(review.notes)||!Object.keys(weights).every(k=>num(review.scores?.[k])&&review.scores[k]>=0&&review.scores[k]<=100)){errors.push("invalid, nonblind, self-review or critical defect");continue}
-      reviewers.add(review.reviewer);scores.push(Object.entries(weights).reduce((sum,[k,w])=>sum+review.scores[k]*w/100,0));
+      if(!review||!str(review.reviewer)||review.reviewer===r.executor||reviewers.has(review.reviewer)||review.blind!==true||review.human!==true||review.blindId!==r.blindId||review.artifactHash!==r.artifactHash||typeof review.criticalDefect!=="boolean"||!str(review.notes)||!Object.keys(weights).every(k=>num(review.scores?.[k])&&review.scores[k]>=0&&review.scores[k]<=100)){errors.push("invalid, nonblind, self-review or critical defect");continue}
+      reviewers.add(review.reviewer);if(review.criticalDefect)critical=true;scores.push(Object.entries(weights).reduce((sum,[k,w])=>sum+review.scores[k]*w/100,0));
     }
     if(scores.length<2)errors.push("two independent human reviews required");
+    if(critical)errors.push("critical defect reported");
     const score=scores.length? scores.reduce((a,b)=>a+b,0)/scores.length:null;
     if(score===null||score<plan.minScore)errors.push("quality threshold not met");
-    results.push({method:r.method,blindId:r.blindId,score,qualified:errors.length===0,errors,costUsd:num(r.costUsd)?r.costUsd:null,seconds:num(r.seconds)?r.seconds:null,humanMinutes:num(r.humanMinutes)?r.humanMinutes:null});
+    results.push({method:r.method,blindId:r.blindId,score,qualified:errors.length===0,errors,reviewerPanel:[...reviewers].sort(),costUsd:num(r.costUsd)?r.costUsd:null,seconds:num(r.seconds)?r.seconds:null,humanMinutes:num(r.humanMinutes)?r.humanMinutes:null});
   }
   const missing=plan.methods.filter(m=>!seen.has(m));
   const baseline=results.find(r=>r.method===plan.baseline);
-  const comparisonReady=missing.length===0&&baseline?.score!==null&&!!baseline&&baseline.errors.every(e=>e==="quality threshold not met");
+  const outcomeErrors=new Set(["quality threshold not met","critical defect reported"]);
+  const comparisonReady=missing.length===0&&!!baseline&&results.every(r=>r.score!==null&&r.errors.every(e=>outcomeErrors.has(e))&&JSON.stringify(r.reviewerPanel)===JSON.stringify(baseline.reviewerPanel));
   return {planId:plan.id,results,missing,comparisonReady,qualified:results.filter(r=>r.qualified).sort((a,b)=>b.score-a.score).map(r=>r.method),autoPublish:false,autoAdopt:false};
 }
