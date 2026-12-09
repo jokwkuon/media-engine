@@ -4,7 +4,7 @@ import {join} from "node:path";
 const sha = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
 // A deterministic failure (bad spec, unauthorized asset) must not be retried: mark it failed under the fence.
-async function fail(db, job, worker, code) {
+async function fail(db, job, worker, code, log) {
   const { error } = await db.from("production_jobs").update({ status: "failed", stage: "failed", failure_code: code,
     worker_id: null, lease_until: null, completed_at: new Date().toISOString() })
     .eq("id", job.id).eq("worker_id", worker).eq("generation", job.generation).eq("status", "running");
@@ -63,7 +63,7 @@ export async function runProductionJob(job, worker, {db,root,resolveRecipe,brand
     const code = lost ? "LEASE_LOST" : (error.code && /^[A-Z_]+$/.test(error.code) ? error.code : "EXECUTION_FAILED");
     log({ event: "failed", job: job.id, generation: job.generation, code, message: String(error.message).slice(0, 400) });
     // Lease loss and transient errors are left for the lease to expire and the queue to retry or fail.
-    if (!lost && !isStopping() && !["ARTIFACT_STORAGE_READ_FAILED", "ARTIFACT_RESERVATION_FAILED"].includes(code)) await fail(db, job, worker, code);
+    if (!lost && !isStopping() && !["ARTIFACT_STORAGE_READ_FAILED", "ARTIFACT_RESERVATION_FAILED"].includes(code)) await fail(db, job, worker, code, log);
   } finally {
     clearInterval(beat); clearInterval(watchdog);
   }

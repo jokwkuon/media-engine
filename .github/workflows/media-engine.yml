@@ -25,6 +25,11 @@ jobs:
       - run: npm test
       - name: Offline Antigravity adapter preflight tests (no SDK)
         run: python3 tests/antigravity-observer.test.py
+      - name: Actual offline FFmpeg render and Gemini mocked transport
+        run: |
+          command -v ffmpeg
+          node --test tests/gemini-transport.test.mjs
+          node production/creative/motion-proof.mjs "$RUNNER_TEMP/studio-motion-proof"
       - run: npm run test:db
       - run: npm run build
       - run: npm run test:planner
