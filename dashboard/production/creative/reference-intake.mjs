@@ -35,7 +35,7 @@ export function draftFromAnalysis(measurement,vision,provenance){
   check(num(s.startSeconds)&&num(s.endSeconds)&&s.startSeconds>=0&&s.endSeconds>s.startSeconds&&s.endSeconds<=measurement.durationSeconds+.001&&str(s.contactSheet),"invalid scene measurement");
   const start=s.startSeconds,end=Math.min(s.endSeconds,measurement.durationSeconds),artifact=s.contactSheet;
   observations.push({kind:"pacing",start,end,description:"Detected scene boundary; "+String(measurement.timingBasis||"nominal timing"),evidence:"inferred",artifact});
-  const model=vision?.status==="produced"&&vision.source===measurement.source?vision.scenes?.find(x=>x.scene===s.scene):null;
+  const model=vision?.status==="produced"&&vision.source===measurement.source&&vision.sha256===measurement.sha256?vision.scenes?.find(x=>x.scene===s.scene):null;
   for(const [field,kind] of Object.entries(fields))if(str(model?.[field]))observations.push({kind,start,end,description:model[field],evidence:"inferred",artifact});
  }
  return {status:"draft-needs-human-observation",referenceHash:measurement.sha256,durationSeconds:measurement.durationSeconds,source:provenance.source,permission:provenance.permission,observations,techniques:[],unresolved:["audio sources and spoken words","camera vs object motion","model interpretations need human verification"],note:"Do not promote model interpretations to observed automatically. Review exact frames/audio, add verified observations and original transferable techniques with checks."};

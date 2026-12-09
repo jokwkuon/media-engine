@@ -1,7 +1,7 @@
 // OpenRouter client with hard spend rules. Shared by the Next.js routes (via src/lib/ollama.ts) and scripts.
 // The key is read from OPENROUTER_API_KEY or OPENROUTER_ENV_FILE (default ~/media-engine-private/secrets/openrouter.env)
 // at call time and is never logged, returned or put in an error message.
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, openSync, closeSync, unlinkSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -28,13 +28,20 @@ function apiKey() {
   if (!key) throw new SpendError("NO_KEY", "OPENROUTER_API_KEY is not set in the key file");
   return key;
 }
+const expectedOrigin = "https://openrouter.ai";
+function trustedUrl(value) {
+  let u; try { u = new URL(value); } catch { throw new SpendError("PROVIDER_ORIGIN"); }
+  if (u.origin !== expectedOrigin || u.username || u.password || u.protocol !== "https:") throw new SpendError("PROVIDER_ORIGIN");
+  return u.href;
+}
+const authFetch = (url, options = {}) => fetch(trustedUrl(url), { ...options, headers: headers(), redirect: "error" });
 const headers = () => ({ Authorization: "Bearer " + apiKey(), "Content-Type": "application/json",
   "X-Title": "Media Engine" });
 
 // ---- ledger ----
 export function readLedger() {
   if (!existsSync(ledgerPath())) return [];
-  return readFileSync(ledgerPath(), "utf8").split("\n").filter(Boolean).flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } });
+  return readFileSync(ledgerPath(), "utf8").split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch { throw new SpendError("LEDGER_CORRUPT"); } });
 }
 export function record(entry) {
   mkdirSync(dirname(ledgerPath()), { recursive: true, mode: 0o700 });
@@ -44,25 +51,42 @@ export function record(entry) {
 }
 export const spent = (category, rows = readLedger()) =>
   +rows.filter(r => !category || r.category === category).reduce((s, r) => s + (Number(r.cost) || 0), 0).toFixed(6);
-export const jobCost = job => +readLedger().filter(r => r.job === job).reduce((s, r) => s + (Number(r.cost) || 0), 0).toFixed(6);
+export const jobCost = job => {
+ const rows=readLedger().filter(r=>r.job===job);
+ if(rows.some(r=>typeof r.cost!=="number"||!Number.isFinite(r.cost)||r.cost<0))throw new SpendError("UNKNOWN_COST");
+ return +rows.reduce((s,r)=>s+r.cost,0).toFixed(6);
+};
+// One in-flight paid call per shared local ledger, across processes. A crash leaves the
+// lock intentionally: reconcile the provider charge before manually removing it.
+async function withSpendLock(fn) {
+ if(isDryRun())return fn();
+ const path=ledgerPath()+".lock";
+ mkdirSync(dirname(path),{recursive:true,mode:0o700});
+ let fd;try{fd=openSync(path,"wx",0o600)}catch{throw new SpendError("LEDGER_BUSY","existing in-flight or unreconciled call")}
+ try{return await fn()}finally{closeSync(fd);unlinkSync(path)}
+}
+const costOf = value => typeof value==="number"&&Number.isFinite(value)&&value>=0?value:null;
+
 
 /** Refuse a call before it is made: per-call ceiling, category cap, total minus locked reserve, key limit. */
 export async function preflight({ category, estimate, checkKey = true }) {
   if (!CAPS[category]) throw new SpendError("UNKNOWN_CATEGORY", category);
-  if (!(estimate >= 0)) throw new SpendError("NO_ESTIMATE");
+  if (!Number.isFinite(estimate) || estimate < 0) throw new SpendError("NO_ESTIMATE");
   if (estimate > PER_CALL_MAX_USD) throw new SpendError("CALL_OVER_LIMIT", `estimate $${estimate.toFixed(3)} > $${PER_CALL_MAX_USD}`);
   const rows = readLedger();
+  if (rows.some(r=>costOf(r?.cost)===null)) throw new SpendError("UNKNOWN_COST","reconcile ledger before another paid call");
   if (spent(category, rows) + estimate > CAPS[category]) throw new SpendError("CATEGORY_CAP", `${category} cap $${CAPS[category]}`);
   if (spent(null, rows) + estimate > TOTAL_USD - RESERVE_USD) throw new SpendError("BUDGET_CAP", `reserve $${RESERVE_USD} is locked`);
   if (checkKey && !isDryRun()) {
     const k = await keyStatus();
-    if (k.limit_remaining != null && k.limit_remaining < estimate) throw new SpendError("KEY_LIMIT", "key limit_remaining below estimate");
+    if (!Number.isFinite(k.limit) || !Number.isFinite(k.limit_remaining)) throw new SpendError("KEY_LIMIT_UNSET","enforce provider key limit first");
+    if (k.limit_remaining < estimate) throw new SpendError("KEY_LIMIT", "key limit_remaining below estimate");
   }
   return { ok: true, estimate };
 }
 
 export async function keyStatus() {
-  const r = await fetch(API + "/key", { headers: headers(), signal: AbortSignal.timeout(15000) });
+  const r = await authFetch(API + "/key", { signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new SpendError("KEY_STATUS", "HTTP " + r.status);
   const { data } = await r.json();
   return { limit: data.limit ?? null, limit_remaining: data.limit_remaining ?? null, usage: data.usage ?? null };
@@ -96,6 +120,7 @@ export function estimateChat(model, { system, user, images = 0, maxTokens }) {
 
 /** One chat call. images: data URLs. Returns the text answer. Records usage.cost to the ledger. */
 export async function chat({ category, model, system, user, images = [], schema, maxTokens, signal, job = null, onEvent }) {
+ return withSpendLock(async () => {
   const estimate = estimateChat(model, { system, user, images: images.length, maxTokens });
   await preflight({ category, estimate });
   if (isDryRun()) return { dryRun: true, estimate };
@@ -103,16 +128,18 @@ export async function chat({ category, model, system, user, images = [], schema,
   const body = { model: model.id, temperature: 0.2, max_tokens: maxTokens, usage: { include: true },
     messages: [{ role: "system", content: system }, { role: "user", content }],
     ...(schema ? { response_format: { type: "json_schema", json_schema: { name: "answer", strict: true, schema } } } : {}) };
-  const r = await fetch(API + "/chat/completions", { method: "POST", headers: headers(), body: JSON.stringify(body), signal });
+  let r; try { r = await authFetch(API + "/chat/completions", { method: "POST", body: JSON.stringify(body), signal: signal || AbortSignal.timeout(120000) }); } catch { record({category,model:model.id,job,cost:null,estimate,status:"transport-unknown"}); throw new SpendError("CALL_TRANSPORT"); }
   const data = await r.json().catch(() => ({}));
-  const cost = Number(data.usage?.cost ?? 0);
+  const cost = costOf(data.usage?.cost);
   record({ category, model: model.id, job, cost, estimate, status: r.status,
     tokens: { in: data.usage?.prompt_tokens ?? null, out: data.usage?.completion_tokens ?? null } });
-  if (onEvent) await onEvent({ operation: "openrouter_call", category, cost });
   if (!r.ok) throw new SpendError("CALL_FAILED", "HTTP " + r.status);
+  if (cost === null) throw new SpendError("UNKNOWN_COST");
+  if (onEvent) await onEvent({ operation: "openrouter_call", category, cost });
   const choice = data.choices?.[0];
   if (choice?.finish_reason === "length") throw new SpendError("TRUNCATED");
   return { text: (choice?.message?.content || "").trim(), cost, model: model.id };
+ });
 }
 
 export function resolveModel(kind, models) {
@@ -153,6 +180,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /** Submit, poll and download one clip. Returns { path, cost, estimate } or { dryRun, estimate }. */
 export async function generateVideo({ model, prompt, firstFrame, duration, resolution, aspect_ratio, seed, out, job = null, tag = {} }) {
+ return withSpendLock(async () => {
   validateVideo(model, { duration, resolution, aspect_ratio, firstFrame });
   const estimate = estimateVideo(model, { duration, resolution, aspect_ratio });
   await preflight({ category: "video", estimate });
@@ -160,29 +188,32 @@ export async function generateVideo({ model, prompt, firstFrame, duration, resol
   const body = { model: model.id, prompt, duration, resolution, aspect_ratio, generate_audio: false,
     ...(seed != null ? { seed } : {}),
     ...(firstFrame ? { frame_images: [{ type: "image_url", image_url: { url: firstFrame }, frame_type: "first_frame" }] } : {}) };
-  const sub = await fetch(API + "/videos", { method: "POST", headers: headers(), body: JSON.stringify(body) });
+  let sub; try { sub = await authFetch(API + "/videos", { method:"POST",body:JSON.stringify(body),signal:AbortSignal.timeout(60000) }); } catch { record({category:"video",model:model.id,job,cost:null,estimate,status:"submit-unknown"}); throw new SpendError("VIDEO_TRANSPORT"); }
   const job0 = await sub.json().catch(() => ({}));
   if (sub.status !== 202 && !sub.ok) {
-    record({ category: "video", model: model.id, job, cost: 0, estimate, status: sub.status, ...tag });
+    record({ category: "video", model: model.id, job, cost: null, estimate, status: sub.status, ...tag });
     throw new SpendError("VIDEO_SUBMIT", "HTTP " + sub.status);
   }
   const poll = job0.polling_url || `${API}/videos/${job0.id}`;
-  if (!poll.startsWith(new URL(API).origin)) throw new SpendError("VIDEO_ORIGIN", "unexpected polling origin");
   let st = job0;
-  for (let i = 0; i < 80 && !["completed", "failed", "cancelled", "expired"].includes(st.status); i++) {
-    await sleep(15000);
-    st = await (await fetch(poll, { headers: headers() })).json();
-  }
-  const cost = Number(st.usage?.cost ?? 0);
+  try { trustedUrl(poll);
+    for (let i = 0; i < 80 && !["completed", "failed", "cancelled", "expired"].includes(st.status); i++) {
+      await sleep(15000);
+      const p=await authFetch(poll,{signal:AbortSignal.timeout(30000)}); if(!p.ok)throw new SpendError("VIDEO_POLL"); st=await p.json();
+    }
+  } catch { record({category:"video",model:model.id,job,cost:null,estimate,status:"poll-unknown",video_id:job0.id}); throw new SpendError("VIDEO_POLL"); }
+  const cost = ["completed","failed","cancelled","expired"].includes(st.status)?costOf(st.usage?.cost):null;
   record({ category: "video", model: model.id, job, cost, estimate, status: st.status, video_id: job0.id, ...tag });
+  if (cost === null) throw new SpendError("UNKNOWN_COST");
   if (st.status !== "completed") throw new SpendError("VIDEO_" + String(st.status || "timeout").toUpperCase());
   const url = st.unsigned_urls?.[0];
-  if (!url || !url.startsWith(new URL(API).origin)) throw new SpendError("VIDEO_URL");
-  let res = await fetch(url, { headers: headers(), redirect: "manual" });
-  if (res.status >= 300 && res.status < 400) res = await fetch(res.headers.get("location"));  // no key off-origin
+  if (!url) throw new SpendError("VIDEO_URL");
+  // Never follow unreviewed CDN redirects (even without the key); require an explicit future adapter.
+  const res = await authFetch(url, { signal: AbortSignal.timeout(60000) });
   if (!res.ok) throw new SpendError("VIDEO_DOWNLOAD", "HTTP " + res.status);
   mkdirSync(dirname(out), { recursive: true });
   const { writeFileSync } = await import("node:fs");
   writeFileSync(out, Buffer.from(await res.arrayBuffer()));
   return { path: out, cost, estimate };
+ });
 }
