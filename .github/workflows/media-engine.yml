@@ -23,6 +23,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Offline Antigravity adapter preflight tests (no SDK)
+        run: python3 tests/antigravity-observer.test.py
       - run: npm run test:db
       - run: npm run build
       - run: npm run test:planner
