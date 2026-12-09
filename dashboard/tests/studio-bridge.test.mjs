@@ -12,6 +12,9 @@ test("bridge pins actual bytes and returns App Studio trial shape without auto-a
  const runs=[];for(const method of plan.methods){const artifact=method+".mp4";await writeFile(join(root,artifact),"synthetic "+method);const artifactHash=await fileHash(join(root,artifact));runs.push({method,blindId:method,artifactHash,artifact,executor:"worker",planId:plan.id,inputHash:plan.inputHash,seconds:20,costUsd:0,humanMinutes:1,durationSeconds:15,technicalPass:true,rightsCleared:true,scenes:[{id:"s1",pass:true,evidence:"fixture"}],reviews:["r1","r2"].map(reviewer=>({reviewer,blind:true,human:true,blindId:method,artifactHash,criticalDefect:false,notes:"synthetic declaration",scores:{visual:90,motion:90,accuracy:90,reference:90,narrative:90,audio:90}}))})}
  const x={plan,runs,learningPlan:{baseline:"old",candidate:"new",frozenPlanRef:"fixture"},jobId:"synthetic-test",coordinator:"coord",realJob:true,evidenceRef:"synthetic fixture only"};
  const trial=await exportCapabilityTrial(root,x);assert.equal(trial.candidate.artifact,"sha256:"+runs[1].artifactHash);assert.equal(trial.candidate.quality,90);
+ assert.equal(trial.productionQualified,true);
+ const weak=runs.map(r=>r.method==="new"?{...r,reviews:r.reviews.map(v=>({...v,scores:Object.fromEntries(Object.keys(v.scores).map(k=>[k,79]))}))}:r);
+ await assert.rejects(()=>exportCapabilityTrial(root,{...x,runs:weak}),/not production-qualified/);
  await assert.rejects(()=>exportCapabilityTrial(root,{...x,realJob:false}));
  await writeFile(join(root,"new.mp4"),"changed");await assert.rejects(()=>exportCapabilityTrial(root,x));
 });

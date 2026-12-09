@@ -9,8 +9,8 @@ test("actual MP4 preflight and one-shot mocked provider transport",async t=>{
  const req={path:"sample.mp4",source:"synthetic fixture",permission:"test only",referenceHash,model:"gemini-fixture",maxOutputTokens:128,estimatedUsd:.01,priceEvidence:"fixture only"};
  const plan=await preflight(root,req);assert.equal(plan.network,false);let calls=0;
  const request=async(url,init)=>{calls++;assert.equal(new URL(url).origin,"https://generativelanguage.googleapis.com");assert.equal(init.redirect,"error");assert.equal(JSON.parse(init.body).contents[0].parts[0].inlineData.mimeType,"video/mp4");return Response.json({candidates:[{finishReason:"STOP",content:{parts:[{text:JSON.stringify({observations:[{kind:"color",start:0,end:1,description:"fixture gray"}],unknowns:[]})}]}}]})};
- const approval={planHash:plan.planHash,externalTransferApproved:true,billingApproved:true,ownerEvidenceRef:"synthetic test",maxUsd:.02},receipt=join(root,"receipt.json");
- await assert.rejects(()=>observe(root,req,{...approval,billingApproved:false},receipt,{request,key:"fixture"}));assert.equal(calls,0);
- const result=await observe(root,req,approval,receipt,{request,key:"fixture"});assert.equal(result.observations[0].evidence,"inferred");assert.equal(result.actualUsd,null);assert.equal(calls,1);
- await assert.rejects(()=>observe(root,req,approval,receipt,{request,key:"fixture"}));assert.equal(calls,1);
+ const approval={planHash:plan.planHash,externalTransferApproved:true,billingApproved:true,ownerEvidenceRef:"synthetic test",maxUsd:.02},receiptDir=root;
+ await assert.rejects(()=>observe(root,req,{...approval,billingApproved:false},{request,key:"fixture",receiptDir}));assert.equal(calls,0);
+ const result=await observe(root,req,approval,{request,key:"fixture",receiptDir});assert.equal(result.observations[0].evidence,"inferred");assert.equal(result.actualUsd,null);assert.equal(calls,1);
+ await assert.rejects(()=>observe(root,req,approval,{request,key:"fixture",receiptDir}));assert.equal(calls,1);
 });

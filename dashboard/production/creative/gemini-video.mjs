@@ -1,6 +1,7 @@
 // Optional, explicit one-request Gemini video observer. No network in preflight.
 // No automatic retries, file upload service, URL ingestion, secret logging, or auto-adoption.
-import {readFile,stat,writeFile} from "node:fs/promises";
+import {readFile,stat,writeFile,realpath} from "node:fs/promises";
+import {join,isAbsolute} from "node:path";
 import {createHash} from "node:crypto";
 import {localFile,probeReference} from "./reference-intake.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -28,11 +29,14 @@ export function normalize(plan,response){
  if(!response.unknowns.every(x=>str(x)&&x.length<=1500))throw Error("invalid unknowns");
  return {status:"draft-needs-human-observation",referenceHash:plan.referenceHash,durationSeconds:plan.durationSeconds,source:plan.source,permission:plan.permission,provider:plan.provider,model:plan.model,observations,techniques:[],unresolved:response.unknowns,approved:false};
 }
-export async function observe(root,req,approval,receiptPath,{request=fetch,key=process.env.GEMINI_API_KEY}={}){
+export async function observe(root,req,approval,{request=fetch,key=process.env.GEMINI_API_KEY,receiptDir=process.env.GEMINI_RECEIPT_DIR}={}){
  const plan=await preflight(root,req);
- if(!approval||approval.planHash!==plan.planHash||approval.externalTransferApproved!==true||approval.billingApproved!==true||!str(approval.ownerEvidenceRef)||!num(approval.maxUsd)||approval.maxUsd<plan.estimatedUsd||approval.maxUsd>.25||!str(receiptPath)||!key)throw Error("exact owner transfer and billing approval, local key and receipt required");
+ if(!approval||approval.planHash!==plan.planHash||approval.externalTransferApproved!==true||approval.billingApproved!==true||!str(approval.ownerEvidenceRef)||!num(approval.maxUsd)||approval.maxUsd<plan.estimatedUsd||approval.maxUsd>.25||!str(receiptDir)||!isAbsolute(receiptDir)||!key)throw Error("exact owner transfer and billing approval, local key and receipt required");
  const path=await localFile(root,req.path);const bytes=await readFile(path);
  if(bytes.length>15_000_000||sha(bytes)!==plan.referenceHash)throw Error("clip changed");
+ // Operator-configured ledger root, not an arbitrary receipt name. Same plan consumes same receipt across processes sharing this directory.
+ const ledger=await realpath(receiptDir);const meta=await stat(ledger);if(!meta.isDirectory()||(meta.mode&0o077)!==0)throw Error("private operator-configured receipt directory required (0700)");
+ const receiptPath=join(ledger,plan.planHash+".json");
  // Exclusive one-shot receipt. Failure/timeout is still consumed; reconcile actual provider billing.
  await writeFile(receiptPath,JSON.stringify({status:"attempt-reserved",planHash:plan.planHash,estimateUsd:plan.estimatedUsd,actualUsd:null})+"\n",{flag:"wx",mode:0o600});
  const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+plan.model+":generateContent";
