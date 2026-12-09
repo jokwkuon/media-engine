@@ -22,9 +22,9 @@ UNION ALL SELECT 'table',name,'anonymous access' FROM tables WHERE oid IS NOT NU
  (has_table_privilege('anon',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'))
 UNION ALL SELECT 'table',name,'unexpected authenticated write or read grant' FROM tables WHERE oid IS NOT NULL AND
  (has_table_privilege('authenticated',oid,'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_table_privilege('authenticated',oid,'SELECT') IS DISTINCT FROM client_read)
-UNION ALL SELECT 'table',name,'unexpected policy coverage' FROM tables WHERE oid IS NOT NULL AND
- ((client_read AND NOT EXISTS(SELECT 1 FROM pg_policy WHERE polrelid=oid AND polcmd='r'))
- OR (NOT client_read AND EXISTS(SELECT 1 FROM pg_policy WHERE polrelid=oid)))
+UNION ALL SELECT 'table',name,'unexpected policy coverage' FROM tables t WHERE oid IS NOT NULL AND
+ ((client_read AND NOT EXISTS(SELECT 1 FROM pg_policy WHERE polrelid=t.oid AND polcmd='r'))
+ OR (NOT client_read AND EXISTS(SELECT 1 FROM pg_policy WHERE polrelid=t.oid)))
 UNION ALL SELECT 'function',signature,'missing worker RPC or unsafe security/search path' FROM functions WHERE oid IS NULL OR prosecdef OR NOT coalesce(proconfig @> ARRAY['search_path=""'],false)
 UNION ALL SELECT 'function',signature,'unexpected worker RPC execute privilege' FROM functions WHERE oid IS NOT NULL AND
  (has_function_privilege('anon',oid,'EXECUTE') OR has_function_privilege('authenticated',oid,'EXECUTE') OR NOT has_function_privilege('service_role',oid,'EXECUTE'))
