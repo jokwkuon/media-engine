@@ -4,7 +4,7 @@
 html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:Inter}
 #w{position:absolute;inset:0;transform-origin:50% 45%}
 svg{position:absolute;left:0;top:0}
-#cap{position:absolute;left:90px;right:90px;top:1400px;text-align:center;font-family:'Inter Display';font-weight:700;font-size:56px;line-height:1.32;color:#fff}
+#cap{position:absolute;left:90px;right:90px;top:1450px;text-align:center;font-family:'Inter Display';font-weight:700;font-size:70px;line-height:1.32;color:#fff}
 #cap span{display:inline-block;margin:0 .14em;padding:0 .12em;border-radius:.3em;transition:none}
 #cap .k{border-bottom:5px solid #fff;border-radius:0}
 #cap .cur{box-shadow:0 0 0 4px rgba(255,255,255,.95);border-radius:.32em;background:rgba(255,255,255,.08)}
@@ -40,9 +40,9 @@ function pill(x,y,txt,o=1,big=false){const fs=big?44:26, w=txt.length*fs*(big?.6
 function heart(x,y,s,o){return `<path transform="translate(${x},${y}) scale(${s})" d="M0 6 C -14 -6 -10 -18 0 -10 C 10 -18 14 -6 0 6 Z" fill="none" stroke="#fff" stroke-width="2.5" opacity="${o}"/>`}
 function lock(x,y,open,o){return `<g opacity="${o}" transform="translate(${x},${y})" filter="url(#gs)"><rect x="-16" y="-4" width="32" height="26" rx="5" fill="#fff"/><path d="M-10 -4 V-14 A10 10 0 0 1 10 -14 V${open?-24:-4}" stroke="#fff" stroke-width="5" fill="none"/></g>`}
 // ---- world ----
-const GROUND=1180, CX=540;
+const GROUND=1330, CX=540, HS=4.2, CS=1.9; // hero/crowd scale: hero ~22% of frame height at phone size
 window.render=function(t){
-  let g=DEF+`<rect width="1080" height="1920" fill="#000"/><ellipse cx="540" cy="${GROUND}" rx="520" ry="300" fill="url(#spot)"/><line x1="40" x2="1040" y1="${GROUND}" y2="${GROUND}" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
+  let g=DEF+`<rect width="1080" height="1920" fill="#000"/><ellipse cx="540" cy="${GROUND}" rx="560" ry="420" fill="url(#spot)"/><line x1="40" x2="1040" y1="${GROUND}" y2="${GROUND}" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
   // dust
   for(let i=0;i<40;i++){const x=(i*137.5)%1080, y=(i*71.3+t*(8+i%5*3))%900+400; g+=`<circle cx="${x}" cy="${1300-y+300}" r="${1+(i%3)}" fill="#fff" opacity="${.05+.08*((i*7)%5)/5}"/>`}
   // stats
@@ -64,27 +64,27 @@ window.render=function(t){
   const labT = t<st(3)?st(1):t<st(4)?st(3):t<st(6)?st(4):t<st(9)?st(6):st(9);
   if(lab) g+=pill(540,330,lab,ease((t-labT)/0.25));
   // crowd
-  const crowdX=[130,215,300,780,865,950,385,695];
+  const crowdX=[70,160,250,830,920,1010];
   let watching=0;
   crowdX.forEach((x,i)=>{let o=ease((t-st(2)-i*0.12)/0.35); let leave= t>=st(4)? ease((t-st(4)-0.4-i*0.25)/0.4):0; let walk=0;
     if(t>=st(5)) {} o*=1-leave; watching+= o>0.5?1:0;
-    if(o>0.01){g+=pawn(x+walk,GROUND,1.0,o*0.9,0.3); if(t>=st(2)&&t<st(4)){const p=((t*0.9+i*0.37)%1); g+=heart(x,GROUND-120-p*120,1.4,o*(1-p)); }}});
-  if(t>=st(2)) g+=`<text x="540" y="${GROUND+80}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" letter-spacing="3" fill="#fff" opacity="${.7*ease((t-st(2))/0.3)}">WATCHING: ${watching}</text>`;
+    if(o>0.01){g+=pawn(x+walk,GROUND,CS,o*0.9,0.3); if(t>=st(2)&&t<st(4)){const p=((t*0.9+i*0.37)%1); g+=heart(x,GROUND-230-p*160,2.4,o*(1-p)); }}});
+  if(t>=st(2)) g+=`<text x="540" y="${GROUND+62}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" letter-spacing="3" fill="#fff" opacity="${.7*ease((t-st(2))/0.3)}">WATCHING: ${watching}</text>`;
   // quitters walk off
-  if(t>=st(5)&&t<st(7)){[130,300,780,950].forEach((x0,i)=>{const t0=st(5)+0.15+i*0.35; const p=eio((t-t0-0.5)/1.6); const dir=x0<540?-1:1; const x=x0+dir*p*420; g+=pawn(x,GROUND,0.9,0.7*ease((t-st(5))/0.2),0.3); g+=pill(x0,GROUND-150-(i%2)*60,'QUIT',ease((t-t0)/0.15)*(1-ease((t-t0-1.0)/0.4)));});}
+  if(t>=st(5)&&t<st(7)){[70,250,830,1010].forEach((x0,i)=>{const t0=st(5)+0.15+i*0.35; const p=eio((t-t0-0.5)/1.6); const dir=x0<540?-1:1; const x=x0+dir*p*420; g+=pawn(x,GROUND,CS*0.9,0.7*ease((t-st(5))/0.2),0.3); g+=pill(Math.min(990,Math.max(90,x0)),GROUND-260-(i%2)*70,'QUIT',ease((t-t0)/0.15)*(1-ease((t-t0-1.0)/0.4)));});}
   // day grid
   if(t>=st(6)){const fillN = t<st(7)? 35*clamp((t-at(6,4))/(L(6).end-at(6,4))) : 35; const o=ease((t-st(6))/0.3)*(1-ease((t-st(9)+0.3)/0.4));
-    for(let i=0;i<35;i++){const x=200+(i%7)*100, y=672+Math.floor(i/7)*52, f=clamp(fillN-i); g+=`<rect x="${x}" y="${y}" width="80" height="38" rx="8" fill="${f>0?'#fff':'none'}" fill-opacity="${f}" stroke="#fff" stroke-opacity=".35" stroke-width="2" opacity="${o}" ${f>0.9?'filter="url(#gs)"':''}/>`}}
+    for(let i=0;i<35;i++){const x=200+(i%7)*100, y=664+Math.floor(i/7)*44, f=clamp(fillN-i); g+=`<rect x="${x}" y="${y}" width="80" height="32" rx="8" fill="${f>0?'#fff':'none'}" fill-opacity="${f}" stroke="#fff" stroke-opacity=".35" stroke-width="2" opacity="${o}" ${f>0.9?'filter="url(#gs)"':''}/>`}}
   // hero pawn
   const bright = t<st(4)?1: t<st(6)? 0.55+0.45*(1-ease((t-st(4))/2)) : 1;
-  let arms=null; if(t>=st(6)&&t<st(8)) arms=(Math.sin((t-st(6))*5)+1)/2;
+  let arms=null; if(t>=st(6)&&t<st(8)) arms=0.5*(Math.sin((t-st(6))*5)+1)/2; // capped so the bar clears the day grid at hero scale
   let heroX=CX; if(t>=st(9)) heroX=CX+eio((t-T.progress)/2.5)*120;
   const heroO=ease((t-0.1)/0.4)*(1-ease((t-T.progress-1.6)/0.4));
-  g+=pawn(heroX,GROUND,1.6,heroO,bright>0.7?1:0.3,arms);
-  if(t>=at(3,3)&&t<st(5)) {g+=pill(380,GROUND-300,'SORE',ease((t-at(3,3))/0.2)); if(t>=at(3,5)) g+=pill(700,GROUND-300,'TIRED',ease((t-at(3,5))/0.2));}
-  if(t>=at(6,6)&&t<st(7)) g+=pill(CX,GROUND-330,'ALONE',ease((t-at(6,6))/0.2));
-  if(t>=at(9,10)){const o=ease((t-at(9,10))/0.3); g+=`<g opacity="${o}"><line x1="${CX+90}" x2="${CX+400}" y1="${GROUND-40}" y2="${GROUND-40}" stroke="#fff" stroke-width="3"/><path d="M${CX+400} ${GROUND-52} L${CX+420} ${GROUND-40} L${CX+400} ${GROUND-28}" fill="#fff"/></g>`+pill(CX+260,GROUND-95,'YOUR FUTURE',o);}
-  if(t>=T.progress) g+=pill(540,820,'BE THE ONE WHO STAYED.',ease((t-T.progress)/0.25),true);
+  g+=pawn(heroX,GROUND,HS,heroO,bright>0.7?1:0.3,arms);
+  if(t>=at(3,3)&&t<st(5)) {g+=pill(250,GROUND-470,'SORE',ease((t-at(3,3))/0.2)); if(t>=at(3,5)) g+=pill(830,GROUND-470,'TIRED',ease((t-at(3,5))/0.2));}
+  if(t>=at(6,6)&&t<st(7)) g+=pill(CX+360,GROUND-200,'ALONE',ease((t-at(6,6))/0.2));
+  if(t>=at(9,10)){const o=ease((t-at(9,10))/0.3); g+=`<g opacity="${o}"><line x1="${CX+170}" x2="${CX+470}" y1="${GROUND-60}" y2="${GROUND-60}" stroke="#fff" stroke-width="4"/><path d="M${CX+470} ${GROUND-74} L${CX+494} ${GROUND-60} L${CX+470} ${GROUND-46}" fill="#fff"/></g>`+pill(CX+330,GROUND-120,'YOUR FUTURE',o);}
+  if(t>=T.progress) g+=pill(540,760,'BE THE ONE WHO STAYED.',ease((t-T.progress)/0.25),true);
   $('s').innerHTML=g;
   $('w').style.transform=`scale(${1.0+0.015*Math.sin(t*0.4)}) translateY(${Math.sin(t*0.3)*6}px)`;
   // captions (karaoke)
