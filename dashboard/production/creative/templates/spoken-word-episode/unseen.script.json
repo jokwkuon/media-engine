@@ -1,0 +1,10 @@
+{"voice":"am_michael","speed":0.84,"lang":"en-us","lines":[
+{"id":"l1","text":"Isn't it strange how the person you're becoming","slam":"becoming","scene":"sunrise"},
+{"id":"l2","text":"is built in moments nobody sees.","slam":"nobody","scene":"city"},
+{"id":"l3","text":"The alarm at five in the morning.","slam":"five","scene":"room"},
+{"id":"l4","text":"The last rep, when your arms are shaking.","slam":"shaking","scene":"rays"},
+{"id":"l5","text":"The night you went home early, while everyone else stayed out.","slam":"home","scene":"rain"},
+{"id":"l6","text":"No one claps for that.","slam":"claps","scene":"stadium"},
+{"id":"l7","text":"But one day, someone will ask you how you did it.","slam":"how","scene":"mountain"},
+{"id":"l8","text":"And the answer will be every day they never saw.","slam":"saw","scene":"stars"}
+]}

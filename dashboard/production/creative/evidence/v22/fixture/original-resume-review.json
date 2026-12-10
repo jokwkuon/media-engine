@@ -1,0 +1,100 @@
+{
+  "status": "blocked",
+  "model": "qwen3-vl:8b-instruct",
+  "reviews": [
+    {
+      "shot": "detail",
+      "sampledFrames": [
+        0,
+        7,
+        14
+      ],
+      "deterministic": {
+        "dimensions": "pass",
+        "frame-timing": "pass",
+        "black-segment": "pass",
+        "frozen-motion": "not-applicable"
+      },
+      "findings": [
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent framing across all frames",
+          "observed": "frame 1 is identical to frame 0, but frame 2 is identical to frame 0, suggesting a loop or static sequence rather than a continuous shot. The shot specification indicates a 15-frame shot, but only 3 frames are provided. This makes it impossible to judge framing across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "framing"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent lighting across all frames",
+          "observed": "frame 1 shows a change in lighting compared to frame 0, but frame 2 returns to the lighting of frame 0. This inconsistency in lighting across the provided frames makes it impossible to judge lighting across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "lighting"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent movement across all frames",
+          "observed": "frame 1 shows movement (the light blue lever is tilted), but frame 2 returns to the original state. This inconsistency in movement across the provided frames makes it impossible to judge movement across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "movement"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent contact across all frames",
+          "observed": "frame 1 shows contact (the light blue lever is touching the yellow cube), but frame 2 returns to no contact. This inconsistency in contact across the provided frames makes it impossible to judge contact across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "contact"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent deformation across all frames",
+          "observed": "frame 1 shows deformation (the light blue lever is tilted), but frame 2 returns to the original state. This inconsistency in deformation across the provided frames makes it impossible to judge deformation across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "deformation"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent layout across all frames",
+          "observed": "frame 1 shows a change in layout (the light blue lever is tilted), but frame 2 returns to the original layout. This inconsistency in layout across the provided frames makes it impossible to judge layout across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "layout"
+        },
+        {
+          "status": "uncertain",
+          "severity": "minor",
+          "expected": "consistent continuity across all frames",
+          "observed": "frame 1 shows a change in continuity (the light blue lever is tilted), but frame 2 returns to the original continuity. This inconsistency in continuity across the provided frames makes it impossible to judge continuity across the entire shot.",
+          "firstFrame": 0,
+          "lastFrame": 2,
+          "asset": "detail",
+          "repairTarget": "frame 14",
+          "category": "continuity"
+        }
+      ]
+    }
+  ],
+  "publishing": "disabled"
+}

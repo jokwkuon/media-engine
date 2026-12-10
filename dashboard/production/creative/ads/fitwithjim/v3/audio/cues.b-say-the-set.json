@@ -1,0 +1,15 @@
+{
+  "duration": 9.4,
+  "bpm": 120,
+  "seed": 11,
+  "logged_hit": 1.0,
+  "tension_gain": 0.45,
+  "rest_gain": 0.5,
+  "beats": {
+    "tension_end": 1.98,
+    "logged": 2.0333,
+    "dip": 5.5,
+    "j": 5.65
+  },
+  "note": "v15. Beat times are the composition's own timeline times (concepts/b-say-the-set/index.html, const T). 'logged' = T.reset = export frame 61 = source frame 544, the real timer reset 1:12 -> 2:30; it carries the one accented cue (click + low fifth + dry hit). The tension bed (at tension_gain 0.45, measured: the reset was masked at 1.0) stops 53 ms before it; the resolved bed after it sits at rest_gain 0.5, so the reset is the loudest moment before the J. No 'yes' (the white card is gone) and no 'pull' (v15 cuts, it does not move). v14's table is in git (f3d27b4)."
+}

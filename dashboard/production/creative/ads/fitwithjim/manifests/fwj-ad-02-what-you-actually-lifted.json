@@ -1,0 +1,129 @@
+{
+  "version": "2.2",
+  "title": "Your log says what you actually lifted.",
+  "premise": "Every set is saved exactly as you said it, so next session you know what you really did.",
+  "editorialIntent": "FitWithJim product ad answering a documented competitor-user complaint; real product footage only, no fabricated functionality",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [],
+  "shots": [
+    {
+      "id": "s1-hesitate",
+      "frames": 90,
+      "intent": "Hook: Jim hesitates at the bar",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 90,
+          "text": "Was it 175 or 185 last week?",
+          "anchor": "top"
+        }
+      ],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-hesitate",
+      "inFrame": 0,
+      "audioPolicy": "preserve-source"
+    },
+    {
+      "id": "s2-speak",
+      "frames": 135,
+      "intent": "Jim says the set once",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 135,
+          "text": "Say it once.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-speak-b",
+      "inFrame": 0,
+      "audioPolicy": "preserve-source-and-mix-cues"
+    },
+    {
+      "id": "s3-entry",
+      "frames": 60,
+      "intent": "Real screen recording: entry saved as spoken",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 60,
+          "text": "Saved exactly as you said it.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-screen-speak-b",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s4-history",
+      "frames": 75,
+      "intent": "Real screen recording: a past session in history",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 75,
+          "text": "Next week: no guessing.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-screen-history",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s5-endcard",
+      "frames": 90,
+      "intent": "End card with waitlist CTA",
+      "phases": [],
+      "overlays": [],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        },
+        {
+          "frame": 0,
+          "asset": "fwj-vo-ad2"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "hyperframes",
+      "asset": "fwj-card-ad2-end",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    }
+  ]
+}

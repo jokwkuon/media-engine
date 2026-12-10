@@ -1,0 +1,12 @@
+{
+  "brand": "_test-colour-ground",
+  "_claims": "Reuse check only: the same carousel job with test tokens and placeholder screens. Never published.",
+  "jobs": [
+    { "name": "carousel", "layout": "carousel", "size": [3240, 1350], "panel_w": 1080,
+      "copy": { "panels": [ {"verb": "Pick it."}, {"verb": "Do it."}, {"verb": "Done."} ] },
+      "screens": [ { "note": "screen 1" }, { "note": "screen 2" }, { "note": "screen 3" } ] },
+    { "name": "a-panel", "layout": "panel", "size": [1080, 1920],
+      "copy": { "kicker": "Placeholder kicker", "verbs": ["Pick.", "Do it.", "Done."] },
+      "screens": [ { "note": "screen" } ] }
+  ]
+}

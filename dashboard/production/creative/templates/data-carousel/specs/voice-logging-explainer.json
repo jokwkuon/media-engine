@@ -1,0 +1,50 @@
+{
+ "id": "voice-logging-explainer",
+ "theme": "light",
+ "label": "",
+ "slides": [
+  {
+   "layout": "cover",
+   "title": "Log a set *without touching your phone.*",
+   "sub": "Three steps. Between sets.",
+   "lines": 3,
+   "size": 110,
+   "swipe": true
+  },
+  {
+   "layout": "screen",
+   "step": 1,
+   "title": "Between sets, say: \u201cHey Siri, log my set in FitWithJim.\u201d",
+   "size": 70,
+   "screen": "f16_rest_timer_rir_leg_day_skipper_10_rest_rir",
+   "top": 330
+  },
+  {
+   "layout": "screen",
+   "step": 2,
+   "title": "It reads the set back. _Say_ \u201cYes.\u201d",
+   "size": 70,
+   "screen": "f10_f11_siri_logging_demo_lb_nerd_siri_220_prompt",
+   "focus": [
+    0,
+    120,
+    1206,
+    300
+   ],
+   "top": 420,
+   "focusH": 300
+  },
+  {
+   "layout": "screen",
+   "step": 3,
+   "title": "Logged. *Rest restarts.*",
+   "size": 70,
+   "screen": "f30_csv_import_demo_lb_nerd_row_first_time_empty_bar",
+   "top": 330
+  },
+  {
+   "layout": "end",
+   "title": "Your rest is *for resting.*"
+  }
+ ]
+}

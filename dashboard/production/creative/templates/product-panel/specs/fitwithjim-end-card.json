@@ -1,0 +1,117 @@
+{
+  "brand": "fitwithjim",
+  "_claims": "220 lb x 5 and 'set 3 of 4 is next' are the verified claims in brands/fitwithjim.json, read from the demo-account recording siri_bench_220 (Siri: 'Logged 5 reps at 220 pounds. Next is Barbell Bench Press, set 3 of 4.'). Set 1 shown as done is inferred from set 3 being next. Before anything ships, the owner confirms these against the real app (claims_status below).",
+  "footage": {
+    "lock": "production/creative/ads/fitwithjim/v3/inputs.lock.json",
+    "key": "siri_bench_220"
+  },
+  "jobs": [
+    {
+      "name": "a-panel",
+      "layout": "panel",
+      "size": [
+        1080,
+        1920
+      ],
+      "copy": {
+        "kicker": "Between sets",
+        "verbs": [
+          "Lift.",
+          "Say it.",
+          "Logged."
+        ]
+      },
+      "screens": [
+        {
+          "at": 19.0,
+          "note": "siri_bench_220 · src 19.0 s<br>Siri \"Logged…\" banner, timer 2:30"
+        }
+      ]
+    },
+    {
+      "name": "b-hero-number",
+      "layout": "hero-number",
+      "size": [
+        1080,
+        1920
+      ],
+      "copy": {
+        "kicker": "Logged by voice",
+        "numeral": "220",
+        "unit": "lb × 5",
+        "line": "Set 3 of 4 is next.",
+        "steps": [
+          {
+            "label": "SET 1",
+            "state": "done"
+          },
+          {
+            "label": "SET 2",
+            "state": "done"
+          },
+          {
+            "label": "SET 3",
+            "state": "next"
+          },
+          {
+            "label": "SET 4",
+            "state": "todo"
+          }
+        ]
+      },
+      "screens": [
+        {
+          "at": 19.0,
+          "note": "siri_bench_220 · src 19.0 s<br>Siri \"Logged…\" banner"
+        }
+      ],
+      "sound": {
+        "root_midi": 38,
+        "seed": 7,
+        "voices": [
+          "bed",
+          "tick",
+          "hit",
+          "step",
+          "confirm",
+          "resolve"
+        ],
+        "_palette": "brands/fitwithjim.json sound: dry, low, one dry hit, low fifth on confirmation, deliberately not a chime"
+      }
+    },
+    {
+      "name": "c-single-word",
+      "layout": "single-word",
+      "size": [
+        1080,
+        1920
+      ],
+      "copy": {
+        "kicker": "Say the set.<br>Jim logs it.",
+        "word": "Logged.",
+        "line": "5 reps · 220 lb · rest 2:30",
+        "steps": [
+          {
+            "state": "done"
+          },
+          {
+            "state": "done"
+          },
+          {
+            "state": "next"
+          },
+          {
+            "state": "todo"
+          }
+        ]
+      },
+      "screens": [
+        {
+          "at": 19.0,
+          "note": "siri_bench_220 · src 19.0 s<br>timer at 2:30"
+        }
+      ]
+    }
+  ],
+  "claims_status": "pending owner confirmation against the real app"
+}

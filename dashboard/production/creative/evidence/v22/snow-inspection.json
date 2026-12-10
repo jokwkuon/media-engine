@@ -1,0 +1,377 @@
+{
+  "filename": "snow_v4.2.blend",
+  "sha256": "80fd0a81bca90f0efdcdcb98422df0e198ae57f4a1c239e13fb795922779b1fc",
+  "collections": [
+    "CH-snow",
+    "lights",
+    "snow-eyes",
+    "snow-eyes-render",
+    "snow-eyes-viewport",
+    "snow-geometry",
+    "snow-head",
+    "snow-rig",
+    "snow.rig.helpers",
+    "snow.rig.widgets"
+  ],
+  "rigs": [
+    {
+      "name": "META-Snow",
+      "bones": 396,
+      "constraints": 251,
+      "ikConstraints": 0
+    },
+    {
+      "name": "RIG-Snow",
+      "bones": 1494,
+      "constraints": 1601,
+      "ikConstraints": 24
+    }
+  ],
+  "meshes": [
+    {
+      "name": "GEO-snow-body",
+      "vertices": 5828,
+      "materialSlots": 1,
+      "shapeKeys": 32
+    },
+    {
+      "name": "GEO-snow-eye_dots",
+      "vertices": 32,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-eyebrows",
+      "vertices": 216,
+      "materialSlots": 1,
+      "shapeKeys": 2
+    },
+    {
+      "name": "GEO-snow-eyes",
+      "vertices": 1418,
+      "materialSlots": 1,
+      "shapeKeys": 9
+    },
+    {
+      "name": "GEO-snow-gums_lower",
+      "vertices": 927,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-gums_upper",
+      "vertices": 927,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-hair_base",
+      "vertices": 3418,
+      "materialSlots": 1,
+      "shapeKeys": 2
+    },
+    {
+      "name": "GEO-snow-head",
+      "vertices": 3719,
+      "materialSlots": 4,
+      "shapeKeys": 50
+    },
+    {
+      "name": "GEO-snow-pants",
+      "vertices": 2631,
+      "materialSlots": 1,
+      "shapeKeys": 6
+    },
+    {
+      "name": "GEO-snow-shirt",
+      "vertices": 1839,
+      "materialSlots": 1,
+      "shapeKeys": 10
+    },
+    {
+      "name": "GEO-snow-shoes_base",
+      "vertices": 1143,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-shoes_bottom",
+      "vertices": 524,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-shoes_parts",
+      "vertices": 1478,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-teeth_lower",
+      "vertices": 2141,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-teeth_upper",
+      "vertices": 2142,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow-tongue",
+      "vertices": 275,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow_eye_corneas",
+      "vertices": 642,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "GEO-snow_head_helper",
+      "vertices": 2137,
+      "materialSlots": 0,
+      "shapeKeys": 4
+    },
+    {
+      "name": "GEO-snow_shoes_base_deformer",
+      "vertices": 1143,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Arrow",
+      "vertices": 7,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Arrow_Head",
+      "vertices": 5,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Arrow_Two-way",
+      "vertices": 10,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Circle",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Circle_Spiked_2",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Clavicle",
+      "vertices": 44,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Cogwheel",
+      "vertices": 36,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Cube",
+      "vertices": 8,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Foot",
+      "vertices": 46,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-GearCog_Y",
+      "vertices": 36,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Hyperbola",
+      "vertices": 17,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Line",
+      "vertices": 4,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Mouth_Master",
+      "vertices": 7,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Nose",
+      "vertices": 33,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Plane",
+      "vertices": 4,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Roll",
+      "vertices": 40,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Roll_Flat",
+      "vertices": 58,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Root",
+      "vertices": 24,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-SemiCircle",
+      "vertices": 17,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Snow_Eyebrow",
+      "vertices": 26,
+      "materialSlots": 1,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Snow_Eyelid",
+      "vertices": 17,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Snow_Jaw",
+      "vertices": 19,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Sphere",
+      "vertices": 96,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Sphere_Half",
+      "vertices": 66,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-SpikedCircle",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Square",
+      "vertices": 4,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Squares_2",
+      "vertices": 8,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    },
+    {
+      "name": "WGT-Torso_Master",
+      "vertices": 32,
+      "materialSlots": 0,
+      "shapeKeys": 0
+    }
+  ],
+  "actions": [
+    "Bodyposes",
+    "Eyemask Angry",
+    "Eyemask Closed",
+    "Eyemask Cocky",
+    "Eyemask Compressed",
+    "Eyemask Default",
+    "Eyemask Relaxed",
+    "Eyemask Sad",
+    "Eyemask Scared",
+    "Faceposes",
+    "Hand Crawl",
+    "Hand Fist",
+    "Hand Flat",
+    "Hand Folded",
+    "Hand Point",
+    "Hand Relaxed",
+    "Hand Spread",
+    "Hand Spread2",
+    "Mouth Compressed",
+    "Mouth Default",
+    "Mouth Ff",
+    "Mouth Narrow",
+    "Mouth Oo",
+    "Mouth Openfrown",
+    "Mouth Opensmile",
+    "Mouth Teethfrown",
+    "Mouth Teethsmile",
+    "Mouth Uu",
+    "RIG-snow-CenterCheekRaise",
+    "RIG-snow-CheekPuff",
+    "RIG-snow-CheekRaise",
+    "RIG-snow-EyeRing_Lower_Up",
+    "RIG-snow-EyeRing_Upper_Down",
+    "RIG-snow-EyebrowsDown",
+    "RIG-snow-EyebrowsIn",
+    "RIG-snow-EyebrowsUp",
+    "RIG-snow-Eyelid_Lower_CloseOpen",
+    "RIG-snow-Eyelid_Lower_Twist",
+    "RIG-snow-Eyelid_Upper_CloseOpen",
+    "RIG-snow-Eyelid_Upper_Twist",
+    "RIG-snow-FingerMovements",
+    "RIG-snow-JawOpen",
+    "RIG-snow-Lip_Lower_RollIn",
+    "RIG-snow-Lip_Lower_RollOut",
+    "RIG-snow-Lip_Upper_RollIn",
+    "RIG-snow-Lip_Upper_RollOut",
+    "RIG-snow-LipsDown",
+    "RIG-snow-LipsDown+Narrow",
+    "RIG-snow-LipsDown+Wide",
+    "RIG-snow-LipsInOut",
+    "RIG-snow-LipsNarrow",
+    "RIG-snow-LipsTwist",
+    "RIG-snow-LipsUp",
+    "RIG-snow-LipsUp+Narrow",
+    "RIG-snow-LipsWide",
+    "RIG-snow-Lips_Up+Wide"
+  ],
+  "embeddedScripts": [
+    "cloudrig.py"
+  ],
+  "imageCount": 25,
+  "missingImages": []
+}

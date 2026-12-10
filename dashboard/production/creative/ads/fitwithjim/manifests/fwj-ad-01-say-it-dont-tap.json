@@ -1,0 +1,138 @@
+{
+  "version": "2.2",
+  "title": "Stop tapping tiny buttons. Say the set.",
+  "premise": "Log a set by saying it instead of tapping small number keys between sets.",
+  "editorialIntent": "FitWithJim product ad answering a documented competitor-user complaint; real product footage only, no fabricated functionality",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [],
+  "shots": [
+    {
+      "id": "s1-keypad-hook",
+      "frames": 90,
+      "intent": "Hook: generic keypad mis-tap",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 90,
+          "text": "Tiny buttons. Mid-set. Again.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 15,
+          "asset": "fwj-tick"
+        },
+        {
+          "frame": 50,
+          "asset": "fwj-tick"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "hyperframes",
+      "asset": "fwj-card-keypad-hook",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s2-rack-speak",
+      "frames": 135,
+      "intent": "Jim sits up after a set and says it once",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 90,
+          "text": "Just say it.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-speak-a",
+      "inFrame": 0,
+      "audioPolicy": "preserve-source-and-mix-cues"
+    },
+    {
+      "id": "s3-log-appears",
+      "frames": 90,
+      "intent": "Real screen recording: the spoken set becomes a log entry",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 90,
+          "text": "Said out loud. Logged.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-screen-speak-a",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s4-edit",
+      "frames": 60,
+      "intent": "Real screen recording: correct one value",
+      "phases": [],
+      "overlays": [
+        {
+          "start": 0,
+          "end": 60,
+          "text": "Got it wrong? Edit it.",
+          "anchor": "top"
+        }
+      ],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "fwj-screen-edit",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    },
+    {
+      "id": "s5-endcard",
+      "frames": 75,
+      "intent": "End card with waitlist CTA",
+      "phases": [],
+      "overlays": [],
+      "sound": [
+        {
+          "frame": 0,
+          "asset": "fwj-bed-pulse"
+        },
+        {
+          "frame": 0,
+          "asset": "fwj-vo-ad1"
+        }
+      ],
+      "transition": "cut",
+      "renderer": "hyperframes",
+      "asset": "fwj-card-ad1-end",
+      "inFrame": 0,
+      "audioPolicy": "mix-declared-audio"
+    }
+  ]
+}

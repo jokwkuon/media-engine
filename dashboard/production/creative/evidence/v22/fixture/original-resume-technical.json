@@ -1,0 +1,17 @@
+{
+  "shots": [
+    {
+      "id": "detail",
+      "renderer": "licensed-footage",
+      "frames": 15,
+      "key": "08afd4ed6f3156a9170023a61036621560208889ad8e5c20cc88f59cd140858b",
+      "sha256": "21bce8e9ce1047b75c172dbc30ae0788273c3c63b6ee84b577b96d15cc4c90b1",
+      "audioSha256": "1689ed312f86478b08838135df5026ffe27f576c87acb9cbc29d7db2874919c4",
+      "wallSeconds": 0.4583007309999999,
+      "reused": true
+    }
+  ],
+  "technicalPass": true,
+  "creativeStatus": "pending",
+  "publishing": "disabled"
+}

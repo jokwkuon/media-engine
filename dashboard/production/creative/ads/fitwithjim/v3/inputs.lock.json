@@ -1,0 +1,37 @@
+{
+  "purpose": "Pinned inputs for the v3 FitWithJim compositions. prepare.mjs refuses any file whose sha256 differs.",
+  "footage": {
+    "siri_bench_220": {
+      "asset_id": "f10_f11_siri_logging_demo_lb_nerd_siri_bench_220_video",
+      "bundle_path": "assets/f10_f11_siri_logging/demo_lb_nerd/siri_bench_220.mp4",
+      "sha256": "f3f4b0ea6e7ed323fff0a0c897d3292fb16f96688f2f1b8dc832ee65e0b53576",
+      "persona": "demo_lb_nerd (synthetic demo account)",
+      "bundle_approval": "review_required",
+      "label_required": "Demo account · real app recording, edited for time",
+      "source_frame": "1206x2622, 30 fps, 28 s, silent, tagged bt470bg"
+    }
+  },
+  "brand": {
+    "j_mark_png": {
+      "path_hint": "C:\\Users\\USER\\Downloads\\FitWithJim_TikTok_Logo.png",
+      "sha256": "1950a7c99113540310f204ef3d946a16bccec656a469aa4a72a298964adb219b",
+      "crop": "440:550:428:352",
+      "note": "Owner-supplied official mark (white italic J on black, 1254x1254). A vector original has not been supplied."
+    }
+  },
+  "fonts": {
+    "family": "Inter 4.1 (rsms/inter), SIL Open Font License 1.1",
+    "source": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+    "zip_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+    "files": {
+      "InterDisplay-Black.ttf": "25460b0d5b3afd9764d63cf838f94145af624f8d4c9d20e0f74116be42878b32",
+      "InterDisplay-BlackItalic.ttf": "d4f3426d62f37f4960352201d109b07f4d50e689e321938770af1ca2d4729c67",
+      "InterDisplay-Bold.ttf": "b74c8e0dd744b3347faca4c96bc7b2e32f7d6f62300a79b1d1a99331e44a5bc4",
+      "InterDisplay-SemiBold.ttf": "0310d7a325896129730c6c8cf9a6e0f81ee258bedf77b1ff059b2a7b75f74e02",
+      "InterDisplay-Light.ttf": "1d6072bc7807fa7bf08a6d273368f04ac68e77438258f32975057a61c8772811",
+      "Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
+      "Inter-SemiBold.ttf": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3"
+    }
+  }
+}

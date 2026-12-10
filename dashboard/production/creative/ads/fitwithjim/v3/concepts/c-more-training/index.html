@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  FitWithJim v3 · Direction C · "More training. Less tracking." (athletic manifesto)
+  Brand device: the J mark's own slant (~21° from vertical) used as a window edge and as the italic of the display type.
+  The footage inside the slanted window is never skewed: only the window's outline is slanted (clip-path polygon).
+  "More training. Less tracking." is a working line from the brief, not approved copy.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "FWJ Display"; font-weight: 900; font-style: normal; src: url("assets/fonts/InterDisplay-Black.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 900; font-style: italic; src: url("assets/fonts/InterDisplay-BlackItalic.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 700; src: url("assets/fonts/InterDisplay-Bold.ttf"); }
+  @font-face { font-family: "FWJ Display"; font-weight: 300; src: url("assets/fonts/InterDisplay-Light.ttf"); }
+  @font-face { font-family: "FWJ Text"; font-weight: 500; src: url("assets/fonts/Inter-Medium.ttf"); }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff; font-family: "FWJ Display", sans-serif; }
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .win { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .cam { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform-origin: 0 0; }
+  .cam video { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; }
+  .mani { position: absolute; left: 124px; width: 764px; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.03em; }
+  .mani .a { display: block; font-size: 252px; } .mani .b { display: block; font-size: 128px; }
+  .small { position: absolute; left: 124px; font-weight: 700; font-size: 52px; letter-spacing: -0.02em; }
+  .label { position: absolute; left: 124px; top: 302px; font-family: "FWJ Text"; font-weight: 500; font-size: 30px; color: #8C8C8C; }
+  .end-j { position: absolute; left: 300px; top: 372px; width: 480px; height: 600px; background: url("assets/brand/j-mark.png") center / contain no-repeat; }
+  .line2 { position: absolute; left: 156px; width: 768px; top: 1036px; text-align: center; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 62px; line-height: 1.02; letter-spacing: -0.02em; }
+  .url { position: absolute; left: 192px; width: 696px; top: 1206px; text-align: center; font-family: "FWJ Text"; font-weight: 500; font-size: 38px; color: #8C8C8C; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="11.6" data-fps="30">
+
+  <!-- C1 0.0–1.0 · white: MORE TRAINING. (frame 0 is the line) -->
+  <div id="c-s1" class="clip full" data-start="0" data-duration="1.0" data-track-index="1" style="background:#fff;color:#000">
+    <div class="mani" style="top:560px"><span class="a">More</span><span class="b">training.</span></div>
+  </div>
+  <!-- C2 1.0–2.0 · black: LESS TRACKING. (hard cut on the beat, same baseline) -->
+  <div id="c-s2" class="clip full" data-start="1.0" data-duration="1.0" data-track-index="1">
+    <div class="mani" style="top:560px"><span class="a">Less</span><span class="b">tracking.</span></div>
+  </div>
+
+  <!-- C3 2.0–6.6 · the proof in a window cut on the J's slant: Siri's real question, then the real result -->
+  <div id="c-s3" class="full">
+    <div id="c-w3" class="win"><div id="c-c3a" class="cam">
+      <video id="c-v3a" class="clip" src="assets/footage/siri.mp4" data-start="2.0" data-duration="2.3" data-media-start="12.1" data-track-index="0" muted playsinline></video>
+    </div><div id="c-c3b" class="cam">
+      <video id="c-v3b" class="clip" src="assets/footage/siri.mp4" data-start="4.3" data-duration="2.3" data-media-start="18.4" data-track-index="0" muted playsinline></video>
+    </div></div>
+  </div>
+  <div id="c-q" class="clip small" data-start="2.0" data-duration="2.3" data-track-index="2" style="top:392px">Between sets, Siri asks.</div>
+  <div id="c-a" class="clip small" data-start="4.3" data-duration="2.3" data-track-index="2" style="top:392px">One answer. Logged.</div>
+  <div id="c-label" class="clip label" data-start="2.0" data-duration="4.6" data-track-index="4">Demo account · real app recording</div>
+
+  <!-- C4 6.6–8.6 · white flood out of the window: back to it -->
+  <div id="c-s4" class="clip full" data-start="6.6" data-duration="2.0" data-track-index="3">
+    <div id="c-flood" class="full" style="background:#fff"></div>
+    <div id="c-back" class="mani" style="top:640px;color:#000"><span class="a">Back</span><span class="b">to training.</span></div>
+  </div>
+
+  <!-- C5 8.6–11.6 · sign-off -->
+  <div id="c-s5" class="clip full" data-start="8.6" data-duration="3.0" data-track-index="1">
+    <div id="c-j" class="end-j"></div>
+    <div id="c-line" class="line2">More training.<br>Less tracking.</div>
+    <div id="c-url" class="url">fitwithjim.com</div>
+  </div>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+  const camera = (s, sx, sy, fx, fy) => ({ scale: s, x: fx - sx * s, y: fy - sy * s });
+  // a parallelogram whose sides lean like the J (tan 21° ≈ 0.384): top edge shifted right of the bottom edge
+  const slant = (top, bottom, left, right) => { const o = (bottom - top) * 0.384;
+    return `polygon(${left + o}px ${top}px, ${right + o}px ${top}px, ${right}px ${bottom}px, ${left}px ${bottom}px)`; };
+  const tl = gsap.timeline({ paused: true });
+
+  // the window: 480 px tall band, edges leaning on the J's angle, inside the safe column
+  // a band around Siri's banner only: both slanted edges stay clear of every word (text spans frame x 128–878,
+  // y 560–690) and the top stays below the microphone-privacy dot (src y 97 -> frame 505)
+  const OPEN = slant(522, 892, -40, 820), SHUT = slant(522, 892, -40, -40);
+  gsap.set("#c-w3", { clipPath: SHUT });
+  gsap.set("#c-c3a", { transformOrigin: "0 0", ...camera(0.87, 150, 160, 128, 560) });
+  gsap.set("#c-c3b", { transformOrigin: "0 0", ...camera(0.80, 135, 205, 128, 566) });   // whole 3-line result fits x 128–874
+  tl.to("#c-w3", { clipPath: OPEN, duration: 0.42, ease: "expo.out" }, 2.0);
+  // the window grows into the world and floods white
+  tl.fromTo("#c-flood", { clipPath: slant(522, 892, -40, 820) }, { clipPath: slant(-800, 2700, -1200, 2200), duration: 0.5, ease: "power3.in" }, 6.6);
+  tl.fromTo("#c-back", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16 }, 7.1);
+  tl.fromTo("#c-q", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16 }, 2.1);
+  tl.fromTo("#c-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16 }, 4.35);
+
+  tl.fromTo("#c-j", { opacity: 0, x: -58, y: 150, filter: "blur(10px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.62, ease: "expo.out" }, 8.65);
+  tl.fromTo("#c-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 9.05);
+  tl.fromTo("#c-url", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 9.25);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!--
+  Product panel template: brand-agnostic. Everything brand-specific comes from window.SPEC, which
+  render.mjs builds from a brand token file (art-direction skill, brands/<brand>.json "tokens") and a
+  job spec (specs/*.json). Layouts implement the technique cards in production/creative/techniques/:
+    panel        -> product-panel.md   (verb rhythm, real screen tilted beside the type, one continuous thread)
+    hero-number  -> hero-number.md + data-trail.md
+    single-word  -> single-word card (one word on the card ground, real screen beside it)
+    carousel     -> product-panel.md across N panels on one wide canvas, so the thread runs through every slide
+  Screens are real recordings or an explicit placeholder; nothing is painted over a screen.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product panel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; -webkit-font-smoothing: antialiased; font-family: var(--text), sans-serif; }
+  .frame { position: relative; overflow: hidden; background: var(--ground); color: var(--ink); }
+  .frame.card { background: var(--card-ground); color: var(--card-ink); --muted: var(--card-muted); --dim: var(--card-dim); }
+  .abs { position: absolute; }
+  svg.layer { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  .phone { position: absolute; border-radius: 74px; background: #111; padding: 14px;
+           box-shadow: 0 40px 90px rgba(0,0,0,.45), inset 0 0 0 2px #2a2a2a; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #1c1c1e; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 gap: 14px; color: #9a9a9a; font: 500 26px/1.3 var(--text), sans-serif; text-align: center; padding: 36px;
+                 background: repeating-linear-gradient(135deg, #1c1c1e 0 22px, #232326 22px 44px); }
+  .placeholder b { color: #fff; font: 700 32px/1.2 var(--display), sans-serif; letter-spacing: .02em; }
+  .tag { position: absolute; left: 7%; right: 7%; bottom: 26px; text-align: center; line-height: 1.15;
+         font: 500 28px/1 var(--text), sans-serif; color: #fff; background: rgba(0,0,0,.62); padding: 10px 16px; border-radius: 999px; }
+
+  .display { font-family: var(--display), sans-serif; font-weight: 900; letter-spacing: var(--track);
+             text-transform: var(--case); line-height: .92; }
+  .dim { color: var(--dim); }
+  .kicker { font: 600 44px/1.15 var(--display), sans-serif; color: var(--muted); }
+  .label { font: 500 28px/1.2 var(--text), sans-serif; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .wordmark { font-family: var(--display), sans-serif; font-size: 40px; letter-spacing: var(--wm-track);
+              text-transform: var(--wm-case); white-space: nowrap; }
+  .ask { font: 600 46px/1.15 var(--display), sans-serif; }
+  .url { font: 500 40px/1.2 var(--text), sans-serif; color: var(--muted); }
+  .num { font-family: var(--display), sans-serif; font-weight: 900; font-size: 236px; line-height: .86;
+         letter-spacing: var(--track); font-feature-settings: "tnum"; }
+  .unit { font: 700 72px/1 var(--display), sans-serif; letter-spacing: -0.02em; }
+  .mark { position: absolute; display: block; }
+  .card .mark { filter: invert(1); }
+  /* story: one window per beat onto the real screen; the camera (cam) is the full-resolution screen, moved and scaled */
+  .win { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .cam video, .cam img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .flabel { position: absolute; font: 500 28px/1.2 var(--text), sans-serif; color: #fff; background: rgba(0,0,0,.62);
+            padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .word { position: absolute; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const S = window.SPEC;
+const T = S.tokens;
+const [W, H] = S.size;
+
+// HyperFrames may rewrite <style> tags, so styles are appended at run time.
+function addStyle(css) { const el = document.createElement("style"); el.textContent = css; document.head.appendChild(el); }
+// ---- tokens -> CSS --------------------------------------------------------------------------
+if (S.fontsDir) {
+  const faces = [];
+  for (const [fam, def] of [["display", T.display_font], ["text", T.text_font]])
+    for (const [w, file] of Object.entries(def.files))
+      faces.push(`@font-face{font-family:"${def.family}";src:url("${S.fontsDir}/${file}");font-weight:${w};}`);
+  addStyle(faces.join(""));
+}
+addStyle(`:root{
+  --ground:${T.ground};--ink:${T.ink};--muted:${T.muted};--dim:${T.dim};
+  --card-ground:${T.card_ground};--card-ink:${T.card_ink};--card-muted:${T.card_ink}B3;--card-dim:${T.card_ink}8C;
+  --display:"${T.display_font.family}";--text:"${T.text_font.family}";
+  --track:${T.display_tracking_em}em;--case:${T.display_case};
+  --wm-track:${T.wordmark.tracking_em}em;--wm-case:${T.wordmark.case};}
+  body{width:${W}px;height:${H}px;}`);
+
+// ---- parts ----------------------------------------------------------------------------------
+const [sw, sh] = T.screen_aspect;
+function phone({ x, y, w, rot = 0, screen, tag = true, id = "phone" }) {
+  const h = Math.round(w * sh / sw) + 28;
+  const inner = screen && screen.src
+    ? `<img src="${screen.src}" alt="">`
+    : `<div class="placeholder"><b>REAL SCREEN</b>${(screen && screen.note) || "capture frame"}<br><br>placeholder, not footage</div>`;
+  return `<div class="phone" id="${id}" data-rot="${rot}" style="left:${x}px;top:${y}px;width:${w + 28}px;height:${h}px;transform:rotate(${rot}deg)">
+    <div class="screen">${inner}${tag ? `<div class="tag">${T.footage_label}</div>` : ""}</div></div>`;
+}
+const wordmark = (x, y) => `<div class="abs wordmark" style="left:${x}px;top:${y}px">${
+  T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>`;
+const signoff = (x, y) => `<div id="signoff">` +
+  (S.mark ? `<img class="mark" src="${S.mark}" style="left:${x}px;top:${y - 230}px;height:200px">` : "") +
+  wordmark(x, y) +
+  `<div class="abs ask" style="left:${x}px;top:${y + 74}px">${T.ask}</div>
+   <div class="abs url" style="left:${x}px;top:${y + 134}px">${T.url}</div></div>`;
+
+// Data trail: steps on one hairline. state: done | next | todo. Labels only, never invented values.
+function trail({ x, y, w, steps, labels = true }) {
+  const n = steps.length, ink = "currentColor";
+  const px = steps.map((_, i) => x + 18 + i * (w - 36) / (n - 1));
+  const last = steps.findIndex(s => s.state !== "done");
+  const solidTo = px[last < 0 ? n - 1 : last];
+  const dots = steps.map((s, i) => s.state === "done" ? `<circle class="dot" cx="${px[i]}" cy="${y}" r="13" fill="${ink}"/>`
+    : s.state === "next" ? `<circle class="dot" cx="${px[i]}" cy="${y}" r="19" fill="none" stroke="${ink}" stroke-width="4"/>`
+    : `<circle class="dot" cx="${px[i]}" cy="${y}" r="9" fill="var(--dim)"/>`).join("");
+  const text = labels ? steps.map((s, i) => `<text class="tlabel" x="${px[i]}" y="${y + 66}" text-anchor="middle" font-family="${T.text_font.family}"
+      font-weight="500" font-size="28" letter-spacing="2" fill="${s.state === "todo" ? "var(--dim)" : ink}">${s.label}</text>`).join("") : "";
+  return `<svg class="layer" id="trail" width="${W}" height="${H}">
+    <line id="trail-line" x1="${px[0]}" y1="${y}" x2="${solidTo}" y2="${y}" stroke="${ink}" stroke-width="3"/>
+    <line id="trail-rest" x1="${solidTo}" y1="${y}" x2="${px[n - 1]}" y2="${y}" stroke="var(--dim)" stroke-width="3" stroke-dasharray="4 12"/>
+    ${dots}${text}</svg>`;
+}
+// Thread: one dashed path across the whole canvas (all panels of a carousel share it).
+const thread = d => `<svg class="layer" id="thread" width="${W}" height="${H}">
+  <path d="${d}" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="18 14" opacity=".9"/></svg>`;
+const verbs = (list, x, y, size) => `<div class="abs" style="left:${x}px;top:${y}px">${
+  list.map((v, i) => `<div id="v${i}" class="display ${i < list.length - 1 ? "dim" : "last"}" style="font-size:${size}px">${v}</div>`).join("")}</div>`;
+
+// ---- layouts --------------------------------------------------------------------------------
+const C = S.copy, scr = S.screens || [];
+const layouts = {
+  panel: () => `<div class="frame" style="width:${W}px;height:${H}px">
+      ${thread(`M -40 1010 C 220 1060, 380 900, 620 930 S 980 1010, ${W + 40} 940`)}
+      ${phone({ x: 600, y: 330, w: 330, rot: 5, screen: scr[0] })}
+      <div id="kicker" class="abs kicker" style="left:136px;top:340px">${C.kicker}</div>
+      ${verbs(C.verbs, 132, 420, 112)}
+      ${signoff(136, 1000)}</div>`,
+
+  "hero-number": () => `<div class="frame" style="width:${W}px;height:${H}px">
+      ${phone({ x: 600, y: 330, w: 330, screen: scr[0] })}
+      <div id="kicker" class="abs label" style="left:136px;top:340px">${C.kicker}</div>
+      <div id="num" class="abs num" style="left:128px;top:390px">${C.numeral}</div>
+      <div id="unit" class="abs unit" style="left:136px;top:610px">${C.unit}</div>
+      ${trail({ x: 140, y: 760, w: 440, steps: C.steps })}
+      <div id="line" class="abs kicker" style="left:136px;top:870px;color:var(--ink)">${C.line}</div>
+      ${signoff(136, 1000)}</div>`,
+
+  "single-word": () => `<div class="frame card" style="width:${W}px;height:${H}px">
+      ${phone({ x: 175, y: 300, w: 320, rot: -4, screen: scr[0] })}
+      <div id="kicker" class="abs kicker" style="left:580px;top:380px;width:380px">${C.kicker}</div>
+      <div class="abs" style="left:0;top:0;width:${W}px;height:${H}px">${trail({ x: 560, y: 620, w: 380, steps: C.steps, labels: false })}</div>
+      <div id="word" class="abs display" style="left:132px;top:1040px;font-size:158px">${C.word}</div>
+      <div id="line" class="abs label" style="left:136px;top:1205px">${C.line}</div>
+      ${S.duration ? `<div id="c-end">${signoff(136, 640)}</div>` : ""}</div>`,
+
+  // story: a sequence of beats (S.beats). Screen beats show a real recording or screenshot through a window with a
+  // camera move; words are advertising type beside or above the screen, never painted on it. The last beat signs off.
+  story: () => {
+    const [ow, oh] = T.screen_aspect;
+    const parts = S.beats.map((b, i) => {
+      const at = `data-start="${b.start}" data-duration="${b.dur}"`;
+      if (b.kind === "signoff") return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
+          ${S.mark ? `<img class="mark" id="b${i}-mark" src="${S.mark}" style="left:104px;top:${b.y - 640}px;height:540px">` : ""}
+          <div class="abs wordmark" id="b${i}-wm" style="left:130px;top:${b.y}px;font-size:56px">${T.wordmark.parts.map(([t, w]) => `<span style="font-weight:${w}">${t}</span>`).join("")}</div>
+          <div class="abs display" id="b${i}-line" style="left:124px;top:${b.y + 96}px;font-size:${Math.min(96, Math.floor(1580 / b.line.length))}px;white-space:nowrap;text-transform:none;letter-spacing:-0.03em">${b.line}</div>
+          <div class="abs ask" id="b${i}-ask" style="left:126px;top:${b.y + 250}px;font-size:66px">${T.ask}</div>
+          <div class="abs url" id="b${i}-url" style="left:128px;top:${b.y + 336}px;font-size:56px;color:var(--ink)">${T.url}</div></div>`;
+      const sc = scr[b.screen] || {};
+      const cam = b.cam[0];
+      const media = sc.src && /\.mp4$/i.test(sc.src)
+        ? `<video id="b${i}-v" class="clip" src="${sc.src}" ${at} data-media-start="${b.media_start ?? 0}" data-track-index="${i}" muted playsinline></video>`
+        : sc.src ? `<img src="${sc.src}" alt="">` : `<div class="placeholder"><b>REAL SCREEN</b>${sc.note || ""}</div>`;
+      const words = (b.words || []).map((w, k) => `<div id="b${i}-w${k}" class="word ${w.display === false ? "kicker" : "display"}"
+          style="left:${w.x ?? 124}px;top:${w.y}px;font-size:${w.size}px;${w.color ? `color:${w.color};` : ""}${w.case ? `text-transform:${w.case};` : ""}">${w.text}</div>`).join("");
+      return `<div id="b${i}" class="clip abs" ${at} data-track-index="${20 + i}" style="left:0;top:0;width:${W}px;height:${H}px">
+          <div class="win" style="left:0;top:${b.win_top ?? 0}px;width:${W}px;height:${H - (b.win_top ?? 0)}px"><div class="cam" id="b${i}-cam"
+            style="width:${ow}px;height:${oh}px;transform:translate(${cam.x}px,${cam.y}px) scale(${cam.s})">${media}</div></div>
+          ${b.trail ? `<div id="b${i}-trail">${trail(b.trail)}</div>` : ""}
+          ${words}
+          ${b.label ? `<div class="flabel" id="b${i}-label" style="left:${b.label.x ?? 124}px;top:${b.label.y}px">${b.label.text}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="frame" style="width:${W}px;height:${H}px">${parts}</div>`;
+  },
+
+  // N panels of S.panel_w on one canvas. Big verb at the bottom of each panel, tilted screen above,
+  // the thread crosses every panel boundary so the swipe reads as one object.
+  carousel: () => {
+    const pw = S.panel_w, n = C.panels.length;
+    // One smooth wave: the first segment is a C, the rest are S, so tangents match at every panel edge.
+    const y = i => H * (i % 2 ? .62 : .70);
+    let d = `M -40 ${y(0)} C ${pw * .35} ${y(0) + 90}, ${pw * .65} ${y(1) - 90}, ${pw} ${y(1)}`;
+    for (let i = 1; i < n; i++) d += ` S ${(i + .65) * pw} ${y(i + 1) + (i % 2 ? 90 : -90)}, ${(i + 1) * pw + (i === n - 1 ? 40 : 0)} ${y(i + 1)}`;
+    const panels = C.panels.map((p, i) => {
+      const x0 = i * pw, rot = [-6, 5, -4, 6][i % 4];
+      return phone({ x: x0 + pw * .5 - 215 + (i % 2 ? 30 : -20), y: 70, w: 400, rot, screen: scr[i] }) +
+        `<div class="abs display" style="left:${x0 + 70}px;top:${H - 250}px;font-size:170px;white-space:nowrap">${p.verb}</div>`;
+    }).join("");
+    return `<div class="frame" style="width:${W}px;height:${H}px">${thread(d)}${panels}</div>`;
+  },
+};
+document.getElementById("root").innerHTML = layouts[S.layout]();
+
+// ---- motion (HyperFrames) -------------------------------------------------------------------
+// Only when the page is a HyperFrames project (gsap loaded, S.duration set). Without it the page is the
+// static end state that render.mjs screenshots. Eases follow the brand file's motion rules: blur-in and
+// opacity, no bounce; a value fills from dim to ink left to right when it is "logged".
+if (window.gsap && S.duration) {
+  const tl = gsap.timeline({ paused: true });
+  const $ = id => document.getElementById(id);
+  const q = sel => [...document.querySelectorAll(sel)];
+  const wordIn = (el, at, d = .22) => el && tl.from(el, { opacity: 0, filter: "blur(10px)", y: 18, duration: d, ease: "power2.out" }, at);
+  for (const ph of q(".phone")) { ph.style.transform = ""; gsap.set(ph, { rotation: +ph.dataset.rot }); }
+  const phoneIn = (el, at, from) => el && tl.from(el, { ...from, opacity: 0, duration: .8, ease: "power3.out" }, at);
+  const reveal = (el, at, d, ease = "power2.inOut") => el && tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" },
+    { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease }, at);
+  // the dim -> ink fill, left to right, on the element itself (no overlapping copy)
+  const fill = (el, at, d = .3) => {
+    if (!el) return;
+    const ink = getComputedStyle(el.closest(".frame")).color;
+    Object.assign(el.style, { backgroundImage: `linear-gradient(90deg, ${ink} 0 50%, var(--dim) 50% 100%)`, backgroundSize: "200% 100%",
+      webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
+    el.classList.remove("dim");
+    tl.fromTo(el, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: d, ease: "power2.inOut" }, at);
+  };
+  const trailIn = at => {
+    reveal($("trail-line"), at, .5, "power2.out");
+    reveal($("trail-rest"), at + .4, .3, "power1.out");
+    q("#trail .dot").forEach((d, i) => tl.from(d, { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: .18, ease: "power2.out" }, at + .12 * i));
+    q("#trail .tlabel").forEach((t, i) => tl.from(t, { opacity: 0, duration: .2 }, at + .12 * i + .1));
+  };
+  const signoffIn = at => q("#signoff > *").forEach((el, i) => wordIn(el, at + .1 * i, .26));
+
+  if (S.layout === "panel") {
+    reveal($("thread"), 0, 1.1, "power2.inOut");
+    phoneIn($("phone"), .15, { y: 140, rotation: 12 });
+    wordIn($("kicker"), .55);
+    q("[id^=v]").forEach((v, i) => wordIn(v, .8 + .32 * i));
+    fill($("v" + (C.verbs.length - 1)), 1.85);
+    signoffIn(2.2);
+  } else if (S.layout === "hero-number") {
+    const B = window.__beats = { count_start: .3, count_dur: .9, unit: 1.15, steps: C.steps.map((_, i) => 1.45 + .12 * i),
+      line: 2.15, signoff: 2.45 };   // the sound follows these times (animate.mjs reads window.__beats)
+    wordIn($("kicker"), .1);
+    phoneIn($("phone"), .2, { x: 160 });
+    const n = $("num"), target = parseFloat(C.numeral), o = { v: 0 };
+    if (Number.isFinite(target)) tl.to(o, { v: target, duration: B.count_dur, ease: "power2.out", onUpdate: () => { n.textContent = Math.round(o.v); } }, B.count_start);
+    tl.from(n, { opacity: 0, duration: .15 }, B.count_start);
+    wordIn($("unit"), B.unit);
+    trailIn(B.steps[0]);
+    wordIn($("line"), B.line);
+    signoffIn(B.signoff);
+  } else if (S.layout === "single-word") {
+    phoneIn($("phone"), 0, { x: -180, rotation: -11 });
+    wordIn($("kicker"), .6);
+    trailIn(.9);
+    wordIn($("word"), 1.55, .2);
+    fill($("word"), 1.8, .35);
+    wordIn($("line"), 2.35);
+    // last beat: the product steps back and the sign-off takes its place (motion only; the still has no sign-off)
+    tl.to([$("phone"), $("kicker"), $("trail")], { opacity: 0, y: -40, duration: .3, ease: "power2.in" }, 3.0);
+    signoffIn(3.25);
+  } else if (S.layout === "story") {
+    const end = S.beats.find(b => b.kind === "signoff");
+    window.__beats = { hits: S.beats.flatMap(b => (b.hits || []).map(h => b.start + h)),
+      confirms: S.beats.flatMap(b => (b.confirms || []).map(h => b.start + h)), ...(end ? { signoff: end.start } : {}) };
+    S.beats.forEach((b, i) => {
+      if (b.kind === "signoff") {
+        const m = $(`b${i}-mark`);
+        if (m) tl.from(m, { x: -58, y: 150, opacity: 0, filter: "blur(10px)", duration: .62, ease: "expo.out" }, b.start + .05);
+        ["wm", "line", "ask", "url"].forEach((k, n) => wordIn($(`b${i}-${k}`), b.start + .35 + .14 * n, .26));
+        return;
+      }
+      const cam = $(`b${i}-cam`), [c0, ...moves] = b.cam;
+      for (const c of moves) tl.to(cam, { x: c.x, y: c.y, scale: c.s, duration: c.dur ?? .8, ease: c.ease ?? "power2.inOut" }, b.start + c.at);
+      if (b.enter === "rise") tl.from(cam, { y: c0.y + 220, opacity: 0, duration: .5, ease: "power3.out" }, b.start);
+      (b.words || []).forEach((w, k) => {
+        const el = $(`b${i}-w${k}`);
+        if (b.start + w.at > 0) wordIn(el, b.start + w.at, .22);   // words at 0 s are on frame 0 (the hook is never faded in)
+        if (w.fill) { el.classList.add("dim"); fill(el, b.start + w.fill, .32); }
+        if (w.out !== undefined) tl.to(el, { opacity: 0, filter: "blur(8px)", duration: .18, ease: "power2.in" }, b.start + w.out);
+      });
+      if (b.trail) trailIn(b.start + (b.trail.at ?? .3));
+      const lab = $(`b${i}-label`); if (lab) tl.from(lab, { opacity: 0, duration: .2 }, b.start + .1);
+    });
+  }
+  tl.to({}, { duration: Math.max(0, S.duration - tl.duration()) });   // hold the end state to the end
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+}
+</script>
+</body>
+</html>

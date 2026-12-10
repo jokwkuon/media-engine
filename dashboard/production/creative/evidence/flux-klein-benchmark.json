@@ -1,0 +1,14 @@
+{
+  "model": "FLUX.2 Klein 4B, FP8 distilled",
+  "seed": 211389,
+  "width": 768,
+  "height": 1024,
+  "steps": 4,
+  "bytes": 1320173,
+  "wallSeconds": 19.854292704,
+  "baselineGpuMib": 615,
+  "sampledPeakGpuMib": 8885,
+  "sampleCount": 18,
+  "paidApiUsd": 0,
+  "assetReview": "required"
+}

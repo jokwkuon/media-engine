@@ -1,0 +1,43 @@
+{
+  "brief": "Make a tiny abstract film about asymmetric balance in a mechanical workshop. The story is told by two levers with an amber counterweight, one moving and the other steady. Use only the registered workshop footage and tell the story as a short visual fragment. The source clips contain 12 and 15 frames.",
+  "brand": "GymMindset",
+  "concepts": [
+    {
+      "title": "Asymmetry in Motion",
+      "premise": "A visual metaphor for the uneven progress in strength training, where one lever moves with effort and the other remains steady, symbolizing the push and pull of",
+      "visualStory": "The opening footage shows two levers in a paired comparison, with the word 'Peak' at the pivot. One lever is still, the other begins to move. The amber counterweight on the moving lever shifts slightly, showing imbalance. The steady lever remains unmoved, symbolizing the consistent effort required for growth. The moving lever gains momentum, but the counterweight resists, showing the tension between progress and stability. The film ends with the moving lever reaching a peak, while the steady one remains grounded, reflecting the balance between effort and consistency in training. The story is a"
+    },
+    {
+      "title": "The Weight of Consistency",
+      "premise": "A visual representation of how consistent effort leads to growth, even when progress is uneven.",
+      "visualStory": "The opening footage shows two levers in a paired comparison, with the word 'Peak' at the pivot. One lever is still, the other begins to move. The amber counterweight on the moving lever shifts slightly, showing imbalance. The steady lever remains unmoved, symbolizing the consistent effort required for growth. The moving lever gains momentum, but the counterweight resists, showing the tension between progress and stability. The film ends with the moving lever reaching a peak, while the steady one remains grounded, reflecting the balance between effort and consistency in training. The story is a"
+    },
+    {
+      "title": "The Balance of Growth",
+      "premise": "A visual metaphor for the uneven progress in strength training, where one lever moves with effort and the other remains steady, symbolizing the push and pull of",
+      "visualStory": "The opening footage shows two levers in a paired comparison, with the word 'Peak' at the pivot. One lever is still, the other begins to move. The amber counterweight on the moving lever shifts slightly, showing imbalance. The steady lever remains unmoved, symbolizing the consistent effort required for growth. The moving lever gains momentum, but the counterweight resists, showing the tension between progress and stability. The film ends with the moving lever reaching a peak, while the steady one remains grounded, reflecting the balance between effort and consistency in training. The story is a"
+    }
+  ],
+  "conceptReview": {
+    "reviews": [
+      {
+        "index": 0,
+        "relevant": false,
+        "overlap": "duplicate",
+        "reason": "The title 'Asymmetry in Motion' and the visual story are nearly identical to the other candidates. The premise and visual progression are the same, making it a duplicate of the others."
+      },
+      {
+        "index": 1,
+        "relevant": false,
+        "overlap": "duplicate",
+        "reason": "The title 'The Weight of Consistency' and the visual story are nearly identical to the other candidates. The premise and visual progression are the same, making it a duplicate of the others."
+      },
+      {
+        "index": 2,
+        "relevant": false,
+        "overlap": "duplicate",
+        "reason": "The title 'The Balance of Growth' and the visual story are nearly identical to the other candidates. The premise and visual progression are the same, making it a duplicate of the others."
+      }
+    ]
+  }
+}

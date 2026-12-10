@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Data carousel template: real values + real (status-bar-cleaned) screens -> N slides. No invented UI: screens are
+     images from the screen library, shown whole in a phone frame or as a cropped region ("focus", in screen pixels).
+     window.__DATA = { spec, W, H, screens: {screen_id: url}, mark } ; window.slide(i) draws slide i. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;font-family:'Inter';-webkit-font-smoothing:antialiased}
+#s{position:absolute;left:0;top:0;overflow:hidden}
+.abs{position:absolute}
+.dark{background:radial-gradient(1200px 900px at 50% 80%,#161618 0%,#000 70%);color:#fff}
+.light{background:#f4f5f7;color:#0b0b0c}
+.light .grid{position:absolute;inset:0;background-image:linear-gradient(#e3e4e8 2px,transparent 2px),linear-gradient(90deg,#e3e4e8 2px,transparent 2px);background-size:90px 90px;background-position:-2px -2px}
+.hl{font-family:'Inter Display';font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hl i{font-style:normal;color:#4a8fe0}
+.dark .dim{color:#6e6e73}.light .dim{color:#9a9aa0}
+.kick{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:26px}
+.dark .kick{color:#8d8d92}.light .kick{color:#6e6e73}
+.num{font-family:'Inter Display';font-weight:800;letter-spacing:-.04em;line-height:.9}
+.phone{position:absolute;border-radius:62px;background:#121214;box-shadow:0 0 0 2px #2c2c2e,0 50px 120px rgba(0,0,0,.55)}
+.light .phone{box-shadow:0 0 0 2px #1d1d1f,0 40px 90px rgba(20,22,30,.28)}
+.phone img{position:absolute;left:13px;top:13px;right:13px;bottom:13px;width:calc(100% - 26px);height:calc(100% - 26px);border-radius:50px}
+.crop{position:absolute;overflow:hidden;border-radius:34px;background:#000;box-shadow:0 0 0 2px #2c2c2e,0 40px 100px rgba(0,0,0,.5)}
+.crop img{position:absolute}
+.chip{display:inline-block;padding:14px 24px;border-radius:40px;font-weight:600;font-size:28px;margin:0 12px 12px 0}
+.dark .chip{background:#1c1c1e}.light .chip{background:#fff;box-shadow:0 0 0 2px #e3e4e8}
+.tag{font-size:22px;font-weight:500}
+.dark .tag{color:#6e6e73}.light .tag{color:#9a9aa0}
+.step{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:32px;background:#4a8fe0;color:#fff;font-weight:700;font-size:30px}
+</style></head>
+<body><div id="s"></div>
+<script>
+const D = window.__DATA, W = D.W, H = D.H, P = 84;          // P: side margin
+const spec = D.spec, theme = spec.theme || 'dark';
+const hl = s => String(s).replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/_(.+?)_/g, '<span class="dim">$1</span>');
+const src = id => { if (!D.screens[id]) throw new Error('screen not resolved: ' + id); return D.screens[id]; };
+// whole screen in a phone frame; h = frame height
+const phone = (id, x, y, h, rot = 0) => `<div class="phone" style="left:${x}px;top:${y}px;width:${h * 402 / 874}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${src(id)}"></div>`;
+// region of a screen (screen px, 1206x2622) scaled to width w
+const crop = (id, f, x, y, w) => { const s = w / f[2]; return `<div class="crop" style="left:${x}px;top:${y}px;width:${w}px;height:${f[3] * s}px"><img src="${src(id)}" style="left:${-f[0] * s}px;top:${-f[1] * s}px;width:${1206 * s}px;height:${2622 * s}px"></div>`; };
+const shot = (sl, x, y, maxW, maxH) => sl.focus ? crop(sl.screen, sl.focus, x + (maxW - Math.min(maxW, maxH * sl.focus[2] / sl.focus[3])) / 2, y, Math.min(maxW, maxH * sl.focus[2] / sl.focus[3]))
+  : phone(sl.screen, x + (maxW - maxH * 402 / 874) / 2, y, maxH);
+const foot = (i, n, sl) => `<div class="abs tag" style="left:${P}px;bottom:52px">${sl.label ?? spec.label ?? ''}</div>
+  <div class="abs" style="right:${P}px;bottom:44px;display:flex;align-items:center;gap:16px"><div style="font-family:'Inter Display';font-size:22px;letter-spacing:.62em;margin-right:-.62em"><span style="font-weight:300">FITWITH</span><span style="font-weight:900">JIM</span></div><img src="${D.mark}" style="height:44px;${theme === 'light' ? 'filter:invert(1)' : ''}"></div>
+  ${n > 1 && i < n - 1 && i > 0 ? `<div class="abs kick" style="right:${P}px;top:70px">${i} / ${n - 2}</div>` : ''}`;
+// tiny pictogram (same figure as the motivation template) for "stages"
+const fig = (s, o) => `<svg viewBox="-60 -160 120 340" style="height:${s}px;opacity:${o}"><circle cx="0" cy="-118" r="34" fill="currentColor"/><rect x="-42" y="-74" width="84" height="150" rx="40" fill="currentColor"/><rect x="-36" y="80" width="30" height="96" rx="15" fill="currentColor"/><rect x="6" y="80" width="30" height="96" rx="15" fill="currentColor"/></svg>`;
+
+const L = {
+  cover: (sl) => `<div class="abs" style="left:${P}px;top:120px;width:${W - 2 * P}px"><div class="hl" style="font-size:${sl.size ?? 112}px">${hl(sl.title)}</div>
+      ${sl.sub ? `<div style="font-size:36px;font-weight:500;margin-top:34px">${hl(sl.sub)}</div>` : ''}</div>
+    ${sl.screen ? shot(sl, P, sl.focus ? 600 : 560, W - 2 * P, sl.focus ? 600 : 1000) : ''}
+    ${sl.swipe ? `<div class="abs kick" style="right:${P}px;top:${H - 190}px">Swipe →</div>` : ''}`,
+  screen: (sl) => `<div class="abs hl" style="left:${P}px;top:110px;width:${W - 2 * P}px;font-size:${sl.size ?? 84}px">${hl(sl.title)}</div>
+    ${sl.step ? `<div class="abs step" style="left:${P}px;top:42px">${sl.step}</div>` : ''}
+    ${shot(sl, P, sl.top ?? 330, W - 2 * P, sl.focus ? (sl.focusH ?? 720) : 880)}
+    ${sl.stats ? `<div class="abs" style="left:${P}px;top:${(sl.top ?? 330) + (sl.focus ? (sl.focusH ?? 720) + 40 : 0)}px;width:${sl.focus ? W - 2 * P : 380}px">${sl.stats.map(s => `<div class="chip">${hl(s)}</div>`).join('')}</div>` : ''}`,
+  stat: (sl) => `<div class="abs kick" style="left:${P}px;top:150px">${sl.kicker ?? ''}</div>
+    ${sl.stats.map((s, k) => `<div class="abs" style="left:${P}px;top:${230 + k * 330}px"><div class="num" style="font-size:250px;color:${k === 0 ? '#4a8fe0' : 'inherit'}">${s.value}</div><div style="font-size:40px;font-weight:600;margin-top:10px">${hl(s.label)}</div></div>`).join('')}
+    ${sl.screen ? shot(sl, W * .52, 330, W * .48 - P, 720) : ''}`,
+  stages: (sl) => `<div class="abs hl" style="left:${P}px;top:110px;width:${W - 2 * P}px;font-size:${sl.size ?? 84}px">${hl(sl.title)}</div>
+    <div class="abs" style="left:${P}px;top:420px;width:${W - 2 * P}px;display:grid;grid-template-columns:repeat(${sl.stages.length},1fr);gap:22px;align-items:end">
+    ${sl.stages.map((st, k) => `<div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+      <div style="color:${k === sl.stages.length - 1 ? '#4a8fe0' : 'inherit'}">${fig(150 + k * 45, .35 + .65 * k / (sl.stages.length - 1))}</div>
+      <div class="num" style="font-size:72px">${st.value}</div><div class="kick" style="font-size:20px;text-align:center">${st.label}</div>
+      </div>`).join('')}</div>`,
+  end: (sl) => `<div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;padding-bottom:60px">
+    <img src="${D.mark}" style="height:230px;${theme === 'light' ? 'filter:invert(1)' : ''}"><div style="font-family:'Inter Display';font-size:40px;letter-spacing:.62em;margin-right:-.62em"><span style="font-weight:300">FITWITH</span><span style="font-weight:900">JIM</span></div>
+    ${sl.title ? `<div class="hl" style="font-size:66px;text-align:center;max-width:${W - 2 * P}px;margin-top:30px">${hl(sl.title)}</div>` : ''}</div>`,
+};
+window.slide = i => {
+  const sl = spec.slides[i], n = spec.slides.length, el = document.getElementById('s');
+  el.className = theme; el.style.width = W + 'px'; el.style.height = H + 'px';
+  el.innerHTML = (theme === 'light' ? '<div class="grid"></div>' : '') + L[sl.layout](sl) + (sl.layout === 'end' ? '' : foot(i, n, sl));
+};
+</script></body></html>

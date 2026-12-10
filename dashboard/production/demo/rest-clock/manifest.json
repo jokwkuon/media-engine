@@ -1,0 +1,74 @@
+{
+  "id": "rest-clock",
+  "brand": "FormLab",
+  "format": "experiment",
+  "sound": 1,
+  "subtitle": "",
+  "style": {
+    "bg": "#10292a",
+    "ink": "#e0f8ee",
+    "accent": "#60e6c2",
+    "muted": "#315556",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "One more minute?",
+      "caption": "What happened when lifters trained with different rest clocks?",
+      "visual": "study",
+      "labels": [
+        "1 MIN REST",
+        "3 MIN REST"
+      ]
+    },
+    {
+      "heading": "Same program.",
+      "caption": "21 trained men. Eight weeks. Two rest intervals.",
+      "visual": "study",
+      "labels": [
+        "1 MIN REST",
+        "3 MIN REST"
+      ]
+    },
+    {
+      "heading": "Three won here.",
+      "caption": "Three minutes led to greater gains in tested maximal strength.",
+      "visual": "study",
+      "labels": [
+        "1 MIN REST",
+        "3 MIN REST"
+      ]
+    }
+  ],
+  "evidence": {
+    "doi": "10.1519/JSC.0000000000001272",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+    "year": 2016,
+    "population": "21 young resistance-trained men",
+    "conditions": "Random assignment to 1 or 3 minutes of rest; eight weeks",
+    "measurements": "Squat and bench press 1RM and ultrasound muscle thickness",
+    "limitation": "Small sample of trained young men",
+    "finding": "Three minutes led to greater gains in tested maximal strength."
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

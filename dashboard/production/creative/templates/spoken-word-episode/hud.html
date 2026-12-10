@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:Inter}
+#w{position:absolute;inset:0;transform-origin:50% 45%}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:90px;right:90px;top:1450px;text-align:center;font-family:'Inter Display';font-weight:700;font-size:70px;line-height:1.32;color:#fff}
+#cap span{display:inline-block;margin:0 .14em;padding:0 .12em;border-radius:.3em;transition:none}
+#cap .k{border-bottom:5px solid #fff;border-radius:0}
+#cap .cur{box-shadow:0 0 0 4px rgba(255,255,255,.95);border-radius:.32em;background:rgba(255,255,255,.08)}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body>
+<div id="w"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="cap"></div><div id="fade"></div>
+<script>
+const T=window.TIMING; const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=x=>1-Math.pow(1-clamp(x),3); const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const L=i=>T.lines[i]; const at=(i,w)=>L(i).words[w].t; const st=i=>L(i).start;
+const lerp=(a,b,x)=>a+(b-a)*x;
+// ---- primitives ----
+const DEF=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="spot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+function pawn(x,y,s,o=1,bright=1,arms=null){ // feet at y
+  const c=bright>0.6?'#fff':'#9a9a9a';
+  let g=`<g transform="translate(${x},${y}) scale(${s})" opacity="${o}" ${bright>0.6?'filter="url(#gl)"':''}>`;
+  g+=`<circle cx="0" cy="-78" r="15" fill="${c}"/><path d="M-17 -56 Q0 -66 17 -56 L20 0 L-20 0 Z" fill="${c}"/>`;
+  if(arms!=null){const y2=-60-arms*50; g+=`<path d="M-17 -54 L-30 ${y2+10} M17 -54 L30 ${y2+10}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><rect x="-62" y="${y2-2}" width="124" height="6" rx="3" fill="${c}"/><rect x="-66" y="${y2-16}" width="10" height="34" rx="3" fill="${c}"/><rect x="56" y="${y2-16}" width="10" height="34" rx="3" fill="${c}"/>`;}
+  return g+`</g>`;
+}
+function panel(x,y,w,label,val,o=1,locked=false,flash=0){
+  let g=`<g opacity="${o}" transform="translate(${x},${y})"><rect x="0" y="0" width="${w}" height="104" rx="14" fill="rgba(0,0,0,.6)" stroke="#fff" stroke-opacity="${.55+flash*.45}" stroke-width="3"/>`;
+  g+=`<text x="24" y="46" font-family="Inter" font-weight="700" font-size="31" letter-spacing="2.5" fill="#fff" opacity=".85">${label}</text>`;
+  if(locked){g+=`<text x="${w-24}" y="46" text-anchor="end" font-family="Inter Display" font-weight="800" font-size="38" fill="#fff">??</text>`+`<rect x="24" y="66" width="${w-48}" height="12" rx="6" fill="#fff" opacity=".12"/>`;}
+  else{g+=`<text x="${w-24}" y="52" text-anchor="end" font-family="Inter Display" font-weight="800" font-size="50" fill="#fff" filter="url(#gs)">${Math.round(val)}%</text><rect x="24" y="66" width="${w-48}" height="12" rx="6" fill="#fff" opacity=".14"/><rect x="24" y="66" width="${(w-48)*clamp(val/100)}" height="12" rx="6" fill="#fff" filter="url(#gs)"/>`;}
+  return g+`</g>`;
+}
+function pill(x,y,txt,o=1,big=false){const fs=big?44:26, w=txt.length*fs*(big?.66:.68)+ (big?70:44), h=big?84:52;
+  return `<g opacity="${o}" transform="translate(${x-w/2},${y-h/2})"><rect width="${w}" height="${h}" rx="${h/2}" fill="${big?'#fff':'rgba(0,0,0,.7)'}" stroke="#fff" stroke-width="3"/><text x="${w/2}" y="${h/2+fs*.36}" text-anchor="middle" font-family="${big?'Inter Display':'Inter'}" font-weight="${big?900:700}" font-size="${fs}" letter-spacing="${big?0:2}" fill="${big?'#000':'#fff'}">${txt}</text></g>`}
+function heart(x,y,s,o){return `<path transform="translate(${x},${y}) scale(${s})" d="M0 6 C -14 -6 -10 -18 0 -10 C 10 -18 14 -6 0 6 Z" fill="none" stroke="#fff" stroke-width="2.5" opacity="${o}"/>`}
+function lock(x,y,open,o){return `<g opacity="${o}" transform="translate(${x},${y})" filter="url(#gs)"><rect x="-16" y="-4" width="32" height="26" rx="5" fill="#fff"/><path d="M-10 -4 V-14 A10 10 0 0 1 10 -14 V${open?-24:-4}" stroke="#fff" stroke-width="5" fill="none"/></g>`}
+// ---- world ----
+const GROUND=1330, CX=540, HS=4.2, CS=1.9; // hero/crowd scale: hero ~22% of frame height at phone size
+window.render=function(t){
+  let g=DEF+`<rect width="1080" height="1920" fill="#000"/><ellipse cx="540" cy="${GROUND}" rx="560" ry="420" fill="url(#spot)"/><line x1="40" x2="1040" y1="${GROUND}" y2="${GROUND}" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`;
+  // dust
+  for(let i=0;i<40;i++){const x=(i*137.5)%1080, y=(i*71.3+t*(8+i%5*3))%900+400; g+=`<circle cx="${x}" cy="${1300-y+300}" r="${1+(i%3)}" fill="#fff" opacity="${.05+.08*((i*7)%5)/5}"/>`}
+  // stats
+  let mot=0, motO=0, disc=0, discO=0, locked=true, discFlash=0;
+  motO=ease((t-at(1,2))/0.3);
+  if(t<st(3)) mot=100*eio((t-at(1,2))/1.6);
+  else if(t<st(4)) mot=lerp(100,30,eio((t-at(3,7))/0.9));
+  else mot=lerp(30,4,eio((t-st(4)-0.3)/2.2));
+  discO=ease((t-st(0)-0.4)/0.4);
+  if(t>=at(7,4)){locked=false; disc=100*eio((t-at(7,4))/ (st(9)+1.2-at(7,4)))*0.35;}
+  if(t>=st(8)){disc=35+65*eio((t-st(8))/1.8); discFlash=Math.max(0,1-(t-st(8))/0.6);}
+  const discLabel = t>=st(8)? 'DISCIPLINE' : 'HIDDEN STAT';
+  g+=panel(110,400,860,'MOTIVATION',mot,motO);
+  g+=panel(110,530,860,discLabel,disc,discO,locked,discFlash);
+  if(locked) g+=lock(540,482,false,discO*0.0);
+  if(t>=at(7,4)&&t<st(8)+0.5) g+=lock(870,512,true,1-ease((t-at(7,4)-0.6)/0.4));
+  // time label
+  const lab = t<st(1)?'':t<st(3)?'DAY 1':t<st(4)?'WEEK 2':t<st(6)?'WEEK 3':t<st(9)?'DAY 47':'DAY 365';
+  const labT = t<st(3)?st(1):t<st(4)?st(3):t<st(6)?st(4):t<st(9)?st(6):st(9);
+  if(lab) g+=pill(540,330,lab,ease((t-labT)/0.25));
+  // crowd
+  const crowdX=[70,160,250,830,920,1010];
+  let watching=0;
+  crowdX.forEach((x,i)=>{let o=ease((t-st(2)-i*0.12)/0.35); let leave= t>=st(4)? ease((t-st(4)-0.4-i*0.25)/0.4):0; let walk=0;
+    if(t>=st(5)) {} o*=1-leave; watching+= o>0.5?1:0;
+    if(o>0.01){g+=pawn(x+walk,GROUND,CS,o*0.9,0.3); if(t>=st(2)&&t<st(4)){const p=((t*0.9+i*0.37)%1); g+=heart(x,GROUND-230-p*160,2.4,o*(1-p)); }}});
+  if(t>=st(2)) g+=`<text x="540" y="${GROUND+62}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" letter-spacing="3" fill="#fff" opacity="${.7*ease((t-st(2))/0.3)}">WATCHING: ${watching}</text>`;
+  // quitters walk off
+  if(t>=st(5)&&t<st(7)){[70,250,830,1010].forEach((x0,i)=>{const t0=st(5)+0.15+i*0.35; const p=eio((t-t0-0.5)/1.6); const dir=x0<540?-1:1; const x=x0+dir*p*420; g+=pawn(x,GROUND,CS*0.9,0.7*ease((t-st(5))/0.2),0.3); g+=pill(Math.min(990,Math.max(90,x0)),GROUND-260-(i%2)*70,'QUIT',ease((t-t0)/0.15)*(1-ease((t-t0-1.0)/0.4)));});}
+  // day grid
+  if(t>=st(6)){const fillN = t<st(7)? 35*clamp((t-at(6,4))/(L(6).end-at(6,4))) : 35; const o=ease((t-st(6))/0.3)*(1-ease((t-st(9)+0.3)/0.4));
+    for(let i=0;i<35;i++){const x=200+(i%7)*100, y=664+Math.floor(i/7)*44, f=clamp(fillN-i); g+=`<rect x="${x}" y="${y}" width="80" height="32" rx="8" fill="${f>0?'#fff':'none'}" fill-opacity="${f}" stroke="#fff" stroke-opacity=".35" stroke-width="2" opacity="${o}" ${f>0.9?'filter="url(#gs)"':''}/>`}}
+  // hero pawn
+  const bright = t<st(4)?1: t<st(6)? 0.55+0.45*(1-ease((t-st(4))/2)) : 1;
+  let arms=null; if(t>=st(6)&&t<st(8)) arms=0.5*(Math.sin((t-st(6))*5)+1)/2; // capped so the bar clears the day grid at hero scale
+  let heroX=CX; if(t>=st(9)) heroX=CX+eio((t-T.progress)/2.5)*120;
+  const heroO=ease((t-0.1)/0.4)*(1-ease((t-T.progress-1.6)/0.4));
+  g+=pawn(heroX,GROUND,HS,heroO,bright>0.7?1:0.3,arms);
+  if(t>=at(3,3)&&t<st(5)) {g+=pill(250,GROUND-470,'SORE',ease((t-at(3,3))/0.2)); if(t>=at(3,5)) g+=pill(830,GROUND-470,'TIRED',ease((t-at(3,5))/0.2));}
+  if(t>=at(6,6)&&t<st(7)) g+=pill(CX+360,GROUND-200,'ALONE',ease((t-at(6,6))/0.2));
+  if(t>=at(9,10)){const o=ease((t-at(9,10))/0.3); g+=`<g opacity="${o}"><line x1="${CX+170}" x2="${CX+470}" y1="${GROUND-60}" y2="${GROUND-60}" stroke="#fff" stroke-width="4"/><path d="M${CX+470} ${GROUND-74} L${CX+494} ${GROUND-60} L${CX+470} ${GROUND-46}" fill="#fff"/></g>`+pill(CX+330,GROUND-120,'YOUR FUTURE',o);}
+  if(t>=T.progress) g+=pill(540,760,'BE THE ONE WHO STAYED.',ease((t-T.progress)/0.25),true);
+  $('s').innerHTML=g;
+  $('w').style.transform=`scale(${1.0+0.015*Math.sin(t*0.4)}) translateY(${Math.sin(t*0.3)*6}px)`;
+  // captions (karaoke)
+  let li=-1; for(let i=0;i<T.lines.length;i++) if(t>=st(i)-0.1) li=i;
+  let html=''; if(li>=0 && t<L(li).end+0.5 && t<T.progress){ const ws=L(li).words; let cur=-1; ws.forEach((w,i)=>{if(t>=w.t-0.02)cur=i});
+    html=ws.map((w,i)=>`<span class="${w.key?'k':''} ${i===cur&&w.key?'cur':''}" style="opacity:${i<=cur?1:0.22}">${w.w}</span>`).join(''); }
+  $('cap').innerHTML=html;
+  $('fade').style.opacity=clamp((t-(T.total-0.8))/0.7);
+};
+</script></body></html>

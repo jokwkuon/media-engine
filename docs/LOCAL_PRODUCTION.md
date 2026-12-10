@@ -1,0 +1,9 @@
+# Local production and calendar review
+
+The dashboard can queue the V2.4 scene renderer for an approved short-video calendar draft. In Create, approve the concept and open its draft. In Production review, upload a prepared V2.2 scene manifest using the same schema as the V2.4 command-line renderer. The worker validates asset types, allowed uses, checksums, and supported evidence before rendering. After the technical checks pass, the calendar draft shows a private video preview. Mark the preview reviewed after watching it.
+
+Run the dashboard and worker on one trusted host with access to the same absolute `MEDIA_WORKSPACE_ROOT`. Keep that directory outside public web roots. Leave `MEDIA_WORKSPACE_ROOT` unset in deployments without a persistent worker and shared storage. Set `MEDIA_ASSET_REGISTRY` and `MEDIA_ASSET_ROOT` for the worker. Its registry must be maintained by a trusted operator and contain reviewed assets that permit production use. The renderer's existing Blender, HyperFrames, FFmpeg and FFprobe setup is documented in [the V2.4 notes](../dashboard/production/creative/V2.4.md).
+
+From `dashboard`, launch `production/workspace-worker` under a dedicated local account. The worker uses a filesystem lock, persists actual shot progress, and reuses checked shot outputs after interruption. Preview access is scoped to the authenticated calendar draft owner. Each draft accepts one manifest in this version. A failed render remains available for diagnosis in the worker log and job directory. Use a separate draft for a revised brief. The review flag belongs to the local preview and has no publishing side effects.
+
+The local worker has no paid API calls. V2.4 test-only vault assets remain test-only. Hosted deployment, shared rendering across machines, manifest authoring in the dashboard, and attaching the approved binary to a social submission require additional work.

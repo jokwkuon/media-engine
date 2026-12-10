@@ -1,0 +1,36 @@
+{
+  "source": "FormLab scene 1",
+  "injected": [
+    "Change 1 MIN to 7 MIN",
+    "Move the same label beyond the left title-safe inset"
+  ],
+  "controlFindings": [],
+  "assessment": {
+    "viewport": [
+      1080,
+      1920
+    ],
+    "margin": {
+      "top": 130,
+      "left": 96,
+      "right": 984,
+      "bottom": 1720
+    },
+    "findings": [
+      {
+        "scene": "scene-1",
+        "startSeconds": 0,
+        "endSeconds": 5,
+        "category": "incorrect-label",
+        "element": "1 MIN",
+        "repair": "Restore the expected wording from the reviewed scene manifest."
+      },
+      {
+        "scene": "scene-1",
+        "category": "clipping",
+        "element": "7 MIN",
+        "repair": "Reflow or reposition this text inside the platform title-safe area."
+      }
+    ]
+  }
+}

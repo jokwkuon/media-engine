@@ -1,0 +1,24 @@
+{
+  "version": "2.2",
+  "title": "Asymmetric Balance Fixture",
+  "premise": "Two levers, one counterweight",
+  "editorialIntent": "Verify the native footage adapter with an operator-authored manifest",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "evidence": [],
+  "shots": [
+    {
+      "id": "detail",
+      "frames": 15,
+      "intent": "Expose the two levers and the counterweight",
+      "phases": [],
+      "overlays": [],
+      "sound": [],
+      "transition": "cut",
+      "renderer": "licensed-footage",
+      "asset": "detail",
+      "inFrame": 0
+    }
+  ]
+}

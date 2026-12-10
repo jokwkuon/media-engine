@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "product_id": "example_product",
+  "app_version": "fixture",
+  "capture_id": "fixture_v1",
+  "personas": [
+    {
+      "id": "example_persona",
+      "description": "Fictional test persona",
+      "synthetic": true
+    }
+  ],
+  "features": [
+    {
+      "id": "example_feature",
+      "name": "Placeholder workflow",
+      "status": "pending",
+      "evidence": [],
+      "claim": null
+    }
+  ],
+  "assets": [],
+  "findings": [
+    {
+      "id": "example_finding",
+      "feature_id": "example_feature",
+      "persona_id": "example_persona",
+      "classification": "opportunity",
+      "status": "hypothesis",
+      "severity": "low",
+      "problem": "An example question, not a product finding.",
+      "recommendation": "Test a representative workflow.",
+      "acceptance": "Record the observed result.",
+      "evidence": []
+    }
+  ]
+}

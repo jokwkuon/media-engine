@@ -1,0 +1,10 @@
+{
+  "file": "gym-floor.png",
+  "sha256": "f505231bc5efc9132ce9b4e33b6817515e8877cdfdabb1606f3ac32356e47f4b",
+  "model": "black-forest-labs/FLUX.2-klein-4b-fp8",
+  "license": "Apache-2.0",
+  "publisher": "https://github.com/black-forest-labs/flux2",
+  "seed": 211389,
+  "workflow": "workflow-api.json",
+  "approvalScope": "FormLab decorative backdrop"
+}

@@ -8,6 +8,7 @@ const lists = [
   ["contentPillars", "Content pillars"],
   ["prohibitedClaims", "Prohibited claims"],
   ["creativeDecisions", "Approved creative decisions"],
+  ["unverifiedPositioning", "Positioning (not yet verified; never used as a claim)"],
 ] as const;
 
 export function BrandContextEditor({name,audience,identity,busy,onSave}:{

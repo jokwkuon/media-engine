@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Showcase carousel (light studio): real cleaned screens in dark-titanium phones, hero shots from hand plates that
+     plates.py already composited, angled 3D close-ups that bleed off frame. Presentation only: no invented UI.
+     window.__DATA = { spec, W, H, screens: {id: url}, heroes: {slideIndex: url}, mark }; window.slide(i). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;font-family:'Inter';-webkit-font-smoothing:antialiased;color:#0b0b0c}
+#s{position:absolute;left:0;top:0;overflow:hidden;background:linear-gradient(180deg,#e9eaee 0%,#f4f5f7 100%)}
+.abs{position:absolute}
+.hl{font-family:'Inter Display';font-weight:800;letter-spacing:-.035em;line-height:1}
+.hl i{font-style:normal;color:#4a8fe0}
+.sub{font-weight:500;color:#5b5c62}
+.ph{position:absolute;border-radius:64px;background:linear-gradient(145deg,#4b4b50,#1d1d20 40%,#2a2a2e);padding:12px;
+    box-shadow:0 0 0 1.5px #6a6a70 inset,0 50px 90px rgba(25,28,40,.28),0 12px 24px rgba(25,28,40,.18)}
+.ph .gl{position:absolute;inset:12px;border-radius:52px;overflow:hidden;background:#000}
+.ph img{width:100%;height:100%;display:block}
+.ph .gl:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(20,22,30,.22),rgba(20,22,30,0));filter:blur(6px)}
+.hero{position:absolute;left:0;width:100%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 160px)}
+</style></head>
+<body><div id="s"></div>
+<script>
+const D = window.__DATA, W = D.W, H = D.H, P = 84, tall = H > 1500;
+const spec = D.spec;
+const hl = s => String(s).replace(/\*(.+?)\*/g, '<i>$1</i>');
+const src = id => { if (!D.screens[id]) throw new Error('screen not resolved: ' + id); return D.screens[id]; };
+const phone = (id, x, y, h, tf = '') => `<div class="shadow" style="left:${x - h * .05}px;top:${y + h * .93}px;width:${h * .56}px;height:${h * .1}px"></div>
+  <div class="ph" style="left:${x}px;top:${y}px;width:${h * 402 / 874 + 24}px;height:${h + 24}px;transform:${tf}"><div class="gl"><img src="${src(id)}"></div></div>`;
+const credit = () => `<div class="abs" style="left:${P}px;bottom:${tall ? 120 : 56}px;display:flex;align-items:center;gap:14px">
+  <img src="${D.mark}" style="height:40px;filter:invert(1)"><div style="font-family:'Inter Display';font-size:20px;letter-spacing:.5em"><span style="font-weight:300">FITWITH</span><span style="font-weight:900">JIM</span></div></div>`;
+const head = sl => `<div class="abs" style="left:${P}px;top:${tall ? 200 : 96}px;width:${W - 2 * P}px">
+  <div class="hl" style="font-size:${sl.size ?? 78}px">${hl(sl.title)}</div>${sl.sub ? `<div class="sub" style="font-size:32px;margin-top:22px">${hl(sl.sub)}</div>` : ''}</div>`;
+
+const L = {
+  twoUp: sl => { const h = tall ? 1040 : 780, y = tall ? 560 : 370, w = h * 402 / 874;
+    return head(sl) + phone(sl.screens[0], W / 2 - w - 30, y + 40, h, 'rotate(-4deg)') + phone(sl.screens[1], W / 2 + 6, y, h, 'rotate(3deg)'); },
+  hero: (sl, i) => `<img class="hero" src="${D.heroes[i]}" style="top:${tall ? 520 : 300}px;height:${H - (tall ? 520 : 300)}px;object-position:50% ${sl.pos ?? 60}%">` +
+    `<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(236,238,241,.92) 0%,rgba(236,238,241,0) ${tall ? 30 : 26}%)"></div>` + head(sl),
+  angled: sl => { const h = tall ? 2300 : 1900;
+    return head(sl) + `<div class="abs" style="left:0;top:0;width:${W}px;height:${H}px;perspective:1800px">
+      ${phone(sl.screens[0], sl.x ?? 170, sl.y ?? (tall ? 640 : 430), h, `rotateX(${sl.rx ?? 22}deg) rotateZ(${sl.rz ?? -16}deg) rotateY(${sl.ry ?? 10}deg)`)}</div>`; },
+};
+window.slide = i => {
+  const sl = spec.slides[i], el = document.getElementById('s');
+  el.style.width = W + 'px'; el.style.height = H + 'px';
+  el.innerHTML = L[sl.layout](sl, i) + credit() + (sl.label ? `<div class="abs sub" style="right:${P}px;bottom:${tall ? 126 : 62}px;font-size:20px">${sl.label}</div>` : '');
+};
+</script></body></html>

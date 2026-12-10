@@ -1,0 +1,6458 @@
+{
+  "fps": 30,
+  "shaftRadiusMeters": 0.014551401138313293,
+  "padTopMeters": 0.45796918869018555,
+  "frames": [
+    {
+      "frame": 1,
+      "barCenter": [
+        -0.021126896142959595,
+        0.16788391768932343,
+        1.1388378143310547
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.0137043297290802,
+        "upperBack": -0.0015353262424468994,
+        "head": 0.10304117202758789
+      },
+      "verticalShaftToChestMeters": 0.38657462596892556,
+      "wristTargetErrorMeters": {
+        "left": 2.9950963321688443e-07,
+        "right": 1.50678667546486e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0007044300030867902,
+        "right": 6.492850415671693e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 144
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576899214838091,
+          -0.8110416594131217
+        ],
+        [
+          -0.2883240624192011,
+          -0.8397983855964071
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 362
+    },
+    {
+      "frame": 2,
+      "barCenter": [
+        -0.021105758845806122,
+        0.16812150180339813,
+        1.1398249864578247
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01373434066772461,
+        "upperBack": -0.001381516456604004,
+        "head": 0.1032368540763855
+      },
+      "verticalShaftToChestMeters": 0.38754051923751076,
+      "wristTargetErrorMeters": {
+        "left": 2.425733297482089e-07,
+        "right": 1.5733961040720718e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0007427248386193842,
+        "right": 4.3616141806266176e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 76,
+        "right": 148
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576900354241798,
+          -0.8110417107850807
+        ],
+        [
+          -0.2883240884344881,
+          -0.8397987428949683
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 360
+    },
+    {
+      "frame": 3,
+      "barCenter": [
+        -0.02108462154865265,
+        0.1689377725124359,
+        1.1415358781814575
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013744443655014038,
+        "upperBack": -0.0012566149234771729,
+        "head": 0.10342729091644287
+      },
+      "verticalShaftToChestMeters": 0.3892559409141465,
+      "wristTargetErrorMeters": {
+        "left": 4.185608597155851e-07,
+        "right": 1.459477267738633e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00020627275385623305,
+        "right": 7.889251001649139e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576900812802394,
+          -0.8110421675344857
+        ],
+        [
+          -0.28832399087716204,
+          -0.8397981537639766
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 364
+    },
+    {
+      "frame": 4,
+      "barCenter": [
+        -0.021161839365959167,
+        0.17038854956626892,
+        1.1425186395645142
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01374351978302002,
+        "upperBack": -0.0011885464191436768,
+        "head": 0.10357439517974854
+      },
+      "verticalShaftToChestMeters": 0.3902463316917344,
+      "wristTargetErrorMeters": {
+        "left": 3.29177409922697e-07,
+        "right": 1.492275223540597e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.926590463655983e-05,
+        "right": 0.00024408323025003863
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25769024280553365,
+          -0.8110422702784038
+        ],
+        [
+          -0.28832424691368863,
+          -0.8397984613371159
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 364
+    },
+    {
+      "frame": 5,
+      "barCenter": [
+        -0.021239057183265686,
+        0.17213216423988342,
+        1.143019437789917
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01378244161605835,
+        "upperBack": -0.0012023746967315674,
+        "head": 0.10364198684692383
+      },
+      "verticalShaftToChestMeters": 0.39078336954116066,
+      "wristTargetErrorMeters": {
+        "left": 3.516800320507868e-07,
+        "right": 1.3038303169147585e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 9.089110124813234e-05,
+        "right": 0.0004621025834025995
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576901240078784,
+          -0.8110421863050092
+        ],
+        [
+          -0.28832408456512576,
+          -0.8397981899877938
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 364
+    },
+    {
+      "frame": 6,
+      "barCenter": [
+        -0.021184056997299194,
+        0.1737821251153946,
+        1.143569827079773
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007277080439962447
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013773441314697266,
+        "upperBack": -0.0011920630931854248,
+        "head": 0.10371506214141846
+      },
+      "verticalShaftToChestMeters": 0.39131772518157204,
+      "wristTargetErrorMeters": {
+        "left": 3.2098083538618706e-07,
+        "right": 1.4320628376882033e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00024780212379598397,
+        "right": 0.0005068801813899737
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576901096830052,
+          -0.8110422887196198
+        ],
+        [
+          -0.28832406192523996,
+          -0.839798193939483
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 372
+    },
+    {
+      "frame": 7,
+      "barCenter": [
+        -0.021129056811332703,
+        0.17517048120498657,
+        1.1441444158554077
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013692378997802734,
+        "upperBack": -0.0010728836059570312,
+        "head": 0.10385364294052124
+      },
+      "verticalShaftToChestMeters": 0.3918008208274766,
+      "wristTargetErrorMeters": {
+        "left": 1.6924465733171325e-07,
+        "right": 1.3774509606822278e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0004365504773359598,
+        "right": 0.00021020407799085018
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25769005518262555,
+          -0.8110419524967342
+        ],
+        [
+          -0.2883240302293999,
+          -0.8397984264305284
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 376
+    },
+    {
+      "frame": 8,
+      "barCenter": [
+        -0.021131161600351334,
+        0.17617255449295044,
+        1.1446020603179932
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01361626386642456,
+        "upperBack": -0.0009135901927947998,
+        "head": 0.10402083396911621
+      },
+      "verticalShaftToChestMeters": 0.39214962720870217,
+      "wristTargetErrorMeters": {
+        "left": 2.443972150513042e-07,
+        "right": 1.5292396081289648e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0005317716364117292,
+        "right": 4.127904105506036e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576900201113843,
+          -0.8110416034308586
+        ],
+        [
+          -0.2883240969141544,
+          -0.8397983790102584
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 376
+    },
+    {
+      "frame": 9,
+      "barCenter": [
+        -0.02114589512348175,
+        0.17661799490451813,
+        1.1448960304260254
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015276485355570912,
+        0.000727097678463906
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013605356216430664,
+        "upperBack": -0.0007900595664978027,
+        "head": 0.10416817665100098
+      },
+      "verticalShaftToChestMeters": 0.39236932992934426,
+      "wristTargetErrorMeters": {
+        "left": 2.7314279645418166e-07,
+        "right": 1.456659961920969e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0004062803307434779,
+        "right": 3.7029111067524156e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25769005139559015,
+          -0.8110415724759602
+        ],
+        [
+          -0.28832413667802653,
+          -0.8397985644103414
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 374
+    },
+    {
+      "frame": 10,
+      "barCenter": [
+        -0.021204572170972824,
+        0.17668016254901886,
+        1.145020842552185
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013602912425994873,
+        "upperBack": -0.0007123351097106934,
+        "head": 0.10431087017059326
+      },
+      "verticalShaftToChestMeters": 0.39243084192275246,
+      "wristTargetErrorMeters": {
+        "left": 2.8115454709698567e-07,
+        "right": 1.536843668883585e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00016794871823957308,
+        "right": 0.00010251093043163288
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576900722242851,
+          -0.8110418036497758
+        ],
+        [
+          -0.2883241802289341,
+          -0.8397984274184507
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 368
+    },
+    {
+      "frame": 11,
+      "barCenter": [
+        -0.021306350827217102,
+        0.1766890287399292,
+        1.1450434923171997
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013606637716293335,
+        "upperBack": -0.0007185041904449463,
+        "head": 0.1043960452079773
+      },
+      "verticalShaftToChestMeters": 0.3924428820609971,
+      "wristTargetErrorMeters": {
+        "left": 2.1490760299348766e-07,
+        "right": 1.55236918845079e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.739391152227754e-05,
+        "right": 0.00015839698244611566
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25769009157109657,
+          -0.811041980817173
+        ],
+        [
+          -0.28832399532281233,
+          -0.8397981745103447
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 368
+    },
+    {
+      "frame": 12,
+      "barCenter": [
+        -0.021411016583442688,
+        0.17630332708358765,
+        1.1449497938156128
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013646215200424194,
+        "upperBack": -0.0008022189140319824,
+        "head": 0.10443603992462158
+      },
+      "verticalShaftToChestMeters": 0.3924031257629319,
+      "wristTargetErrorMeters": {
+        "left": 2.686345037418596e-07,
+        "right": 1.5222540842440288e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.22448489932853e-05,
+        "right": 0.00010033557177255639
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576900370707169,
+          -0.8110419103453831
+        ],
+        [
+          -0.28832398651383856,
+          -0.8397983378468298
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 368
+    },
+    {
+      "frame": 13,
+      "barCenter": [
+        -0.021459951996803284,
+        0.1755421757698059,
+        1.1447685956954956
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013697564601898193,
+        "upperBack": -0.0008805692195892334,
+        "head": 0.10448795557022095
+      },
+      "verticalShaftToChestMeters": 0.3922752737998887,
+      "wristTargetErrorMeters": {
+        "left": 2.425733297482089e-07,
+        "right": 1.4820476483293004e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.282871186131251e-05,
+        "right": 3.439390112653512e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576901079541412,
+          -0.811041997611852
+        ],
+        [
+          -0.2883239642855871,
+          -0.8397982354322191
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 368
+    },
+    {
+      "frame": 14,
+      "barCenter": [
+        -0.02143622189760208,
+        0.17487864196300507,
+        1.1446226835250854
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013743311166763306,
+        "upperBack": -0.0009257197380065918,
+        "head": 0.10454654693603516
+      },
+      "verticalShaftToChestMeters": 0.3921517729759141,
+      "wristTargetErrorMeters": {
+        "left": 3.725290298461914e-07,
+        "right": 1.4011054036517745e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.1792479294513852e-05,
+        "right": 1.7380053467005996e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 72,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768989752669363,
+          -0.811041756229506
+        ],
+        [
+          -0.2883240433193702,
+          -0.8397983747292619
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 368
+    },
+    {
+      "frame": 15,
+      "barCenter": [
+        -0.02141249179840088,
+        0.17430271208286285,
+        1.1445294618606567
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013731032609939575,
+        "upperBack": -0.0009216070175170898,
+        "head": 0.10460221767425537
+      },
+      "verticalShaftToChestMeters": 0.39202594757079323,
+      "wristTargetErrorMeters": {
+        "left": 2.1335215960854819e-07,
+        "right": 1.5081859742259972e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.242037930312671e-05,
+        "right": 5.49430262686279e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576898676420444,
+          -0.8110411097990216
+        ],
+        [
+          -0.288324157753702,
+          -0.8397985262106795
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 366
+    },
+    {
+      "frame": 16,
+      "barCenter": [
+        -0.021501073613762856,
+        0.17373764514923096,
+        1.1444778442382812
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013688057661056519,
+        "upperBack": -0.0008875727653503418,
+        "head": 0.1046684980392456
+      },
+      "verticalShaftToChestMeters": 0.3919029235839768,
+      "wristTargetErrorMeters": {
+        "left": 3.2816403427042423e-07,
+        "right": 1.574736215308059e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 9.632719641152268e-05,
+        "right": 4.5201681793314435e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576898818022638,
+          -0.8110411183610147
+        ],
+        [
+          -0.2883241042412447,
+          -0.8397984251132986
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 366
+    },
+    {
+      "frame": 17,
+      "barCenter": [
+        -0.021650299429893494,
+        0.1733229011297226,
+        1.1444491147994995
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01364317536354065,
+        "upperBack": -0.0008239448070526123,
+        "head": 0.1047738790512085
+      },
+      "verticalShaftToChestMeters": 0.391781866550438,
+      "wristTargetErrorMeters": {
+        "left": 3.2816403427042423e-07,
+        "right": 1.5179449480488578e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00018163042861021016,
+        "right": 9.140480622909196e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768972743940616,
+          -0.8110407350471666
+        ],
+        [
+          -0.2883240597024148,
+          -0.8397984939385514
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 366
+    },
+    {
+      "frame": 18,
+      "barCenter": [
+        -0.021723441779613495,
+        0.17316243052482605,
+        1.1444215774536133
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013586640357971191,
+        "upperBack": -0.0007446110248565674,
+        "head": 0.10490602254867554
+      },
+      "verticalShaftToChestMeters": 0.39164543151854714,
+      "wristTargetErrorMeters": {
+        "left": 3.7726726833498965e-07,
+        "right": 1.5196262340524151e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00020878940269955168,
+        "right": 4.0934141247860045e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576897935478727,
+          -0.8110407719295987
+        ],
+        [
+          -0.2883240063546112,
+          -0.8397983154539246
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 366
+    },
+    {
+      "frame": 19,
+      "barCenter": [
+        -0.021735936403274536,
+        0.1731395125389099,
+        1.1443694829940796
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007271739887073636
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013581067323684692,
+        "upperBack": -0.0007336139678955078,
+        "head": 0.10497301816940308
+      },
+      "verticalShaftToChestMeters": 0.3915495872497483,
+      "wristTargetErrorMeters": {
+        "left": 3.29514509253144e-07,
+        "right": 1.6670663679774995e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00022814097943828736,
+        "right": 7.519800666714455e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768983569922366,
+          -0.8110406688563732
+        ],
+        [
+          -0.2883240424961016,
+          -0.8397984224788392
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 366
+    },
+    {
+      "frame": 20,
+      "barCenter": [
+        -0.021686919033527374,
+        0.17325614392757416,
+        1.144258975982666
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013542920351028442,
+        "upperBack": -0.0007143914699554443,
+        "head": 0.10502064228057861
+      },
+      "verticalShaftToChestMeters": 0.39138531684874733,
+      "wristTargetErrorMeters": {
+        "left": 3.01357335092972e-07,
+        "right": 1.45490591405435e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00024880958834312683,
+        "right": 8.672241534497284e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768990699428224,
+          -0.8110408397669292
+        ],
+        [
+          -0.28832415174384146,
+          -0.8397983187469988
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 364
+    },
+    {
+      "frame": 21,
+      "barCenter": [
+        -0.021637901663780212,
+        0.17364326119422913,
+        1.1440272331237793
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01347467303276062,
+        "upperBack": -0.0006639659404754639,
+        "head": 0.10507470369338989
+      },
+      "verticalShaftToChestMeters": 0.3910812139511033,
+      "wristTargetErrorMeters": {
+        "left": 3.538829710196828e-07,
+        "right": 1.5958162719702992e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00027738610706697434,
+        "right": 0.00011467113743507569
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768987488680783,
+          -0.8110412171532436
+        ],
+        [
+          -0.2883241077812996,
+          -0.8397984079893123
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 364
+    },
+    {
+      "frame": 22,
+      "barCenter": [
+        -0.02163829654455185,
+        0.1743430644273758,
+        1.1436156034469604
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013453006744384766,
+        "upperBack": -0.0006744265556335449,
+        "head": 0.1050485372543335
+      },
+      "verticalShaftToChestMeters": 0.3906546235084458,
+      "wristTargetErrorMeters": {
+        "left": 3.29514509253144e-07,
+        "right": 1.4096372474768483e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00032204721604953655,
+        "right": 6.674639161358478e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576899419831966,
+          -0.811041367646739
+        ],
+        [
+          -0.2883241083575876,
+          -0.8397983398226744
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 362
+    },
+    {
+      "frame": 23,
+      "barCenter": [
+        -0.021641060709953308,
+        0.17534327507019043,
+        1.1430108547210693
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013429313898086548,
+        "upperBack": -0.0007140934467315674,
+        "head": 0.10501128435134888
+      },
+      "verticalShaftToChestMeters": 0.3900383114814683,
+      "wristTargetErrorMeters": {
+        "left": 2.4027400458748785e-07,
+        "right": 1.3447420802925203e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00044169891211172027,
+        "right": 9.319890219619195e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576899203312331,
+          -0.8110411624882102
+        ],
+        [
+          -0.28832402570142274,
+          -0.8397983401519817
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 358
+    },
+    {
+      "frame": 24,
+      "barCenter": [
+        -0.021923594176769257,
+        0.17661896347999573,
+        1.1421780586242676
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013358891010284424,
+        "upperBack": -0.0007499456405639648,
+        "head": 0.1049770712852478
+      },
+      "verticalShaftToChestMeters": 0.3891709446906968,
+      "wristTargetErrorMeters": {
+        "left": 3.2098083538618706e-07,
+        "right": 1.4070357840195748e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006055082379012762,
+        "right": 6.411781077317151e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 74,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768996478773615,
+          -0.8110414371306066
+        ],
+        [
+          -0.288323945268083,
+          -0.8397983701189579
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 354
+    },
+    {
+      "frame": 25,
+      "barCenter": [
+        -0.022203758358955383,
+        0.17814864218235016,
+        1.1409521102905273
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013355910778045654,
+        "upperBack": -0.0008962750434875488,
+        "head": 0.10479903221130371
+      },
+      "verticalShaftToChestMeters": 0.3880154490470811,
+      "wristTargetErrorMeters": {
+        "left": 2.388837865275353e-07,
+        "right": 1.6953304592761865e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0007931001667144059,
+        "right": 0.0001318905836535985
+      },
+      "barHandTriangleIntersections": {
+        "left": 76,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.257689896703425,
+          -0.8110413373504555
+        ],
+        [
+          -0.28832401351704784,
+          -0.8397984830714063
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 354
+    },
+    {
+      "frame": 26,
+      "barCenter": [
+        -0.02219308167695999,
+        0.17989371716976166,
+        1.139166235923767
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013392478227615356,
+        "upperBack": -0.0010921955108642578,
+        "head": 0.10454845428466797
+      },
+      "verticalShaftToChestMeters": 0.3863405585288926,
+      "wristTargetErrorMeters": {
+        "left": 1.9371509552001953e-07,
+        "right": 1.6676656369566464e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0008366399890851021,
+        "right": 7.798464206570932e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 76,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768977675319377,
+          -0.81104099981034
+        ],
+        [
+          -0.2883240212557724,
+          -0.839798577911946
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 345
+    },
+    {
+      "frame": 27,
+      "barCenter": [
+        -0.02211834490299225,
+        0.18174351751804352,
+        1.1367731094360352
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013361364603042603,
+        "upperBack": -0.001197725534439087,
+        "head": 0.10434818267822266
+      },
+      "verticalShaftToChestMeters": 0.3839817047119065,
+      "wristTargetErrorMeters": {
+        "left": 4.588009213906721e-07,
+        "right": 1.4447980242581381e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.000497300652343536,
+        "right": 8.506007529249932e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576897698377377,
+          -0.8110406507444645
+        ],
+        [
+          -0.28832414244090654,
+          -0.8397983427864412
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 341
+    },
+    {
+      "frame": 28,
+      "barCenter": [
+        -0.021616928279399872,
+        0.18358558416366577,
+        1.1337480545043945
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013287663459777832,
+        "upperBack": -0.0012362301349639893,
+        "head": 0.10419595241546631
+      },
+      "verticalShaftToChestMeters": 0.38096278905867775,
+      "wristTargetErrorMeters": {
+        "left": 3.6863436927953305e-07,
+        "right": 1.547211325481029e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001585048584285889,
+        "right": 8.158541471811262e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 151
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768966758778084,
+          -0.8110401837865292
+        ],
+        [
+          -0.2883241448283854,
+          -0.8397983855964071
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 29,
+      "barCenter": [
+        -0.021013319492340088,
+        0.18537256121635437,
+        1.1300376653671265
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013229995965957642,
+        "upperBack": -0.0013152062892913818,
+        "head": 0.1039896011352539
+      },
+      "verticalShaftToChestMeters": 0.3773269653320237,
+      "wristTargetErrorMeters": {
+        "left": 4.097141946812725e-07,
+        "right": 1.4096372474768483e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.000253793525040992,
+        "right": 1.6697902142530363e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 148
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576897151727044,
+          -0.8110399799452302
+        ],
+        [
+          -0.2883241264694962,
+          -0.8397980447632173
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 30,
+      "barCenter": [
+        -0.02081935852766037,
+        0.1870603859424591,
+        1.1256141662597656
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013223350048065186,
+        "upperBack": -0.0014877021312713623,
+        "head": 0.10370957851409912
+      },
+      "verticalShaftToChestMeters": 0.3730617165565415,
+      "wristTargetErrorMeters": {
+        "left": 3.03925246810483e-07,
+        "right": 1.386688962475281e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010454461913424716,
+        "right": 3.347092534676868e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 92,
+        "right": 149
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768962905881154,
+          -0.8110403609539264
+        ],
+        [
+          -0.28832417882937755,
+          -0.8397986391631279
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 31,
+      "barCenter": [
+        -0.02079164981842041,
+        0.18855348229408264,
+        1.120583176612854
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013298004865646362,
+        "upperBack": -0.0017242133617401123,
+        "head": 0.10336887836456299
+      },
+      "verticalShaftToChestMeters": 0.36826872825621804,
+      "wristTargetErrorMeters": {
+        "left": 5.112205981733931e-07,
+        "right": 1.3156974348213742e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0004387675558219714,
+        "right": 2.3071103933031828e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 88,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576895662434193,
+          -0.8110394737997108
+        ],
+        [
+          -0.28832408555304806,
+          -0.8397983859257144
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 320
+    },
+    {
+      "frame": 32,
+      "barCenter": [
+        -0.021273082122206688,
+        0.1897377371788025,
+        1.1150493621826172
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01335763931274414,
+        "upperBack": -0.001949906349182129,
+        "head": 0.10299736261367798
+      },
+      "verticalShaftToChestMeters": 0.3629609346389695,
+      "wristTargetErrorMeters": {
+        "left": 3.68935418222545e-07,
+        "right": 1.4712208565708975e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.2491996018111733e-05,
+        "right": 3.9300860990437725e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 163
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576894146796748,
+          -0.8110390183675354
+        ],
+        [
+          -0.2883240303117267,
+          -0.8397986793386344
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 318
+    },
+    {
+      "frame": 33,
+      "barCenter": [
+        -0.022322237491607666,
+        0.1904769241809845,
+        1.1089822053909302
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013350158929824829,
+        "upperBack": -0.0020995140075683594,
+        "head": 0.10268652439117432
+      },
+      "verticalShaftToChestMeters": 0.3570465445518418,
+      "wristTargetErrorMeters": {
+        "left": 4.777675730550706e-07,
+        "right": 1.3493575361575808e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0002847302074316608,
+        "right": 1.7110851879385477e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 173
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576893156404653,
+          -0.8110384509708342
+        ],
+        [
+          -0.2883239907125083,
+          -0.839798207770395
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 316
+    },
+    {
+      "frame": 34,
+      "barCenter": [
+        -0.02345496416091919,
+        0.19075073301792145,
+        1.1023521423339844
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015276485355570912,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013328105211257935,
+        "upperBack": -0.002225160598754883,
+        "head": 0.1023874282836914
+      },
+      "verticalShaftToChestMeters": 0.3505439758300706,
+      "wristTargetErrorMeters": {
+        "left": 3.725290298461914e-07,
+        "right": 1.3702588000980198e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00025863989572521597,
+        "right": 0.00020636334969235427
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576891994772695,
+          -0.8110380017955
+        ],
+        [
+          -0.28832402841820903,
+          -0.8397983691310356
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 310
+    },
+    {
+      "frame": 35,
+      "barCenter": [
+        -0.024621307849884033,
+        0.1907898485660553,
+        1.0952731370925903
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013387084007263184,
+        "upperBack": -0.0023565292358398438,
+        "head": 0.10217660665512085
+      },
+      "verticalShaftToChestMeters": 0.34360229969023903,
+      "wristTargetErrorMeters": {
+        "left": 3.5669533024984074e-07,
+        "right": 1.233470564280443e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00021363654018070194,
+        "right": 9.790214807951086e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 156
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768902650854203,
+          -0.8110374719398457
+        ],
+        [
+          -0.28832399935682834,
+          -0.8397985420174362
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 36,
+      "barCenter": [
+        -0.025883540511131287,
+        0.19047966599464417,
+        1.0878441333770752
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013503938913345337,
+        "upperBack": -0.002477318048477173,
+        "head": 0.10207968950271606
+      },
+      "verticalShaftToChestMeters": 0.33628559112548073,
+      "wristTargetErrorMeters": {
+        "left": 2.7314279645418166e-07,
+        "right": 1.2161575199807111e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.0710160716658904e-05,
+        "right": 3.880249877363101e-07
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576888131996545,
+          -0.8110369114586002
+        ],
+        [
+          -0.28832411971869387,
+          -0.8397985670448008
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 37,
+      "barCenter": [
+        -0.027318552136421204,
+        0.18984392285346985,
+        1.0799669027328491
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01368093490600586,
+        "upperBack": -0.002658665180206299,
+        "head": 0.1019906997680664
+      },
+      "verticalShaftToChestMeters": 0.3285797238349839,
+      "wristTargetErrorMeters": {
+        "left": 2.4755668231600746e-07,
+        "right": 1.174169899111504e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001288050556350704,
+        "right": 1.4971329688149085e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768862294228695,
+          -0.8110357832513462
+        ],
+        [
+          -0.2883239852789357,
+          -0.8397982578251243
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 38,
+      "barCenter": [
+        -0.028989754617214203,
+        0.18923211097717285,
+        1.0715298652648926
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013920426368713379,
+        "upperBack": -0.0027851462364196777,
+        "head": 0.10193741321563721
+      },
+      "verticalShaftToChestMeters": 0.32027858495711525,
+      "wristTargetErrorMeters": {
+        "left": 4.0011768287711e-07,
+        "right": 1.3129944069332296e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0002515677569413701,
+        "right": 1.2859306934984854e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576884459395435,
+          -0.8110351220020273
+        ],
+        [
+          -0.28832415289641744,
+          -0.8397983799981807
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 39,
+      "barCenter": [
+        -0.030891984701156616,
+        0.18862274289131165,
+        1.0625704526901245
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013973355293273926,
+        "upperBack": -0.0026795566082000732,
+        "head": 0.1020742654800415
+      },
+      "verticalShaftToChestMeters": 0.31123548746108254,
+      "wristTargetErrorMeters": {
+        "left": 2.1073424255447017e-07,
+        "right": 1.125407671242905e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00036803856850454834,
+        "right": 4.873355275263058e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576885199513883,
+          -0.8110353255140189
+        ],
+        [
+          -0.28832405138740225,
+          -0.8397984004152413
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 40,
+      "barCenter": [
+        -0.03293393924832344,
+        0.18795862793922424,
+        1.0531623363494873
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013995200395584106,
+        "upperBack": -0.0025077462196350098,
+        "head": 0.10229140520095825
+      },
+      "verticalShaftToChestMeters": 0.301696360111229,
+      "wristTargetErrorMeters": {
+        "left": 4.3213367462158203e-07,
+        "right": 1.1449678368746367e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0005386029300623596,
+        "right": 4.0239496362391367e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576886297754161,
+          -0.8110358556989807
+        ],
+        [
+          -0.28832388640437995,
+          -0.8397983167711542
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 41,
+      "barCenter": [
+        -0.034748345613479614,
+        0.18741083145141602,
+        1.0433770418167114
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01397007703781128,
+        "upperBack": -0.0023086369037628174,
+        "head": 0.10254591703414917
+      },
+      "verticalShaftToChestMeters": 0.2917321324348374,
+      "wristTargetErrorMeters": {
+        "left": 3.7342202920143806e-07,
+        "right": 1.1235317436542694e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.000678668223134558,
+        "right": 8.246148437340492e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768864829895904,
+          -0.8110365248516779
+        ],
+        [
+          -0.2883239996038089,
+          -0.83979839547563
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 302
+    },
+    {
+      "frame": 42,
+      "barCenter": [
+        -0.035994283854961395,
+        0.18714655935764313,
+        1.0333073139190674
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013950258493423462,
+        "upperBack": -0.0021261274814605713,
+        "head": 0.1028253436088562
+      },
+      "verticalShaftToChestMeters": 0.28149288892745217,
+      "wristTargetErrorMeters": {
+        "left": 2.682209014892578e-07,
+        "right": 1.1159965004535188e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006632832261768903,
+        "right": 0.0001545490659010055
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576888570798695,
+          -0.8110367899441587
+        ],
+        [
+          -0.2883239800923437,
+          -0.83979831347808
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 43,
+      "barCenter": [
+        -0.036712273955345154,
+        0.18708905577659607,
+        1.023136854171753
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013972491025924683,
+        "upperBack": -0.002034813165664673,
+        "head": 0.10302066802978516
+      },
+      "verticalShaftToChestMeters": 0.2712398767471238,
+      "wristTargetErrorMeters": {
+        "left": 4.7520454880899116e-07,
+        "right": 1.2443138792693117e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0003802448378958656,
+        "right": 1.4468411606705436e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 147
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768894665149034,
+          -0.8110371024569095
+        ],
+        [
+          -0.28832398618453114,
+          -0.8397982927317119
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 44,
+      "barCenter": [
+        -0.03703926131129265,
+        0.18726137280464172,
+        1.0129979848861694
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013978034257888794,
+        "upperBack": -0.0019363164901733398,
+        "head": 0.10322535037994385
+      },
+      "verticalShaftToChestMeters": 0.2610346674919052,
+      "wristTargetErrorMeters": {
+        "left": 3.538829710196828e-07,
+        "right": 9.302192351230149e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0002131046202613618,
+        "right": 0.00039598146671095125
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576889951420094,
+          -0.8110375677683077
+        ],
+        [
+          -0.2883239174416052,
+          -0.8397983424571338
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 45,
+      "barCenter": [
+        -0.037116602063179016,
+        0.18790414929389954,
+        1.0027267932891846
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013993322849273682,
+        "upperBack": -0.0019061863422393799,
+        "head": 0.10330468416213989
+      },
+      "verticalShaftToChestMeters": 0.25076097249983975,
+      "wristTargetErrorMeters": {
+        "left": 3.6378370570342845e-07,
+        "right": 1.1171896545724012e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.315347945552678e-05,
+        "right": 0.0004463645903692061
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576891490109059,
+          -0.8110382790723558
+        ],
+        [
+          -0.2883240587968194,
+          -0.8397983934997854
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 46,
+      "barCenter": [
+        -0.03683861345052719,
+        0.18913426995277405,
+        0.9921869039535522
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007278606644831598
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014135241508483887,
+        "upperBack": -0.002073347568511963,
+        "head": 0.10312241315841675
+      },
+      "verticalShaftToChestMeters": 0.24040079116820523,
+      "wristTargetErrorMeters": {
+        "left": 2.4934411839666234e-07,
+        "right": 9.834766387939453e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.189158793099432e-05,
+        "right": 7.655245753335378e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768897291375786,
+          -0.8110376889534419
+        ],
+        [
+          -0.2883240343457428,
+          -0.8397982792301073
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 47,
+      "barCenter": [
+        -0.03615058958530426,
+        0.19078072905540466,
+        0.981646716594696
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014238178730010986,
+        "upperBack": -0.0022749900817871094,
+        "head": 0.10287201404571533
+      },
+      "verticalShaftToChestMeters": 0.230058312416069,
+      "wristTargetErrorMeters": {
+        "left": 3.240788455446295e-07,
+        "right": 1.0242854867031813e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001881018875049597,
+        "right": 0.00014613566595341257
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 167
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576890671780096,
+          -0.8110375476805545
+        ],
+        [
+          -0.28832404430729247,
+          -0.8397985209417607
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 48,
+      "barCenter": [
+        -0.035264283418655396,
+        0.19264483451843262,
+        0.9713590741157532
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014247715473175049,
+        "upperBack": -0.0023762881755828857,
+        "head": 0.10276907682418823
+      },
+      "verticalShaftToChestMeters": 0.2198913693427963,
+      "wristTargetErrorMeters": {
+        "left": 6.143906154658885e-07,
+        "right": 1.0397765054952807e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 6.234074617596924e-05,
+        "right": 9.99227431966055e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 180
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576889311740412,
+          -0.8110370418643424
+        ],
+        [
+          -0.2883240321229176,
+          -0.8397983477260527
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 49,
+      "barCenter": [
+        -0.03436288237571716,
+        0.19470438361167908,
+        0.9611095786094666
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014421641826629639,
+        "upperBack": -0.0025257468223571777,
+        "head": 0.1026957631111145
+      },
+      "verticalShaftToChestMeters": 0.2098804116249008,
+      "wristTargetErrorMeters": {
+        "left": 4.924151790695877e-07,
+        "right": 1.1858366173256008e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00018344935185574812,
+        "right": 7.098956965084606e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 193
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768857848578397,
+          -0.8110361645893497
+        ],
+        [
+          -0.28832392196958234,
+          -0.8397982344442968
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 50,
+      "barCenter": [
+        -0.03359147533774376,
+        0.1969909369945526,
+        0.9506685137748718
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014607071876525879,
+        "upperBack": -0.002559095621109009,
+        "head": 0.10279375314712524
+      },
+      "verticalShaftToChestMeters": 0.19959515333174893,
+      "wristTargetErrorMeters": {
+        "left": 5.537540965098752e-07,
+        "right": 1.0482837162590955e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00032349633288047616,
+        "right": 0.00014022229895687376
+      },
+      "barHandTriangleIntersections": {
+        "left": 93,
+        "right": 209
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576885199513883,
+          -0.8110352056461144
+        ],
+        [
+          -0.28832406390108456,
+          -0.8397984735214907
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 51,
+      "barCenter": [
+        -0.03297121822834015,
+        0.19957423210144043,
+        0.9402120113372803
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014762669801712036,
+        "upperBack": -0.0025281310081481934,
+        "head": 0.10300469398498535
+      },
+      "verticalShaftToChestMeters": 0.1891967058181686,
+      "wristTargetErrorMeters": {
+        "left": 5.997601687162551e-07,
+        "right": 1.0461633991282047e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0004913915694281581,
+        "right": 4.432485723895527e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 199
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768827494666063,
+          -0.8110339358366655
+        ],
+        [
+          -0.28832396626143164,
+          -0.8397983424571338
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 52,
+      "barCenter": [
+        -0.03251603990793228,
+        0.20252642035484314,
+        0.9299262166023254
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014739930629730225,
+        "upperBack": -0.002411782741546631,
+        "head": 0.10335785150527954
+      },
+      "verticalShaftToChestMeters": 0.17879235744475552,
+      "wristTargetErrorMeters": {
+        "left": 4.814712530792806e-07,
+        "right": 1.0031481194321415e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00044627988713321146,
+        "right": 0.00019536185643451338
+      },
+      "barHandTriangleIntersections": {
+        "left": 93,
+        "right": 204
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768823625303766,
+          -0.8110346003790587
+        ],
+        [
+          -0.288324026689345,
+          -0.8397983322486035
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 301
+    },
+    {
+      "frame": 53,
+      "barCenter": [
+        -0.0323348343372345,
+        0.20589134097099304,
+        0.919632077217102
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014700859785079956,
+        "upperBack": -0.002434968948364258,
+        "head": 0.103584885597229
+      },
+      "verticalShaftToChestMeters": 0.1684358119964523,
+      "wristTargetErrorMeters": {
+        "left": 6.08763045543894e-07,
+        "right": 9.799708752308716e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00023959879346770706,
+        "right": 0.00013006802985851204
+      },
+      "barHandTriangleIntersections": {
+        "left": 93,
+        "right": 205
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576882558468297,
+          -0.8110341386900423
+        ],
+        [
+          -0.2883240275949404,
+          -0.8397985838394797
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 302
+    },
+    {
+      "frame": 54,
+      "barCenter": [
+        -0.032755203545093536,
+        0.20965227484703064,
+        0.9091432690620422
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01475369930267334,
+        "upperBack": -0.0026108920574188232,
+        "head": 0.103640615940094
+      },
+      "verticalShaftToChestMeters": 0.15801978111266324,
+      "wristTargetErrorMeters": {
+        "left": 5.397430144630323e-07,
+        "right": 9.272306672396687e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.8426481794161657e-05,
+        "right": 0.00012501168593696474
+      },
+      "barHandTriangleIntersections": {
+        "left": 93,
+        "right": 207
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576881323565436,
+          -0.811033907845534
+        ],
+        [
+          -0.2883239462560053,
+          -0.8397984102944642
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 302
+    },
+    {
+      "frame": 55,
+      "barCenter": [
+        -0.0341254323720932,
+        0.2135791927576065,
+        0.8986100554466248
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014826446771621704,
+        "upperBack": -0.002840399742126465,
+        "head": 0.10361617803573608
+      },
+      "verticalShaftToChestMeters": 0.14765197038649747,
+      "wristTargetErrorMeters": {
+        "left": 6.542950391799256e-07,
+        "right": 8.776518298761381e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.000283173632871463,
+        "right": 3.559258622013589e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 96,
+        "right": 222
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768811399765434,
+          -0.8110334096033929
+        ],
+        [
+          -0.2883240976550961,
+          -0.8397981952567127
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 312
+    },
+    {
+      "frame": 56,
+      "barCenter": [
+        -0.03644116595387459,
+        0.21747621893882751,
+        0.8884169459342957
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015008330345153809,
+        "upperBack": -0.0031138360500335693,
+        "head": 0.1035003662109375
+      },
+      "verticalShaftToChestMeters": 0.13770574331282803,
+      "wristTargetErrorMeters": {
+        "left": 4.723926628871965e-07,
+        "right": 8.12898975431076e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.6568454854119438e-05,
+        "right": 4.554907288465207e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 92,
+        "right": 232
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.2576879559300881,
+          -0.8110328033484148
+        ],
+        [
+          -0.28832400956535864,
+          -0.839798378680951
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 316
+    },
+    {
+      "frame": 57,
+      "barCenter": [
+        -0.03902579843997955,
+        0.2214975357055664,
+        0.8795505166053772
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015125662088394165,
+        "upperBack": -0.003349125385284424,
+        "head": 0.10338914394378662
+      },
+      "verticalShaftToChestMeters": 0.12903606891631314,
+      "wristTargetErrorMeters": {
+        "left": 4.702727150338739e-07,
+        "right": 8.399022025490971e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00017796928243286533,
+        "right": 3.428545143298843e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 95,
+        "right": 236
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768780955293563,
+          -0.8110322804082164
+        ],
+        [
+          -0.2883239466676396,
+          -0.8397983378468298
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 318
+    },
+    {
+      "frame": 58,
+      "barCenter": [
+        -0.04120468720793724,
+        0.22575603425502777,
+        0.872875988483429
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015156686305999756,
+        "upperBack": -0.0034606754779815674,
+        "head": 0.10344201326370239
+      },
+      "verticalShaftToChestMeters": 0.12243205308913419,
+      "wristTargetErrorMeters": {
+        "left": 6.809031759974875e-07,
+        "right": 8.744836301279789e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00011845719438653875,
+        "right": 3.084990740030019e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 93,
+        "right": 241
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768795329562866,
+          -0.8110328626237522
+        ],
+        [
+          -0.2883240060253038,
+          -0.8397983668258836
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 318
+    },
+    {
+      "frame": 59,
+      "barCenter": [
+        -0.04298318922519684,
+        0.22984936833381653,
+        0.8681724071502686
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015232115983963013,
+        "upperBack": -0.0034415125846862793,
+        "head": 0.10370856523513794
+      },
+      "verticalShaftToChestMeters": 0.11772137880324551,
+      "wristTargetErrorMeters": {
+        "left": 6.454112478407536e-07,
+        "right": 7.942472679159897e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.5883849649223356e-07,
+        "right": 1.9301971706110754e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 98,
+        "right": 236
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.2576879031585725,
+          -0.8110324717358331
+        ],
+        [
+          -0.2883239686489105,
+          -0.8397982924024044
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 316
+    },
+    {
+      "frame": 60,
+      "barCenter": [
+        -0.044432271271944046,
+        0.23335427045822144,
+        0.8648999929428101
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01532435417175293,
+        "upperBack": -0.003186166286468506,
+        "head": 0.10422438383102417
+      },
+      "verticalShaftToChestMeters": 0.11429566144942471,
+      "wristTargetErrorMeters": {
+        "left": 3.538829710196828e-07,
+        "right": 9.257927278881709e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 8.711176308893488e-05,
+        "right": 0.0001313685652543882
+      },
+      "barHandTriangleIntersections": {
+        "left": 104,
+        "right": 213
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.2576878493991346,
+          -0.8110323442938578
+        ],
+        [
+          -0.2883240662062366,
+          -0.8397985347726727
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 326
+    },
+    {
+      "frame": 61,
+      "barCenter": [
+        -0.04520532488822937,
+        0.23627927899360657,
+        0.8623304963111877
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015410780906677246,
+        "upperBack": -0.0027149617671966553,
+        "head": 0.10489290952682495
+      },
+      "verticalShaftToChestMeters": 0.11142522096633145,
+      "wristTargetErrorMeters": {
+        "left": 5.495276723678641e-07,
+        "right": 8.074174633111993e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00016542931583765456,
+        "right": 1.0752266234830346e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 106,
+        "right": 211
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768784808190487,
+          -0.8110323070821183
+        ],
+        [
+          -0.28832406217222056,
+          -0.8397984926213217
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 62,
+      "barCenter": [
+        -0.0453714095056057,
+        0.238779678940773,
+        0.8598448634147644
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015385925769805908,
+        "upperBack": -0.00207364559173584,
+        "head": 0.10564517974853516
+      },
+      "verticalShaftToChestMeters": 0.10846501588820645,
+      "wristTargetErrorMeters": {
+        "left": 5.786564302130818e-07,
+        "right": 9.079931817401721e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.5796455934304413e-05,
+        "right": 2.7561461898532175e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 119,
+        "right": 204
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.2576878522805746,
+          -0.8110326301327068
+        ],
+        [
+          -0.28832399046552776,
+          -0.8397984224788392
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 332
+    },
+    {
+      "frame": 63,
+      "barCenter": [
+        -0.0453951358795166,
+        0.2411663830280304,
+        0.8574497103691101
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015139341354370117,
+        "upperBack": -0.0012766122817993164,
+        "head": 0.10647577047348022
+      },
+      "verticalShaftToChestMeters": 0.10537034273146817,
+      "wristTargetErrorMeters": {
+        "left": 5.757713045585649e-07,
+        "right": 7.667947012346153e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010069310161851808,
+        "right": 0.00013603461912871546
+      },
+      "barHandTriangleIntersections": {
+        "left": 124,
+        "right": 204
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.2576879391354092,
+          -0.8110331978587156
+        ],
+        [
+          -0.28832394444481446,
+          -0.8397984267598357
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 64,
+      "barCenter": [
+        -0.045094363391399384,
+        0.24367262423038483,
+        0.8553120493888855
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01472926139831543,
+        "upperBack": -0.0004968047142028809,
+        "head": 0.10725051164627075
+      },
+      "verticalShaftToChestMeters": 0.10250568389891812,
+      "wristTargetErrorMeters": {
+        "left": 4.6648013122375395e-07,
+        "right": 8.297953481868419e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.629642985668232e-05,
+        "right": 0.00022284261050356177
+      },
+      "barHandTriangleIntersections": {
+        "left": 122,
+        "right": 199
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.25768822406866276,
+          -0.811033968438101
+        ],
+        [
+          -0.2883240117881838,
+          -0.8397983368589075
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 65,
+      "barCenter": [
+        -0.044513434171676636,
+        0.2460654377937317,
+        0.8536170125007629
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014444053173065186,
+        "upperBack": 2.0176172256469727e-05,
+        "head": 0.10780411958694458
+      },
+      "verticalShaftToChestMeters": 0.1003167033195419,
+      "wristTargetErrorMeters": {
+        "left": 4.5588787021572457e-07,
+        "right": 8.760057959973257e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.473910478255266e-05,
+        "right": 0.0003663739646544272
+      },
+      "barHandTriangleIntersections": {
+        "left": 122,
+        "right": 200
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.2576882059567541,
+          -0.8110337718415656
+        ],
+        [
+          -0.2883241170019076,
+          -0.8397985048056966
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 336
+    },
+    {
+      "frame": 66,
+      "barCenter": [
+        -0.04404713958501816,
+        0.24810032546520233,
+        0.8524647355079651
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014381498098373413,
+        "upperBack": 0.00029331445693969727,
+        "head": 0.10823220014572144
+      },
+      "verticalShaftToChestMeters": 0.09891128540038296,
+      "wristTargetErrorMeters": {
+        "left": 6.617189440481221e-07,
+        "right": 7.116767130052777e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.517541597808371e-05,
+        "right": 0.0003763136251374484
+      },
+      "barHandTriangleIntersections": {
+        "left": 126,
+        "right": 200
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.2576881901499975,
+          -0.8110337978568525
+        ],
+        [
+          -0.288324060772664,
+          -0.8397984722042611
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 336
+    },
+    {
+      "frame": 67,
+      "barCenter": [
+        -0.04374095797538757,
+        0.24995297193527222,
+        0.8515987992286682
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014520078897476196,
+        "upperBack": 0.00033655762672424316,
+        "head": 0.10848009586334229
+      },
+      "verticalShaftToChestMeters": 0.09802621603011319,
+      "wristTargetErrorMeters": {
+        "left": 5.65459309846469e-07,
+        "right": 8.19428389362545e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.317308078771945e-05,
+        "right": 0.0002510989084363799
+      },
+      "barHandTriangleIntersections": {
+        "left": 126,
+        "right": 197
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.25768813145094815,
+          -0.8110335765622597
+        ],
+        [
+          -0.28832402973543875,
+          -0.8397984547509673
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 336
+    },
+    {
+      "frame": 68,
+      "barCenter": [
+        -0.04353824257850647,
+        0.2516949772834778,
+        0.8508107662200928
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014729470014572144,
+        "upperBack": 0.00021854043006896973,
+        "head": 0.10847491025924683
+      },
+      "verticalShaftToChestMeters": 0.09739255905150601,
+      "wristTargetErrorMeters": {
+        "left": 3.384893146634265e-07,
+        "right": 8.146725256941703e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.229404229190651e-05,
+        "right": 5.429428744310044e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 197
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.2576880376806575,
+          -0.8110331586711315
+        ],
+        [
+          -0.2883240072602066,
+          -0.8397983309313737
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 336
+    },
+    {
+      "frame": 69,
+      "barCenter": [
+        -0.0433230996131897,
+        0.25256168842315674,
+        0.8504417538642883
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01482728123664856,
+        "upperBack": 0.00012195110321044922,
+        "head": 0.10832840204238892
+      },
+      "verticalShaftToChestMeters": 0.09714615345000455,
+      "wristTargetErrorMeters": {
+        "left": 5.543552409928523e-07,
+        "right": 8.688795409866125e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 8.089044337958144e-05,
+        "right": 6.126538932413501e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 194
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.2576881177846898,
+          -0.8110333687692716
+        ],
+        [
+          -0.28832405328092,
+          -0.8397984099651569
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 70,
+      "barCenter": [
+        -0.0430058017373085,
+        0.2526226043701172,
+        0.8504698872566223
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014812380075454712,
+        "upperBack": 0.00010776519775390625,
+        "head": 0.10818308591842651
+      },
+      "verticalShaftToChestMeters": 0.09720987081526944,
+      "wristTargetErrorMeters": {
+        "left": 4.702727150338739e-07,
+        "right": 7.133906604996815e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.705882428358282e-05,
+        "right": 0.00017011280303253808
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.2576880417146735,
+          -0.8110333253006908
+        ],
+        [
+          -0.28832390945590003,
+          -0.8397983783516436
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 71,
+      "barCenter": [
+        -0.04266054928302765,
+        0.2526313066482544,
+        0.8506669998168945
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014752864837646484,
+        "upperBack": 0.0001773238182067871,
+        "head": 0.10816740989685059
+      },
+      "verticalShaftToChestMeters": 0.09732699394225308,
+      "wristTargetErrorMeters": {
+        "left": 3.488272401904948e-07,
+        "right": 9.083599242048366e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.252862227860672e-05,
+        "right": 0.00011609631237338193
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.25768799552930655,
+          -0.8110329591108291
+        ],
+        [
+          -0.28832395852270704,
+          -0.8397983585931978
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 72,
+      "barCenter": [
+        -0.04237207770347595,
+        0.2521267533302307,
+        0.8512466549873352
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014750540256500244,
+        "upperBack": 0.0002792477607727051,
+        "head": 0.10828280448913574
+      },
+      "verticalShaftToChestMeters": 0.09778416156768033,
+      "wristTargetErrorMeters": {
+        "left": 3.488272401904948e-07,
+        "right": 8.264437093652515e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010593358030721277,
+        "right": 4.6449255954256544e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 125,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.2576878275825174,
+          -0.8110326153138725
+        ],
+        [
+          -0.2883239856082431,
+          -0.8397985245641424
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 73,
+      "barCenter": [
+        -0.04210321605205536,
+        0.25122809410095215,
+        0.8519831895828247
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007277843542397022
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014706850051879883,
+        "upperBack": 0.00042003393173217773,
+        "head": 0.10848647356033325
+      },
+      "verticalShaftToChestMeters": 0.09835010766982266,
+      "wristTargetErrorMeters": {
+        "left": 5.280984981855556e-07,
+        "right": 8.514550106025728e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.4517334425458266e-05,
+        "right": 3.076788142869144e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 125,
+        "right": 199
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.25768790595768565,
+          -0.8110327154233311
+        ],
+        [
+          -0.28832403492203074,
+          -0.8397983668258836
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 332
+    },
+    {
+      "frame": 74,
+      "barCenter": [
+        -0.04179267957806587,
+        0.25067463517189026,
+        0.8525112271308899
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015283352695405483,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014749467372894287,
+        "upperBack": 0.0004048347473144531,
+        "head": 0.10851126909255981
+      },
+      "verticalShaftToChestMeters": 0.0988671183586044,
+      "wristTargetErrorMeters": {
+        "left": 3.885747435809761e-07,
+        "right": 9.109229871975139e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.5413558598729536e-05,
+        "right": 0.00010925891445329877
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 200
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.2576878703101564,
+          -0.8110327071906454
+        ],
+        [
+          -0.288324069416984,
+          -0.8397983658379613
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 332
+    },
+    {
+      "frame": 75,
+      "barCenter": [
+        -0.04140456020832062,
+        0.2504720389842987,
+        0.8529657125473022
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014787286520004272,
+        "upperBack": 0.00033023953437805176,
+        "head": 0.10842865705490112
+      },
+      "verticalShaftToChestMeters": 0.09937685728072354,
+      "wristTargetErrorMeters": {
+        "left": 4.851466594964178e-07,
+        "right": 8.178009232289937e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001227466978736859,
+        "right": 0.0001575816457236763
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.2576879718191716,
+          -0.8110328833701202
+        ],
+        [
+          -0.2883240380504513,
+          -0.8397983799981807
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 76,
+      "barCenter": [
+        -0.040921784937381744,
+        0.2504405081272125,
+        0.8536011576652527
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014764845371246338,
+        "upperBack": 0.00029224157333374023,
+        "head": 0.10835742950439453
+      },
+      "verticalShaftToChestMeters": 0.1000342965125961,
+      "wristTargetErrorMeters": {
+        "left": 3.125693941623424e-07,
+        "right": 9.098254157587139e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001387652903572338,
+        "right": 6.57011785855123e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.25768795625939556,
+          -0.811032926838701
+        ],
+        [
+          -0.2883239800923437,
+          -0.839798329614144
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 77,
+      "barCenter": [
+        -0.04037722945213318,
+        0.25039294362068176,
+        0.8546504974365234
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014731764793395996,
+        "upperBack": 0.00028124451637268066,
+        "head": 0.10831248760223389
+      },
+      "verticalShaftToChestMeters": 0.10107004642485806,
+      "wristTargetErrorMeters": {
+        "left": 4.626564591008432e-07,
+        "right": 8.450416850303307e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 9.955805436763498e-05,
+        "right": 7.502341767058433e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 123,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.2576880051615488,
+          -0.8110331059819427
+        ],
+        [
+          -0.2883239491374453,
+          -0.8397983977807819
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 78,
+      "barCenter": [
+        -0.03983016684651375,
+        0.25001513957977295,
+        0.8563107252120972
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01468724012374878,
+        "upperBack": 0.00024300813674926758,
+        "head": 0.10821747779846191
+      },
+      "verticalShaftToChestMeters": 0.10273379087447354,
+      "wristTargetErrorMeters": {
+        "left": 3.650024149988857e-07,
+        "right": 9.481870096882006e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.552100037134548e-05,
+        "right": 0.00026329049486411085
+      },
+      "barHandTriangleIntersections": {
+        "left": 125,
+        "right": 200
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.25768793403114404,
+          -0.8110330131172475
+        ],
+        [
+          -0.2883239683196031,
+          -0.839798179449956
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 326
+    },
+    {
+      "frame": 79,
+      "barCenter": [
+        -0.03939540684223175,
+        0.24894919991493225,
+        0.8586554527282715
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014681756496429443,
+        "upperBack": 0.00012254714965820312,
+        "head": 0.1080215573310852
+      },
+      "verticalShaftToChestMeters": 0.10516738891600796,
+      "wristTargetErrorMeters": {
+        "left": 4.86061168619993e-07,
+        "right": 7.828429661133109e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.851856256591312e-05,
+        "right": 0.00024681824668579787
+      },
+      "barHandTriangleIntersections": {
+        "left": 127,
+        "right": 201
+      },
+      "barOtherBodyTriangleIntersections": 5,
+      "soleCenterXYMeters": [
+        [
+          0.257687957164991,
+          -0.8110328557082961
+        ],
+        [
+          -0.28832397383550257,
+          -0.8397980408115282
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 320
+    },
+    {
+      "frame": 80,
+      "barCenter": [
+        -0.039167992770671844,
+        0.2469874918460846,
+        0.8617046475410461
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014729321002960205,
+        "upperBack": -0.00013959407806396484,
+        "head": 0.10766208171844482
+      },
+      "verticalShaftToChestMeters": 0.10842567682265469,
+      "wristTargetErrorMeters": {
+        "left": 7.208220137624636e-07,
+        "right": 8.996402530743826e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.052543119505229e-05,
+        "right": 9.752994357837413e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 128,
+        "right": 196
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.25768794926161265,
+          -0.8110329465971468
+        ],
+        [
+          -0.2883240023205952,
+          -0.8397984649594976
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 318
+    },
+    {
+      "frame": 81,
+      "barCenter": [
+        -0.03910844027996063,
+        0.2441110759973526,
+        0.8653860092163086
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014874279499053955,
+        "upperBack": -0.0005674362182617188,
+        "head": 0.10714316368103027
+      },
+      "verticalShaftToChestMeters": 0.11247134208678433,
+      "wristTargetErrorMeters": {
+        "left": 4.6743116204017766e-07,
+        "right": 9.615579727233456e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.733251873219365e-05,
+        "right": 0.00012246225390571096
+      },
+      "barHandTriangleIntersections": {
+        "left": 128,
+        "right": 200
+      },
+      "barOtherBodyTriangleIntersections": 4,
+      "soleCenterXYMeters": [
+        [
+          0.2576879314790115,
+          -0.811032749012689
+        ],
+        [
+          -0.2883240313819759,
+          -0.8397984784611022
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 316
+    },
+    {
+      "frame": 82,
+      "barCenter": [
+        -0.039181239902973175,
+        0.24048013985157013,
+        0.8696873784065247
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015139251947402954,
+        "upperBack": -0.001132190227508545,
+        "head": 0.10651552677154541
+      },
+      "verticalShaftToChestMeters": 0.11727774143218228,
+      "wristTargetErrorMeters": {
+        "left": 4.969040155569632e-07,
+        "right": 9.225491697886054e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.415618094614303e-05,
+        "right": 8.650963575183857e-07
+      },
+      "barHandTriangleIntersections": {
+        "left": 127,
+        "right": 203
+      },
+      "barOtherBodyTriangleIntersections": 3,
+      "soleCenterXYMeters": [
+        [
+          0.25768792859757145,
+          -0.8110328102638709
+        ],
+        [
+          -0.2883240102239735,
+          -0.8397984475062038
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 314
+    },
+    {
+      "frame": 83,
+      "barCenter": [
+        -0.03925403952598572,
+        0.23678284883499146,
+        0.8749297261238098
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015471071004867554,
+        "upperBack": -0.0016666948795318604,
+        "head": 0.10596632957458496
+      },
+      "verticalShaftToChestMeters": 0.12302887439727017,
+      "wristTargetErrorMeters": {
+        "left": 4.908343878984631e-07,
+        "right": 7.10896279923711e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.151477527647318e-05,
+        "right": 0.00011688537297037047
+      },
+      "barHandTriangleIntersections": {
+        "left": 125,
+        "right": 205
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.2576877942401401,
+          -0.8110320880926775
+        ],
+        [
+          -0.2883240109649152,
+          -0.8397984214909169
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 313
+    },
+    {
+      "frame": 84,
+      "barCenter": [
+        -0.039049237966537476,
+        0.23367755115032196,
+        0.8814575672149658
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015681862831115723,
+        "upperBack": -0.001991868019104004,
+        "head": 0.1056482195854187
+      },
+      "verticalShaftToChestMeters": 0.1298601627349777,
+      "wristTargetErrorMeters": {
+        "left": 5.16191365590357e-07,
+        "right": 8.301966355552744e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 9.951615945214508e-05,
+        "right": 0.0001623086984588358
+      },
+      "barHandTriangleIntersections": {
+        "left": 127,
+        "right": 211
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.257687726155829,
+          -0.8110319738229994
+        ],
+        [
+          -0.28832394444481446,
+          -0.839798198549787
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 312
+    },
+    {
+      "frame": 85,
+      "barCenter": [
+        -0.0385025292634964,
+        0.23117512464523315,
+        0.8893771171569824
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01574280858039856,
+        "upperBack": -0.00211942195892334,
+        "head": 0.10553407669067383
+      },
+      "verticalShaftToChestMeters": 0.13786369562148282,
+      "wristTargetErrorMeters": {
+        "left": 4.541799621024183e-07,
+        "right": 1.078662936142317e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.5699959896783326e-05,
+        "right": 2.326749373404366e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 128,
+        "right": 209
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768768507472717,
+          -0.8110314314536626
+        ],
+        [
+          -0.28832400281455633,
+          -0.8397983256624548
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 310
+    },
+    {
+      "frame": 86,
+      "barCenter": [
+        -0.03767287731170654,
+        0.22913147509098053,
+        0.8987127542495728
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015651345252990723,
+        "upperBack": -0.0020741820335388184,
+        "head": 0.10558032989501953
+      },
+      "verticalShaftToChestMeters": 0.14708626270293423,
+      "wristTargetErrorMeters": {
+        "left": 4.935412157082318e-07,
+        "right": 7.84542952840816e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.6264238214594605e-05,
+        "right": 3.278502433359462e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 126,
+        "right": 207
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768761065124807,
+          -0.8110318394655681
+        ],
+        [
+          -0.2883238844285354,
+          -0.8397983737413396
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 308
+    },
+    {
+      "frame": 87,
+      "barCenter": [
+        -0.03644901514053345,
+        0.22742986679077148,
+        0.9093993306159973
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015513092279434204,
+        "upperBack": -0.0019060373306274414,
+        "head": 0.10573548078536987
+      },
+      "verticalShaftToChestMeters": 0.15754503011702725,
+      "wristTargetErrorMeters": {
+        "left": 4.65765583756202e-07,
+        "right": 9.748594304201677e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.5218004532254835e-05,
+        "right": 5.25907429247581e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 126,
+        "right": 198
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.25768768820314775,
+          -0.8110319583455502
+        ],
+        [
+          -0.28832407139282856,
+          -0.8397983210521508
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 302
+    },
+    {
+      "frame": 88,
+      "barCenter": [
+        -0.034766338765621185,
+        0.22588661313056946,
+        0.9213489294052124
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01537969708442688,
+        "upperBack": -0.0016824007034301758,
+        "head": 0.10592043399810791
+      },
+      "verticalShaftToChestMeters": 0.16925054788588711,
+      "wristTargetErrorMeters": {
+        "left": 4.3926843920301425e-07,
+        "right": 9.329602624475079e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.1112100236724057e-05,
+        "right": 6.591006163216007e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 125,
+        "right": 192
+      },
+      "barOtherBodyTriangleIntersections": 2,
+      "soleCenterXYMeters": [
+        [
+          0.2576876767597146,
+          -0.8110320607601609
+        ],
+        [
+          -0.2883240895047372,
+          -0.8397984060134677
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 303
+    },
+    {
+      "frame": 89,
+      "barCenter": [
+        -0.03291703760623932,
+        0.22402319312095642,
+        0.9344717264175415
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015269368886947632,
+        "upperBack": -0.0014817416667938232,
+        "head": 0.10604780912399292
+      },
+      "verticalShaftToChestMeters": 0.18221753835677335,
+      "wristTargetErrorMeters": {
+        "left": 5.033417270795862e-07,
+        "right": 9.647854600094942e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.5610808623946656e-05,
+        "right": 5.000387368882947e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 118,
+        "right": 195
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768773414153423,
+          -0.8110319234389627
+        ],
+        [
+          -0.288324102924015,
+          -0.8397983292848366
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 90,
+      "barCenter": [
+        -0.03121786378324032,
+        0.22144733369350433,
+        0.9486124515533447
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015193045139312744,
+        "upperBack": -0.0013628005981445312,
+        "head": 0.10605490207672119
+      },
+      "verticalShaftToChestMeters": 0.19634860754012295,
+      "wristTargetErrorMeters": {
+        "left": 4.853754483134249e-07,
+        "right": 8.84707427549207e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.6312927652960214e-05,
+        "right": 6.526787548375226e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 116,
+        "right": 197
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576877721765423,
+          -0.811032132219873
+        ],
+        [
+          -0.28832393308370813,
+          -0.8397982324684522
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 91,
+      "barCenter": [
+        -0.02972714602947235,
+        0.21840617060661316,
+        0.9633573293685913
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015224844217300415,
+        "upperBack": -0.0013641119003295898,
+        "head": 0.10591769218444824
+      },
+      "verticalShaftToChestMeters": 0.21124958992003628,
+      "wristTargetErrorMeters": {
+        "left": 4.86061168619993e-07,
+        "right": 8.821940490970424e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 2.0338058830764866e-05,
+        "right": 0.00016845479610501889
+      },
+      "barHandTriangleIntersections": {
+        "left": 103,
+        "right": 191
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576878851289907,
+          -0.8110325142164916
+        ],
+        [
+          -0.28832408456512576,
+          -0.8397983704482653
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 92,
+      "barCenter": [
+        -0.02844707854092121,
+        0.21524640917778015,
+        0.9782851338386536
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015276581048965454,
+        "upperBack": -0.0014078915119171143,
+        "head": 0.10572558641433716
+      },
+      "verticalShaftToChestMeters": 0.22632980346678921,
+      "wristTargetErrorMeters": {
+        "left": 2.669762502188819e-07,
+        "right": 9.172387955494162e-07
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00018049271087389532,
+        "right": 9.745271003656387e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 100,
+        "right": 191
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576877231097353,
+          -0.8110322794202942
+        ],
+        [
+          -0.2883239478202156,
+          -0.8397982630940432
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 93,
+      "barCenter": [
+        -0.027413800358772278,
+        0.21207325160503387,
+        0.993205726146698
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015311628580093384,
+        "upperBack": -0.0014893710613250732,
+        "head": 0.10548144578933716
+      },
+      "verticalShaftToChestMeters": 0.24139916896819302,
+      "wristTargetErrorMeters": {
+        "left": 2.4620758953479386e-07,
+        "right": 1.019396267919962e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00022039988586980246,
+        "right": 0.00013491100470112635
+      },
+      "barHandTriangleIntersections": {
+        "left": 100,
+        "right": 193
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768764456991333,
+          -0.8110318236588114
+        ],
+        [
+          -0.2883238695273742,
+          -0.8397983678138059
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 94,
+      "barCenter": [
+        -0.02662087418138981,
+        0.20888294279575348,
+        1.0080053806304932
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015240728855133057,
+        "upperBack": -0.0015041828155517578,
+        "head": 0.10528916120529175
+      },
+      "verticalShaftToChestMeters": 0.2562385797500534,
+      "wristTargetErrorMeters": {
+        "left": 3.21326533747432e-07,
+        "right": 1.2146960112418387e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00017433168671801037,
+        "right": 0.00014929160395829762
+      },
+      "barHandTriangleIntersections": {
+        "left": 102,
+        "right": 187
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.257687887845777,
+          -0.8110325557092277
+        ],
+        [
+          -0.2883240953499441,
+          -0.839798600963466
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 95,
+      "barCenter": [
+        -0.025857552886009216,
+        0.20547717809677124,
+        1.0226441621780396
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01515910029411316,
+        "upperBack": -0.0014101266860961914,
+        "head": 0.10520279407501221
+      },
+      "verticalShaftToChestMeters": 0.27084881067275246,
+      "wristTargetErrorMeters": {
+        "left": 4.1962050915744076e-07,
+        "right": 1.054934860493413e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001432046144759034,
+        "right": 5.691298436758495e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 101,
+        "right": 181
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768776789554576,
+          -0.8110321062045861
+        ],
+        [
+          -0.2883240391207005,
+          -0.8397981731931149
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 96,
+      "barCenter": [
+        -0.024905206635594368,
+        0.20175358653068542,
+        1.0370432138442993
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015277249040082097,
+        0.0007271739887073636
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015075355768203735,
+        "upperBack": -0.0011628568172454834,
+        "head": 0.10526168346405029
+      },
+      "verticalShaftToChestMeters": 0.2851541638374253,
+      "wristTargetErrorMeters": {
+        "left": 4.915124923727108e-07,
+        "right": 1.0770148634667785e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.075955857314097e-05,
+        "right": 3.594119955958701e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 101,
+        "right": 177
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768774912502224,
+          -0.8110318309035749
+        ],
+        [
+          -0.2883240816836858,
+          -0.8397982749491106
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 298
+    },
+    {
+      "frame": 97,
+      "barCenter": [
+        -0.0237179696559906,
+        0.1981881558895111,
+        1.0508912801742554
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015081346035003662,
+        "upperBack": -0.0009132921695709229,
+        "head": 0.10534042119979858
+      },
+      "verticalShaftToChestMeters": 0.29894918203353127,
+      "wristTargetErrorMeters": {
+        "left": 2.0701354726329154e-07,
+        "right": 1.265107707786031e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.11069829932392e-05,
+        "right": 0.000207495206660184
+      },
+      "barHandTriangleIntersections": {
+        "left": 100,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576875609258262,
+          -0.8110312565914175
+        ],
+        [
+          -0.2883239297906338,
+          -0.8397983981100894
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 302
+    },
+    {
+      "frame": 98,
+      "barCenter": [
+        -0.0222927276045084,
+        0.1952444612979889,
+        1.0638705492019653
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015060514211654663,
+        "upperBack": -0.0006704330444335938,
+        "head": 0.10544615983963013
+      },
+      "verticalShaftToChestMeters": 0.3118537068366929,
+      "wristTargetErrorMeters": {
+        "left": 3.40125328615705e-07,
+        "right": 1.15038508567922e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.317470671210029e-05,
+        "right": 3.4099785117197925e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 97,
+        "right": 149
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768752659552663,
+          -0.8110313906195414
+        ],
+        [
+          -0.28832400882441694,
+          -0.8397984205029946
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 99,
+      "barCenter": [
+        -0.020624667406082153,
+        0.19275811314582825,
+        1.0758692026138306
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014960378408432007,
+        "upperBack": -0.0004374384880065918,
+        "head": 0.10557359457015991
+      },
+      "verticalShaftToChestMeters": 0.32372635602950295,
+      "wristTargetErrorMeters": {
+        "left": 4.0672254752982203e-07,
+        "right": 1.2058897618165726e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 6.32641390339167e-05,
+        "right": 0.00023393816366599172
+      },
+      "barHandTriangleIntersections": {
+        "left": 95,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768769750608267,
+          -0.8110320337569517
+        ],
+        [
+          -0.28832407205144345,
+          -0.839798495914396
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 100,
+      "barCenter": [
+        -0.018725506961345673,
+        0.19044257700443268,
+        1.086841106414795
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014843195676803589,
+        "upperBack": -0.00028821825981140137,
+        "head": 0.10564464330673218
+      },
+      "verticalShaftToChestMeters": 0.33460533618926247,
+      "wristTargetErrorMeters": {
+        "left": 2.682209014892578e-07,
+        "right": 1.24181310236458e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 8.799276325930153e-05,
+        "right": 0.00010767725137387531
+      },
+      "barHandTriangleIntersections": {
+        "left": 95,
+        "right": 151
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576877154533376,
+          -0.8110316445155697
+        ],
+        [
+          -0.2883240431547165,
+          -0.8397982963540936
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 101,
+      "barCenter": [
+        -0.016674816608428955,
+        0.18815042078495026,
+        1.0967974662780762
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014710098505020142,
+        "upperBack": -0.00014027953147888184,
+        "head": 0.10574299097061157
+      },
+      "verticalShaftToChestMeters": 0.34447079896926125,
+      "wristTargetErrorMeters": {
+        "left": 1.7120130796843852e-07,
+        "right": 1.338120956459263e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.095578397556032e-05,
+        "right": 6.701283368546959e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576878212433494,
+          -0.811032507630343
+        ],
+        [
+          -0.28832400808347525,
+          -0.8397982136979287
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 102,
+      "barCenter": [
+        -0.01456554513424635,
+        0.18577764928340912,
+        1.1057641506195068
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01466912031173706,
+        "upperBack": -5.924701690673828e-05,
+        "head": 0.10582107305526733
+      },
+      "verticalShaftToChestMeters": 0.3534246683120652,
+      "wristTargetErrorMeters": {
+        "left": 2.938968378799561e-07,
+        "right": 1.4727293372876449e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 9.772189864542397e-06,
+        "right": 3.900989825160982e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576878360621837,
+          -0.8110324292551747
+        ],
+        [
+          -0.2883239677433151,
+          -0.8397982663871175
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    },
+    {
+      "frame": 103,
+      "barCenter": [
+        -0.01247626543045044,
+        0.1832549273967743,
+        1.113765835762024
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014633923768997192,
+        "upperBack": 4.0531158447265625e-05,
+        "head": 0.10594344139099121
+      },
+      "verticalShaftToChestMeters": 0.36140227317809304,
+      "wristTargetErrorMeters": {
+        "left": 2.7476383618393204e-07,
+        "right": 1.4284144617918543e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 4.801811319588706e-05,
+        "right": 8.587042988522815e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 159
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576878983012879,
+          -0.811032552086846
+        ],
+        [
+          -0.28832403418108904,
+          -0.8397981850481824
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 308
+    },
+    {
+      "frame": 104,
+      "barCenter": [
+        -0.010509937070310116,
+        0.1805134415626526,
+        1.1208136081695557
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01456904411315918,
+        "upperBack": 0.0001226961612701416,
+        "head": 0.10606247186660767
+      },
+      "verticalShaftToChestMeters": 0.3684155344962998,
+      "wristTargetErrorMeters": {
+        "left": 2.2152168672261396e-07,
+        "right": 1.512376102473438e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00016091511102990334,
+        "right": 2.8840731865790656e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 162
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768799972797624,
+          -0.8110328899562688
+        ],
+        [
+          -0.28832398651383856,
+          -0.8397984507992782
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 316
+    },
+    {
+      "frame": 105,
+      "barCenter": [
+        -0.008881419897079468,
+        0.17745205760002136,
+        1.1268645524978638
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014480113983154297,
+        "upperBack": 0.00015544891357421875,
+        "head": 0.10611426830291748
+      },
+      "verticalShaftToChestMeters": 0.3744677305221482,
+      "wristTargetErrorMeters": {
+        "left": 2.7677678497145637e-07,
+        "right": 1.5046483947472975e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010440995965284826,
+        "right": 9.648693442607277e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 84,
+        "right": 145
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768791237918054,
+          -0.8110328389136172
+        ],
+        [
+          -0.2883239762229814,
+          -0.8397984168806129
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 318
+    },
+    {
+      "frame": 106,
+      "barCenter": [
+        -0.007774884346872568,
+        0.17404675483703613,
+        1.1318861246109009
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01439705491065979,
+        "upperBack": 0.00014284253120422363,
+        "head": 0.10608071088790894
+      },
+      "verticalShaftToChestMeters": 0.3795424103736802,
+      "wristTargetErrorMeters": {
+        "left": 4.150983177776372e-07,
+        "right": 1.4170996460877348e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.9102799891562e-05,
+        "right": 0.00011212414933316726
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 147
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576879412759075,
+          -0.8110326245344804
+        ],
+        [
+          -0.28832417957031925,
+          -0.8397983714361876
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 326
+    },
+    {
+      "frame": 107,
+      "barCenter": [
+        -0.007139846682548523,
+        0.17061442136764526,
+        1.13594651222229
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01449573040008545,
+        "upperBack": 6.633996963500977e-05,
+        "head": 0.10598117113113403
+      },
+      "verticalShaftToChestMeters": 0.3837537765502854,
+      "wristTargetErrorMeters": {
+        "left": 2.7677678497145637e-07,
+        "right": 1.505533568896662e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0003205788001262363,
+        "right": 3.846807836885985e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768781391625906,
+          -0.8110322405620175
+        ],
+        [
+          -0.28832406027870283,
+          -0.8397984498113559
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 332
+    },
+    {
+      "frame": 108,
+      "barCenter": [
+        -0.006861264351755381,
+        0.16748014092445374,
+        1.139158010482788
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014746427536010742,
+        "upperBack": -3.3855438232421875e-05,
+        "head": 0.10589313507080078
+      },
+      "verticalShaftToChestMeters": 0.38717848062514504,
+      "wristTargetErrorMeters": {
+        "left": 5.075152625419617e-07,
+        "right": 1.4631240672213094e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.4308624638631925e-06,
+        "right": 4.0208770394005444e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 87,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576876568366151,
+          -0.8110317992900616
+        ],
+        [
+          -0.28832406661787086,
+          -0.8397983826326402
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 109,
+      "barCenter": [
+        -0.006800517439842224,
+        0.1646607369184494,
+        1.1417139768600464
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015064746141433716,
+        "upperBack": -0.00013846158981323242,
+        "head": 0.1058841347694397
+      },
+      "verticalShaftToChestMeters": 0.3899615406989976,
+      "wristTargetErrorMeters": {
+        "left": 3.240788455446295e-07,
+        "right": 1.595537964282105e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00025189413118054116,
+        "right": 1.2451760220051969e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 82,
+        "right": 162
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576874441863424,
+          -0.8110308624104242
+        ],
+        [
+          -0.2883240535279005,
+          -0.8397982617768135
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 350
+    },
+    {
+      "frame": 110,
+      "barCenter": [
+        -0.007220852188766003,
+        0.16215302050113678,
+        1.1438051462173462
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015366613864898682,
+        "upperBack": -0.00022038817405700684,
+        "head": 0.10594314336776733
+      },
+      "verticalShaftToChestMeters": 0.3922500610351487,
+      "wristTargetErrorMeters": {
+        "left": 3.65306457046606e-07,
+        "right": 1.568236603370055e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00045606293599967547,
+        "right": 6.565164942183392e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576874718481664,
+          -0.8110305034653258
+        ],
+        [
+          -0.2883241558601843,
+          -0.8397983375175223
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 111,
+      "barCenter": [
+        -0.0082264244556427,
+        0.16018204391002655,
+        1.1455329656600952
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015604346990585327,
+        "upperBack": -0.00025907158851623535,
+        "head": 0.10610067844390869
+      },
+      "verticalShaftToChestMeters": 0.394115805625908,
+      "wristTargetErrorMeters": {
+        "left": 4.300734308261219e-07,
+        "right": 1.6060797537526238e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006316750805319161,
+        "right": 0.00019495435329040106
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 156
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576872702296926,
+          -0.8110297618649941
+        ],
+        [
+          -0.2883240900810252,
+          -0.8397983523363567
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 112,
+      "barCenter": [
+        -0.00948105938732624,
+        0.15898050367832184,
+        1.1469618082046509
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01575586199760437,
+        "upperBack": -0.0002529621124267578,
+        "head": 0.106303870677948
+      },
+      "verticalShaftToChestMeters": 0.3956198096275254,
+      "wristTargetErrorMeters": {
+        "left": 3.500980175873855e-07,
+        "right": 1.6184060552579718e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0008305565390315933,
+        "right": 5.544981581141924e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576869558234241,
+          -0.811029006104443
+        ],
+        [
+          -0.2883239650265288,
+          -0.8397983454209006
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 113,
+      "barCenter": [
+        -0.010836467146873474,
+        0.15858322381973267,
+        1.1480942964553833
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01570233702659607,
+        "upperBack": -0.00011113286018371582,
+        "head": 0.10663390159606934
+      },
+      "verticalShaftToChestMeters": 0.3966555595397874,
+      "wristTargetErrorMeters": {
+        "left": 3.885747435809761e-07,
+        "right": 1.685676365506032e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0009051633443386189,
+        "right": 6.534146714300137e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 147
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768705807338105,
+          -0.8110291704288504
+        ],
+        [
+          -0.2883241070403579,
+          -0.8397984168806129
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 114,
+      "barCenter": [
+        -0.012209001928567886,
+        0.15922226011753082,
+        1.1489325761795044
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01551714539527893,
+        "upperBack": 3.5822391510009766e-05,
+        "head": 0.10689675807952881
+      },
+      "verticalShaftToChestMeters": 0.3973513841628953,
+      "wristTargetErrorMeters": {
+        "left": 3.01357335092972e-07,
+        "right": 1.429657507354441e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0008301101984738071,
+        "right": 0.00028535121942483213
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 147
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576870626836851,
+          -0.8110287943597656
+        ],
+        [
+          -0.2883239805863049,
+          -0.8397984507992782
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 115,
+      "barCenter": [
+        -0.013585716485977173,
+        0.1606215238571167,
+        1.149533748626709
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015256017446517944,
+        "upperBack": 0.00016602873802185059,
+        "head": 0.10709673166275024
+      },
+      "verticalShaftToChestMeters": 0.3978246450424119,
+      "wristTargetErrorMeters": {
+        "left": 2.4027400458748785e-07,
+        "right": 1.6617300342858611e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006100966226137879,
+        "right": 0.0004463744924111078
+      },
+      "barHandTriangleIntersections": {
+        "left": 76,
+        "right": 150
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576871434463322,
+          -0.8110294342041016
+        ],
+        [
+          -0.28832408423581835,
+          -0.8397984705577239
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 354
+    },
+    {
+      "frame": 116,
+      "barCenter": [
+        -0.014936245046555996,
+        0.16212914884090424,
+        1.1499731540679932
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015001863241195679,
+        "upperBack": 0.0002352297306060791,
+        "head": 0.10722410678863525
+      },
+      "verticalShaftToChestMeters": 0.3981883525848313,
+      "wristTargetErrorMeters": {
+        "left": 6.563280685408485e-07,
+        "right": 1.6129775683209584e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006123490057644825,
+        "right": 0.0004910237584915891
+      },
+      "barHandTriangleIntersections": {
+        "left": 76,
+        "right": 152
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576873633413684,
+          -0.8110302634002096
+        ],
+        [
+          -0.28832402800657475,
+          -0.8397983338951406
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 358
+    },
+    {
+      "frame": 117,
+      "barCenter": [
+        -0.01608985662460327,
+        0.1635923981666565,
+        1.15034019947052
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015275722835212946,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014862924814224243,
+        "upperBack": 0.00023111701011657715,
+        "head": 0.10731756687164307
+      },
+      "verticalShaftToChestMeters": 0.398557305335991,
+      "wristTargetErrorMeters": {
+        "left": 1.744136200952474e-07,
+        "right": 1.6932991417339493e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006843526306496515,
+        "right": 8.609517494609364e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 147
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768741224352165,
+          -0.8110308778878733
+        ],
+        [
+          -0.28832404899992337,
+          -0.839798600963466
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 354
+    },
+    {
+      "frame": 118,
+      "barCenter": [
+        -0.0169008057564497,
+        0.164986252784729,
+        1.15070378780365
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014871150255203247,
+        "upperBack": 0.0002657473087310791,
+        "head": 0.10747313499450684
+      },
+      "verticalShaftToChestMeters": 0.3988748192787095,
+      "wristTargetErrorMeters": {
+        "left": 4.6361533361983434e-07,
+        "right": 1.6548341646643663e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0007119672453983674,
+        "right": 1.835940973940811e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.257687751594828,
+          -0.8110317489060249
+        ],
+        [
+          -0.2883240941973681,
+          -0.8397983875722517
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 119,
+      "barCenter": [
+        -0.017463654279708862,
+        0.1662975251674652,
+        1.151034951210022
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014838814735412598,
+        "upperBack": 0.0003451704978942871,
+        "head": 0.10764366388320923
+      },
+      "verticalShaftToChestMeters": 0.39912104606627663,
+      "wristTargetErrorMeters": {
+        "left": 3.8743019104003906e-07,
+        "right": 1.7714215638296104e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0007120691409913758,
+        "right": 4.075509454016385e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768774640823594,
+          -0.8110320801892992
+        ],
+        [
+          -0.2883240156575461,
+          -0.8397984498113559
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 352
+    },
+    {
+      "frame": 120,
+      "barCenter": [
+        -0.017913689836859703,
+        0.16751046478748322,
+        1.1512807607650757
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014742523431777954,
+        "upperBack": 0.0004436671733856201,
+        "head": 0.10775959491729736
+      },
+      "verticalShaftToChestMeters": 0.3992477655410691,
+      "wristTargetErrorMeters": {
+        "left": 2.6656007498500226e-07,
+        "right": 1.770669314564818e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0006397287761545686,
+        "right": 3.535474624001382e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 154
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576879220114228,
+          -0.8110328247533978
+        ],
+        [
+          -0.2883240451305611,
+          -0.8397985492621997
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 358
+    },
+    {
+      "frame": 121,
+      "barCenter": [
+        -0.018308788537979126,
+        0.16858717799186707,
+        1.1513898372650146
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01459851861000061,
+        "upperBack": 0.0005581080913543701,
+        "head": 0.10784506797790527
+      },
+      "verticalShaftToChestMeters": 0.3992426991462632,
+      "wristTargetErrorMeters": {
+        "left": 3.591767189858541e-07,
+        "right": 1.7388448422053509e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.000557139582622157,
+        "right": 1.4215557266919823e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768801043046774,
+          -0.8110330210206258
+        ],
+        [
+          -0.28832408892844924,
+          -0.8397983019523199
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 351
+    },
+    {
+      "frame": 122,
+      "barCenter": [
+        -0.01865427754819393,
+        0.16950345039367676,
+        1.151403784751892
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014507859945297241,
+        "upperBack": 0.0006228983402252197,
+        "head": 0.10789859294891357
+      },
+      "verticalShaftToChestMeters": 0.39919507503508767,
+      "wristTargetErrorMeters": {
+        "left": 3.240788455446295e-07,
+        "right": 1.6599251496723318e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00044409427847369627,
+        "right": 2.4297882292060105e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768804229096154,
+          -0.8110330993957942
+        ],
+        [
+          -0.28832409436202183,
+          -0.8397983869136367
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 351
+    },
+    {
+      "frame": 123,
+      "barCenter": [
+        -0.01882268488407135,
+        0.17031174898147583,
+        1.151405692100525
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014506369829177856,
+        "upperBack": 0.0005845129489898682,
+        "head": 0.10789185762405396
+      },
+      "verticalShaftToChestMeters": 0.3992438912391587,
+      "wristTargetErrorMeters": {
+        "left": 3.591767189858541e-07,
+        "right": 1.7772406998092776e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0003688770103394568,
+        "right": 6.118599574939966e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 78,
+        "right": 162
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.257687913861064,
+          -0.8110329004941066
+        ],
+        [
+          -0.28832398676081916,
+          -0.839798462983653
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 351
+    },
+    {
+      "frame": 124,
+      "barCenter": [
+        -0.018838031217455864,
+        0.17106805741786957,
+        1.1512932777404785
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01455467939376831,
+        "upperBack": 0.00045627355575561523,
+        "head": 0.10782289505004883
+      },
+      "verticalShaftToChestMeters": 0.39926654100417336,
+      "wristTargetErrorMeters": {
+        "left": 3.29514509253144e-07,
+        "right": 1.6924465733171325e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0002413236512440707,
+        "right": 1.2707184015631548e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 162
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768764251174187,
+          -0.81103172519589
+        ],
+        [
+          -0.2883240678527737,
+          -0.8397985285158316
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 351
+    },
+    {
+      "frame": 125,
+      "barCenter": [
+        -0.01884022355079651,
+        0.17176571488380432,
+        1.1510632038116455
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014629334211349487,
+        "upperBack": 0.0002582669258117676,
+        "head": 0.10766404867172241
+      },
+      "verticalShaftToChestMeters": 0.39923650026320656,
+      "wristTargetErrorMeters": {
+        "left": 3.500980175873855e-07,
+        "right": 1.6938235859251488e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00017544620740335241,
+        "right": 1.8163223096581e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576875814252137,
+          -0.8110311103789187
+        ],
+        [
+          -0.2883240181273518,
+          -0.8397984326873695
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 351
+    },
+    {
+      "frame": 126,
+      "barCenter": [
+        -0.01883549988269806,
+        0.1723768562078476,
+        1.1508480310440063
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015278011560440063,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014766812324523926,
+        "upperBack": 4.360079765319824e-05,
+        "head": 0.10746109485626221
+      },
+      "verticalShaftToChestMeters": 0.39924085140227517,
+      "wristTargetErrorMeters": {
+        "left": 3.2098083538618706e-07,
+        "right": 1.6337001411516364e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00013062176293933934,
+        "right": 2.1677518261299655e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 160
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576874897130945,
+          -0.811030633871068
+        ],
+        [
+          -0.2883240373918365,
+          -0.8397984619957307
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 358
+    },
+    {
+      "frame": 127,
+      "barCenter": [
+        -0.01883077621459961,
+        0.17285162210464478,
+        1.1506669521331787
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007277080439962447
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01488572359085083,
+        "upperBack": -8.574128150939941e-05,
+        "head": 0.10732561349868774
+      },
+      "verticalShaftToChestMeters": 0.39919340610503395,
+      "wristTargetErrorMeters": {
+        "left": 3.29514509253144e-07,
+        "right": 1.738014615991513e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.786647898298978e-05,
+        "right": 2.051226108266968e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768703477488036,
+          -0.8110293910648283
+        ],
+        [
+          -0.2883240628308354,
+          -0.8397982798887221
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 356
+    },
+    {
+      "frame": 128,
+      "barCenter": [
+        -0.018834441900253296,
+        0.17314986884593964,
+        1.1505138874053955
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014971137046813965,
+        "upperBack": -0.00019857287406921387,
+        "head": 0.10722136497497559
+      },
+      "verticalShaftToChestMeters": 0.39914619922637185,
+      "wristTargetErrorMeters": {
+        "left": 4.3213367462158203e-07,
+        "right": 1.7398023032339124e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.479671354689878e-05,
+        "right": 6.791532118374972e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768705634451705,
+          -0.8110291789908436
+        ],
+        [
+          -0.28832406052568343,
+          -0.8397983299434514
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 345
+    },
+    {
+      "frame": 129,
+      "barCenter": [
+        -0.018838107585906982,
+        0.1732926368713379,
+        1.1503925323486328
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007277080439962447
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015038102865219116,
+        "upperBack": -0.00030621886253356934,
+        "head": 0.10713517665863037
+      },
+      "verticalShaftToChestMeters": 0.39911127090453347,
+      "wristTargetErrorMeters": {
+        "left": 2.682209014892578e-07,
+        "right": 1.8313884780113141e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 3.5732703974888924e-05,
+        "right": 8.497826723405377e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576868827995016,
+          -0.8110284051183838
+        ],
+        [
+          -0.2883239694721791,
+          -0.839798187024027
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 345
+    },
+    {
+      "frame": 130,
+      "barCenter": [
+        -0.01865803822875023,
+        0.17333653569221497,
+        1.1503100395202637
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.015003412961959839,
+        "upperBack": -0.0003072023391723633,
+        "head": 0.10717064142227173
+      },
+      "verticalShaftToChestMeters": 0.3989965915679856,
+      "wristTargetErrorMeters": {
+        "left": 2.4027400458748785e-07,
+        "right": 1.8047637822289333e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 5.420011337860589e-05,
+        "right": 0.00010835637243254703
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576869967398723,
+          -0.8110287963356102
+        ],
+        [
+          -0.28832399894519406,
+          -0.8397983599104275
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 342
+    },
+    {
+      "frame": 131,
+      "barCenter": [
+        -0.018249258399009705,
+        0.17341935634613037,
+        1.1502794027328491
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01493886113166809,
+        "upperBack": -0.0002599060535430908,
+        "head": 0.10728824138641357
+      },
+      "verticalShaftToChestMeters": 0.3988690376281663,
+      "wristTargetErrorMeters": {
+        "left": 3.8886035533845093e-07,
+        "right": 1.5733961040720718e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010099699648055335,
+        "right": 8.262818437019225e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576870200383729,
+          -0.8110287452929587
+        ],
+        [
+          -0.28832399063018144,
+          -0.8397984297236026
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 342
+    },
+    {
+      "frame": 132,
+      "barCenter": [
+        -0.017801858484745026,
+        0.17365504801273346,
+        1.1503114700317383
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014833211898803711,
+        "upperBack": -9.28342342376709e-05,
+        "head": 0.10753738880157471
+      },
+      "verticalShaftToChestMeters": 0.39866691827773293,
+      "wristTargetErrorMeters": {
+        "left": 3.819467311494439e-07,
+        "right": 1.7480148192659454e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00012782215169942698,
+        "right": 0.00010559288439516458
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 162
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768692528016,
+          -0.8110289955666052
+        ],
+        [
+          -0.28832398848968316,
+          -0.8397983967928596
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 342
+    },
+    {
+      "frame": 133,
+      "barCenter": [
+        -0.01747773587703705,
+        0.17398107051849365,
+        1.150343418121338
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014689356088638306,
+        "upperBack": 0.00014612078666687012,
+        "head": 0.10784804821014404
+      },
+      "verticalShaftToChestMeters": 0.3984006047248765,
+      "wristTargetErrorMeters": {
+        "left": 3.816559456248789e-07,
+        "right": 1.712337293886645e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00014114233064879862,
+        "right": 0.0001005152718443602
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 158
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576872000872101,
+          -0.8110296624141503
+        ],
+        [
+          -0.2883240119528375,
+          -0.8397984119410015
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 340
+    },
+    {
+      "frame": 134,
+      "barCenter": [
+        -0.017357956618070602,
+        0.174321711063385,
+        1.1503351926803589
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281063970178366,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014529049396514893,
+        "upperBack": 0.00036907196044921875,
+        "head": 0.10810011625289917
+      },
+      "verticalShaftToChestMeters": 0.3981237411498948,
+      "wristTargetErrorMeters": {
+        "left": 3.7814907850174666e-07,
+        "right": 1.5656859322266219e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001471352706048975,
+        "right": 4.2885732658367454e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 158
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768729048209954,
+          -0.8110300197127116
+        ],
+        [
+          -0.288324020926465,
+          -0.839798378680951
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 340
+    },
+    {
+      "frame": 135,
+      "barCenter": [
+        -0.01733715832233429,
+        0.17472483217716217,
+        1.1502776145935059
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014413207769393921,
+        "upperBack": 0.0005027949810028076,
+        "head": 0.10822981595993042
+      },
+      "verticalShaftToChestMeters": 0.3978958725929185,
+      "wristTargetErrorMeters": {
+        "left": 4.5320112483935206e-07,
+        "right": 1.8206877565705197e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00016084286225033495,
+        "right": 4.165100962960806e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 158
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768735370912604,
+          -0.8110298804156688
+        ],
+        [
+          -0.2883240219143873,
+          -0.8397982630940432
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 136,
+      "barCenter": [
+        -0.017316728830337524,
+        0.17524299025535583,
+        1.1500753164291382
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015277249040082097,
+        0.0007271739887073636
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014337152242660522,
+        "upperBack": 0.0005396604537963867,
+        "head": 0.10823523998260498
+      },
+      "verticalShaftToChestMeters": 0.3976064324378892,
+      "wristTargetErrorMeters": {
+        "left": 4.872018910727446e-07,
+        "right": 1.7133095683818828e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00013757095106633858,
+        "right": 8.89485177466634e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 158
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576873223425934,
+          -0.811030600940325
+        ],
+        [
+          -0.28832415898860486,
+          -0.8397986226977564
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 137,
+      "barCenter": [
+        -0.017302751541137695,
+        0.17582359910011292,
+        1.1496421098709106
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014328926801681519,
+        "upperBack": 0.00046518445014953613,
+        "head": 0.10813409090042114
+      },
+      "verticalShaftToChestMeters": 0.39717340469359597,
+      "wristTargetErrorMeters": {
+        "left": 4.4728311955343587e-07,
+        "right": 1.91600194499524e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 7.831238194492413e-05,
+        "right": 8.732440687506636e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576872368049885,
+          -0.8110300233350933
+        ],
+        [
+          -0.2883240903280058,
+          -0.8397982413597529
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 138,
+      "barCenter": [
+        -0.017583591863512993,
+        0.17640233039855957,
+        1.148959994316101
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015281826490536332,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014338463544845581,
+        "upperBack": 0.00032138824462890625,
+        "head": 0.10797840356826782
+      },
+      "verticalShaftToChestMeters": 0.39651906490325173,
+      "wristTargetErrorMeters": {
+        "left": 2.407356265396403e-07,
+        "right": 1.8644919776459995e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 6.730737892800959e-05,
+        "right": 2.0412804897935663e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 80,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576872304658205,
+          -0.8110297239946397
+        ],
+        [
+          -0.28832410992179786,
+          -0.8397985071108486
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 338
+    },
+    {
+      "frame": 139,
+      "barCenter": [
+        -0.018264517188072205,
+        0.1769731491804123,
+        1.1480770111083984
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015277249040082097,
+        0.0007275554817169905
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014355719089508057,
+        "upperBack": 8.532404899597168e-05,
+        "head": 0.1077529788017273
+      },
+      "verticalShaftToChestMeters": 0.3956695199012681,
+      "wristTargetErrorMeters": {
+        "left": 3.2544627290728025e-07,
+        "right": 1.757326482272812e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00020975742876163002,
+        "right": 8.402505976069438e-06
+      },
+      "barHandTriangleIntersections": {
+        "left": 82,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576871513497105,
+          -0.8110293887596762
+        ],
+        [
+          -0.2883239437038727,
+          -0.8397984507992782
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 334
+    },
+    {
+      "frame": 140,
+      "barCenter": [
+        -0.019137108698487282,
+        0.1775507628917694,
+        1.1470023393630981
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001527877408079803,
+        0.0007273266091942787
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014358818531036377,
+        "upperBack": -0.00016355514526367188,
+        "head": 0.10750871896743774
+      },
+      "verticalShaftToChestMeters": 0.3946134448051377,
+      "wristTargetErrorMeters": {
+        "left": 2.6656007498500226e-07,
+        "right": 1.7940899066081537e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0003732919667647546,
+        "right": 5.8602985744553304e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 89,
+        "right": 161
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576870248956575,
+          -0.8110291167517394
+        ],
+        [
+          -0.2883239911241426,
+          -0.8397984244546838
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 141,
+      "barCenter": [
+        -0.02012886106967926,
+        0.1781744509935379,
+        1.1455199718475342
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015277249040082097,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014247983694076538,
+        "upperBack": -0.0003561079502105713,
+        "head": 0.10730773210525513
+      },
+      "verticalShaftToChestMeters": 0.39308577775954445,
+      "wristTargetErrorMeters": {
+        "left": 4.76837158203125e-07,
+        "right": 1.56256279098014e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00011099667917472203,
+        "right": 0.00010023968463405107
+      },
+      "barHandTriangleIntersections": {
+        "left": 89,
+        "right": 164
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768704391316155,
+          -0.811028842109343
+        ],
+        [
+          -0.28832407674407434,
+          -0.8397983322486035
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 142,
+      "barCenter": [
+        -0.02117837965488434,
+        0.17895916104316711,
+        1.1434173583984375
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.01422002911567688,
+        "upperBack": -0.0006934106349945068,
+        "head": 0.10696369409561157
+      },
+      "verticalShaftToChestMeters": 0.39108902215956887,
+      "wristTargetErrorMeters": {
+        "left": 2.682209014892578e-07,
+        "right": 1.7746776260089166e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 8.6145984138003e-05,
+        "right": 2.334335504111662e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 91,
+        "right": 165
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576869428981075,
+          -0.8110285589049534
+        ],
+        [
+          -0.2883239882427026,
+          -0.839798348713975
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 143,
+      "barCenter": [
+        -0.022132784128189087,
+        0.18029797077178955,
+        1.1407221555709839
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.0142936110496521,
+        "upperBack": -0.0011702477931976318,
+        "head": 0.10647064447402954
+      },
+      "verticalShaftToChestMeters": 0.3885986208915635,
+      "wristTargetErrorMeters": {
+        "left": 3.538829710196828e-07,
+        "right": 1.509731058684111e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00028368377818408126,
+        "right": 6.258110393526223e-07
+      },
+      "barHandTriangleIntersections": {
+        "left": 90,
+        "right": 157
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576869425688001,
+          -0.8110287067639893
+        ],
+        [
+          -0.28832402545444213,
+          -0.8397983875722517
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 144,
+      "barCenter": [
+        -0.022820062935352325,
+        0.182509183883667,
+        1.1374636888504028
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014365166425704956,
+        "upperBack": -0.0016115307807922363,
+        "head": 0.10596007108688354
+      },
+      "verticalShaftToChestMeters": 0.38547867536544045,
+      "wristTargetErrorMeters": {
+        "left": 2.388837865275353e-07,
+        "right": 1.43616584527993e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0002736325766689914,
+        "right": 3.492908063736956e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 155
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576869456148938,
+          -0.8110286171923685
+        ],
+        [
+          -0.28832401870363983,
+          -0.8397983171004617
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 330
+    },
+    {
+      "frame": 145,
+      "barCenter": [
+        -0.023083209991455078,
+        0.18533334136009216,
+        1.133437991142273
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015282589010894299,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.014238953590393066,
+        "upperBack": -0.0017791390419006348,
+        "head": 0.10563308000564575
+      },
+      "verticalShaftToChestMeters": 0.3813434243202134,
+      "wristTargetErrorMeters": {
+        "left": 3.488272401904948e-07,
+        "right": 1.5680242059148423e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.0001907428804220606,
+        "right": 1.2495389954509176e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 86,
+        "right": 153
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768708219515024,
+          -0.8110291012742902
+        ],
+        [
+          -0.28832404093189135,
+          -0.8397985212710681
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 324
+    },
+    {
+      "frame": 146,
+      "barCenter": [
+        -0.022882256656885147,
+        0.188340961933136,
+        1.1285526752471924
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013956129550933838,
+        "upperBack": -0.0017275810241699219,
+        "head": 0.10549259185791016
+      },
+      "verticalShaftToChestMeters": 0.37620472908019265,
+      "wristTargetErrorMeters": {
+        "left": 3.95372484964776e-07,
+        "right": 1.643524450354483e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 1.0034148443969701e-05,
+        "right": 0.00014205060285649683
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 151
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768715571303397,
+          -0.8110299360686244
+        ],
+        [
+          -0.2883239778695186,
+          -0.8397984919627068
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 320
+    },
+    {
+      "frame": 147,
+      "barCenter": [
+        -0.022546961903572083,
+        0.19099941849708557,
+        1.123394250869751
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.0015279537765309215,
+        0.0007276317337527871
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013767421245574951,
+        "upperBack": -0.0016755461692810059,
+        "head": 0.10536688566207886
+      },
+      "verticalShaftToChestMeters": 0.37088108062743386,
+      "wristTargetErrorMeters": {
+        "left": 4.1962050915744076e-07,
+        "right": 1.312656137081697e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 6.71248541314548e-05,
+        "right": 8.093408731094098e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 145
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576873041483579,
+          -0.8110302439710712
+        ],
+        [
+          -0.2883239888189906,
+          -0.8397980796698049
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 320
+    },
+    {
+      "frame": 148,
+      "barCenter": [
+        -0.022373219951987267,
+        0.1929776519536972,
+        1.118053913116455
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274791714735329
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013714611530303955,
+        "upperBack": -0.0016766190528869629,
+        "head": 0.1052733063697815
+      },
+      "verticalShaftToChestMeters": 0.3654875755309983,
+      "wristTargetErrorMeters": {
+        "left": 3.5762786865234375e-07,
+        "right": 1.0999641140675889e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00017382943545236722,
+        "right": 2.8835463380498527e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 144
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.2576873575784883,
+          -0.8110303740475059
+        ],
+        [
+          -0.28832414540467344,
+          -0.8397982696801918
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 314
+    },
+    {
+      "frame": 149,
+      "barCenter": [
+        -0.022235140204429626,
+        0.1948537677526474,
+        1.1099613904953003
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007274028612300754
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013778865337371826,
+        "upperBack": -0.0017271041870117188,
+        "head": 0.10514563322067261
+      },
+      "verticalShaftToChestMeters": 0.3574563860893174,
+      "wristTargetErrorMeters": {
+        "left": 3.240788455446295e-07,
+        "right": 1.2581557886488255e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00030325135465840945,
+        "right": 7.674933927445324e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 144
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768741767709424,
+          -0.8110304376038399
+        ],
+        [
+          -0.2883240817660126,
+          -0.8397982733025735
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 308
+    },
+    {
+      "frame": 150,
+      "barCenter": [
+        -0.022070959210395813,
+        0.19636671245098114,
+        1.1019318103790283
+      ],
+      "barRackTriangleIntersections": 0,
+      "soleMinZMeters": [
+        0.001528030028566718,
+        0.0007272502989508212
+      ],
+      "supportMinDeltaMeters": {
+        "hips": -0.013834446668624878,
+        "upperBack": -0.001808762550354004,
+        "head": 0.10493409633636475
+      },
+      "verticalShaftToChestMeters": 0.3495673537254258,
+      "wristTargetErrorMeters": {
+        "left": 2.682209014892578e-07,
+        "right": 1.2468096402739852e-06
+      },
+      "nearestHandVertexToShaftSkinMeters": {
+        "left": 0.00010743474927608736,
+        "right": 9.36289312450534e-05
+      },
+      "barHandTriangleIntersections": {
+        "left": 85,
+        "right": 149
+      },
+      "barOtherBodyTriangleIntersections": 0,
+      "soleCenterXYMeters": [
+        [
+          0.25768726413750515,
+          -0.8110298270678652
+        ],
+        [
+          -0.2883241723255558,
+          -0.8397983345537554
+        ]
+      ],
+      "shirtBodyTriangleIntersections": 306
+    }
+  ],
+  "limitations": "Sampled sole, back and hand vertices are geometric proxies. Pad deltas use the nominal top plane. Chest distance is a vertical envelope. BVH triangle tests do not establish containment, pressure, grasp, or dynamics."
+}

@@ -1,0 +1,420 @@
+{
+  "purpose": "Review-only captured press interval",
+  "creativeStatus": "blocked",
+  "publishing": "disabled",
+  "source": {
+    "source": "intake/fitness-mocap/Mocap_Pack_06_Fitness_and_Workout/mocap/Rokoko_Default/21_Bench_Press.fbx",
+    "sha256": "d9cb8ccf9109dfdbf38d6a53d80e541e1a579140fb31917b8f0ca1b93b9bcc57",
+    "firstSourceFrame": 0,
+    "lastSourceFrame": 2790,
+    "sourceFps": 60,
+    "bakeFps": 30,
+    "mappedBones": 52,
+    "frames": 1396
+  },
+  "reviewInterval": {
+    "firstSourceFrame": 340,
+    "lastSourceFrame": 638,
+    "frames": 150,
+    "bakeFps": 30
+  },
+  "equipment": {
+    "loaded-barbell": {
+      "min": [
+        -1.100000023841858,
+        -0.22492384910583496,
+        -0.22492384910583496
+      ],
+      "max": [
+        1.100000023841858,
+        0.22492384910583496,
+        0.22492384910583496
+      ],
+      "gripDiameterMeters": 0.029102450236678123
+    },
+    "hex-dumbbell": {
+      "min": [
+        -0.21000000834465027,
+        -0.07621997594833374,
+        -1.2330710887908936e-05
+      ],
+      "max": [
+        0.21000000834465027,
+        0.07621997594833374,
+        0.1760123372077942
+      ]
+    },
+    "flat-bench": {
+      "min": [
+        -0.2299705594778061,
+        -0.621999979019165,
+        7.012858986854553e-07
+      ],
+      "max": [
+        0.2299705594778061,
+        0.621999979019165,
+        0.45796918869018555
+      ]
+    },
+    "power-rack": {
+      "min": [
+        -0.6900021433830261,
+        -0.7149999737739563,
+        0.0
+      ],
+      "max": [
+        0.6900021433830261,
+        0.699999988079071,
+        2.319999933242798
+      ]
+    }
+  },
+  "registry": {
+    "bench-review-loaded-barbell": {
+      "description": "Olympic Barbell with Bumper Plates (Gym and Fitness Studio)",
+      "location": "library/bench-review-loaded-barbell.blend",
+      "sha256": "af3172483f33f9d393c134acbc0983bddf105eed4fae395d841f4b11bd20f96c",
+      "origin": "https://3dassets.dev/assets/gym-and-fitness-studio-barbell-loaded-33928ba8",
+      "author": "3D Assets",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "3D Assets. Review scene also uses Poly Haven Studio Small 09 and ambientCG Rubber004 (CC0).",
+      "version": "33563/v1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Publisher dedicates source to CC0. Local review library.",
+      "kind": "prop",
+      "collection": "bench-review-loaded-barbell"
+    },
+    "bench-review-hex-dumbbell": {
+      "description": "Rubber Hex Dumbbell (Gym and Fitness Studio)",
+      "location": "library/bench-review-hex-dumbbell.blend",
+      "sha256": "1c13ceaef2e1e5bcc906ea6725127ea3e66cdec745cedc35e75efbf289cceeb2",
+      "origin": "https://3dassets.dev/assets/gym-and-fitness-studio-dumbbell-single-ad7c4a83",
+      "author": "3D Assets",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "3D Assets. Review scene also uses Poly Haven Studio Small 09 and ambientCG Rubber004 (CC0).",
+      "version": "33560/v1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Publisher dedicates source to CC0. Local review library.",
+      "kind": "prop",
+      "collection": "bench-review-hex-dumbbell"
+    },
+    "bench-review-flat-bench": {
+      "description": "Flat Utility Bench (Gym and Fitness Studio)",
+      "location": "library/bench-review-flat-bench.blend",
+      "sha256": "22131a317b3949ee59b86d55dd148a1e209bb9683a42cc1dfacd7c47d0182c05",
+      "origin": "https://3dassets.dev/assets/gym-and-fitness-studio-flat-bench-7fd01050",
+      "author": "3D Assets",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "3D Assets. Review scene also uses Poly Haven Studio Small 09 and ambientCG Rubber004 (CC0).",
+      "version": "33575/v1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Publisher dedicates source to CC0. Local review library.",
+      "kind": "prop",
+      "collection": "bench-review-flat-bench"
+    },
+    "bench-review-power-rack": {
+      "description": "Power Rack (Gym and Fitness Studio)",
+      "location": "library/bench-review-power-rack.blend",
+      "sha256": "d879cba9588eb4ccf0bcea462d5f791f83757a627fdc1a9920a7f5c501987b92",
+      "origin": "https://3dassets.dev/assets/gym-and-fitness-studio-power-rack-f687de8e",
+      "author": "3D Assets",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "3D Assets. Review scene also uses Poly Haven Studio Small 09 and ambientCG Rubber004 (CC0).",
+      "version": "33574/v1",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Publisher dedicates source to CC0. Local review library.",
+      "kind": "prop",
+      "collection": "bench-review-power-rack"
+    },
+    "rocketbox-sports-male-01-bench-action": {
+      "description": "Anderson Rohr Pack 06 bench press, fitted exercise excerpt",
+      "location": "library/rocketbox-sports-male-01-bench-action.blend",
+      "sha256": "91708fb98618acd264cfa03818c03f0daba5253f70ded563c3d002e4205af3e2",
+      "origin": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "author": "Anderson Rohr",
+      "license": "Anderson Rohr Pack 06 project-use terms",
+      "licenseUrl": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "attribution": "Fitness and Workout Mocap Pack 06",
+      "version": "d9cb8ccf9109 / 30 FPS review bake",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Standalone pack redistribution, resale and repackaging prohibited. Local action bake.",
+      "kind": "action",
+      "action": "rocketbox-sports-male-01-bench-action",
+      "rig": "rocketbox-sports-male-01-bench",
+      "verifiedPhases": {}
+    },
+    "rocketbox-sports-male-01-bench": {
+      "description": "Rocketbox Sports Male 01",
+      "location": "library/rocketbox-sports-male-01-bench.blend",
+      "sha256": "446829e598b709c517aa95f6ed3e6c2ec20a8db4d65b5cb9efe163660f37d29d",
+      "origin": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01",
+      "author": "Microsoft Rocketbox",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md",
+      "attribution": "Copyright (c) 2020 Microsoft. Preserve the MIT copyright and permission notice.",
+      "version": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "MIT with copyright and permission notice.",
+      "kind": "character",
+      "collection": "rocketbox-sports-male-01-bench",
+      "armature": "Bip01",
+      "rig": "rocketbox-sports-male-01-bench",
+      "contactControls": {
+        "left-grip": {
+          "ikBone": "Bar grip L",
+          "effectorBone": "Bip01 L Hand"
+        },
+        "right-grip": {
+          "ikBone": "Bar grip R",
+          "effectorBone": "Bip01 R Hand"
+        }
+      }
+    },
+    "rocketbox-sports-male-02-bench-action": {
+      "description": "Anderson Rohr Pack 06 bench press, fitted exercise excerpt",
+      "location": "library/rocketbox-sports-male-02-bench-action.blend",
+      "sha256": "38af35a64df773773e5912e6dd4c3f1bb93645cca4293be31032c2c5b2201d39",
+      "origin": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "author": "Anderson Rohr",
+      "license": "Anderson Rohr Pack 06 project-use terms",
+      "licenseUrl": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "attribution": "Fitness and Workout Mocap Pack 06",
+      "version": "d9cb8ccf9109 / 30 FPS review bake",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Standalone pack redistribution, resale and repackaging prohibited. Local action bake.",
+      "kind": "action",
+      "action": "rocketbox-sports-male-02-bench-action",
+      "rig": "rocketbox-sports-male-02-bench",
+      "verifiedPhases": {}
+    },
+    "rocketbox-sports-male-02-bench": {
+      "description": "Rocketbox Sports Male 02",
+      "location": "library/rocketbox-sports-male-02-bench.blend",
+      "sha256": "10e7ea7425515cefcc8f1323d74a6b4be9f869ac357bf5e8d8b03ac925ee4b47",
+      "origin": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_02",
+      "author": "Microsoft Rocketbox",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md",
+      "attribution": "Copyright (c) 2020 Microsoft. Preserve the MIT copyright and permission notice.",
+      "version": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "MIT with copyright and permission notice.",
+      "kind": "character",
+      "collection": "rocketbox-sports-male-02-bench",
+      "armature": "Bip01",
+      "rig": "rocketbox-sports-male-02-bench",
+      "contactControls": {
+        "left-grip": {
+          "ikBone": "Bar grip L",
+          "effectorBone": "Bip01 L Hand"
+        },
+        "right-grip": {
+          "ikBone": "Bar grip R",
+          "effectorBone": "Bip01 R Hand"
+        }
+      }
+    },
+    "rocketbox-sports-male-01-bench-raw": {
+      "description": "Anderson Rohr Pack 06 bench press, full capture, unconstrained transfer",
+      "location": "library/rocketbox-sports-male-01-bench-raw.blend",
+      "sha256": "55e15d499e98977ee97061e82ec1e7be96534630c56b98249c1dcc999a01ea2d",
+      "origin": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "author": "Anderson Rohr",
+      "license": "Anderson Rohr Pack 06 project-use terms",
+      "licenseUrl": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "attribution": "Fitness and Workout Mocap Pack 06",
+      "version": "d9cb8ccf9109 / 30 FPS review bake",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Standalone pack redistribution, resale and repackaging prohibited. Local action bake.",
+      "kind": "action",
+      "action": "rocketbox-sports-male-01-bench-raw",
+      "rig": "rocketbox-sports-male-01",
+      "verifiedPhases": {}
+    },
+    "rocketbox-sports-male-02-bench-raw": {
+      "description": "Anderson Rohr Pack 06 bench press, full capture, unconstrained transfer",
+      "location": "library/rocketbox-sports-male-02-bench-raw.blend",
+      "sha256": "d8b52823e59adf750ad2d6890ae799657294ec5f4d21c92ed6d81142481180c5",
+      "origin": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "author": "Anderson Rohr",
+      "license": "Anderson Rohr Pack 06 project-use terms",
+      "licenseUrl": "https://andersonrohr.gumroad.com/l/mocap_pack6",
+      "attribution": "Fitness and Workout Mocap Pack 06",
+      "version": "d9cb8ccf9109 / 30 FPS review bake",
+      "permittedUses": [
+        "test"
+      ],
+      "redistribution": "Standalone pack redistribution, resale and repackaging prohibited. Local action bake.",
+      "kind": "action",
+      "action": "rocketbox-sports-male-02-bench-raw",
+      "rig": "rocketbox-sports-male-02",
+      "verifiedPhases": {}
+    }
+  },
+  "renders": {
+    "01": {
+      "file": "bench-review-01.mp4",
+      "sha256": "c6cadfe4b7b1761c4c1ce31c4e55d72b9b67cd916e7a57d9a7afbca45dc4ef53",
+      "videoStream": {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "30/1",
+        "duration": "5.000000",
+        "nb_read_frames": "150"
+      },
+      "fullDecode": true,
+      "encode": "V2.3 review renderer",
+      "frameInspection": {
+        "count": 150,
+        "method": "Ordered contact sheets and lower-position detail",
+        "numbering": "1-based"
+      },
+      "normalSpeedPlayback": {
+        "playbackRate": 1,
+        "seconds": 5,
+        "ended": true,
+        "quality": {
+          "total": 150,
+          "dropped": 0
+        },
+        "wallSeconds": 5.04089999999851
+      },
+      "rackCollisionFrames": 0,
+      "maxWristTargetErrorMeters": 9.94701341884055e-07,
+      "soleHeightMeters": [
+        0.00124643,
+        0.00128824
+      ],
+      "maxSoleCenterDriftMeters": 4.9016055488181886e-05,
+      "supportMinDeltaMeters": {
+        "hips": [
+          -0.01006743,
+          -0.00711229
+        ],
+        "upperBack": [
+          0.00790682,
+          0.01129007
+        ],
+        "head": [
+          0.10193741,
+          0.10851121
+        ]
+      },
+      "barTravelMeters": 0.3009638786315918,
+      "barLowFrame": 69,
+      "minimumShaftToChestProxyMeters": 0.09468078613281061,
+      "shirtIntersectionCountPerFrame": [
+        25,
+        139
+      ],
+      "handIntersectionCountPerFrame": {
+        "left": [
+          72,
+          128
+        ],
+        "right": [
+          144,
+          241
+        ]
+      },
+      "otherBodyBarIntersectionCountPerFrame": [
+        0,
+        5
+      ]
+    },
+    "02": {
+      "file": "bench-review-02.mp4",
+      "sha256": "7ddc44648bde0f198c6d920383af070dca778d208268e3e2ff9c435bdf487535",
+      "videoStream": {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "30/1",
+        "duration": "5.000000",
+        "nb_read_frames": "150"
+      },
+      "fullDecode": true,
+      "encode": "FFmpeg from the 150 native V2.3 frames after the render session ended",
+      "frameInspection": {
+        "count": 150,
+        "method": "Ordered contact sheets and lower-position detail",
+        "numbering": "1-based"
+      },
+      "normalSpeedPlayback": {
+        "playbackRate": 1,
+        "seconds": 5,
+        "ended": true,
+        "quality": {
+          "total": 150,
+          "dropped": 0
+        },
+        "wallSeconds": 5.04089999999851
+      },
+      "rackCollisionFrames": 0,
+      "maxWristTargetErrorMeters": 1.91600194499524e-06,
+      "soleHeightMeters": [
+        0.0007271,
+        0.00152834
+      ],
+      "maxSoleCenterDriftMeters": 1.359815911507366e-05,
+      "supportMinDeltaMeters": {
+        "hips": [
+          -0.01575586,
+          -0.01322335
+        ],
+        "upperBack": [
+          -0.00346068,
+          0.0006229
+        ],
+        "head": [
+          0.10193741,
+          0.10851127
+        ]
+      },
+      "barTravelMeters": 0.3009639382362366,
+      "barLowFrame": 69,
+      "minimumShaftToChestProxyMeters": 0.09714615345000455,
+      "shirtIntersectionCountPerFrame": [
+        298,
+        376
+      ],
+      "handIntersectionCountPerFrame": {
+        "left": [
+          72,
+          128
+        ],
+        "right": [
+          144,
+          241
+        ]
+      },
+      "otherBodyBarIntersectionCountPerFrame": [
+        0,
+        5
+      ]
+    }
+  }
+}

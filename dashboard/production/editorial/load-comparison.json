@@ -1,0 +1,20 @@
+{
+  "eyebrow": "GYMSCIENCE / TRAINING NOTES",
+  "headline": ["Light or heavy", "for muscle?"],
+  "sides": [
+    { "value": "8–12", "label": "HEAVY LOAD", "seconds": 12 },
+    { "value": "25–35", "label": "LIGHT LOAD", "seconds": 35 }
+  ],
+  "study": ["18 trained men · 8 weeks", "3 sets of 7 exercises, to failure"],
+  "results": [
+    ["Muscle size", "Similar growth in both groups"],
+    ["Back squat 1RM", "Heavy +19.6% vs light +8.8%"]
+  ],
+  "winner": "BOTH BUILT MUSCLE",
+  "takeaway": ["Light or heavy:", "both built muscle."],
+  "action": ["Chasing strength? Keep some sets at 8–12.", "Light sets to failure still count."],
+  "citation": "Schoenfeld et al. · 2015 · PMID 25853914",
+  "context": "REPS PER SET, TAKEN TO FAILURE",
+  "resultNote": "One study · light sets gained more rep endurance",
+  "actionValue": "8–12"
+}

@@ -1,0 +1,11 @@
+# Reference intake: executable local workflow
+
+This extends existing analyze.py / vision.mjs and the benchmark; it does not introduce a new renderer or upload anything. From dashboard, run reference-intake-cli.mjs:
+
+- probe INPUT.json ASSET_ROOT: INPUT has entries [{id,path,source,permission,allowedUse:"private-study"}]. Produces per-file SHA-256, container duration, dimensions, reported frame rate, codec, audio stream presence and size. Metadata only, not a transcript. ffprobe must already exist; no dependency install. Invalid files reported individually.
+- draft INPUT.json: INPUT contains measurements (existing measurements.json), vision (optional existing creative-specification.json), provenance {source,permission}. Produces a draft with timestamps and model interpretations marked inferred. Review frames/audio and edit to add observed evidence/transferable techniques before using style validation. No invented observations.
+- freeze INPUT.json ASSET_ROOT: INPUT contains {id,files:[{role,path}],methods,baseline,scenes,durationSeconds,minScore}. Roles script, brand, product-evidence, reference required, optionally assets and style. Hashes exact local file bytes and plan fields; no absolute paths, external symlinks or traversal. Keep result and original bundle immutable; verify before each run.
+- verify FROZEN.json ASSET_ROOT: checks exact bundle bytes and plan.
+- blind INPUT.json ASSET_ROOT NEW_REVIEW_DIR: INPUT {plan,runs:[{method,planId,inputHash,artifact,artifactHash}]}. Checks bundle and video hashes, writes neutral random copies and mapping in separate directories; never overwrite existing output. Only share review/ after checking for identifying watermarks/metadata. Coordinator retains private/ mapping. This is preparation, not proof of reviewer blindness.
+
+No provider connector is enabled. Gemini/Antigravity responses can be translated to the draft only after authorized use and explicit provenance; use existing approval and cost gates. No shared contract changed. All test fixtures are synthetic; probe can be executed on actual owner-supplied files locally. Same human reviewer panel required across the compared methods; a documented critical defect is a comparable failure, never a qualifying result.

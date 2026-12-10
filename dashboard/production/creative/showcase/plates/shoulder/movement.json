@@ -1,0 +1,11 @@
+{
+  "exercise": "unloaded shoulder abduction",
+  "frames": 120,
+  "fps": 30,
+  "segmentAngleMinDegrees": 1.946921303806628,
+  "segmentAngleMaxDegrees": 78.93646208689151,
+  "loopAngleSeamDegrees": 0.0,
+  "staticFootBones": true,
+  "equipment": null,
+  "review": "FK geometry checks. Foot surface contact, deformation and movement cues require visual and specialist review."
+}

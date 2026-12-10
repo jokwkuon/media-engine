@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Brief closing card, opaque. Reuses the FitWithJim ad palette (compositions/fwj-card-*-end.html): forest, cream, lime, "jim" mark. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:#102218}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 38%,#173326 0%,#102218 60%,#0b1712 100%);font-family:"Lato",sans-serif;color:#f6efd9}
+.col{position:absolute;left:90px;width:900px;top:{{top}}px;text-align:center}
+#mark{font-weight:900;font-size:190px;color:#c7ff61;letter-spacing:-6px;line-height:1;opacity:0}
+#line{font-weight:900;font-size:66px;line-height:1.15;margin-top:48px;opacity:0}
+#sub{font-weight:700;font-size:36px;margin-top:34px;color:#b9c8bf;opacity:0}
+#url{font-weight:700;font-size:40px;margin-top:70px;color:#f6efd9;opacity:0;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="{{duration}}" data-fps="30">
+  <div class="col">
+    <div id="mark">jim</div>
+    <div id="line">{{line}}</div>
+    <div id="sub">{{sub}}</div>
+    <div id="url">{{url}}</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#mark", { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.12);
+  tl.fromTo("#line", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.35);
+  tl.fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.55);
+  tl.fromTo("#url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>

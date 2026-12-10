@@ -1,0 +1,11 @@
+{
+  "exercise": "gentle alternating lateral neck tilt",
+  "frames": 120,
+  "fps": 30,
+  "segmentAngleMinDegrees": 2.7470894910178463,
+  "segmentAngleMaxDegrees": 13.282191619455542,
+  "loopAngleSeamDegrees": 0.0,
+  "staticFootBones": true,
+  "equipment": null,
+  "review": "FK geometry checks. Foot surface contact, deformation and movement cues require visual and specialist review."
+}

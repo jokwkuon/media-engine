@@ -23,6 +23,27 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Offline Antigravity adapter preflight tests (no SDK)
+        run: python3 tests/antigravity-observer.test.py
+      - name: Install runner-only media test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Actual offline FFmpeg render and Gemini mocked transport
+        run: |
+          command -v ffmpeg
+          node --test tests/gemini-transport.test.mjs
+          node production/creative/motion-proof.mjs "$RUNNER_TEMP/studio-motion-proof"
+          node production/creative/audio-proof.mjs "$RUNNER_TEMP/studio-audio-proof"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-private-motion-and-audio-proof
+          path: |
+            ${{ runner.temp }}/studio-motion-proof/
+            ${{ runner.temp }}/studio-audio-proof/continuous-control.mp4
+            ${{ runner.temp }}/studio-audio-proof/cue-timed.mp4
+            ${{ runner.temp }}/studio-audio-proof/audio-proof.json
+          retention-days: 7
       - run: npm run test:db
       - run: npm run build
       - run: npm run test:planner
@@ -35,3 +56,39 @@ jobs:
           path: dashboard/.next/screenshots
           include-hidden-files: true
           if-no-files-found: ignore
+  production-queue:
+    # SQL-level queue contract (claims, fencing, cancellation, artifacts, review) against every migration.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: queue
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: queue
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash dashboard/tests/production-queue-postgres.sh
+      - name: Queue security catalog regression
+        run: |
+          violations="$(psql -X -v ON_ERROR_STOP=1 -Atq -f dashboard/tests/queue-security-audit.sql)"
+          if [ -n "$violations" ]; then printf "%s\n" "$violations"; exit 1; fi
+          echo "Queue grants, RLS, worker RPC restrictions and private bucket passed."
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Runner-only FFmpeg for worker integration
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Worker with real Postgres RPCs and real video (local storage fixture)
+        env:
+          MEDIA_QUEUE_FIXTURE: '1'
+        run: node dashboard/tests/worker-postgres-fixture.mjs

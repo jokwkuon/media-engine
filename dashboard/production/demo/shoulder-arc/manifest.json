@@ -1,0 +1,52 @@
+{
+  "id": "shoulder-arc",
+  "brand": "DailyGym",
+  "format": "chart",
+  "sound": 8,
+  "subtitle": "MOVEMENT SCHEMATIC",
+  "style": {
+    "bg": "#122135",
+    "ink": "#f3f5f7",
+    "accent": "#ffd45f",
+    "muted": "#48556c",
+    "font": "Sans-Bold"
+  },
+  "scenes": [
+    {
+      "heading": "A side raise",
+      "caption": "Follow the arm through this shoulder movement.",
+      "visual": "raise"
+    },
+    {
+      "heading": "The shoulder",
+      "caption": "The highlighted line shows the moving arm.",
+      "visual": "raise"
+    },
+    {
+      "heading": "Down slowly",
+      "caption": "Trace the arm back to the starting position.",
+      "visual": "raise"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.4",
+    "pillow": "12.2.0",
+    "ffmpeg": "7.0.2-static"
+  },
+  "model": null,
+  "secondsPerScene": 3,
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "output": [
+    1080,
+    1920
+  ],
+  "assets": [
+    "procedural-illustrations",
+    "procedural-audio",
+    "dejavu"
+  ]
+}

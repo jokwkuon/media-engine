@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "size": [1080, 1920],
+  "dailygym": [
+    {"scene":"standard-0","name":"Standard","cue":"Hands near shoulder width.","frames":174},
+    {"scene":"close-2","name":"Close grip","cue":"Set your hands a little closer.","frames":174},
+    {"scene":"wide-2","name":"Wider grip","cue":"Move your hands farther apart.","frames":174},
+    {"scene":"incline-0","name":"Hands elevated","cue":"A lighter starting point.","frames":174},
+    {"scene":"decline-1","name":"Feet elevated","cue":"More load through your hands.","frames":174}
+  ],
+  "gymscience": {
+    "scenes":["light-0","heavy-0"],
+    "phases":[
+      {"heading":"DO YOU NEED\nHEAVY WEIGHTS?","caption":"Two loads. Same exercise.","frames":84},
+      {"heading":"MAKE THE SET\nCHALLENGING","caption":"Lighter sets generally take more reps.","frames":126},
+      {"heading":"BOTH CAN\nBUILD MUSCLE","caption":"Especially when sets finish close to failure.","frames":150},
+      {"heading":"TRAIN HEAVIER\nFOR MAX STRENGTH","caption":"Heavier loads tend to improve 1-rep max more.","frames":120}
+    ]
+  }
+}
