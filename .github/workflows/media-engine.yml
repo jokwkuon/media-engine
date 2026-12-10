@@ -35,6 +35,7 @@ jobs:
           node --test tests/gemini-transport.test.mjs
           node production/creative/motion-proof.mjs "$RUNNER_TEMP/studio-motion-proof"
           node production/creative/audio-proof.mjs "$RUNNER_TEMP/studio-audio-proof"
+          node production/creative/contact-proof.mjs "$RUNNER_TEMP/studio-contact-proof"
       - uses: actions/upload-artifact@v4
         with:
           name: studio-private-motion-and-audio-proof
@@ -43,6 +44,9 @@ jobs:
             ${{ runner.temp }}/studio-audio-proof/continuous-control.mp4
             ${{ runner.temp }}/studio-audio-proof/cue-timed.mp4
             ${{ runner.temp }}/studio-audio-proof/audio-proof.json
+            ${{ runner.temp }}/studio-contact-proof/contact-motion.mp4
+            ${{ runner.temp }}/studio-contact-proof/contact-sheet.jpg
+            ${{ runner.temp }}/studio-contact-proof/report.json
           retention-days: 7
       - run: npm run test:db
       - run: npm run build

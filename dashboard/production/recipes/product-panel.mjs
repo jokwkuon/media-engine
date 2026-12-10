@@ -74,7 +74,8 @@ export async function productPanelVideo({ spec, owner, brandSlug, dir, signal, o
   const video = resolve(dashboard, result.file);
   await onProgress?.("verifying", 80);
   const technical = await verifyVideo(video, { width: spec.export.width, height: spec.export.height, fps: spec.export.fps ?? 30,
-    minSeconds: inputs.duration - 0.2, maxSeconds: inputs.duration + 0.5, loudness: Boolean(inputs.sound || inputs.voice) });
+    minSeconds: inputs.duration - 0.2, maxSeconds: inputs.duration + 0.5, loudness: Boolean(inputs.voice || inputs.sound && inputs.sound.palette!=="contact") });
+  if(inputs.sound?.palette==="contact"&&(result.sound?.audit?.status!=="energy-check-passed"||!technical.probe.audio||technical.loudness?.truePeakDbtp==null||technical.loudness.truePeakDbtp>-1))throw Object.assign(new Error("Sparse contact mix failed encoded audio checks"),{code:"TECHNICAL_FAIL"});
   if (!technical.technicalPass) throw Object.assign(new Error("Export failed technical checks: " + technical.findings.join("; ")), { code: "TECHNICAL_FAIL" });
   const posterFile = await poster(video, join(dir, "poster.jpg"), Math.min(1.0, inputs.duration / 2));
   const sheet = await contactSheet(video, join(dir, "contact.jpg"));

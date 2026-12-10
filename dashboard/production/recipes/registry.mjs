@@ -42,7 +42,7 @@ export const specificationSchema = z.object({
 export const recipes = {
   "product-panel": {
     version: "1", kind: "video", resource: "cpu", capUsd: 0, run: productPanelVideo,
-    implementation: () => digest(["index.html", "animate.mjs", "screens.mjs", "sound.py", "../../audio/voice.py"]),
+    implementation: () => digest(["index.html", "animate.mjs", "screens.mjs", "sound.py", "../../audio/voice.py", "../../contact-sound.mjs", "../../audio-cue-audit.mjs"]),
   },
   "product-panel-carousel": {
     version: "1", kind: "carousel", resource: "cpu", capUsd: 0, run: productPanelCarousel,
