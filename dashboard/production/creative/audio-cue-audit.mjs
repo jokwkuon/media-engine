@@ -1,7 +1,7 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {stat,readFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {localFile,fileHash} from './reference-intake.mjs';
 export function pcmEnvelope(bytes){
@@ -25,9 +25,9 @@ export function auditEnvelope(plan,windows){
 const exec=promisify(execFile);
 export async function auditAudioFile(root,entry,plan){
  if(!entry||entry.allowedUse!=="private-study"||typeof entry.permission!=="string"||!entry.permission.trim()||typeof entry.source!=="string"||!entry.source.trim()||!Number.isFinite(plan?.durationSeconds)||plan.durationSeconds<.1||plan.durationSeconds>60)throw Error("explicit private-study provenance and bounded duration required");
- const file=await localFile(root,entry.path);if((await stat(file)).size>250*1024**2)throw Error("file too large");
+ const file=await localFile(root,entry.path);if(![".mp4",".wav",".mov",".m4a"].includes(extname(file).toLowerCase()))throw Error("bounded local audio/video container required");if((await stat(file)).size>250*1024**2)throw Error("file too large");
  const before=await fileHash(file);
- const probe=JSON.parse((await exec("ffprobe",["-v","error","-show_entries","format=duration:stream=codec_type","-of","json",file],{timeout:15000,maxBuffer:1024**2})).stdout);
+ const probe=JSON.parse((await exec("ffprobe",["-v","error","-protocol_whitelist","file,pipe","-show_entries","format=duration:stream=codec_type","-of","json",file],{timeout:15000,maxBuffer:1024**2})).stdout);
  const duration=Number(probe.format?.duration);
  if(!Number.isFinite(duration)||duration<=0||duration>60.1||Math.abs(duration-plan.durationSeconds)>.12)throw Error("container duration outside plan");
  if(!probe.streams?.some(s=>s.codec_type==="audio"))return {status:"needs-review",artifactHash:before,findings:["no audio stream"],creativeAccepted:false,autoPublish:false};

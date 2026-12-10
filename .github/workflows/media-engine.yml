@@ -34,6 +34,16 @@ jobs:
           command -v ffmpeg
           node --test tests/gemini-transport.test.mjs
           node production/creative/motion-proof.mjs "$RUNNER_TEMP/studio-motion-proof"
+          node production/creative/audio-proof.mjs "$RUNNER_TEMP/studio-audio-proof"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-private-motion-and-audio-proof
+          path: |
+            ${{ runner.temp }}/studio-motion-proof/
+            ${{ runner.temp }}/studio-audio-proof/continuous-control.mp4
+            ${{ runner.temp }}/studio-audio-proof/cue-timed.mp4
+            ${{ runner.temp }}/studio-audio-proof/audio-proof.json
+          retention-days: 7
       - run: npm run test:db
       - run: npm run build
       - run: npm run test:planner
