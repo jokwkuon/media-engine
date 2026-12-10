@@ -24,6 +24,8 @@ import { resolveScreens, usageOf } from "./screens.mjs";
 // Vault blobs are read-only (0440); a working copy must be replaceable on the next render.
 function copyPrivate(from, to) { rmSync(to, { force: true }); copyFileSync(from, to); chmodSync(to, 0o600); }
 import { authorizeRenderAsset } from "../../assets/product-library.mjs";
+import { renderContactWav } from "../../contact-sound.mjs";
+import { auditAudioFile } from "../../audio-cue-audit.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const voicePy = join(here, "../../audio/voice.py");
@@ -121,7 +123,17 @@ async function addSound(job, dir, picture, mp4) {
   if (!beats) throw new Error(`${job.layout} has no beat table (window.__beats); render with --silent`);
   const cues = join(dir, "cues.json");
   let wav = join(dir, "sound.wav");
-  writeFileSync(cues, JSON.stringify({ duration, beats, ...job.sound }, null, 2));
+  // Use real animation beat times; sound settings cannot override the timeline.
+  const contact=job.sound?.palette==="contact";
+  if(contact&&job.voice)throw Error("contact palette is a sparse no-voice mix; author a separate voice mix");
+  writeFileSync(cues, JSON.stringify({ ...job.sound, duration, beats }, null, 2));
+  if(contact){
+    const plan=await renderContactWav(wav,{duration,beats,events:job.sound.events});
+    execFileSync("ffmpeg",["-nostdin","-v","error","-i",picture,"-i",wav,"-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",mp4]);
+    const audit=await auditAudioFile(dir,{path:basename(mp4),source:"Original modeled contact track",permission:"Studio-generated sound; private technical inspection",allowedUse:"private-study"},plan.audit);
+    if(audit.status!=="energy-check-passed")throw Error("contact audio failed authored cues: "+audit.findings.join("; "));
+    return {synth:"contact-sound.mjs",palette:"contact",plan,audit:{status:audit.status,findings:audit.findings,peakDbfs:audit.peakDbfs},creativeAccepted:false};
+  }
   execFileSync("python3", ["-I", join(here, "sound.py"), cues, wav], { stdio: "inherit" });
   let voice = null;
   if (job.voice) {
